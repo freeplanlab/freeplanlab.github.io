@@ -345,3 +345,14 @@ table.cmp th{background:#F6F0DD}
 .card,.door,.folder,.stats li,.stat{background:linear-gradient(180deg,#FFFFFF,#FDF8EC)}
 .card.soon .lim,.card .go,footer.site,footer.site a,.crumbs,.crumbs a{color:#3A342C}
 @media(max-width:520px){.brand{font-size:24px}}
+
+/* ---------- trends folder: one item under another ---------- */
+body.folder-page .track{display:flex;flex-direction:column;overflow:visible;scroll-snap-type:none;gap:16px;padding:0}
+body.folder-page .tcard{flex:none;width:100%;max-width:100%;scroll-snap-align:none}
+body.folder-page .thint{display:none}
+@media(min-width:900px){
+  body.folder-page .tcard{flex-direction:row;align-items:stretch}
+  body.folder-page .tmedia{flex:0 0 320px;aspect-ratio:auto}
+  body.folder-page .tmedia img{height:100%;min-height:210px}
+  body.folder-page .tbody{flex:1}
+}
