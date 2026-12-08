@@ -386,17 +386,13 @@ header nav a:hover{color:#fff}
   .vstamp{right:34px;top:26px;font-size:11px;padding:6px 11px;letter-spacing:.2em}
 }
 
-/* ---------- page background: no grid, a slow warm wash ---------- */
-body::before{content:"";position:fixed;inset:-10%;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(900px 520px at 14% -6%, rgba(234,179,8,.22), rgba(234,179,8,0) 62%),
-    radial-gradient(820px 480px at 88% 6%, rgba(138,62,6,.14), rgba(138,62,6,0) 60%),
-    radial-gradient(1100px 640px at 52% 104%, rgba(234,179,8,.13), rgba(234,179,8,0) 66%);
-  animation:wash 44s ease-in-out infinite alternate}
-@keyframes wash{
-  from{transform:translate3d(-1.2%,-.8%,0) scale(1.02)}
-  to{transform:translate3d(1.2%,1%,0) scale(1.05)}
-}
+/* ---------- page background: the channel's own artwork, kept faint ---------- */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:clamp(240px,34vw,470px);z-index:0;pointer-events:none;
+  background:#0C101B url(bg-banner.jpg) center top/cover no-repeat;opacity:.17;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.7) 46%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.7) 46%,rgba(0,0,0,0) 100%);
+  transform-origin:50% 0;animation:bgdrift 64s ease-in-out infinite alternate}
+@keyframes bgdrift{from{transform:scale(1)}to{transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 
 /* ---------- small professional touches ---------- */
@@ -416,3 +412,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   letter-spacing:.07em;text-transform:uppercase;color:var(--amber);text-decoration:none;
   border-bottom:1px solid rgba(180,83,9,.4);padding-bottom:2px}
 .aff a.go:hover{border-bottom-color:var(--amber)}
+
+/* ---------- paid-only cards ---------- */
+.card.paid{border-left:3px solid #C9BFA8}
+.card.paid .lim{color:#6B6257}
+.pt{font-size:10px;letter-spacing:.09em;text-transform:uppercase;border:1px solid #C9BFA8;border-radius:4px;
+  padding:1px 5px;color:#6B6257;vertical-align:2px;margin-left:6px;font-weight:600}
+
+/* ---------- phone: the channel's artwork as a band above the name ---------- */
+.coverband{display:none}
+@media(max-width:899px){
+  header.site{background:#0C101B}
+  .coverband{display:block;width:100%;height:calc(100vw / 3);max-height:170px;min-height:104px;
+    background:#0C101B url(channel-cover-phone.jpg) center/cover no-repeat}
+  header.site::before{background:radial-gradient(560px 210px at 50% 100%, rgba(234,179,8,.18), rgba(234,179,8,0) 74%),
+    linear-gradient(180deg, rgba(8,10,16,0), rgba(8,10,16,.30) 58%, rgba(8,10,16,.72))}
+  header.site .vstamp{top:10px;right:10px;font-size:9px;background:rgba(12,16,27,.72)}
+}
+
+.aff .attr{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);
+  font-size:11.5px;line-height:1.55;color:var(--muted)}
