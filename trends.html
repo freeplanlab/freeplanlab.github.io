@@ -39,8 +39,8 @@
   <div class="stamp mono">Last updated 8 December 2026</div>
 </div>
 <section class="wrap">
-  <div class="thint mono"><span>Swipe for the next one <b>&rarr;</b></span><span id="tcount">1 / 7</span></div>
-  <div class="trackwrap">
+  <div class="thint mono"><span class="hint-touch">Swipe for the next one <b>&rarr;</b></span><span class="hint-mouse">Move it right or left</span><span class="thint-r"><span id="tcount">1 / 8</span><button class="tarrow prev" type="button" aria-label="Previous news card">&#8592;</button><button class="tarrow next" type="button" aria-label="Next news card">&#8594;</button></span></div>
+  <div class="trackwrap" id="trackwrap">
     <div class="track" id="ttrack">
   <article class="tcard">
     <a class="tmedia" href="https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app" target="_blank" rel="noopener" aria-label="Copilot: sign in by 31 December 2026 or lose chats that have not migrated">
@@ -146,7 +146,7 @@
       <div class="tfree"><b class="mono">For a free plan</b><span>One of the few items this week that lands on the free plan with no asterisk attached. If you have an Apple Watch, there is nothing to install and nothing to upgrade.</span></div>
     </div>
   </article>
-    </div>
+      </div>
   </div>
   <p class="sect-sub tnote">Every card links to the company's own post, on the day it was published, and the image is the one that post carries, or our own card when the source page carries none. A deadline card is dated by the deadline and says so. This page is a log, not a verdict: if a line here disagrees with the source, the source is right, and the tool's own page on this site is where the limit lives.</p>
   <a class="backtop" href="tools.html">The limits themselves &rarr;</a>
@@ -159,16 +159,32 @@
   function upd(){
     var cards=[].slice.call(t.querySelectorAll('.tcard'));
     if(!cards.length) return;
-    var mid=t.scrollLeft+t.clientWidth/2, best=1, dist=1e9;
-    cards.forEach(function(el,i){
-      var m=el.offsetLeft+el.offsetWidth/2, d=Math.abs(m-mid);
-      if(d<dist){dist=d;best=i+1;}
-    });
-    c.textContent=best+' / '+cards.length;
+    var step=cards.length>1?(cards[1].offsetLeft-cards[0].offsetLeft):cards[0].offsetWidth;
+    var i=Math.round(t.scrollLeft/step)+1;
+    if(i<1)i=1; if(i>cards.length)i=cards.length;
+    c.textContent=i+' / '+cards.length;
   }
   t.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd);
   upd();
+})();
+</script>
+<script>
+(function(){
+  var t=document.getElementById('ttrack'), w=document.getElementById('trackwrap');
+  if(!t||!w) return;
+  var prev=document.querySelector('.tarrow.prev'), next=document.querySelector('.tarrow.next');
+  if(!prev||!next) return;
+  function step(){var c=t.querySelector('.tcard'); return c?(c.offsetWidth+14):Math.round(t.clientWidth*0.85);}
+  function state(){
+    prev.disabled = t.scrollLeft <= 4;
+    next.disabled = t.scrollLeft >= (t.scrollWidth - t.clientWidth - 4);
+  }
+  prev.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'});});
+  next.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'});});
+  t.addEventListener('scroll',state,{passive:true});
+  window.addEventListener('resize',state);
+  state();
 })();
 </script>
 <footer class="site"><div class="wrap">

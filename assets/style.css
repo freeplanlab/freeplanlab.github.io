@@ -293,3 +293,20 @@ table.cmp tr:hover td{background:rgba(180,83,9,.05)}
   .tcard p{font-size:14px}
   .thint{display:none}
 }
+
+/* News row: it moves right and left on every screen, never stacked up and down */
+.track{scroll-behavior:smooth}
+.thint-r{display:flex;align-items:center;gap:7px}
+.tarrow{display:none;width:28px;height:28px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:14px;line-height:1;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(20,18,15,.08)}
+.tarrow:hover{border-color:var(--amber);color:var(--amber)}
+.tarrow[disabled]{opacity:.3;cursor:default;border-color:var(--line);color:var(--muted)}
+.hint-mouse{display:none}
+@media(min-width:900px){
+  .track{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+  .tcard{flex:0 0 320px;max-width:320px}
+  .tarrow{display:inline-flex}
+  .thint{display:flex}
+  .hint-touch{display:none}
+  .hint-mouse{display:inline}
+}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
