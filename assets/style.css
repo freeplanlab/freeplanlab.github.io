@@ -500,4 +500,9 @@ header nav a:hover{color:#fff}
   header nav a{font-size:10px;gap:3px}
   .em{font-size:9px}
 }
+@media(max-width:480px){
+  header nav a{font-size:11px;gap:0}
+  header nav{gap:6px 12px}
+  .em{display:none}
+}
 header.site .brand .bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
