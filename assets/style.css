@@ -473,3 +473,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   background:#0B0F17;color:#F8FAFC;text-align:center;padding:18px}
 .stage .fb p{margin:0;font-size:13.5px;color:#CBD5E1}
 .stage .fb a{color:#F59E0B;font-weight:700;text-decoration:none;font-size:14px}
+
+
+/* ---------- the banner as the site's cover band ---------- */
+.coverband{display:block;width:100%;background:#0C101B url(banner-desktop.jpg) center/cover no-repeat;
+  aspect-ratio:1920/610;max-height:330px}
+@media(max-width:520px){
+  .coverband{background-image:url(banner-phone.jpg);aspect-ratio:780/470;max-height:none}
+}
+header.site .brand .bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
