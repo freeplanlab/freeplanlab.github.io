@@ -459,24 +459,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .player:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.player:hover img{transform:none}.player img{transition:none}}
 
-/* ---------- video cards: the card is a link, the player is a choice ---------- */
+/* ---------- video cards: the whole card is one link to YouTube ---------- */
+a.vcard{text-decoration:none;color:inherit}
 .stage{position:relative;aspect-ratio:16/9;background:#F5F1E6;overflow:hidden}
 .stage.vertical{aspect-ratio:9/16}
-.stage .thumb{position:absolute;inset:0;display:block}
-.stage .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.playhere{position:absolute;right:10px;bottom:10px;z-index:2;border-radius:999px;padding:8px 13px;border:1px solid rgba(20,18,15,.16);
-  background:rgba(255,255,255,.94);color:#14120F;font-family:inherit;font-size:12.5px;font-weight:650;cursor:pointer;
-  box-shadow:0 2px 8px rgba(20,18,15,.18)}
-.playhere:hover{background:var(--yellow);border-color:var(--yellow)}
-.stage .fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  background:#0B0F17;color:#F8FAFC;text-align:center;padding:18px}
-.stage .fb p{margin:0;font-size:13.5px;color:#CBD5E1}
-.stage .fb a{color:#F59E0B;font-weight:700;text-decoration:none;font-size:14px}
-
+.stage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.vcard:hover .stage img{transform:scale(1.03)}
+.stage .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.stage .play i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.88);border:1px solid rgba(20,18,15,.16);color:#14120F;
+  display:grid;place-items:center;font-style:normal;font-size:15px;transition:transform .18s,background .18s}
+.vcard:hover .stage .play i{transform:scale(1.08);background:var(--yellow);border-color:var(--yellow)}
+.vcard:hover .vt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.vcard:hover .vw{text-decoration:underline}
+.vw{display:inline-block}
+@media(prefers-reduced-motion:reduce){.vcard:hover .stage img{transform:none}.stage img{transition:none}}
 
 /* ---------- the banner as the site's cover band ---------- */
 header.site{background:#0C101B}
+header.site::before{background:linear-gradient(180deg, rgba(8,10,16,0) 0%, rgba(8,10,16,.35) 100%)}
 .coverband{display:block;position:relative;z-index:1;width:100%;height:auto;min-height:0;max-height:none;
   background:#0C101B url(banner-desktop.jpg) center/cover no-repeat;aspect-ratio:1920/260}
 @media(max-width:640px){
