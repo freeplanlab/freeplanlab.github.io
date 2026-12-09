@@ -484,7 +484,7 @@ header.site .wrap{position:absolute;left:0;right:0;top:62.8%;transform:translate
   max-width:1080px;margin:0 auto;padding:0 16px;height:auto}
 header.site .mark{width:26px;height:26px;border-radius:7px}
 header.site .brand{gap:8px}
-header nav{margin:0;width:auto;display:flex;flex-wrap:nowrap;justify-content:center;gap:6px 18px;
+header nav{margin:0;width:auto;max-width:none;display:flex;flex-wrap:nowrap;justify-content:center;gap:6px 18px;
   overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 header nav::-webkit-scrollbar{display:none}
 header nav a{font-size:13.5px;color:#F2EBDD;white-space:nowrap}
