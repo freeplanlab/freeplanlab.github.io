@@ -482,12 +482,12 @@ header.site::before{content:none}
 header.site .wrap{position:absolute;left:0;right:0;top:62.8%;transform:translateY(-50%);z-index:2;
   display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;
   max-width:1080px;margin:0 auto;padding:0 16px;height:auto}
-header.site .mark{width:26px;height:26px;border-radius:7px}
+header.site .mark{width:26px;height:26px;border-radius:7px;box-shadow:0 2px 12px rgba(4,6,12,.65)}
 header.site .brand{gap:8px}
 header nav{margin:0;width:auto;max-width:none;display:flex;flex-wrap:nowrap;justify-content:center;gap:6px 18px;
   overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 header nav::-webkit-scrollbar{display:none}
-header nav a{font-size:13.5px;color:#F2EBDD;white-space:nowrap}
+header nav a{font-size:13.5px;color:#F2EBDD;white-space:nowrap;text-shadow:0 1px 4px rgba(4,6,12,.9),0 0 12px rgba(4,6,12,.6)}
 header nav a:hover{color:#fff}
 @media(min-width:1200px){
   header nav a{font-size:15px}
