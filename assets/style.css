@@ -479,6 +479,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .coverband{display:block;width:100%;background:#0C101B url(banner-desktop.jpg) center/cover no-repeat;
   aspect-ratio:1920/610;max-height:330px}
 @media(max-width:520px){
-  .coverband{background-image:url(banner-phone.jpg);aspect-ratio:780/470;max-height:none}
+  .coverband{background-image:url(banner-phone.jpg);aspect-ratio:780/470;height:auto;min-height:0;max-height:none}
 }
 header.site .brand .bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
