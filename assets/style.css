@@ -474,12 +474,30 @@ a.vcard{text-decoration:none;color:inherit}
 .vw{display:inline-block}
 @media(prefers-reduced-motion:reduce){.vcard:hover .stage img{transform:none}.stage img{transition:none}}
 
-/* ---------- the banner as the site's cover band ---------- */
-header.site{background:#0C101B}
-header.site::before{background:linear-gradient(180deg, rgba(8,10,16,0) 0%, rgba(8,10,16,.35) 100%)}
-.coverband{display:block;position:relative;z-index:1;width:100%;height:auto;min-height:0;max-height:none;
-  background:#0C101B url(banner-desktop.jpg) center/cover no-repeat;aspect-ratio:1920/260}
+/* ---------- the banner itself, whole, as the header ---------- */
+header.site{position:relative;height:auto;aspect-ratio:1920/1080;padding:0;border-bottom:0;box-shadow:none;overflow:hidden;
+  background:#0C101B url(banner-full.jpg) center top/100% 100% no-repeat}
+header.site::before{content:none}
+.coverband{display:none}
+header.site .wrap{position:absolute;left:0;right:0;top:62.8%;transform:translateY(-50%);z-index:2;
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;
+  max-width:1080px;margin:0 auto;padding:0 16px;height:auto}
+header.site .mark{width:26px;height:26px;border-radius:7px}
+header.site .brand{gap:8px}
+header nav{margin:0;width:auto;display:flex;flex-wrap:nowrap;justify-content:center;gap:6px 18px;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+header nav::-webkit-scrollbar{display:none}
+header nav a{font-size:13.5px;color:#F2EBDD;white-space:nowrap}
+header nav a:hover{color:#fff}
+@media(min-width:1200px){
+  header nav a{font-size:15px}
+  header.site .mark{width:32px;height:32px;border-radius:9px}
+}
 @media(max-width:640px){
-  .coverband{background-image:url(banner-phone.jpg);aspect-ratio:780/235}
+  header.site .wrap{gap:8px;padding:0 10px;justify-content:flex-start}
+  header.site .mark{width:18px;height:18px;border-radius:5px}
+  header nav{gap:5px 9px;justify-content:flex-start;flex:1 1 auto;min-width:0}
+  header nav a{font-size:10px;gap:3px}
+  .em{font-size:9px}
 }
 header.site .brand .bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
