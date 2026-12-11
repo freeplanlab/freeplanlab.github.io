@@ -195,14 +195,17 @@ def featured(html, titles):
             '    <div class="go mono">%d video%s on the channel</div>\n'
             "  </a>" % (slug, name, line, n, "" if n == 1 else "s")
         )
+    gemini = counts.get("gemini", (0, 0))[0]
+    words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+    lead = "Gemini has %s; the rest here have their own." % words.get(gemini, str(gemini))
     return (
         '<section class="wrap" id="featured" style="padding-top:6px">\n'
         '  <div class="sec-h"><h2>Most covered on the channel</h2>'
         '<a class="seelink mono" href="videos.html">All %d videos &rarr;</a></div>\n'
         '  <p class="sect-sub">Counted from the channel&rsquo;s own videos: how many of the %d are about each tool. '
-        "Gemini has five; the rest here have their own.</p>\n"
+        "%s</p>\n"
         '  <div class="grid fgrid" style="margin-top:14px">\n%s\n  </div>\n'
-        "</section>" % (len(titles), len(titles), "\n".join(rows))
+        "</section>" % (len(titles), len(titles), lead, "\n".join(rows))
     )
 
 
