@@ -41,14 +41,14 @@ gtag('config', 'G-01NQ46GLC5');
 
 <main>
 <div class="wrap hero" style="padding-top:46px">
-  <div class="kicker mono"><span class="pulse"></span>12 things that just happened</div>
+  <div class="kicker mono"><span class="pulse"></span>15 things that just happened</div>
   <h1>What changed this week.</h1>
   <p class="lede">The newest things in AI tools, in plain language, for the one question that matters here: does this change what you get for free? Newest first, so next week sits on top.</p>
-  <div class="stamp mono">Updated daily &middot; last checked 10 December 2026</div>
-  <p class="sect-sub" style="margin-top:8px">Checked on 10 December: one new post since the last check, Google&rsquo;s Notebook quality and speed update, and it points at subscriber models rather than free ones. Nothing else today moves a free-plan limit.</p>
+  <div class="stamp mono">Updated daily &middot; last checked 11 December 2026</div>
+  <p class="sect-sub" style="margin-top:8px">Checked on 11 December: three posts since the last check, and each one lands on a free account. Canva put its new AI partner on the free plan, Google gave free Chrome skills your own files and automatic use, and ElevenLabs made its meeting app free during early access. Nothing today changes a limit on a tool page.</p>
 </div>
 <section class="wrap">
-  <div class="thint mono"><span class="hint-touch">Swipe for the next one <b>&rarr;</b></span><span class="hint-mouse">Move it right or left</span><span class="thint-r"><span id="tcount">1 / 12</span><button class="tarrow prev" type="button" aria-label="Previous news card">&#8592;</button><button class="tarrow next" type="button" aria-label="Next news card">&#8594;</button></span></div>
+  <div class="thint mono"><span class="hint-touch">Swipe for the next one <b>&rarr;</b></span><span class="hint-mouse">Move it right or left</span><span class="thint-r"><span id="tcount">1 / 15</span><button class="tarrow prev" type="button" aria-label="Previous news card">&#8592;</button><button class="tarrow next" type="button" aria-label="Next news card">&#8594;</button></span></div>
   <div class="trackwrap" id="trackwrap">
       <!-- Card date rule: the chip on a card is the day the news was reported or the
            page was read, taken from the company's own post. A deadline inside a story
@@ -56,6 +56,30 @@ gtag('config', 'G-01NQ46GLC5');
            story carries both, the chip is the earlier, reported date.
            Run _build/check_trend_dates.py before every push. -->
       <div class="track" id="ttrack">
+  <article class="tcard">
+    <a class="tmedia" href="https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/" target="_blank" rel="noopener" aria-label="Chrome skills learn to read your files">
+      <img src="assets/news-chromes.jpg" alt="Google's own image from the post: a brand guide open in Chrome with Gemini offering to save a skill that checks drafts against it." loading="lazy" width="900" height="506">
+      <span class="tdate mono">10 December 2026</span>
+    </a>
+    <div class="tbody">
+      <a class="tlink mono" href="https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/" target="_blank" rel="noopener">Source: Google blog <span>&rarr;</span></a>
+      <h3>Chrome skills learn to read your files <span class="tnew mono">new</span></h3>
+      <p>Google shipped three updates to skills in Gemini in Chrome. A skill can now carry reference files next to its instructions, so a style guide or a set of family food rules travels with it instead of sitting in a long prompt. You can build a skill by chatting with Gemini rather than writing it out, and Chrome can apply the right saved skill on its own when it fits the page you are on, with a switch per skill. Saved skills are scanned by VirusTotal first, and Gemini asks before it sends mail or adds an event. The post says the updates roll out on Chrome desktop in every region and language Gemini in Chrome supports, and names no plan.</p>
+      <div class="tfree"><b class="mono">For a free plan</b><span>Gemini in Chrome is the free part of Gemini, so this lands on a free account: skills that hold your own documents and fire by themselves. It is still rolling out, so if the sidebar is not in your Chrome yet, this is waiting behind the rollout and not behind a paywall.</span></div>
+    </div>
+  </article>
+  <article class="tcard">
+    <a class="tmedia" href="https://elevenlabs.io/blog/elevenai" target="_blank" rel="noopener" aria-label="ElevenLabs puts meeting notes in a free desktop app">
+      <img src="assets/news-elevenai.jpg" alt="ElevenLabs' own image from the post: the ElevenAI app showing a meeting transcript with a follow-up email being drafted." loading="lazy" width="900" height="506">
+      <span class="tdate mono">9 December 2026</span>
+    </a>
+    <div class="tbody">
+      <a class="tlink mono" href="https://elevenlabs.io/blog/elevenai" target="_blank" rel="noopener">Source: ElevenLabs blog <span>&rarr;</span></a>
+      <h3>ElevenLabs puts meeting notes in a free desktop app <span class="tnew mono">new</span></h3>
+      <p>ElevenLabs shipped ElevenAI, a Mac app that records and transcribes meetings and takes dictation, and no bot joins the call: it captures the audio on the machine. It handles 90+ languages, picks the language by itself, and drafts the follow-up email from what was said. ElevenLabs&rsquo; own help page says the app is free to use during early access, with fair use applying, and that it runs on Apple Silicon Macs with macOS 12 or later; Intel Macs, Windows and other platforms come later. Access is by request from elevenlabs.io/elevenai, and work emails are prioritised.</p>
+      <div class="tfree"><b class="mono">For a free plan</b><span>Free for the whole early access, on the ElevenLabs account you already have, so meeting notes cost nothing while it lasts. Two catches: you ask for access and wait, and only an Apple Silicon Mac can run it today.</span></div>
+    </div>
+  </article>
   <article class="tcard">
     <a class="tmedia" href="https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/" target="_blank" rel="noopener" aria-label="Gemini Notebook claims far fewer wrong answers">
       <img src="assets/news-notebookq.jpg" alt="Google's own illustration from the post: Notebook checking across your sources for cited evidence." loading="lazy" width="900" height="900">
@@ -66,6 +90,18 @@ gtag('config', 'G-01NQ46GLC5');
       <h3>Gemini Notebook claims 93% fewer wrong answers <span class="tnew mono">new</span></h3>
       <p>Google published the numbers behind a wave of chat upgrades in Gemini Notebook: on its own benchmark, Gemini 4 answers were preferred about nine times in ten over Gemini 3, total hallucinations fell 93%, and complex questions finish more than a third faster. Long chats stay on track, and an answer keeps working in the background if you close the laptop or the browser.</p>
       <div class="tfree"><b class="mono">For a free plan</b><span>Google's post says the Gemini 4 models behind these gains are available to all Google AI subscribers, and it does not say what a free account gets. Until Google's plan pages say otherwise, treat the accuracy and speed numbers as a subscriber benefit.</span></div>
+    </div>
+  </article>
+  <article class="tcard">
+    <a class="tmedia" href="https://www.canva.com/newsroom/news/cora-ai-creative-partner/" target="_blank" rel="noopener" aria-label="Canva hands free accounts its new AI partner">
+      <img src="assets/news-cora.jpg" alt="Canva's own image for the launch: a laptop on grass showing the Canva editor and the greeting 'Hi, I'm Cora'." loading="lazy" width="900" height="506">
+      <span class="tdate mono">8 December 2026</span>
+    </a>
+    <div class="tbody">
+      <a class="tlink mono" href="https://www.canva.com/newsroom/news/cora-ai-creative-partner/" target="_blank" rel="noopener">Source: Canva newsroom <span>&rarr;</span></a>
+      <h3>Canva hands free accounts its new AI partner <span class="tnew mono">new</span></h3>
+      <p>Canva introduced Cora, a single agent that takes on a whole project instead of one edit: give it a launch brief and it plans the campaign, then builds the deck, the social posts and a one-page summary as one design you can still edit. Canva says it rebuilt the AI behind it and cut the cost of serving it by up to 95 percent, which is how it says it can put the new assistant on free accounts rather than behind a paywall. The post says Cora is available from launch on Canva Free as well as Pro and Business, worldwide.</p>
+      <div class="tfree"><b class="mono">For a free plan</b><span>Free accounts get the same new assistant Pro does, from day one, and the post names no separate free ceiling: what limits you is the AI allowance your Canva plan already has, so watch the credits rather than the features.</span></div>
     </div>
   </article>
   <article class="tcard">
