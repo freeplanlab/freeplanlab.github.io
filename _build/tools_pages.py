@@ -15,6 +15,16 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
+GA_SNIPPET = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-01NQ46GLC5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-01NQ46GLC5');
+</script>
+"""
+
 TEMPLATE = """<!doctype html>
 <html lang="en">
 <head>
@@ -427,6 +437,7 @@ def build(slug, t):
         next='<a href="%s.html" style="text-align:right"><span class="lbl">Next</span>%s</a>' % t["next"],
         jsonld=jsonld(t["name"], t["faq"], slug),
     )
+    page = page.replace("</head>", GA_SNIPPET + "</head>", 1)
     path = os.path.join(ROOT, "tools", slug + ".html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
