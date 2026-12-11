@@ -612,3 +612,8 @@ header.hero .htag{max-width:none;text-wrap:balance}
   header.hero .hdot{display:none}
   header.hero .hnav a{padding:4px 1px}
 }
+header.hero{background-position:center 42%}
+@media(max-width:600px){
+  header.hero{background-position:center 55%}
+  header.hero .heroin{padding:26px 18px 30px}
+}
