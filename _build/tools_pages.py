@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+"""Build the FreePlan Lab tool pages from one data table.
+
+Each page answers the search question in its first two sentences, then gives the
+detail, a free/paid table, the FAQ in the same words people search, the matching
+video and the sources with the date the numbers were read.
+
+Run: python3 _build/tools_pages.py [slug ...]
+"""
+import html
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://freeplanlab.github.io/tools/{slug}.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreePlan Lab">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://freeplanlab.github.io/tools/{slug}.html">
+<meta property="og:image" content="https://freeplanlab.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreePlan Lab: the real limit on every free AI plan, checked at the source.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
+<link rel="stylesheet" href="../assets/style.css">
+{jsonld}
+</head>
+<body>
+<header class="site"><div class="coverband" aria-hidden="true"></div><span class="vstamp mono" aria-hidden="true">Verified AI tools</span><div class="wrap">
+  <a class="brand" href="../index.html"><img class="mark" src="../assets/channel-avatar.jpg" alt="" width="26" height="26">FreePlan Lab</a>
+  <nav><a href="../tools.html"><span class="em">🛠️</span>Tools</a><a href="../videos.html"><span class="em">🎬</span>Videos</a><a href="../compare.html"><span class="em">⚖️</span>Compare</a><a href="../trends.html"><span class="em">📈</span>Trends</a><a href="../ask.html"><span class="em">❓</span>Ask</a><a href="https://youtube.com/@freeplanlab"><span class="em">▶️</span>YouTube</a></nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">🛠️</span>Tools</a> / {name}</div>
+  <div class="toolhead">
+    <div class="mono amber">{cat}<span class="sep"> &nbsp;&middot;&nbsp; </span><span class="chk">checked {checked}</span></div>
+    <h1>{h1}</h1>
+    <p class="sf">{sub}</p>
+  </div>
+  <div class="answer">
+    <div class="lbl mono">The short answer</div>
+    <p>{answer}</p>
+  </div>
+  <div class="stat">
+    <div class="fig">{stat_fig}</div>
+    <div class="sub">{stat_sub}</div>
+  </div>
+  <div class="fptable">
+  <table class="fp">
+    <caption>What the free plan covers, and what it does not. Read on {checked}.</caption>
+    <thead><tr><th scope="col">What</th><th scope="col">Free plan</th><th scope="col">Paid plans</th></tr></thead>
+    <tbody>
+{table}
+    </tbody>
+  </table>
+  </div>
+  <div class="cols">
+    <div class="box">
+      <h3>What you get free</h3>
+      <ul>
+{free}
+      </ul>
+    </div>
+    <div class="box no">
+      <h3>What is not free</h3>
+      <ul>
+{paid}
+      </ul>
+    </div>
+  </div>
+  <div class="notes">
+    <h3 class="mono amber" style="margin:0">How the free allowance is metered</h3>
+    <ul>
+{metered}
+    </ul>
+  </div>
+  <div class="notes">
+    <h3 class="mono amber" style="margin:0">What stops you first</h3>
+    <ul>
+{stops}
+    </ul>
+  </div>
+{extra}  <div class="faq">
+    <h3 class="mono amber" style="margin:0 0 6px">{name} free plan: questions people ask</h3>
+{faq}
+  </div>
+  <div class="notes">
+    <h3 class="mono amber" style="margin:0">Watch the video</h3>
+    <div class="vidframe{vid_vertical}"><iframe src="https://www.youtube-nocookie.com/embed/{vid_id}?rel=0&amp;playsinline=1" title="{vid_title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="vidcap">{vid_title}. <a href="{vid_url}" target="_blank" rel="noopener">Watch it on YouTube &rarr;</a></p>
+  </div>
+  <div class="notes">
+    <h3 class="mono amber" style="margin:0">Sources</h3>
+    <ul class="src">
+{sources}
+    </ul>
+  </div>
+  <div class="pagenav">{prev}{next}</div>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row"><strong style="color:#94A3B8">FreePlan Lab</strong><span>Honest free-plan limits for AI tools.</span></div>
+  <div class="row" style="margin-top:10px"><span>Every limit was read on the company's own page on the date shown. Limits change, so check the source before you build on one.</span></div>
+  <div class="row" style="margin-top:10px"><a href="../trends.html"><span class="em">📈</span>Trends</a><a href="../whats-new.html">What&rsquo;s new</a><a href="../index.html#how">How we check</a><a href="https://youtube.com/@freeplanlab"><span class="em">▶️</span>YouTube</a><span>Independent. No paid placements. Some links are affiliate links, and they never change a limit written on this page.</span></div>
+</div></footer>
+<button id="toTop" type="button" aria-label="Back to top">&uarr;</button>
+<script>
+(function(){{var b=document.getElementById('toTop');if(!b)return;
+b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}});}});
+var on=false;function t(){{var s=window.pageYOffset>700;if(s!==on){{on=s;b.classList.toggle('on',s);}}}}
+window.addEventListener('scroll',t,{{passive:true}});t();}})();
+</script>
+</body>
+</html>
+"""
+
+CHECKED = "11 December 2026"
+
+
+def li(items):
+    return "\n".join("      <li>%s</li>" % i for i in items)
+
+
+def rows(items):
+    out = []
+    for feature, free, kind, paid in items:
+        mark = {"y": '<span class="mk y">&#10003;</span> ', "n": '<span class="mk n">&#10005;</span> '}.get(kind, "")
+        out.append('      <tr><th scope="row" style="font-weight:650">{f}</th>'
+                   '<td class="{k}" data-l="Free plan">{m}{v}</td>'
+                   '<td class="w" data-l="Paid plans">{p}</td></tr>'.format(f=feature, k=kind, m=mark, v=free, p=paid))
+    return "\n".join(out)
+
+
+def faq_html(items):
+    return "\n".join('    <div class="qa"><h3>%s</h3><p>%s</p></div>' % (q, a) for q, a in items)
+
+
+def sources_html(items):
+    return "\n".join('      <li><a href="%s">%s</a><span class="w">%s</span><span class="u">%s</span></li>' % (u, t, w, u)
+                     for u, t, w in items)
+
+
+def jsonld(name, items, slug):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items],
+    }
+    return '<script type="application/ld+json">\n%s\n</script>' % json.dumps(data, ensure_ascii=False, indent=1)
+
+
+TOOLS = {}
+
+
+TOOLS["chatgpt"] = dict(
+    name="ChatGPT",
+    cat="AI chat assistant",
+    h1="Is ChatGPT free?",
+    sub="Yes, and it needs no card. What the free plan gives, what it holds back, and the limits that stop you first.",
+    title="Is ChatGPT free? Free plan limits and what it holds back | FreePlan Lab",
+    desc="Yes, ChatGPT is free and needs no card: unlimited everyday text messages, with separate limits on images, uploads, data analysis and GPTs. Read on OpenAI's own pages on 11 December 2026.",
+    answer="<b>Yes.</b> ChatGPT is free and asks for no card: you get unlimited everyday text messages, and the tools inside it, image creation, file and image uploads, data analysis and GPTs, each carry their own limit. What the free plan holds back is creating your own GPTs and the higher rate limits and extra models of the paid plans.",
+    stat_fig="Free, no card",
+    stat_sub="Unlimited everyday text messages. OpenAI publishes no message count for the free tier, and the tools inside it have separate limits.",
+    table=rows([
+        ("Everyday text chat", "Yes, unlimited, subject to safeguards against abuse", "y", "Higher rate limits"),
+        ("Default model", "GPT-5.6 Luna, with Think for longer reasoning", "y", "Extra models on the paid plans"),
+        ("Web search, uploads, data analysis", "Yes, each with its own usage limit", "y", "Higher limits"),
+        ("Image creation", "Yes, with its own limit and a reset time", "y", "Higher limits"),
+        ("Library storage", "512 MB", "y", "More on the paid plans"),
+        ("Using GPTs other people built", "Yes, with a usage limit", "y", "Higher limits"),
+        ("Creating and publishing your own GPTs", "No", "n", "Business, Enterprise and Edu workspaces only"),
+        ("Ads", "May appear in the free tier in some countries", "w", "Not stated in OpenAI's free-tier FAQ"),
+        ("Chats used to improve the model", "On by default; you can turn it off", "w", "Same setting, same default"),
+    ]),
+    free=[
+        "Default model is GPT-5.6 Luna. A Think option makes it reason longer before answering: a button in the message box on desktop, and Think harder under the + menu on mobile.",
+        "Web search, file and image uploads, data analysis, image creation, and Library with 512 MB of storage.",
+        "You can use GPTs other people built.",
+        "Everyday text messages are unlimited, subject to safeguards against abuse. Tools such as image creation have their own limits, and ChatGPT shows when you can try again.",
+        "The output is yours. OpenAI's terms assign you the rights to it.",
+    ],
+    paid=[
+        "Creating and publishing your own GPTs. Personal plans, Free included, do not get GPT creation.",
+        "The higher rate limits and extra models on Plus, Pro and Business.",
+    ],
+    metered=[
+        "OpenAI publishes no message count for the free tier. It says everyday text messages are unlimited, subject to safeguards against abuse.",
+        "The tools are counted separately: data analysis, file and image uploads, image creation and GPTs each have their own limit. When one runs out, ChatGPT shows the time you can use it again, and the other tools keep working.",
+        "OpenAI's own FAQ warns that the default model and the available limits can change over time, so treat any fixed number you see quoted elsewhere as somebody's guess.",
+    ],
+    stops=[
+        "Image creation, usually. It is the tool most people hit first, and the reset time is shown in the app.",
+        "Then GPTs: once you reach the limit for using them, you wait for the time shown in the message.",
+        "Text chat itself is the last thing to stop, because OpenAI does not publish a message cap for it.",
+    ],
+    faq=[
+        ("Is ChatGPT free forever?",
+         "OpenAI does not promise a fixed free tier. Its own FAQ says the default model and the available limits can change over time, so today's free plan is the current state, not a guarantee."),
+        ("How many messages do I get on ChatGPT free?",
+         "Unlimited everyday text messages, subject to safeguards against abuse. There is no published message count, and any fixed number you see quoted elsewhere is a guess."),
+        ("What can I not do on the free plan?",
+         "Create and publish your own GPTs, and get the higher rate limits and extra models of Plus, Pro and Business. You can still use the GPTs other people built."),
+        ("Does ChatGPT free use my chats to train the model?",
+         "On personal workspaces, including Free, data sharing is on by default. You can turn off Improve the model for everyone under Settings, then Data controls, and keep your chat history."),
+        ("Which model does the free plan use?",
+         "GPT-5.6 Luna by default, with a Think option that makes it reason longer: a button in the message box on desktop, and Think harder under the + menu on mobile."),
+        ("Does ChatGPT free need a credit card?",
+         "No. The free tier needs an account, not a payment method."),
+    ],
+    vid_id="m1aLr0mNqh0",
+    vid_title="5 Free AI Tools That Feel Illegal to Know (No Credit Card Needed)",
+    vid_url="https://www.youtube.com/watch?v=m1aLr0mNqh0",
+    sources=[
+        ("https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq", "ChatGPT Free Tier FAQ",
+         "Free tier features, the default model, Think, Library storage, ads, and how the tool limits work."),
+        ("https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt", "Data controls in ChatGPT",
+         "Improve the model for everyone, on by default on Free, and where the setting lives."),
+        ("https://openai.com/policies/terms-of-use/", "Terms of use",
+         "You own the output; OpenAI assigns its rights to you."),
+    ],
+    prev=("gemini", "Gemini"),
+    next=("gemini-notebook", "Gemini Notebook"),
+)
+
+TOOLS["gemini"] = dict(
+    name="Gemini",
+    cat="Google's AI assistant",
+    h1="Is Gemini free?",
+    sub="Yes, with a compute-based allowance instead of a prompt count. What the free tier includes, what it leaves out, and the limit that stops you.",
+    title="Is Gemini free? Free plan limits, features and what is paid | FreePlan Lab",
+    desc="Yes, Gemini is free with no card: compute-based limits that refresh every 5 hours until a weekly cap, and a 32,000-token context window. Read on Google's own pages on 11 December 2026.",
+    answer="<b>Yes.</b> Gemini is free and needs no card, and Google does not publish a prompt count: the allowance is compute based, it refills every 5 hours, and it stops at a weekly limit. The free tier also runs a 32,000-token context window, against 128,000 on Google AI Plus and 1 million on Pro and Ultra.",
+    stat_fig="Compute-based, resets every 5 hours",
+    stat_sub="No published prompt count. The allowance refills every 5 hours until you reach a weekly limit.",
+    table=rows([
+        ("Prompts and chats", "A compute-based allowance, refilled every 5 hours", "y", "2x the standard limits on Plus, 4x on Pro, 5x or 20x on Ultra"),
+        ("Context window", "32,000 tokens", "y", "128,000 on Plus, 1 million on Pro and Ultra"),
+        ("Canvas, Skills, Storybook", "Included", "y", "Higher limits"),
+        ("Connected apps, quizzes and flashcards, audio overviews", "Included", "y", "Higher limits"),
+        ("Slide generation, screen automation", "Included", "y", "Higher limits"),
+        ("Deep Research", "Included, but compute heavy and may be unavailable at peak", "w", "Higher limits"),
+        ("Tasks in Gemini", "Included", "y", "Higher limits"),
+        ("Image generation with Nano Banana 3", "Included, up to four images at once", "y", "Ten at once on Pro and Ultra"),
+        ("Music generation", "Included", "y", "Higher limits"),
+        ("Video generation", "No", "n", "Google AI Plus and above"),
+        ("Daily brief", "No", "n", "Google AI Plus and above"),
+        ("Scheduled actions", "No", "n", "Google AI Plus and above"),
+        ("Priority access to new features", "No", "n", "Google AI Ultra"),
+        ("Extra AI credits you can buy", "No", "n", "Paid Google AI plans"),
+    ]),
+    free=[
+        "Limits are compute based: the complexity of the prompt, the models and features used, and the length of the chat all spend different amounts. The allowance refreshes every 5 hours until you reach a weekly limit.",
+        "Included without a Google AI plan: Canvas, Skills, Storybook, Deep Research, audio overviews, quizzes and flashcards, slide generation, screen automation, connected apps, music generation, image generation with Nano Banana 3, and Tasks in Gemini.",
+        "Nano Banana 3 replaced Nano Banana 2 in the Gemini app on 8 December 2026. Free users can generate up to four images at once; Google AI Pro and Ultra get ten.",
+        "Google's own tip for making the allowance last: start a new chat when you change topic, so it is not re-reading a long history every time.",
+    ],
+    paid=[
+        "Video generation, the daily brief, scheduled actions and priority access to new features.",
+        "Purchased AI credits for extra usage, which are for paid Google AI plans.",
+        "The bigger limits: 2x, 4x, or 5x and 20x the standard allowance, and a context window of 128,000 tokens or 1 million.",
+    ],
+    metered=[
+        "Google meters by compute, not by prompt: a short prompt costs very little, a long conversation costs more because the model re-reads the history, a large file costs more again, and Deep Research and video generation cost the most.",
+        "Google's own examples: a subject line for an email is very low; a 100-page PDF analysis is medium; a deep competitive research report is high.",
+        "The allowance refreshes every 5 hours, and keeps refreshing until you reach the weekly limit.",
+    ],
+    stops=[
+        "Deep Research and other compute-heavy features first, and during periods of high demand Google warns they may be unavailable to users without a Google AI plan.",
+        "Free users are limited before paying users when capacity changes.",
+        "Then the weekly limit, which ends the refills until the week turns over.",
+    ],
+    faq=[
+        ("Is Gemini free to use?",
+         "Yes, with a personal Google account and no card. You get a compute-based allowance that refreshes every 5 hours until a weekly limit."),
+        ("How many prompts do I get on Gemini free?",
+         "Google does not publish a number. The allowance is compute based, so a short question costs much less than a long file analysis or a Deep Research report."),
+        ("What is not included in free Gemini?",
+         "Video generation, the daily brief, scheduled actions, priority access to new features, and the extra AI credits you can buy on a paid Google AI plan."),
+        ("What context window does free Gemini have?",
+         "32,000 tokens. Google AI Plus gets 128,000, and Pro and Ultra get 1 million."),
+        ("How often does the Gemini free limit reset?",
+         "Every 5 hours, until you reach the weekly limit."),
+        ("Does Gemini free lose features at busy times?",
+         "Google says compute-heavy features such as Deep Research may be unavailable to users without a Google AI plan during periods of high demand, and that free users are limited before paying users when capacity changes."),
+    ],
+    vid_id="5fEWnqwJJhg",
+    vid_title="Gemini Tasks Is Free: One Run a Day, 15 at Once",
+    vid_url="https://www.youtube.com/watch?v=5fEWnqwJJhg",
+    sources=[
+        ("https://support.google.com/gemini/answer/16275805", "Gemini Apps limits and feature availability",
+         "Compute-based limits, the 5 hour refresh, the weekly limit, the plan multipliers, the context windows, the feature table and the high demand warning."),
+        ("https://support.google.com/gemini/answer/13594961", "Gemini Apps Privacy Hub",
+         "History retention, review of chats, what deleting history does and does not cover."),
+        ("https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/", "Nano Banana 3 brings new image tools to Gemini",
+         "Up to four images at once, and ten for Google AI Pro and Ultra."),
+    ],
+    prev=("chatgpt", "ChatGPT"),
+    next=("gemini-notebook", "Gemini Notebook"),
+)
+
+TOOLS["elevenlabs"] = dict(
+    name="ElevenLabs",
+    cat="Text to speech",
+    h1="Is ElevenLabs free?",
+    sub="Yes, with 10,000 credits a month and a licence that stops at personal use. What the credits buy, and what ends first.",
+    title="Is ElevenLabs free? Free credits, what they buy and the licence catch | FreePlan Lab",
+    desc="Yes, ElevenLabs is free with 10,000 credits a month, about ten minutes of speech at 1 credit per character, and the free plan is non-commercial only. Read on ElevenLabs' own pages on 11 December 2026.",
+    answer="<b>Yes.</b> ElevenLabs is free with 10,000 credits a month, and on the website text to speech costs 1 credit per character, so that is roughly 1,500 words or ten minutes of finished audio. The catch is the licence: a free account may only be used for non-commercial purposes, and the commercial licence starts on Starter.",
+    stat_fig="10,000 credits a month",
+    stat_sub="1 credit per character on the website, so about 1,500 words or ten minutes of audio. The credits do not roll over.",
+    table=rows([
+        ("Text to speech", "1 credit per character, every model on the website", "y", "Same rate, more credits from Starter up"),
+        ("Speech to text", "330 credits per minute", "y", "Same rate, more credits"),
+        ("Sound effects", "200 credits per generation", "y", "Same rate, more credits"),
+        ("Music", "About 900 credits per minute", "y", "Same rate, and commercial use from Starter"),
+        ("Images", "Images only, up to 3 a day", "y", "Image and video from Starter"),
+        ("Video", "No", "n", "Starter and above"),
+        ("Voice design", "Included", "y", "Higher limits"),
+        ("Commercial use", "No, free accounts are non-commercial only", "n", "Starter and above"),
+        ("Instant voice cloning", "No", "n", "Starter"),
+        ("Professional voice cloning", "No", "n", "Creator and above"),
+        ("Projects in Studio", "3", "y", "20 on Starter, more above"),
+        ("Credit rollover", "No, unused credits are lost", "n", "Up to two months on paid plans"),
+    ]),
+    free=[
+        "10,000 credits a month, shared across the products: text to speech, speech to text, sound effects, voice design and music.",
+        "On the website every text to speech model costs 1 credit per character, which is roughly 1,500 words or ten minutes of audio.",
+        "Images on the free plan, up to 3 a day.",
+        "3 projects in Studio.",
+        "You keep the rights to the audio you generate.",
+        "Two free regenerations within 2 hours if the text, voice and model stay the same.",
+    ],
+    paid=[
+        "Commercial use. The terms say a free user may only use the service for non-commercial purposes; a free account also has to use a personal email address.",
+        "Rollover. Unused credits do not carry over on free. On paid plans they roll over for up to two months.",
+        "Instant voice cloning from Starter, professional voice cloning from Creator, and video from Starter up.",
+    ],
+    metered=[
+        "Credits are shared across the products, and each product spends them at its own rate: text to speech 1 per character, speech to text 330 per minute, sound effects 200 per generation, music about 900 per minute, voice isolator 1,000 per minute, dubbing 2,000 to 13,500 per minute depending on the product.",
+        "Through the API the rate changes: Eleven v4, v3 and Multilingual v2 cost 1 credit per character, while Turbo, Flash and v3 Conversational cost 0.5.",
+        "A single generation in the web app can run to 10,000 characters on Eleven v4 and 5,000 on other models, so one long script can spend the whole month in one click.",
+    ],
+    stops=[
+        "The credits, and fast: one 10,000-character generation on Eleven v4 is the entire free month.",
+        "The licence, before the credits, for anything that makes money. Free is non-commercial, so the audio cannot go into paid work, and the commercial licence starts on Starter.",
+        "Rollover. Whatever is left on the last day of the cycle is gone.",
+    ],
+    faq=[
+        ("How many free credits does ElevenLabs give?",
+         "10,000 credits a month on the free plan, shared across text to speech, speech to text, sound effects, voice design and music."),
+        ("How long is 10,000 ElevenLabs credits?",
+         "About 10,000 characters of speech, which is roughly 1,500 words or ten minutes of audio, because text to speech on the website costs 1 credit per character."),
+        ("Can I use ElevenLabs free commercially?",
+         "No. ElevenLabs' terms say a free user may only use the service for non-commercial purposes, and a free account must use a personal email address. The commercial licence starts on Starter."),
+        ("Do ElevenLabs free credits roll over?",
+         "No. Rollover is a paid-plan feature, for up to two months, and it does not apply to Free."),
+        ("What happens when the free credits run out?",
+         "Text to speech stops until the credits reset at the next cycle. Unused credits do not carry over on the free plan."),
+        ("What else does the free plan include besides voices?",
+         "Speech to text, sound effects, voice design, music, images up to 3 a day, and 3 projects in Studio."),
+    ],
+    vid_id="IkKaDQAAFO8",
+    vid_title="ElevenLabs Free Is Not for Commercial Use",
+    vid_url="https://www.youtube.com/shorts/IkKaDQAAFO8",
+    vid_vertical=True,
+    sources=[
+        ("https://elevenlabs.io/pricing", "Pricing",
+         "10,000 free credits, what each product costs in credits, the per generation character caps, the Studio project counts, and the rollover rules."),
+        ("https://elevenlabs.io/terms-of-use", "Terms of use",
+         "A free user may only use the service for non-commercial purposes, and a free account must use a personal email address."),
+        ("https://elevenlabs.io/affiliates-terms", "Creator Affiliate Program terms",
+         "The required attribution statement, and the rule that the affiliate disclosure sits next to the link rather than only in a footer."),
+    ],
+    extra="""  <div class="aff">
+    <div class="lbl mono amber">Affiliate link</div>
+    <p>This is the channel&rsquo;s affiliate link for ElevenLabs. The channel is an independent affiliate and may receive compensation if you sign up through it. It never changes the limit written on this page: 10,000 credits a month, read on ElevenLabs&rsquo; own pricing page.</p>
+    <a class="go" href="https://try.elevenlabs.io/sg39pegg8m3t" target="_blank" rel="sponsored nofollow noopener">Open ElevenLabs &rarr;</a>
+    <p class="attr">ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. FreePlan Lab is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program.</p>
+  </div>
+""",
+    prev=("gamma", "Gamma"),
+    next=("antigravity", "Google Antigravity"),
+)
+
+
+def build(slug, t):
+    vid_url = t["vid_url"]
+    page = TEMPLATE.format(
+        title=t["title"], desc=t["desc"], slug=slug, name=t["name"], cat=t["cat"], checked=CHECKED,
+        h1=t["h1"], sub=t["sub"], answer=t["answer"],
+        stat_fig=t["stat_fig"], stat_sub=t["stat_sub"], table=t["table"],
+        free=li(t["free"]), paid=li(t["paid"]), metered=li(t["metered"]), stops=li(t["stops"]),
+        extra=t.get("extra", ""),
+        faq=faq_html(t["faq"]),
+        vid_id=t["vid_id"], vid_title=t["vid_title"], vid_url=vid_url,
+        vid_vertical=" vertical" if t.get("vid_vertical") else "",
+        sources=sources_html(t["sources"]),
+        prev='<a href="%s.html"><span class="lbl">Previous</span>%s</a>' % t["prev"],
+        next='<a href="%s.html" style="text-align:right"><span class="lbl">Next</span>%s</a>' % t["next"],
+        jsonld=jsonld(t["name"], t["faq"], slug),
+    )
+    path = os.path.join(ROOT, "tools", slug + ".html")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page)
+    print("wrote", path, len(page), "bytes")
+
+
+if __name__ == "__main__":
+    wanted = sys.argv[1:] or list(TOOLS)
+    for s in wanted:
+        build(s, TOOLS[s])
