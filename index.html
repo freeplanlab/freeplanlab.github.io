@@ -65,16 +65,21 @@ header.hero .hmrow svg{display:block;width:36px;height:36px;max-width:36px;max-h
   <p class="sect-sub">Three from the week, each with the line that matters on a free plan. The rest sit in the trends folder, updated daily.</p>
   <div class="thint mono only-touch"><span>Swipe for the next one <b>&rarr;</b></span></div>
   <div class="trackwrap">
-    <div class="track" id="htrack">
+      <!-- Card date rule: the chip on a card is the day the news was reported or the
+           page was read, taken from the company's own post. A deadline inside a story
+           is never the chip: it stays in the body, written "Deadline: <date>". When a
+           story carries both, the chip is the earlier, reported date.
+           Run _build/check_trend_dates.py before every push. -->
+      <div class="track" id="htrack">
   <article class="tcard">
     <a class="tmedia" href="https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app" target="_blank" rel="noopener" aria-label="Copilot: sign in by 31 December 2026 or lose chats that have not migrated">
       <img src="assets/news-copilot.jpg" alt="Microsoft's own Copilot illustration: colourful app tiles for Word, Excel, PowerPoint and Teams on a pale background." loading="lazy" width="900" height="506">
-      <span class="tdate mono">31 December 2026</span>
+      <span class="tdate mono">8 December 2026</span>
     </a>
     <div class="tbody">
-      <a class="tlink mono" href="https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app" target="_blank" rel="noopener">Source: support.microsoft.com, no publication date <span>&rarr;</span></a>
+      <a class="tlink mono" href="https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app" target="_blank" rel="noopener">Source: support.microsoft.com, read 8 December 2026 <span>&rarr;</span></a>
       <h3>Copilot: sign in by 31 December or lose chats <span class="tnew mono">deadline</span></h3>
-      <p>Microsoft moved Copilot into a new app, and chats from the old experience only come across when you sign in to the updated one. The support page puts the cut-off at 31 December 2026: content that has not migrated by then cannot be migrated afterwards. Web users are redirected to the new app automatically; on mobile you may have to request the update yourself.</p>
+      <p>Deadline: 31 December 2026. Microsoft moved Copilot into a new app, and chats from the old experience only come across when you sign in to the updated one. The support page puts the cut-off at 31 December 2026: content that has not migrated by then cannot be migrated afterwards. Web users are redirected to the new app automatically; on mobile you may have to request the update yourself.</p>
       <div class="tfree"><b class="mono">For a free plan</b><span>Free chat, image creation and file uploads carry on in the new app, so the only thing at stake is your history. If you have threads worth keeping, sign in on the updated app before 31 December.</span></div>
     </div>
   </article>
