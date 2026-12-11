@@ -104,12 +104,7 @@ TEMPLATE = """<!doctype html>
     <h3 class="mono amber" style="margin:0 0 6px">{name} free plan: questions people ask</h3>
 {faq}
   </div>
-  <div class="notes">
-    <h3 class="mono amber" style="margin:0">Watch the video</h3>
-    <div class="vidframe{vid_vertical}"><iframe src="https://www.youtube-nocookie.com/embed/{vid_id}?rel=0&amp;playsinline=1" title="{vid_title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p class="vidcap">{vid_title}. <a href="{vid_url}" target="_blank" rel="noopener">Watch it on YouTube &rarr;</a></p>
-  </div>
-  <div class="notes">
+{video}  <div class="notes">
     <h3 class="mono amber" style="margin:0">Sources</h3>
     <ul class="src">
 {sources}
@@ -405,8 +400,20 @@ TOOLS["elevenlabs"] = dict(
 )
 
 
+def video_block(t):
+    if not t.get("vid_id"):
+        return ""
+    url = t["vid_url"]
+    return ('  <div class="notes">\n'
+            '    <h3 class="mono amber" style="margin:0">Watch the video</h3>\n'
+            '    <div class="vidframe%s"><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0&amp;playsinline=1" '
+            'title="%s" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; '
+            'picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>\n'
+            '    <p class="vidcap">%s. <a href="%s" target="_blank" rel="noopener">Watch it on YouTube &rarr;</a></p>\n'
+            '  </div>\n') % (" vertical" if t.get("vid_vertical") else "", t["vid_id"], t["vid_title"], t["vid_title"], url)
+
+
 def build(slug, t):
-    vid_url = t["vid_url"]
     page = TEMPLATE.format(
         title=t["title"], desc=t["desc"], slug=slug, name=t["name"], cat=t["cat"], checked=CHECKED,
         h1=t["h1"], sub=t["sub"], answer=t["answer"],
@@ -414,8 +421,7 @@ def build(slug, t):
         free=li(t["free"]), paid=li(t["paid"]), metered=li(t["metered"]), stops=li(t["stops"]),
         extra=t.get("extra", ""),
         faq=faq_html(t["faq"]),
-        vid_id=t["vid_id"], vid_title=t["vid_title"], vid_url=vid_url,
-        vid_vertical=" vertical" if t.get("vid_vertical") else "",
+        video=video_block(t),
         sources=sources_html(t["sources"]),
         prev='<a href="%s.html"><span class="lbl">Previous</span>%s</a>' % t["prev"],
         next='<a href="%s.html" style="text-align:right"><span class="lbl">Next</span>%s</a>' % t["next"],
@@ -428,6 +434,8 @@ def build(slug, t):
 
 
 if __name__ == "__main__":
+    from more_tools import DATA as MORE
+    TOOLS.update(MORE)
     wanted = sys.argv[1:] or list(TOOLS)
     for s in wanted:
         build(s, TOOLS[s])
