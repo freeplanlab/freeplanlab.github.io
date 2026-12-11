@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Write sitemap.xml for the whole site.
+
+lastmod is the page's own checked date when the page prints one (every tool
+page prints "checked <date>", tools.html and compare.html take theirs from the
+tool pages, the home page states it under the folder grid). Pages that print no
+checked date fall back to the date of the last commit that changed the file,
+which is the only honest date the page itself carries.
+
+Run: python3 _build/sitemap.py
+"""
+import datetime
+import glob
+import os
+import re
+import subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+BASE = "https://freeplanlab.github.io/"
+
+TOP = [
+    ("index.html", ""),
+    ("tools.html", "tools.html"),
+    ("videos.html", "videos.html"),
+    ("compare.html", "compare.html"),
+    ("trends.html", "trends.html"),
+    ("ask.html", "ask.html"),
+    ("whats-new.html", "whats-new.html"),
+]
+
+
+def parse(text):
+    return datetime.datetime.strptime(text.strip(), "%d %B %Y").date()
+
+
+def iso(date):
+    return date.isoformat()
+
+
+def git_date(path):
+    out = subprocess.run(
+        ["git", "log", "-1", "--format=%cs", "--", path],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    return out or None
+
+
+def tool_dates():
+    dates = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, "tools", "*.html"))):
+        html = open(path, encoding="utf-8").read()
+        found = re.search(r'class="chk">checked ([^<]+)<', html)
+        if found:
+            dates[os.path.basename(path)] = parse(found.group(1))
+    return dates
+
+
+def main():
+    tools = tool_dates()
+    newest_tool = max(tools.values()) if tools else None
+
+    entries = []
+    for filename, url in TOP:
+        path = os.path.join(ROOT, filename)
+        date = None
+        if filename == "index.html":
+            html = open(path, encoding="utf-8").read()
+            found = re.search(r'<p class="foldnote">[^<]*?(\d{1,2} \w+ \d{4})', html)
+            if found:
+                date = parse(found.group(1))
+        elif filename in ("tools.html", "compare.html"):
+            date = newest_tool
+        if date is None:
+            raw = git_date(filename)
+            date = datetime.date.fromisoformat(raw) if raw else None
+        entries.append((BASE + url, date))
+
+    for name, date in sorted(tools.items()):
+        entries.append((BASE + "tools/" + name, date))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, date in entries:
+        if date:
+            lines.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (loc, iso(date)))
+        else:
+            lines.append("  <url><loc>%s</loc></url>" % loc)
+    lines.append("</urlset>")
+    out = os.path.join(ROOT, "sitemap.xml")
+    open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("pages in sitemap:", len(entries))
+    for loc, date in entries[:9]:
+        print(" ", loc, date)
+
+
+if __name__ == "__main__":
+    main()
