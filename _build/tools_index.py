@@ -200,7 +200,7 @@ def featured(html, titles):
         '  <div class="sec-h"><h2>Most covered on the channel</h2>'
         '<a class="seelink mono" href="videos.html">All %d videos &rarr;</a></div>\n'
         '  <p class="sect-sub">Counted from the channel&rsquo;s own videos: how many of the %d are about each tool. '
-        "Gemini has four; the rest here have their own.</p>\n"
+        "Gemini has five; the rest here have their own.</p>\n"
         '  <div class="grid fgrid" style="margin-top:14px">\n%s\n  </div>\n'
         "</section>" % (len(titles), len(titles), "\n".join(rows))
     )
