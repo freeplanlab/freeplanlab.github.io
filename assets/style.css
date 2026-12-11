@@ -623,3 +623,25 @@ header.hero{background-position:center 42%}
 header.site .vstamp{display:none}
 @media(max-width:520px){.coverband{background-image:url(hero-art-phone.jpg);background-position:center 55%}}
 @media(max-width:700px){.coverband{background-image:url(hero-band-phone.jpg);background-position:center 50%}}
+
+/* tools page: find things faster */
+.findbar{margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;
+  letter-spacing:.12em;font-size:11px;font-weight:700;padding:9px 13px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--muted);cursor:pointer;line-height:1}
+.chip:hover{border-color:var(--amber);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#14120F}
+.chip .cnum{opacity:.6;margin-left:6px}
+.fgrid{grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.card.feat .tl{margin-bottom:12px}
+.card.feat .go{color:var(--amber)}
+@media(max-width:600px){
+  .findbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:10px 0 10px;margin:14px 0 0;
+    box-shadow:0 1px 0 var(--line)}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  #featured{padding-top:0}
+}
+@media(max-width:600px){.fgrid .card.feat:nth-child(n+3){display:none}}

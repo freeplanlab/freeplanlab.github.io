@@ -38,129 +38,171 @@
   <p class="lede">Every tool this channel has covered, with the free-plan limit that decides whether you can use it today. The amber line is the limit. The grey line under it is the day we read the company's own page. The eight at the bottom have no free plan at all, so they are marked paid and kept apart.</p>
   <div class="stamp mono">20 free plans and 8 paid-only tools, each with the day we last read the company&rsquo;s own page</div>
 </div>
+<!--featured:start-->
+<section class="wrap" id="featured" style="padding-top:6px">
+  <div class="sec-h"><h2>Most covered on the channel</h2><a class="seelink mono" href="videos.html">All 13 videos &rarr;</a></div>
+  <p class="sect-sub">Counted from the channel&rsquo;s own videos: how many of the 13 are about each tool. Gemini has four; the rest here have their own.</p>
+  <div class="grid fgrid" style="margin-top:14px">
+  <a class="card feat" href="tools/gemini.html">
+    <div class="nm">Gemini</div>
+    <div class="tl">Google&#x27;s assistant, with its own apps and services wired in.</div>
+    <div class="go mono">4 videos on the channel</div>
+  </a>
+  <a class="card feat" href="tools/elevenlabs.html">
+    <div class="nm">ElevenLabs</div>
+    <div class="tl">Turns a script into clean audio, fast enough to test a voice before you record anything.</div>
+    <div class="go mono">1 video on the channel</div>
+  </a>
+  <a class="card feat" href="tools/gamma.html">
+    <div class="nm">Gamma</div>
+    <div class="tl">Turns an outline, a document or a link into a presentation you can edit.</div>
+    <div class="go mono">1 video on the channel</div>
+  </a>
+  <a class="card feat" href="tools/antigravity.html">
+    <div class="nm">Google Antigravity</div>
+    <div class="tl">Google&#x27;s agent-first coding tool, as an IDE and a CLI.</div>
+    <div class="go mono">1 video on the channel</div>
+  </a>
+  </div>
+</section>
+<!--featured:end-->
 <div class="wrap">
+  <div class="findbar">
   <div class="searchwrap">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14120F" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input class="searchbox" id="toolSearch" type="search" placeholder="Search all 28 tools by name or by what they do" aria-label="Search the tools" autocomplete="off">
   </div>
+  <!--chips:start-->
+<div class="chips" id="catChips" role="group" aria-label="Filter by category">
+  <button class="chip" type="button" data-tag="all" aria-pressed="true">All <span class="cnum">28</span></button>
+  <button class="chip" type="button" data-tag="video" aria-pressed="false">Video <span class="cnum">8</span></button>
+  <button class="chip" type="button" data-tag="image" aria-pressed="false">Image <span class="cnum">4</span></button>
+  <button class="chip" type="button" data-tag="voice" aria-pressed="false">Voice <span class="cnum">4</span></button>
+  <button class="chip" type="button" data-tag="writing" aria-pressed="false">Writing <span class="cnum">8</span></button>
+  <button class="chip" type="button" data-tag="coding" aria-pressed="false">Coding <span class="cnum">5</span></button>
+  <button class="chip" type="button" data-tag="automation" aria-pressed="false">Automation <span class="cnum">1</span></button>
+  <button class="chip" type="button" data-tag="research" aria-pressed="false">Research <span class="cnum">4</span></button>
+  </div>
+<!--chips:end-->
+  </div>
   <p class="sect-sub" id="searchHint" style="margin:6px 0 0">Type a name like Runway, or a job like voice or video.</p>
-  <div class="nores" id="noRes"><b>Nothing matches that.</b> Try a tool name, or a word like chat, video, voice, notes or automation. The full list is below when you clear the box.</div>
+  <div class="nores" id="noRes"><b>Nothing matches that.</b> Try a tool name, a word like chat, video, voice, notes or automation, or one of the categories above. Clear the box and pick All to see the whole list.</div>
   <div class="grid" style="margin-top:18px">
-  <a class="card" data-name="chatgpt" data-cat="ai chat assistant" data-key="chat gpt openai writing write copy assistant chatbot questions" href="tools/chatgpt.html">
+  <a class="card" data-name="chatgpt" data-cat="ai chat assistant" data-key="chat gpt openai writing write copy assistant chatbot questions" data-tags="writing" href="tools/chatgpt.html">
     <div class="nm">ChatGPT</div>
     <div class="tl">The general AI chat assistant, and the place most people start.</div>
     <div class="lim mono">Free: Free, no card</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="gemini" data-cat="google&#x27;s ai assistant" data-key="google chat writing write assistant chatbot questions images" href="tools/gemini.html">
+  <a class="card" data-name="gemini" data-cat="google&#x27;s ai assistant" data-key="google chat writing write assistant chatbot questions images" data-tags="writing" href="tools/gemini.html">
     <div class="nm">Gemini</div>
     <div class="tl">Google&#x27;s assistant, with its own apps and services wired in.</div>
     <div class="lim mono">Free: Compute-based, resets every 5 hours</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="gemini notebook" data-cat="research over your own files" data-key="notebooklm notes documents pdf research study sources summarise summarize" href="tools/gemini-notebook.html">
+  <a class="card" data-name="gemini notebook" data-cat="research over your own files" data-key="notebooklm notes documents pdf research study sources summarise summarize" data-tags="research" href="tools/gemini-notebook.html">
     <div class="nm">Gemini Notebook</div>
     <div class="tl">Answers only from the sources you upload, with citations back to the page. Renamed from NotebookLM on 16 July 2026.</div>
     <div class="lim mono">Free: 100 notebooks, 50 sources each</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="zapier" data-cat="automation between apps" data-key="automation workflows apps integrations connect tasks" href="tools/zapier.html">
+  <a class="card" data-name="zapier" data-cat="automation between apps" data-key="automation workflows apps integrations connect tasks" data-tags="automation" href="tools/zapier.html">
     <div class="nm">Zapier</div>
     <div class="tl">Connects two apps so you stop copying and pasting by hand.</div>
     <div class="lim mono">Free: 100 tasks a month</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="gamma" data-cat="presentations" data-key="presentations slides deck pitch" href="tools/gamma.html">
+  <a class="card" data-name="gamma" data-cat="presentations" data-key="presentations slides deck pitch" data-tags="writing" href="tools/gamma.html">
     <div class="nm">Gamma</div>
     <div class="tl">Turns an outline, a document or a link into a presentation you can edit.</div>
     <div class="lim mono">Free: 400 credits, one time</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="elevenlabs" data-cat="text to speech" data-key="voice speech audio narration tts reading dubbing" href="tools/elevenlabs.html">
+  <a class="card" data-name="elevenlabs" data-cat="text to speech" data-key="voice speech audio narration tts reading dubbing" data-tags="voice" href="tools/elevenlabs.html">
     <div class="nm">ElevenLabs</div>
     <div class="tl">Turns a script into clean audio, fast enough to test a voice before you record anything.</div>
     <div class="lim mono">Free: 10,000 credits a month</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="google antigravity" data-cat="agent-first coding" data-key="coding code developer ide agent programming" href="tools/antigravity.html">
+  <a class="card" data-name="google antigravity" data-cat="agent-first coding" data-key="coding code developer ide agent programming" data-tags="coding" href="tools/antigravity.html">
     <div class="nm">Google Antigravity</div>
     <div class="tl">Google&#x27;s agent-first coding tool, as an IDE and a CLI.</div>
     <div class="lim mono">Free: A weekly quota, no number</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="grok build (was cursor)" data-cat="coding app" data-key="coding code developer app cursor programming" href="tools/grok-build.html">
+  <a class="card" data-name="grok build (was cursor)" data-cat="coding app" data-key="coding code developer app cursor programming" data-tags="coding" href="tools/grok-build.html">
     <div class="nm">Grok Build (was Cursor)</div>
     <div class="tl">The coding app that used to be called Cursor. Renamed on 30 November 2026.</div>
     <div class="lim mono">Free: Limited requests, no number</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="claude" data-cat="ai chat assistant" data-key="chat writing write assistant code anthropic chatbot" href="tools/claude.html">
+  <a class="card" data-name="claude" data-cat="ai chat assistant" data-key="chat writing write assistant code anthropic chatbot" data-tags="writing coding" href="tools/claude.html">
     <div class="nm">Claude</div>
     <div class="tl">Anthropic&#x27;s assistant. Quiet, careful with long documents, and honest about its limits.</div>
     <div class="lim mono">Free: limited every 5 hours and every week</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="suno" data-cat="ai music" data-key="music song audio singing" href="tools/suno.html">
+  <a class="card" data-name="suno" data-cat="ai music" data-key="music song audio singing" data-tags="voice" href="tools/suno.html">
     <div class="nm">Suno</div>
     <div class="tl">Type a line, get a song. The free tier is a daily allowance, which suits how people actually make music.</div>
     <div class="lim mono">Free: 50 song credits a day</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="runway" data-cat="ai video and image" data-key="video image generation film motion" href="tools/runway.html">
+  <a class="card" data-name="runway" data-cat="ai video and image" data-key="video image generation film motion" data-tags="video image" href="tools/runway.html">
     <div class="nm">Runway</div>
     <div class="tl">The video tool everyone argues about, with a small free taste that does not come back.</div>
     <div class="lim mono">Free: 125 credits, one time</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="otter" data-cat="meeting notes" data-key="meetings notes transcription transcript audio minutes recording zoom teams" href="tools/otter.html">
+  <a class="card" data-name="otter" data-cat="meeting notes" data-key="meetings notes transcription transcript audio minutes recording zoom teams" data-tags="research voice" href="tools/otter.html">
     <div class="nm">Otter.ai</div>
     <div class="tl">Records your meetings, writes them up, and keeps the transcript searchable.</div>
     <div class="lim mono">Free: 300 minutes a month</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="descript" data-cat="audio and video editing" data-key="audio video editing transcript podcast subtitles clips" href="tools/descript.html">
+  <a class="card" data-name="descript" data-cat="audio and video editing" data-key="audio video editing transcript podcast subtitles clips" data-tags="video voice" href="tools/descript.html">
     <div class="nm">Descript</div>
     <div class="tl">Edits audio and video by editing the transcript, the way you would edit a document.</div>
     <div class="lim mono">Free: 60 media minutes a month</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="github copilot" data-cat="coding assistant" data-key="coding code developer autocomplete ide copilot github pull request" href="tools/github-copilot.html">
+  <a class="card" data-name="github copilot" data-cat="coding assistant" data-key="coding code developer autocomplete ide copilot github pull request" data-tags="coding" href="tools/github-copilot.html">
     <div class="nm">GitHub Copilot</div>
     <div class="tl">Completes code inside your editor, with a small free allowance of chat and agents.</div>
     <div class="lim mono">Free: 2,000 completions a month</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="leonardo ai" data-cat="ai image" data-key="image art generation pictures design illustration" href="tools/leonardo.html">
+  <a class="card" data-name="leonardo ai" data-cat="ai image" data-key="image art generation pictures design illustration" data-tags="image" href="tools/leonardo.html">
     <div class="nm">Leonardo AI</div>
     <div class="tl">Generates images from text on a daily token allowance, with public results.</div>
     <div class="lim mono">Free: 150 fast tokens a day</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="bolt" data-cat="app builder" data-key="app website builder code hosting prototype" href="tools/bolt.html">
+  <a class="card" data-name="bolt" data-cat="app builder" data-key="app website builder code hosting prototype" data-tags="coding" href="tools/bolt.html">
     <div class="nm">Bolt</div>
     <div class="tl">Builds a working web app from a prompt in the browser, and hosts it.</div>
     <div class="lim mono">Free: 300K tokens a day</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="heygen" data-cat="ai video avatars" data-key="avatar video talking head presenter spokesperson" href="tools/heygen.html">
+  <a class="card" data-name="heygen" data-cat="ai video avatars" data-key="avatar video talking head presenter spokesperson" data-tags="video" href="tools/heygen.html">
     <div class="nm">HeyGen</div>
     <div class="tl">Turns a script into a talking-head video with an avatar, without a camera.</div>
     <div class="lim mono">Free: 3 videos a month</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="synthesia" data-cat="ai video" data-key="video presenter explainer training avatar dubbing" href="tools/synthesia.html">
+  <a class="card" data-name="synthesia" data-cat="ai video" data-key="video presenter explainer training avatar dubbing" data-tags="video" href="tools/synthesia.html">
     <div class="nm">Synthesia</div>
     <div class="tl">Makes explainer videos with an AI presenter, straight from a script.</div>
     <div class="lim mono">Free: 10 minutes of video a month</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="perplexity" data-cat="ai search and answers" data-key="search answers research sources questions citations" href="tools/perplexity.html">
+  <a class="card" data-name="perplexity" data-cat="ai search and answers" data-key="search answers research sources questions citations" data-tags="research" href="tools/perplexity.html">
     <div class="nm">Perplexity</div>
     <div class="tl">Answers a question with a written reply and the sources it used, instead of a list of links.</div>
     <div class="lim mono">Free: 3 Pro searches a day</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card" data-name="veed" data-cat="ai video editing" data-key="video editing subtitles voice speech avatar clips" href="tools/veed.html">
+  <a class="card" data-name="veed" data-cat="ai video editing" data-key="video editing subtitles voice speech avatar clips" data-tags="video" href="tools/veed.html">
     <div class="nm">VEED</div>
     <div class="tl">Edits video in the browser and adds AI voice, subtitles and images without a studio.</div>
     <div class="lim mono">Free: 10 minutes of AI voice a month</div>
@@ -177,50 +219,50 @@
   <div class="wrap">
   <h2 id="paid" style="font-size:27px;letter-spacing:-.02em;margin:44px 0 0">Paid only, no free plan</h2>
   <p class="sect-sub" style="margin:6px 0 0">Well-known tools whose own pricing page shows no free tier. Same rule as the rest of the site: the date is the day we read that page, and there is no price anywhere on this site.</p>
-  <div class="grid" style="margin-top:18px">
-  <a class="card paid" data-name="ideogram" data-cat="ai image" data-key="image art generation typography text design" href="tools/ideogram.html">
+  <div class="grid" id="paidGrid" style="margin-top:18px">
+  <a class="card paid" data-name="ideogram" data-cat="ai image" data-key="image art generation typography text design" data-tags="image" href="tools/ideogram.html">
     <div class="nm">Ideogram <span class="pt mono">Paid</span></div>
     <div class="tl">Generates images with strong text rendering, sold as credits rather than a free tier.</div>
     <div class="lim mono">No free plan listed</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card paid" data-name="jasper" data-cat="ai writing" data-key="writing copy marketing blog content brand" href="tools/jasper.html">
+  <a class="card paid" data-name="jasper" data-cat="ai writing" data-key="writing copy marketing blog content brand" data-tags="writing" href="tools/jasper.html">
     <div class="nm">Jasper <span class="pt mono">Paid</span></div>
     <div class="tl">Writes marketing copy in your brand voice, sold per seat.</div>
     <div class="lim mono">No free plan: 7-day trial</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card paid" data-name="beautiful ai" data-cat="presentations" data-key="presentations slides deck design pitch" href="tools/beautiful-ai.html">
+  <a class="card paid" data-name="beautiful ai" data-cat="presentations" data-key="presentations slides deck design pitch" data-tags="writing" href="tools/beautiful-ai.html">
     <div class="nm">Beautiful.ai <span class="pt mono">Paid</span></div>
     <div class="tl">Builds slide decks that lay themselves out, sold per seat.</div>
     <div class="lim mono">No free plan: 14-day trial</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card paid" data-name="notion ai" data-cat="ai inside a workspace" data-key="notes workspace documents wiki ai assistant" href="tools/notion-ai.html">
+  <a class="card paid" data-name="notion ai" data-cat="ai inside a workspace" data-key="notes workspace documents wiki ai assistant" data-tags="writing research" href="tools/notion-ai.html">
     <div class="nm">Notion AI <span class="pt mono">Paid</span></div>
     <div class="tl">Answers questions across your own notes, sold with the top plan.</div>
     <div class="lim mono">No free AI: trial, then Business</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card paid" data-name="luma" data-cat="ai video and image" data-key="video image generation dream machine credits" href="tools/luma.html">
+  <a class="card paid" data-name="luma" data-cat="ai video and image" data-key="video image generation dream machine credits" data-tags="video image" href="tools/luma.html">
     <div class="nm">Luma <span class="pt mono">Paid</span></div>
     <div class="tl">Generates video and images from text or a still, sold in credit bundles.</div>
     <div class="lim mono">No free plan listed</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card paid" data-name="capcut" data-cat="video editing" data-key="video editing clips subtitles templates mobile editor" href="tools/capcut.html">
+  <a class="card paid" data-name="capcut" data-cat="video editing" data-key="video editing clips subtitles templates mobile editor" data-tags="video" href="tools/capcut.html">
     <div class="nm">CapCut <span class="pt mono">Paid</span></div>
     <div class="tl">Edits video on phone and desktop, with the AI tools on the paid plan.</div>
     <div class="lim mono">No free AI: editor is free</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card paid" data-name="grammarly" data-cat="writing assistant" data-key="writing grammar spelling proofreading editing" href="tools/grammarly.html">
+  <a class="card paid" data-name="grammarly" data-cat="writing assistant" data-key="writing grammar spelling proofreading editing" data-tags="writing" href="tools/grammarly.html">
     <div class="nm">Grammarly <span class="pt mono">Paid</span></div>
     <div class="tl">Checks spelling and grammar, with the AI writing on the paid plan.</div>
     <div class="lim mono">No free AI: grammar only</div>
     <div class="go">Checked 11 December 2026</div>
   </a>
-  <a class="card paid" data-name="invideo" data-cat="ai video" data-key="video generator script voiceover stock footage captions" href="tools/invideo.html">
+  <a class="card paid" data-name="invideo" data-cat="ai video" data-key="video generator script voiceover stock footage captions" data-tags="video" href="tools/invideo.html">
     <div class="nm">invideo <span class="pt mono">Paid</span></div>
     <div class="tl">Turns a script into a narrated video with stock footage and captions, sold per seat.</div>
     <div class="lim mono">No free plan listed</div>
@@ -232,21 +274,41 @@
 </main>
 <script>
 (function(){
-  var box=document.getElementById('toolSearch'); if(!box) return;
+  var box=document.getElementById('toolSearch');
+  var chips=[].slice.call(document.querySelectorAll('#catChips .chip'));
   var cards=[].slice.call(document.querySelectorAll('.grid .card[data-name]'));
   var soon=document.querySelector('.grid .card.soon');
   var none=document.getElementById('noRes'), hint=document.getElementById('searchHint');
+  var paidGrid=document.getElementById('paidGrid'), paidHead=document.getElementById('paid');
+  var paidSub=paidGrid?paidGrid.previousElementSibling:null;
+  var tag='all';
   function run(){
-    var q=box.value.trim().toLowerCase(), hits=0;
+    var q=box.value.trim().toLowerCase(), hits=0, paidHits=0;
     cards.forEach(function(c){
       var hay=(c.getAttribute('data-name')+' '+c.getAttribute('data-cat')+' '+(c.getAttribute('data-key')||'')).toLowerCase();
-      var ok=!q||hay.indexOf(q)>-1;
-      c.style.display=ok?'':'none'; if(ok) hits++;
+      var tags=(c.getAttribute('data-tags')||'').split(' ');
+      var ok=(!q||hay.indexOf(q)>-1)&&(tag==='all'||tags.indexOf(tag)>-1);
+      c.style.display=ok?'':'none';
+      if(ok){hits++; if(c.classList.contains('paid')) paidHits++;}
     });
-    if(soon) soon.style.display=q?'none':'';
-    none.style.display=(q&&!hits)?'block':'none';
-    hint.textContent=q? (hits? hits+' of '+cards.length+' tools match':'') : 'Type a name like Runway, or a job like voice or video.';
+    var filtering=q||tag!=='all';
+    if(soon) soon.style.display=filtering?'none':'';
+    if(none) none.style.display=(filtering&&!hits)?'block':'none';
+    if(paidHead) paidHead.style.display=(filtering&&!paidHits)?'none':'';
+    if(paidSub) paidSub.style.display=(filtering&&!paidHits)?'none':'';
+    if(paidGrid) paidGrid.style.display=(filtering&&!paidHits)?'none':'';
+    if(hint){
+      if(!filtering) hint.textContent='Type a name like Runway, or a job like voice or video.';
+      else hint.textContent=hits?(hits+(hits===1?' tool matches':' of '+cards.length+' tools match')):'';
+    }
   }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      tag=ch.getAttribute('data-tag');
+      chips.forEach(function(o){o.setAttribute('aria-pressed',o===ch?'true':'false');});
+      run();
+    });
+  });
   box.addEventListener('input',run);
   box.addEventListener('search',run);
 })();
