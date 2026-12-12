@@ -156,6 +156,41 @@ def set_tags(html):
     )
 
 
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+         "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+         "seventeen", "eighteen", "nineteen", "twenty"]
+
+
+def fix_counts(html):
+    """Every count printed on the tools page comes from the cards on it."""
+    free = len(re.findall(r'<a class="card" data-name=', html))
+    paid = len(re.findall(r'<a class="card paid" data-name=', html))
+    total = free + paid
+    word = WORDS[paid] if paid < len(WORDS) else str(paid)
+    html = re.sub(
+        r'(<span class="pulse"></span>)\d+ free plans, and \d+ tools that have none',
+        lambda m: "%s%d free plans, and %d tools that have none" % (m.group(1), free, paid),
+        html,
+    )
+    html = re.sub(
+        r'<div class="stamp mono">\d+ free plans and \d+ paid-only tools,',
+        '<div class="stamp mono">%d free plans and %d paid-only tools,' % (free, paid),
+        html,
+    )
+    html = re.sub(
+        r'The \w+ at the bottom have no free plan at all',
+        'The %s at the bottom have no free plan at all' % word,
+        html,
+    )
+    html = re.sub(
+        r'placeholder="Search all \d+ tools by name or by what they do"',
+        'placeholder="Search all %d tools by name or by what they do"' % total,
+        html,
+    )
+    print("counts:", free, "free,", paid, "paid,", total, "total")
+    return html
+
+
 def chips(html):
     counts = {t: 0 for t in ORDER}
     total = 0
@@ -242,6 +277,7 @@ def main():
         html = html.replace(anchor, "<!--chips:start-->\n<!--chips:end-->\n  " + anchor, 1)
         html = fill(html, "chips", chips(html))
 
+    html = fix_counts(html)
     open(page(), "w", encoding="utf-8").write(html)
     print("cards tagged:", len(re.findall(r'data-tags="', html)))
     print("featured:", [s for s, _ in sorted(coverage(titles).items(), key=lambda kv: -kv[1][0])[:4]])
