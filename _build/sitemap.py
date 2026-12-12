@@ -27,6 +27,9 @@ TOP = [
     ("trends.html", "trends.html"),
     ("ask.html", "ask.html"),
     ("whats-new.html", "whats-new.html"),
+    ("licence.html", "licence.html"),
+    ("resets.html", "resets.html"),
+    ("export.html", "export.html"),
 ]
 
 
@@ -73,6 +76,11 @@ def main():
                 date = parse(found.group(1))
         elif filename in ("tools.html", "compare.html"):
             date = newest_tool
+        elif filename in ("licence.html", "resets.html", "export.html"):
+            html = open(path, encoding="utf-8").read()
+            found = re.search(r'class="chk">checked ([^<]+)<', html)
+            if found:
+                date = parse(found.group(1))
         if date is None:
             raw = git_date(filename)
             date = datetime.date.fromisoformat(raw) if raw else None

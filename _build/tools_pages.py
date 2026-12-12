@@ -114,7 +114,7 @@ TEMPLATE = """<!doctype html>
     <h3 class="mono amber" style="margin:0 0 6px">{name} free plan: questions people ask</h3>
 {faq}
   </div>
-{video}  <div class="notes">
+{related}{video}  <div class="notes">
     <h3 class="mono amber" style="margin:0">Sources</h3>
     <ul class="src">
 {sources}
@@ -423,6 +423,46 @@ def video_block(t):
             '  </div>\n') % (" vertical" if t.get("vid_vertical") else "", t["vid_id"], t["vid_title"], t["vid_title"], url)
 
 
+ARTICLES = {
+    "licence": ("licence.html", "Can you sell what a free plan makes?"),
+    "resets": ("resets.html", "When does the free allowance come back?"),
+    "export": ("export.html", "Can you get the file out of a free plan?"),
+}
+
+RELATED = {
+    "elevenlabs": ["licence", "resets"],
+    "suno": ["licence", "resets", "export"],
+    "leonardo": ["licence", "resets"],
+    "ideogram": ["licence", "export"],
+    "heygen": ["export", "resets"],
+    "descript": ["export", "resets"],
+    "capcut": ["export"],
+    "otter": ["resets", "export"],
+    "gemini": ["resets"],
+    "claude": ["resets"],
+    "antigravity": ["resets"],
+    "gamma": ["resets"],
+    "runway": ["resets"],
+    "bolt": ["resets"],
+    "zapier": ["resets"],
+}
+
+
+def related_html(slug):
+    keys = RELATED.get(slug)
+    if not keys:
+        return ""
+    items = "".join(
+        '<li><a href="../%s">%s</a></li>' % (ARTICLES[k][0], ARTICLES[k][1]) for k in keys
+    )
+    return (
+        '  <div class="notes">\n'
+        '    <h3 class="mono amber" style="margin:0">The question behind this limit</h3>\n'
+        "    <ul>\n%s\n    </ul>\n"
+        "  </div>\n" % items
+    )
+
+
 def build(slug, t):
     page = TEMPLATE.format(
         title=t["title"], desc=t["desc"], slug=slug, name=t["name"], cat=t["cat"], checked=CHECKED,
@@ -431,6 +471,7 @@ def build(slug, t):
         free=li(t["free"]), paid=li(t["paid"]), metered=li(t["metered"]), stops=li(t["stops"]),
         extra=t.get("extra", ""),
         faq=faq_html(t["faq"]),
+        related=related_html(slug),
         video=video_block(t),
         sources=sources_html(t["sources"]),
         prev='<a href="%s.html"><span class="lbl">Previous</span>%s</a>' % t["prev"],
