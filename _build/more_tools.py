@@ -9,6 +9,7 @@ from tools_pages import rows
 T = {}
 
 T["gemini-notebook"] = dict(
+    visit="https://notebooklm.google.com/",
     name="Gemini Notebook",
     cat="Research over your own files",
     checked="13 December 2026",
@@ -67,6 +68,7 @@ T["gemini-notebook"] = dict(
 )
 
 T["zapier"] = dict(
+    visit="https://zapier.com/",
     name="Zapier",
     cat="Automation between apps",
     checked="13 December 2026",
@@ -133,6 +135,7 @@ T["zapier"] = dict(
 )
 
 T["gamma"] = dict(
+    visit="https://gamma.app/",
     name="Gamma",
     cat="Presentations",
     checked="13 December 2026",
@@ -197,6 +200,7 @@ T["gamma"] = dict(
 )
 
 T["antigravity"] = dict(
+    visit="https://antigravity.google/",
     name="Google Antigravity",
     cat="Agent-first coding",
     checked="13 December 2026",
@@ -253,6 +257,8 @@ T["antigravity"] = dict(
 )
 
 T["grok-build"] = dict(
+    visit="https://grok.com/",
+    visit_label="Grok Build",
     name="Grok Build (was Cursor)",
     cat="Coding app",
     h1="Is Grok Build free?",
@@ -310,6 +316,7 @@ T["grok-build"] = dict(
 )
 
 T["claude"] = dict(
+    visit="https://claude.ai/",
     name="Claude",
     cat="AI chat assistant",
     h1="Is Claude free?",
@@ -369,6 +376,7 @@ T["claude"] = dict(
 )
 
 T["suno"] = dict(
+    visit="https://suno.com/",
     name="Suno",
     cat="AI music",
     h1="Is Suno free?",
@@ -431,6 +439,7 @@ T["suno"] = dict(
 )
 
 T["otter"] = dict(
+    visit="https://otter.ai/",
     name="Otter.ai",
     cat="Meeting notes",
     h1="Is Otter free?",
@@ -490,6 +499,7 @@ T["otter"] = dict(
 )
 
 T["notion-ai"] = dict(
+    visit="https://www.notion.com/",
     name="Notion AI",
     cat="AI inside a workspace",
     h1="Is Notion AI free?",
@@ -544,6 +554,7 @@ T["notion-ai"] = dict(
 )
 
 T["grammarly"] = dict(
+    visit="https://www.grammarly.com/",
     name="Grammarly",
     cat="Writing assistant",
     h1="Is Grammarly free?",
@@ -599,6 +610,7 @@ T["grammarly"] = dict(
 )
 
 T["github-copilot"] = dict(
+    visit="https://github.com/features/copilot",
     name="GitHub Copilot",
     cat="Coding assistant",
     h1="Is GitHub Copilot free?",
@@ -656,6 +668,7 @@ T["github-copilot"] = dict(
 )
 
 T["perplexity"] = dict(
+    visit="https://www.perplexity.ai/",
     name="Perplexity",
     cat="AI search and answers",
     h1="Is Perplexity free?",
@@ -713,6 +726,7 @@ T["perplexity"] = dict(
 )
 
 T["bolt"] = dict(
+    visit="https://bolt.new/",
     name="Bolt",
     cat="App builder",
     h1="Is Bolt free?",
@@ -773,6 +787,7 @@ T["bolt"] = dict(
 )
 
 T["beautiful-ai"] = dict(
+    visit="https://www.beautiful.ai/",
     name="Beautiful.ai",
     cat="Presentations",
     h1="Is Beautiful.ai free?",
@@ -824,6 +839,7 @@ T["beautiful-ai"] = dict(
 )
 
 T["capcut"] = dict(
+    visit="https://www.capcut.com/",
     name="CapCut",
     cat="Video editing",
     h1="Is CapCut free?",
@@ -879,6 +895,7 @@ T["capcut"] = dict(
 )
 
 T["descript"] = dict(
+    visit="https://descript.com/",
     name="Descript",
     cat="Audio and video editing",
     h1="Is Descript free?",
@@ -936,6 +953,7 @@ T["descript"] = dict(
 )
 
 T["heygen"] = dict(
+    visit="https://www.heygen.com/",
     name="HeyGen",
     cat="AI video avatars",
     h1="Is HeyGen free?",
@@ -995,6 +1013,7 @@ T["heygen"] = dict(
 )
 
 T["ideogram"] = dict(
+    visit="https://ideogram.ai/",
     name="Ideogram",
     cat="AI image",
     h1="Is Ideogram free?",
@@ -1054,6 +1073,7 @@ T["ideogram"] = dict(
 )
 
 T["invideo"] = dict(
+    visit="https://invideo.io/",
     name="invideo",
     cat="AI video",
     h1="Is invideo free?",
@@ -1103,6 +1123,7 @@ T["invideo"] = dict(
 )
 
 T["jasper"] = dict(
+    visit="https://www.jasper.ai/",
     name="Jasper",
     cat="AI writing",
     h1="Is Jasper free?",
@@ -1154,6 +1175,7 @@ T["jasper"] = dict(
 )
 
 T["leonardo"] = dict(
+    visit="https://leonardo.ai/",
     name="Leonardo AI",
     cat="AI image",
     h1="Is Leonardo AI free?",
@@ -1211,6 +1233,7 @@ T["leonardo"] = dict(
 )
 
 T["luma"] = dict(
+    visit="https://lumalabs.ai/",
     name="Luma",
     cat="AI video and image",
     h1="Is Luma free?",
@@ -1261,6 +1284,7 @@ T["luma"] = dict(
 )
 
 T["runway"] = dict(
+    visit="https://runwayml.com/",
     name="Runway",
     cat="AI video and image",
     h1="Is Runway free?",
@@ -1315,6 +1339,7 @@ T["runway"] = dict(
 )
 
 T["synthesia"] = dict(
+    visit="https://www.synthesia.io/",
     name="Synthesia",
     cat="AI video",
     h1="Is Synthesia free?",
@@ -1371,6 +1396,7 @@ T["synthesia"] = dict(
 )
 
 T["veed"] = dict(
+    visit="https://www.veed.io/",
     name="VEED",
     cat="AI video editing",
     h1="Is VEED free?",

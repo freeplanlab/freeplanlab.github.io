@@ -71,6 +71,7 @@ TEMPLATE = """<!doctype html>
     <div class="lbl mono">The short answer</div>
     <p>{answer}</p>
   </div>
+{visit_top}
   <div class="stat">
     <div class="fig">{stat_fig}</div>
     <div class="sub">{stat_sub}</div>
@@ -120,7 +121,7 @@ TEMPLATE = """<!doctype html>
 {sources}
     </ul>
   </div>
-  <div class="pagenav">{prev}{next}</div>
+{visit_bottom}  <div class="pagenav">{prev}{next}</div>
 </div>
 </main>
 <footer class="site"><div class="wrap">
@@ -179,6 +180,7 @@ TOOLS = {}
 
 
 TOOLS["chatgpt"] = dict(
+    visit="https://chatgpt.com/",
     name="ChatGPT",
     cat="AI chat assistant",
     checked="13 December 2026",
@@ -258,6 +260,7 @@ TOOLS["chatgpt"] = dict(
 )
 
 TOOLS["gemini"] = dict(
+    visit="https://gemini.google.com/",
     name="Gemini",
     cat="Google's AI assistant",
     checked="13 December 2026",
@@ -335,6 +338,9 @@ TOOLS["gemini"] = dict(
 )
 
 TOOLS["elevenlabs"] = dict(
+    visit="https://try.elevenlabs.io/sg39pegg8m3t",
+    visit_rel="sponsored nofollow noopener",
+    visit_note='<p class="visitnote">Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you.</p>',
     name="ElevenLabs",
     cat="Text to speech",
     checked="13 December 2026",
@@ -411,13 +417,31 @@ TOOLS["elevenlabs"] = dict(
     extra="""  <div class="aff">
     <div class="lbl mono amber">Affiliate link</div>
     <p>This is the channel&rsquo;s affiliate link for ElevenLabs. The channel is an independent affiliate and may receive compensation if you sign up through it. It never changes the limit written on this page: 10,000 credits a month, read on ElevenLabs&rsquo; own pricing page.</p>
-    <a class="go" href="https://try.elevenlabs.io/sg39pegg8m3t" target="_blank" rel="sponsored nofollow noopener">Open ElevenLabs &rarr;</a>
+    <a class="go" href="__VISIT__" target="_blank" rel="sponsored nofollow noopener">Open ElevenLabs &rarr;</a>
     <p class="attr">ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. FreePlan Lab is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program.</p>
   </div>
 """,
     prev=("gamma", "Gamma"),
     next=("antigravity", "Google Antigravity"),
 )
+
+
+def visit_block(t, bottom=False):
+    """The one button that sends the reader to the tool itself.
+
+    The URL lives once, on the tool's own table entry, so swapping in an
+    affiliate link later is a one-line edit and nothing else changes.
+    """
+    url = t.get("visit")
+    if not url:
+        return ""
+    label = t.get("visit_label") or t["name"]
+    rel = t.get("visit_rel", "noopener")
+    cls = "visit bottom" if bottom else "visit"
+    note = t.get("visit_note", "")
+    return ('  <div class="%s"><a class="visitbtn" href="%s" target="_blank" rel="%s">'
+            'Open %s <span class="arw" aria-hidden="true">&#8599;</span></a>%s</div>\n'
+            % (cls, html.escape(url, quote=True), rel, label, note))
 
 
 def video_block(t):
@@ -480,7 +504,9 @@ def build(slug, t):
         h1=t["h1"], sub=t["sub"], answer=t["answer"],
         stat_fig=t["stat_fig"], stat_sub=t["stat_sub"], table=t["table"],
         free=li(t["free"]), paid=li(t["paid"]), metered=li(t["metered"]), stops=li(t["stops"]),
-        extra=t.get("extra", ""),
+        extra=t.get("extra", "").replace("__VISIT__", t.get("visit", "")),
+        visit_top=visit_block(t),
+        visit_bottom=visit_block(t, bottom=True),
         faq=faq_html(t["faq"]),
         related=related_html(slug),
         video=video_block(t),
