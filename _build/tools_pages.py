@@ -181,11 +181,12 @@ TOOLS = {}
 TOOLS["chatgpt"] = dict(
     name="ChatGPT",
     cat="AI chat assistant",
+    checked="13 December 2026",
     h1="Is ChatGPT free?",
     sub="Yes, and it needs no card. What the free plan gives, what it holds back, and the limits that stop you first.",
     title="Is ChatGPT free? Free plan limits and what it holds back | FreePlan Lab",
-    desc="Yes, ChatGPT is free and needs no card: unlimited everyday text messages, with separate limits on images, uploads, data analysis and GPTs. Read on OpenAI's own pages on 11 December 2026.",
-    answer="<b>Yes.</b> ChatGPT is free and asks for no card: you get unlimited everyday text messages, and the tools inside it, image creation, file and image uploads, data analysis and GPTs, each carry their own limit. What the free plan holds back is creating your own GPTs and the higher rate limits and extra models of the paid plans.",
+    desc="Yes, ChatGPT is free and needs no card: unlimited everyday text messages, with separate limits on images, uploads and data analysis. The custom GPTs retired in December 2026. Read on OpenAI's own pages on 11 December 2026.",
+    answer="<b>Yes.</b> ChatGPT is free and asks for no card: you get unlimited everyday text messages, and the tools inside it, image creation, file and image uploads and data analysis, each carry their own limit. What the free plan holds back is the higher rate limits, extra models and more storage of the paid plans. Custom GPTs were never a paid perk: OpenAI retired them on every plan on 11 December 2026, and plugins take their place.",
     stat_fig="Free, no card",
     stat_sub="Unlimited everyday text messages. OpenAI publishes no message count for the free tier, and the tools inside it have separate limits.",
     table=rows([
@@ -194,30 +195,29 @@ TOOLS["chatgpt"] = dict(
         ("Web search, uploads, data analysis", "Yes, each with its own usage limit", "y", "Higher limits"),
         ("Image creation", "Yes, with its own limit and a reset time", "y", "Higher limits"),
         ("Library storage", "512 MB", "y", "More on the paid plans"),
-        ("Using GPTs other people built", "Yes, with a usage limit", "y", "Higher limits"),
-        ("Creating and publishing your own GPTs", "No", "n", "Business, Enterprise and Edu workspaces only"),
+        ("Custom GPTs", "Retired on 11 December 2026, on every plan", "n", "Also retired; plugins replace them"),
+        ("Plugins", "The directory is open on every plan", "y", "Which plugins you can install depends on the plan"),
         ("Ads", "May appear in the free tier in some countries", "w", "Not stated in OpenAI's free-tier FAQ"),
         ("Chats used to improve the model", "On by default; you can turn it off", "w", "Same setting, same default"),
     ]),
     free=[
         "Default model is GPT-5.6 Luna. A Think option makes it reason longer before answering: a button in the message box on desktop, and Think harder under the + menu on mobile.",
         "Web search, file and image uploads, data analysis, image creation, and Library with 512 MB of storage.",
-        "You can use GPTs other people built.",
+        "Plugins, which replaced custom GPTs: OpenAI says the plugin directory is available across ChatGPT plans, and which plugins you can install depends on your plan and workspace.",
         "Everyday text messages are unlimited, subject to safeguards against abuse. Tools such as image creation have their own limits, and ChatGPT shows when you can try again.",
         "The output is yours. OpenAI's terms assign you the rights to it.",
     ],
     paid=[
-        "Creating and publishing your own GPTs. Personal plans, Free included, do not get GPT creation.",
-        "The higher rate limits and extra models on Plus, Pro and Business.",
+        "The higher rate limits, extra models and more Library storage on Plus, Pro and Business.",
+        "Custom GPTs, which were never a paid personal-plan perk either: they retired for every plan on 11 December 2026.",
     ],
     metered=[
         "OpenAI publishes no message count for the free tier. It says everyday text messages are unlimited, subject to safeguards against abuse.",
-        "The tools are counted separately: data analysis, file and image uploads, image creation and GPTs each have their own limit. When one runs out, ChatGPT shows the time you can use it again, and the other tools keep working.",
+        "The tools are counted separately: data analysis, file and image uploads, and image creation each have their own limit. When one runs out, ChatGPT shows the time you can use it again, and the other tools keep working.",
         "OpenAI's own FAQ warns that the default model and the available limits can change over time, so treat any fixed number you see quoted elsewhere as somebody's guess.",
     ],
     stops=[
         "Image creation, usually. It is the tool most people hit first, and the reset time is shown in the app.",
-        "Then GPTs: once you reach the limit for using them, you wait for the time shown in the message.",
         "Text chat itself is the last thing to stop, because OpenAI does not publish a message cap for it.",
     ],
     faq=[
@@ -226,7 +226,9 @@ TOOLS["chatgpt"] = dict(
         ("How many messages do I get on ChatGPT free?",
          "Unlimited everyday text messages, subject to safeguards against abuse. There is no published message count, and any fixed number you see quoted elsewhere is a guess."),
         ("What can I not do on the free plan?",
-         "Create and publish your own GPTs, and get the higher rate limits and extra models of Plus, Pro and Business. You can still use the GPTs other people built."),
+         "Get the higher rate limits, extra models and more Library storage of Plus, Pro and Business. Custom GPTs are gone for everyone: OpenAI retired them across all plans on 11 December 2026."),
+        ("What happened to custom GPTs?",
+         "OpenAI retired them on 11 December 2026 at 10 AM Pacific, on every plan, Free included. Conversations you had with a GPT stay in your chat history, links to GPTs that were not migrated show Not Found, and the replacement is plugins, which the free plan can browse."),
         ("Does ChatGPT free use my chats to train the model?",
          "On personal workspaces, including Free, data sharing is on by default. You can turn off Improve the model for everyone under Settings, then Data controls, and keep your chat history."),
         ("Which model does the free plan use?",
@@ -244,6 +246,10 @@ TOOLS["chatgpt"] = dict(
          "Improve the model for everyone, on by default on Free, and where the setting lives."),
         ("https://openai.com/policies/terms-of-use/", "Terms of use",
          "You own the output; OpenAI assigns its rights to you."),
+        ("https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq", "Custom GPT retirement and migration FAQ",
+         "GPTs retired on 11 December 2026 at 10 AM Pacific across all plans; existing chats stay, unmigrated links show Not Found, and plugins replace them."),
+        ("https://help.openai.com/en/articles/20001256-plugins-in-chatgpt", "Plugins in ChatGPT",
+         "The plugin directory is available across ChatGPT plans; installing a plugin depends on your plan and workspace."),
     ],
     prev=("gemini", "Gemini"),
     next=("gemini-notebook", "Gemini Notebook"),
@@ -252,6 +258,7 @@ TOOLS["chatgpt"] = dict(
 TOOLS["gemini"] = dict(
     name="Gemini",
     cat="Google's AI assistant",
+    checked="13 December 2026",
     h1="Is Gemini free?",
     sub="Yes, with a compute-based allowance instead of a prompt count. What the free tier includes, what it leaves out, and the limit that stops you.",
     title="Is Gemini free? Free plan limits, features and what is paid | FreePlan Lab",
@@ -328,6 +335,7 @@ TOOLS["gemini"] = dict(
 TOOLS["elevenlabs"] = dict(
     name="ElevenLabs",
     cat="Text to speech",
+    checked="13 December 2026",
     h1="Is ElevenLabs free?",
     sub="Yes, with 10,000 credits a month and a licence that stops at personal use. What the credits buy, and what ends first.",
     title="Is ElevenLabs free? Free credits, what they buy and the licence catch | FreePlan Lab",
@@ -464,8 +472,9 @@ def related_html(slug):
 
 
 def build(slug, t):
+    chk = t.get("checked", CHECKED)
     page = TEMPLATE.format(
-        title=t["title"], desc=t["desc"], slug=slug, name=t["name"], cat=t["cat"], checked=CHECKED,
+        title=t["title"], desc=t["desc"].replace(CHECKED, chk), slug=slug, name=t["name"], cat=t["cat"], checked=chk,
         h1=t["h1"], sub=t["sub"], answer=t["answer"],
         stat_fig=t["stat_fig"], stat_sub=t["stat_sub"], table=t["table"],
         free=li(t["free"]), paid=li(t["paid"]), metered=li(t["metered"]), stops=li(t["stops"]),

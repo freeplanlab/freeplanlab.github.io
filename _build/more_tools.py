@@ -11,6 +11,7 @@ T = {}
 T["gemini-notebook"] = dict(
     name="Gemini Notebook",
     cat="Research over your own files",
+    checked="13 December 2026",
     h1="Is Gemini Notebook free?",
     sub="Yes, with 100 notebooks and 50 sources in each. What the free tier holds, and what the paid plans add.",
     title="Is Gemini Notebook free? Free limits: 100 notebooks, 50 sources | FreePlan Lab",
@@ -68,6 +69,7 @@ T["gemini-notebook"] = dict(
 T["zapier"] = dict(
     name="Zapier",
     cat="Automation between apps",
+    checked="13 December 2026",
     h1="Is Zapier free?",
     sub="Yes, with 100 tasks a month. What those tasks cover, and what the free plan holds back.",
     title="Is Zapier free? 100 tasks a month and what the free plan leaves out | FreePlan Lab",
@@ -78,6 +80,7 @@ T["zapier"] = dict(
     table=rows([
         ("Tasks", "100 a month, shared with MCP server actions", "y", "Higher monthly task counts on the paid plans"),
         ("Zaps, tables and forms", "Unlimited", "y", "Same"),
+        ("Steps in a Classic Zap", "One trigger and one action", "w", "Multi-step Classic Zaps on the paid plans"),
         ("Records in a table", "2,500", "y", "More on the paid plans"),
         ("Form pages", "10", "y", "More on the paid plans"),
         ("Users", "One per account", "y", "More users on the paid plans"),
@@ -86,6 +89,7 @@ T["zapier"] = dict(
     free=[
         "100 tasks a month, shared between Zap workflows and MCP server actions.",
         "Unlimited Zaps, tables and forms: 2,500 records in a table and 10 form pages.",
+        "Classic Zaps on Free are two-step, one trigger and one action, and Zaps backed by code run under the same limits.",
         "One user on the account, with polling triggers checked every 15 minutes.",
     ],
     paid=[
@@ -100,6 +104,7 @@ T["zapier"] = dict(
     stops=[
         "The 100 tasks, usually within a week if a Zap runs on a schedule rather than on a trigger.",
         "The 15-minute polling interval, which means a Zap on a polling trigger can be up to a quarter of an hour behind.",
+        "The two-step shape of a free Classic Zap, which blocks a multi-step automation whatever your task count.",
     ],
     faq=[
         ("Is Zapier free?",
@@ -109,7 +114,7 @@ T["zapier"] = dict(
         ("What is not included in the free plan?",
          "More than one user on the account, faster than a 15-minute polling check, and more than 100 tasks a month."),
         ("Does the free plan limit how many Zaps you can build?",
-         "No. Zapier's own free-plan page lists unlimited Zaps, tables and forms, with the limit on tasks rather than on the number of Zaps."),
+         "No. Zapier's own free-plan page lists unlimited Zaps, tables and forms, with the limit on tasks rather than on the number of Zaps. It does cap each Classic Zap at one trigger and one action."),
         ("How often does a free Zap check for new data?",
          "Every 15 minutes on polling triggers. Zaps on a webhook or app trigger run when the event arrives."),
     ],
@@ -130,6 +135,7 @@ T["zapier"] = dict(
 T["gamma"] = dict(
     name="Gamma",
     cat="Presentations",
+    checked="13 December 2026",
     h1="Is Gamma free?",
     sub="Yes, with 400 credits that never refill. What they buy, and what runs out first.",
     title="Is Gamma free? 400 free credits, 10 slides a prompt, no refill | FreePlan Lab",
@@ -158,7 +164,7 @@ T["gamma"] = dict(
     ],
     metered=[
         "Gamma spends credits per generation, and the amount depends on what you ask for: a short deck costs less than a long one, and image generation is charged separately from the text.",
-        "The free 400 are a single allowance for the life of the account. There is no monthly refill and no way to earn more on Free.",
+        "The free 400 are a single allowance for the life of the account, with no monthly refill. Gamma's pricing FAQ lists one way to add more on Free: inviting friends, which earns credits when they join.",
     ],
     stops=[
         "The 400 credits, and they do not come back: heavy use spends them in a handful of decks.",
@@ -168,7 +174,7 @@ T["gamma"] = dict(
         ("Is Gamma free?",
          "Yes. Signing up gives 400 credits at no cost, with no card, and they do not expire."),
         ("Do Gamma's free credits refill?",
-         "No. The 400 credits are a one-time allowance; monthly credits start on the paid plans."),
+         "No. The 400 credits are a one-time allowance; monthly credits start on the paid plans. Gamma says free users can earn extra credits by inviting friends who join."),
         ("How many slides can you make per prompt for free?",
          "Up to 10. The paid plans raise that to 100 slides per prompt."),
         ("What can you export from the free plan?",
@@ -193,6 +199,7 @@ T["gamma"] = dict(
 T["antigravity"] = dict(
     name="Google Antigravity",
     cat="Agent-first coding",
+    checked="13 December 2026",
     h1="Is Google Antigravity free?",
     sub="Yes, on a weekly quota Google will not put a number on. What the free tier includes and what it does not.",
     title="Is Google Antigravity free? The weekly quota, and what is paid | FreePlan Lab",
