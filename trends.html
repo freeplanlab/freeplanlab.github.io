@@ -41,14 +41,14 @@ gtag('config', 'G-01NQ46GLC5');
 
 <main>
 <div class="wrap hero" style="padding-top:46px">
-  <div class="kicker mono"><span class="pulse"></span>16 things that just happened</div>
+  <div class="kicker mono"><span class="pulse"></span>17 things that just happened</div>
   <h1>What changed this week.</h1>
   <p class="lede">The newest things in AI tools, in plain language, for the one question that matters here: does this change what you get for free? Newest first, so next week sits on top.</p>
   <div class="stamp mono">Updated through the day &middot; last checked 13 December 2026</div>
-  <p class="sect-sub" style="margin-top:8px">Checked on 13 December: nothing new that changes a free plan since the Astra post on 11 December. A big launch that gives a free account nothing still goes on this page when a reader would expect to see it, labelled for what it is; small paid features stay off.</p>
+  <p class="sect-sub" style="margin-top:8px">Checked on 13 December: OpenAI retired custom GPTs on every plan on 11 December, which takes something away from free accounts, so it is now the first card here. Nothing else today changes a free plan. A big launch that gives a free account nothing still goes on this page when a reader would expect to see it, labelled for what it is; small paid features stay off.</p>
 </div>
 <section class="wrap">
-  <div class="thint mono"><span class="hint-touch">Swipe for the next one <b>&rarr;</b></span><span class="hint-mouse">Move it right or left</span><span class="thint-r"><span id="tcount">1 / 16</span><button class="tarrow prev" type="button" aria-label="Previous news card">&#8592;</button><button class="tarrow next" type="button" aria-label="Next news card">&#8594;</button></span></div>
+  <div class="thint mono"><span class="hint-touch">Swipe for the next one <b>&rarr;</b></span><span class="hint-mouse">Move it right or left</span><span class="thint-r"><span id="tcount">1 / 17</span><button class="tarrow prev" type="button" aria-label="Previous news card">&#8592;</button><button class="tarrow next" type="button" aria-label="Next news card">&#8594;</button></span></div>
   <div class="trackwrap" id="trackwrap">
       <!-- Card date rule: the chip on a card is the day the news was reported or the
            page was read, taken from the company's own post. A deadline inside a story
@@ -56,6 +56,18 @@ gtag('config', 'G-01NQ46GLC5');
            story carries both, the chip is the earlier, reported date.
            Run _build/check_trend_dates.py before every push. -->
       <div class="track" id="ttrack">
+  <article class="tcard">
+    <a class="tmedia" href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" target="_blank" rel="noopener" aria-label="Custom GPTs are gone, on every plan">
+      <img src="assets/news-gpts.jpg" alt="OpenAI's own logo, from its help centre." loading="lazy" width="900" height="506">
+      <span class="tdate mono">11 December 2026</span>
+    </a>
+    <div class="tbody">
+      <a class="tlink mono" href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" target="_blank" rel="noopener">Source: OpenAI help centre <span>&rarr;</span></a>
+      <h3>Custom GPTs are gone, on every plan <span class="tnew mono">all plans</span></h3>
+      <p>OpenAI retired custom GPTs across all ChatGPT plans. The standard retirement time was 11 December at 10 AM Pacific, and voice with custom GPTs ended then too. GPTs drop out of the sidebar, links to ones nobody migrated show Not Found, and your old conversations stay in your chat history. A migrated GPT becomes a plugin: its instructions become a skill and its knowledge files become reference files, but custom actions do not transfer and the model it was set to does not carry over. FedRAMP workspaces and Enterprise workspaces with an approved deferral retire on 28 February 2027, and admins can migrate through the ChatGPT Admin plugin until then. Deadline: 28 February 2027, for those deferred workspaces only.</p>
+      <div class="tfree"><b class="mono">For a free plan</b><span>Free accounts lose the custom GPTs they were using, and OpenAI&rsquo;s page promises no free replacement: the swap is to plugins, and plugin access differs by account. If you kept a GPT for ongoing work, OpenAI points you to a project instead, where your instructions and files sit together.</span></div>
+    </div>
+  </article>
   <article class="tcard">
     <a class="tmedia" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener" aria-label="GPT-6.3 Astra arrives, and it is not for free">
       <img src="assets/news-astra.jpg" alt="OpenAI's own image from the post: an arc of blue and white stars between GPT-6.3 and Astra on a dark blue sky." loading="lazy" width="900" height="506">
