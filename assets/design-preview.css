@@ -114,14 +114,13 @@ h1, h2{
 h1{line-height:1.1;padding-bottom:0.02em}
 h2{line-height:1.16}
 @media (max-width:480px){
+  /* on a phone the heading is ~34px, so the block has to be shallower or it eats the face */
   h1, h2{
     text-shadow:
       1px 1px 0 var(--amber),
       2px 2px 0 var(--amber),
       3px 3px 0 var(--amber),
-      4px 4px 0 var(--amber),
-      5px 5px 0 var(--amber),
-      6px 6px 0 var(--amber);
+      4px 4px 0 var(--amber);
   }
 }
 @media (prefers-contrast:more){h1,h2{text-shadow:none}}
