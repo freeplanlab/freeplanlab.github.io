@@ -1146,7 +1146,7 @@ a.card .nm{display:block;line-height:1.15}
 .ucard .u-title{line-height:1.15}
 
 /* ---------- the featured strip is its own block, never three plus an orphan ---------- */
-@media(min-width:1000px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.fgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:720px) and (max-width:999px){.fgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:719px){.fgrid{grid-template-columns:1fr}}
 
