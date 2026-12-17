@@ -20,6 +20,7 @@ Rules from the catalogue it keeps:
 Run: python3 _build/render.py
 """
 import html
+import json
 import os
 import re
 import sys
@@ -238,6 +239,7 @@ def tool_page(src, sec, tool):
     header = chrome(src, '<header class="site">', "</header>")
     footer = chrome(src, '<footer class="site">', "</footer>")
     fp = r["free_plan"]
+    guide = load_guide(r)
     date = long_date(fp["read_date"])
     src_url = html.escape(fp["source_url"], quote=True)
     src_label = html.escape(fp["source_url"])
@@ -305,7 +307,8 @@ def tool_page(src, sec, tool):
       <p>%(name)s by %(vendor)s.%(origin)s</p>
     </div>
     %(also)s</div>
-  <div class="visit"><a class="visitbtn" href="%(official)s" target="_blank" rel="noopener">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
+%(guide)s%(video)s  <div class="visit"><a class="visitbtn" href="%(official)s" target="_blank" rel="noopener">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
+%(outbound)s
   <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
@@ -325,11 +328,155 @@ def tool_page(src, sec, tool):
             "origin": (" From %s." % html.escape(r["origin"])) if r.get("origin") else "",
             "also": also,
             "official": html.escape(r["official_url"], quote=True),
+            "guide": guide_block(guide, r),
+            "video": video_block(r, guide),
+            "outbound": outbound_block(r, guide),
             "alllink": all_link(sec),
         }
         + footer + "\n</body>\n</html>\n"
     )
     return page
+
+
+
+# ------------------------------------------------- guide, video, affiliate link
+
+GUIDES = os.path.join(ROOT, "data", "guides")
+LATIN = re.compile(r"[A-Za-z][A-Za-z0-9 ._/+&#39;-]{2,}")
+
+
+def load_guide(record):
+    """The guide file for a tool: the record's guide_path, else data/guides/<slug>.json."""
+    path = record.get("guide_path")
+    full = os.path.join(ROOT, path) if path else os.path.join(GUIDES, record["slug"] + ".json")
+    if not os.path.exists(full):
+        return None
+    try:
+        return json.loads(read(full))
+    except ValueError:
+        return None
+
+
+def ltr(text):
+    """Keep English interface names and copyable prompts legible inside an RTL paragraph."""
+    out = html.escape(text or "")
+    return LATIN.sub(lambda m: '<span dir="ltr" class="en">%s</span>' % m.group(0), out)
+
+
+def label(text):
+    return '<span class="mono amber en" dir="ltr" lang="en">%s</span>' % html.escape(text)
+
+
+def guide_block(guide, record):
+    """The written guide: Arabic body, right to left, with English labels."""
+    if not guide:
+        return ""
+    lang = html.escape(guide.get("lang") or "ar-EG")
+    direction = html.escape(guide.get("direction") or "rtl")
+    parts = ['  <section class="notes guide" id="guide" lang="%s" dir="%s" style="margin-top:22px">' % (lang, direction)]
+    parts.append('    %s <span class="howdate" dir="ltr">%s, written for a first run</span>'
+                 % (label("The guide"), html.escape(record["name"])))
+    if guide.get("title"):
+        parts.append('    <h3 style="margin:10px 0 6px;font-size:22px;letter-spacing:-.01em">%s</h3>' % ltr(guide["title"]))
+    if guide.get("overview"):
+        parts.append('    <p>%s</p>' % ltr(guide["overview"]))
+    if guide.get("goal"):
+        parts.append('    <p>%s %s</p>' % (label("What you end up with"), ltr(guide["goal"])))
+    if guide.get("prerequisites"):
+        parts.append('    <p style="margin:14px 0 4px">%s</p>' % label("Before you start"))
+        parts.append("    <ul>")
+        for item in guide["prerequisites"]:
+            parts.append("      <li>%s</li>" % ltr(item))
+        parts.append("    </ul>")
+    steps = guide.get("steps") or []
+    if steps:
+        parts.append('    <p style="margin:16px 0 4px">%s</p>' % label("The steps"))
+        parts.append('    <ol class="steps">')
+        for i, st in enumerate(steps, 1):
+            device = (' <span class="mono" dir="ltr" style="font-size:12px;opacity:.75">(%s)</span>'
+                      % html.escape(st["device"])) if st.get("device") else ""
+            parts.append('      <li><span class="n">%02d</span><div><p><b>%s</b>%s</p><p>%s</p></div></li>'
+                         % (i, ltr(st.get("title", "")), device, ltr(st.get("body", ""))))
+        parts.append("    </ol>")
+    fp = guide.get("free_plan") or {}
+    if fp.get("summary") or fp.get("limits"):
+        parts.append('    <p style="margin:16px 0 4px">%s</p>' % label("The free plan, in the guide"))
+        if fp.get("summary"):
+            parts.append("    <p>%s</p>" % ltr(fp["summary"]))
+        if fp.get("limits"):
+            parts.append("    <ul>")
+            for item in fp["limits"]:
+                parts.append("      <li>%s</li>" % ltr(item))
+            parts.append("    </ul>")
+        for src in fp.get("sources") or []:
+            parts.append('    <p class="src mono" dir="ltr"><a href="%s" target="_blank" rel="noopener">%s</a></p>'
+                         % (html.escape(src, quote=True), html.escape(src)))
+    trouble = guide.get("troubleshooting") or []
+    if trouble:
+        parts.append('    <p style="margin:16px 0 4px">%s</p>' % label("If it goes wrong"))
+        for row in trouble:
+            parts.append('    <p><b>%s</b> %s</p>' % (ltr(row.get("issue", "")), ltr(row.get("fix", ""))))
+    if guide.get("result"):
+        parts.append('    <p style="margin:14px 0 4px">%s</p>' % label("What you end up with"))
+        parts.append("    <p>%s</p>" % ltr(guide["result"]))
+    if guide.get("sources"):
+        parts.append('    <p style="margin:14px 0 4px">%s</p>' % label("Sources"))
+        parts.append('    <ul dir="ltr">')
+        for src in guide["sources"]:
+            url = src.get("url") if isinstance(src, dict) else src
+            name = src.get("title") if isinstance(src, dict) and src.get("title") else url
+            parts.append('      <li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+                         % (html.escape(url, quote=True), html.escape(name)))
+        parts.append("    </ul>")
+    if guide.get("checked_on"):
+        parts.append('    <p class="src mono" dir="ltr">written from a first run on %s</p>' % html.escape(guide["checked_on"]))
+    parts.append("  </section>\n")
+    return "\n".join(parts)
+
+
+def video_block(record, guide):
+    """The channel's own episode: only a published or scheduled video of this tool, never a roundup."""
+    v = record.get("video") or (guide or {}).get("video") or {}
+    status = (v.get("status") or "none").lower()
+    url = v.get("url") or ""
+    if status == "coming_soon":
+        return ('  <div class="visit" style="display:block"><p class="sect-sub" style="margin:0">%s '
+                '<b>The episode for %s is coming.</b> Nothing is played here until it is out.</p></div>\n'
+                % (label("The video"), html.escape(record["name"])))
+    if status not in ("published", "scheduled") or not url:
+        return ""
+    ident = None
+    m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/shorts/)([A-Za-z0-9_-]{6,})", url)
+    if m:
+        ident = m.group(1)
+    title = html.escape(v.get("title") or ("%s on the channel" % record["name"]))
+    inner = ('<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" '
+             'allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture" '
+             'allowfullscreen style="width:100%%;aspect-ratio:16/9;border:0;border-radius:14px"></iframe>'
+             % (ident, title)) if ident else (
+        '<a class="visitbtn" href="%s" target="_blank" rel="noopener">Watch %s <span class="arw" aria-hidden="true">&#8599;</span></a>'
+        % (html.escape(url, quote=True), title))
+    return ('  <div class="vidframe" style="margin-top:22px">\n    <p style="margin:0 0 8px">%s <b>%s</b>%s</p>\n    %s\n  </div>\n'
+            % (label("The video"), title,
+               ' <span class="mono" dir="ltr" style="font-size:12px">scheduled</span>' if status == "scheduled" else "",
+               inner))
+
+
+def outbound_block(record, guide):
+    """The link to the tool itself; an affiliate link says so on the page."""
+    o = record.get("outbound") or (guide or {}).get("outbound") or {}
+    url = o.get("url") or record.get("official_url")
+    if not url:
+        return ""
+    kind = (o.get("kind") or "official").lower()
+    if kind == "affiliate":
+        note = o.get("disclosure") or "This is an affiliate link: the site may earn a commission if you sign up through it, at no cost to you."
+        return ('  <p class="src mono" dir="ltr" style="margin-top:10px"><b>Affiliate link</b> &middot; '
+                '<a href="%s" target="_blank" rel="noopener sponsored">%s</a></p>\n'
+                '  <p class="sect-sub" style="margin:4px 0 0">%s</p>\n'
+                % (html.escape(url, quote=True), html.escape(record["name"]), html.escape(note)))
+    return ('  <p class="src mono" dir="ltr" style="margin-top:10px"><a href="%s" target="_blank" rel="noopener">%s</a></p>\n'
+            % (html.escape(url, quote=True), html.escape(url)))
 
 
 # ---------------------------------------------------------------------- main
