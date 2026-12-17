@@ -665,3 +665,9 @@ header.site .vstamp{display:none}
 .howto .steps{margin-top:16px}
 .howto .steps p{font-size:15px;line-height:1.5}
 @media (max-width:640px){.howto .steps li{padding:14px 15px;gap:12px}}
+.howto .steps li>div{flex:1;min-width:0}
+.howfig{margin:12px 0 0}
+.howfig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.howfig figcaption{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:6px}
+.howfig .zoom{color:#8A8378}
+.howfig a{display:block}

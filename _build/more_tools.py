@@ -377,6 +377,17 @@ T["claude"] = dict(
         ("https://www.anthropic.com/pricing", "Plans and pricing",
          "The free plan's features, the 5-hour and weekly usage limits, and what Pro and Max add."),
     ],
+    howto=dict(
+        note="Steps read from Anthropic's Claude help centre on 17 December 2026.",
+        steps=[
+            "Go to claude.ai and sign in. There are desktop and mobile apps too, and the same account works in all of them.",
+            "Type your prompt in the chat box and select send.",
+            "The model name next to the send button is the menu for three things: the model, the effort level and whether Claude uses thinking. Select it to change any of them, and More models shows the rest.",
+            "Effort decides how hard Claude works: Low and Medium for routine tasks, High for the best balance, Extra high for the hardest problems. Higher effort uses more tokens, so you reach your usage limit faster.",
+            "Type / or select the + button in the lower left for commands and the other options.",
+            "You can change the model or the effort in the middle of a conversation. The change applies from Claude's next reply.",
+        ],
+    ),
     prev=("grok-build", "Grok Build"),
     next=("suno", "Suno"),
 )
@@ -440,6 +451,17 @@ T["suno"] = dict(
         ("https://help.suno.com/en/articles/13614785", "Suno help: plans and credits",
          "How the plans and credits are described in Suno's help centre."),
     ],
+    howto=dict(
+        note="Steps read from Suno's own help centre on 17 December 2026.",
+        steps=[
+            "Go to suno.com/create and sign in. The Create page opens in Simple mode.",
+            "Describe the song in plain words, the way Suno's help puts it: a synth pop song about having fun all night. If you have nothing, click the dice for a random prompt.",
+            "To write the words yourself, switch to Custom at the top. Custom adds a lyrics box and a style box, and Suno says you keep the rights to lyrics you bring.",
+            "Open the model picker in the top-right corner of the Create form. A free account gets v6-mini; the paid plans unlock v6, v6-wild, v6.1 and v6.1-wild.",
+            "Select Create. Each song spends credits, and the free plan gets up to 50 credits replenished once a day, on UTC.",
+            "The model you picked stays set until you change it, so check the picker before you start a new song.",
+        ],
+    ),
     prev=("claude", "Claude"),
     next=("otter", "Otter"),
 )
@@ -669,6 +691,16 @@ T["github-copilot"] = dict(
         ("https://github.com/features/copilot/plans", "GitHub Copilot plans",
          "The Free plan's 2,000 inline suggestions a month, Copilot Spaces, the public code filter, and what Pro adds."),
     ],
+    howto=dict(
+        note="Steps read from GitHub's own Copilot docs on 17 December 2026.",
+        steps=[
+            "Install the Copilot extension for your IDE and sign in to GitHub inside the IDE. Copilot Free is the limited tier; a paid plan unlocks the rest. Supported IDEs are VS Code, Visual Studio, JetBrains, Eclipse and Xcode.",
+            "Open a code file, then open Copilot Chat: in VS Code that is Ctrl+Alt+I on Windows and Linux, or Control+Command+I on macOS. In other IDEs, look for Copilot Chat in the menu bar or the sidebar.",
+            "Ask about what you have open, such as what does this file do, or select a line and ask it to explain that line. Copilot can see the file, so you do not have to paste it in.",
+            "For a whole task, select Agent in the chat window and describe it. Copilot decides which files to change, makes the edits and runs commands with your approval, so read the changes before you accept them.",
+            "For a suggestion while you type, start writing code or a comment describing what you want: Copilot offers the rest in grey, and Tab accepts it.",
+        ],
+    ),
     prev=("grammarly", "Grammarly"),
     next=("perplexity", "Perplexity"),
 )

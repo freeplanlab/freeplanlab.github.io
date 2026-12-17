@@ -264,13 +264,22 @@ TOOLS["chatgpt"] = dict(
          "The plugin directory is available across ChatGPT plans; installing a plugin depends on your plan and workspace."),
     ],
     howto=dict(
-        note="Steps read from OpenAI's own help centre on 17 December 2026.",
+        note="Steps read from OpenAI's own help centre on 17 December 2026. The composer is our own screenshot; the other two are OpenAI's.",
         steps=[
-            "Go to chatgpt.com and sign in. A free account is all it takes; the free tier asks for no card.",
+            dict(t="Go to chatgpt.com and sign in. A free account is all it takes; the free tier asks for no card.",
+                 img="how-chatgpt-composer.jpg", w="980", h="200",
+                 alt="The ChatGPT composer: an Ask ChatGPT box with a plus button, a Think button, a microphone and a voice button",
+                 cap="Our own screenshot of chatgpt.com, 17 December 2026."),
             "Type in the message box and send. ChatGPT has already picked a model, so you can start on the first message.",
             "On Free the model is GPT-6 Luna and you cannot switch to another one. What you can change is how long it thinks.",
-            "On the web, select Think in the message box before you send. On mobile, open the + menu and select Think harder. That buys one message more time, not a different model.",
-            "To add a plugin, open Plugins in the sidebar, pick one, read its apps and setup, then select Install plugin. If it asks, select Connect and sign in to that service's own account.",
+            dict(t="On the web, select Think in the message box before you send. On mobile, open the + menu and select Think harder. That buys one message more time, not a different model.",
+                 img="how-chatgpt-thinking.jpg", w="430", h="247",
+                 alt="A thinking-effort menu with a slider set to High",
+                 cap="OpenAI's own screenshot of the thinking-effort menu, from its help centre. The slider is the paid picker; on Free the same control is the Think button."),
+            dict(t="To add a plugin, open Plugins in the sidebar, pick one, read its apps and setup, then select Install plugin. If it asks, select Connect and sign in to that service's own account.",
+                 img="how-chatgpt-plugin.jpg", w="900", h="120",
+                 alt="A plugin listing with an Install button and a Not now button",
+                 cap="OpenAI's own screenshot of a plugin card, from its help centre."),
             "Once a plugin is installed you do not have to call it. ChatGPT uses it when it is relevant. To choose one yourself, type @ and its name, or use + or Plugins in the composer.",
         ],
     ),
@@ -352,6 +361,17 @@ TOOLS["gemini"] = dict(
         ("https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/", "Nano Banana 3 brings new image tools to Gemini",
          "Up to four images at once, and ten for Google AI Pro and Ultra."),
     ],
+    howto=dict(
+        note="Steps read from Google's Gemini Apps help on 17 December 2026.",
+        steps=[
+            "Go to gemini.google.com in Chrome, Safari, Firefox, Opera or Edge. Some features work without signing in; your history and the rest need a Google Account.",
+            "Type your prompt in the box at the bottom and select Submit.",
+            "To work from a file or a photo, select Add files beside the box, then follow the steps on screen.",
+            "Open the model picker to see what your account allows. Without a Google AI plan the list is Auto and Hydrogen; Auto picks Hydrogen or a fast, lightweight model and the thinking level for you, and Google says that conserves your usage.",
+            "When you pick a model yourself, set the thinking level: Low for a quick answer, higher levels for harder work.",
+            "New chat, top left, starts a clean conversation.",
+        ],
+    ),
     prev=("chatgpt", "ChatGPT"),
     next=("gemini-notebook", "Gemini Notebook"),
 )
@@ -521,8 +541,19 @@ def howto_block(t):
     h = t.get("howto")
     if not h:
         return ""
-    items = "\n".join('    <li><span class="n">%02d</span><p>%s</p></li>' % (i + 1, step)
-                       for i, step in enumerate(h["steps"]))
+    def step_html(i, step):
+        if isinstance(step, str):
+            return '    <li><span class="n">%02d</span><p>%s</p></li>' % (i + 1, step)
+        fig = ""
+        if step.get("img"):
+            fig = ('\n      <figure class="howfig"><a href="../assets/%s" target="_blank" rel="noopener">'
+                   '<img src="../assets/%s" alt="%s" loading="lazy" decoding="async" width="%s" height="%s"></a>'
+                   '<figcaption>%s <span class="zoom">Tap the picture to see it full size.</span></figcaption></figure>'
+                   % (step["img"], step["img"], step.get("alt", ""), step.get("w", ""), step.get("h", ""), step["cap"]))
+        return ('    <li><span class="n">%02d</span><div><p>%s</p>%s</div></li>'
+                % (i + 1, step["t"], fig))
+
+    items = "\n".join(step_html(i, step) for i, step in enumerate(h["steps"]))
     return ('  <div class="notes howto" id="howto">\n'
             '    <h3 class="mono amber" style="margin:0">How you actually use it</h3>\n'
             '    <p class="howdate">%s</p>\n'
