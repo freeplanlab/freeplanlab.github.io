@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-17",
+  "rules": [
+    "A tool is listed only if it has an official site or official store listing. No dark web, piracy mirrors, repacks or licence dumps.",
+    "free_plan.status 'verified' means the vendor's own page (source_url) said so on read_date. Anything else is 'unverified' or 'none_listed' and facts must be empty for 'unverified'.",
+    "facts are stated in credits, limits or features, never prices.",
+    "commercial_use.status is 'allowed', 'not_allowed', 'not_stated' or 'unverified', and note quotes what the vendor page said in our words."
+  ],
+  "sections": [
+    {"id": "video", "title": "Video", "blurb": "Tools whose main job is generating or editing video."},
+    {"id": "image", "title": "Images", "blurb": "Tools whose main job is generating or editing images."},
+    {"id": "voice", "title": "Voice & Audio", "blurb": "Text to speech, voiceover and dubbing."},
+    {"id": "music", "title": "Music", "blurb": "Song and music generation."},
+    {"id": "coding", "title": "Coding & App Building", "blurb": "Code editors, coding agents and prompt-to-app builders."},
+    {"id": "assistants", "title": "Assistants & Chat", "blurb": "General chat assistants."},
+    {"id": "search", "title": "Search & Research", "blurb": "Answer engines and research tools."}
+  ],
+  "tools": [
+    {
+      "slug": "pixverse", "name": "PixVerse", "vendor": "PixVerse", "origin": "China",
+      "official_url": "https://pixverse.ai/", "section": "video", "also_in": [],
+      "summary": "AI video generator from text or images.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://pixverse.ai/",
+        "facts": ["60 sign-up credits.", "30 free credits each day when you log in.", "Daily credits expire at the end of the UTC day and do not roll over.", "Basic video output is limited to 540p and carries a PixVerse watermark."]},
+      "commercial_use": {"status": "not_stated", "note": "Not stated on the home page that was read."}
+    },
+    {
+      "slug": "pika", "name": "Pika", "vendor": "Pika", "origin": "USA",
+      "official_url": "https://pika.art/", "section": "video", "also_in": ["image"],
+      "summary": "AI video and image generator with several models in one place.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://pika.art/pricing",
+        "facts": ["Free plan lists all models as included.", "Free plan lists no watermark.", "Free plan lists 2 video and 2 image generations in parallel.", "The page shows the free plan as 'try all models with credit packs'; it does not state a free credit number."]},
+      "commercial_use": {"status": "not_allowed", "note": "The pricing page lists a commercial licence as not included on the free plan."}
+    },
+    {
+      "slug": "vidu", "name": "Vidu", "vendor": "Shengshu", "origin": "China",
+      "official_url": "https://www.vidu.com/", "section": "video", "also_in": [],
+      "summary": "AI video generator from text, images and reference images.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://www.vidu.com/",
+        "facts": ["The FAQ says all users receive a set amount of free credits.", "The page does not state the number."]},
+      "commercial_use": {"status": "unverified", "note": "Not read."}
+    },
+    {
+      "slug": "kling", "name": "Kling AI", "vendor": "Kuaishou", "origin": "China",
+      "official_url": "https://klingai.com/", "section": "video", "also_in": [],
+      "summary": "AI video generator.",
+      "existing_page": false,
+      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://klingai.com/", "facts": []},
+      "commercial_use": {"status": "unverified", "note": ""}
+    },
+    {
+      "slug": "midjourney", "name": "Midjourney", "vendor": "Midjourney", "origin": "USA",
+      "official_url": "https://www.midjourney.com/", "section": "image", "also_in": ["video"],
+      "summary": "AI image and video generator.",
+      "existing_page": false,
+      "free_plan": {"status": "none_listed", "read_date": "2026-12-17", "source_url": "https://www.midjourney.com/pricing",
+        "facts": ["The pricing page lists only the Basic, Standard, Pro and Mega plans; no free plan is listed."]},
+      "commercial_use": {"status": "allowed", "note": "The page says you own what you create and may use it commercially, with a few exceptions set out in the terms. That is for subscribers."}
+    },
+    {
+      "slug": "recraft", "name": "Recraft", "vendor": "Recraft", "origin": "USA",
+      "official_url": "https://www.recraft.ai/", "section": "image", "also_in": [],
+      "summary": "AI image and vector generator for design work.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://www.recraft.ai/pricing",
+        "facts": ["A free plan exists.", "Images made on the free plan are owned by Recraft and shown in the public community gallery.", "The free number of credits was not in the page text that was read."]},
+      "commercial_use": {"status": "not_allowed", "note": "The FAQ says free-plan images are not licensed for commercial use."}
+    },
+    {
+      "slug": "magnific", "name": "Magnific (formerly Freepik)", "vendor": "Magnific", "origin": "Spain",
+      "official_url": "https://www.freepik.com/pricing", "section": "image", "also_in": ["video"],
+      "summary": "Creative suite with many image and video models.",
+      "existing_page": false,
+      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://www.freepik.com/pricing",
+        "facts": []},
+      "commercial_use": {"status": "unverified", "note": ""}
+    },
+    {
+      "slug": "playground", "name": "Playground", "vendor": "Playground", "origin": "USA",
+      "official_url": "https://playground.com/", "section": "image", "also_in": [],
+      "summary": "AI image and design generator.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://playground.com/pricing",
+        "facts": ["Free plan lists limited image generation and limited model access.", "6 monthly credits.", "Slower generation at peak hours and a waiting period after limits are reached."]},
+      "commercial_use": {"status": "allowed", "note": "The free plan lists a worldwide, royalty-free licence for commercial use."}
+    },
+    {
+      "slug": "murf", "name": "Murf AI", "vendor": "Murf", "origin": "USA/India",
+      "official_url": "https://murf.ai/", "section": "voice", "also_in": [],
+      "summary": "Text to speech voiceover studio and dubbing.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://murf.ai/pricing",
+        "facts": ["Studio free plan: 10 projects, 10 minutes of voice generation, 1 editor, no card.", "Studio free plan lists no downloads in the text read.", "Dub free plan: 100 credits at 2 credits per minute of dub."]},
+      "commercial_use": {"status": "not_allowed", "note": "The free plan lists no commercial rights."}
+    },
+    {
+      "slug": "udio", "name": "Udio", "vendor": "Udio", "origin": "USA",
+      "official_url": "https://www.udio.com/", "section": "music", "also_in": [],
+      "summary": "AI song generator.",
+      "existing_page": false,
+      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://www.udio.com/", "facts": []},
+      "commercial_use": {"status": "unverified", "note": ""}
+    },
+    {
+      "slug": "windsurf", "name": "Windsurf", "vendor": "Windsurf (Devin)", "origin": "USA",
+      "official_url": "https://windsurf.com/", "section": "coding", "also_in": [],
+      "summary": "AI code editor with coding agents.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://windsurf.com/pricing",
+        "facts": ["Free plan has a light quota to code with agents and limited model availability.", "Unlimited inline edits and Tab completions."]},
+      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
+    },
+    {
+      "slug": "replit", "name": "Replit", "vendor": "Replit", "origin": "USA",
+      "official_url": "https://replit.com/", "section": "coding", "also_in": [],
+      "summary": "Browser IDE and prompt-to-app agent.",
+      "existing_page": false,
+      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://replit.com/pricing",
+        "facts": []},
+      "commercial_use": {"status": "unverified", "note": "The page read showed the paid Core plan (up to 30 hours of chat and 60 projects on Free Mode); a free plan was not shown there."}
+    },
+    {
+      "slug": "lovable", "name": "Lovable", "vendor": "Lovable", "origin": "Sweden",
+      "official_url": "https://lovable.dev/", "section": "coding", "also_in": [],
+      "summary": "Prompt-to-app builder.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://lovable.dev/pricing",
+        "facts": ["Free plan needs no card.", "Unlimited collaborators and 5 lovable.app domains.", "Publishing is invite-only, up to 10 people per project.", "The free credit number was not in the page text that was read."]},
+      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
+    },
+    {
+      "slug": "v0", "name": "v0", "vendor": "Vercel", "origin": "USA",
+      "official_url": "https://v0.app/", "section": "coding", "also_in": [],
+      "summary": "Prompt-to-app and UI builder.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://v0.app/pricing",
+        "facts": ["Free plan: 7 messages per day.", "Deploy to Vercel, Design Mode, GitHub sync."]},
+      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
+    },
+    {
+      "slug": "mistral-le-chat", "name": "Mistral (Vibe / Le Chat)", "vendor": "Mistral AI", "origin": "France",
+      "official_url": "https://mistral.ai/", "section": "assistants", "also_in": ["coding"],
+      "summary": "Mistral's personal AI agent on web and mobile.",
+      "existing_page": false,
+      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://mistral.ai/pricing",
+        "facts": ["Free plan on web and mobile.", "Limited messages, web searches and coding sessions.", "Basic image generation and editing.", "100+ connectors."]},
+      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
+    },
+    {
+      "slug": "deepseek", "name": "DeepSeek", "vendor": "DeepSeek", "origin": "China",
+      "official_url": "https://chat.deepseek.com/", "section": "assistants", "also_in": [],
+      "summary": "Chat assistant.",
+      "existing_page": false,
+      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://chat.deepseek.com/", "facts": []},
+      "commercial_use": {"status": "unverified", "note": ""}
+    },
+    {
+      "slug": "qwen", "name": "Qwen Chat", "vendor": "Alibaba", "origin": "China",
+      "official_url": "https://chat.qwen.ai/", "section": "assistants", "also_in": [],
+      "summary": "Alibaba's chat assistant.",
+      "existing_page": false,
+      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://chat.qwen.ai/", "facts": []},
+      "commercial_use": {"status": "unverified", "note": ""}
+    },
+    {
+      "slug": "kimi", "name": "Kimi", "vendor": "Moonshot AI", "origin": "China",
+      "official_url": "https://www.kimi.com/", "section": "assistants", "also_in": [],
+      "summary": "Chat and agent assistant.",
+      "existing_page": false,
+      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://www.kimi.com/", "facts": []},
+      "commercial_use": {"status": "unverified", "note": ""}
+    }
+  ]
+}

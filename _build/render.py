@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+"""Render the site from the tools catalogue.
+
+What it writes, all from _build/catalogue.py (which reads data/catalogue.json):
+    tools.html            the section blocks and the filter chips
+    tools/<section>.html  one page per section that has tools in it
+    tools/<slug>.html     a page for every catalogue tool that has none yet
+    index.html            the tool count on the folder row
+
+It never touches a page the site already has by hand, and it never edits
+trends.html or the trends row on the home page.
+
+Rules from the catalogue it keeps:
+  - a tool whose free_plan.status is not "verified" gets no free-plan claim and
+    no free-plan facts anywhere on the site;
+  - every free-plan fact shown carries its source URL and read date;
+  - facts are credits and limits, never prices;
+  - a section with no tools is not rendered at all.
+
+Run: python3 _build/render.py
+"""
+import html
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+from catalogue import SECTIONS, KINDORDER, KINDFILE, KINDLABEL, long_date, read  # noqa: E402
+from tools_index import fix_counts  # noqa: E402
+
+TOOLS = os.path.join(ROOT, "tools.html")
+INDEX = os.path.join(ROOT, "index.html")
+TOOLDIR = os.path.join(ROOT, "tools")
+
+MARK_SECTION = "<!--section:%s-->"
+MARK_GENERATED = "<!--generated:%s-->"
+
+
+# ---------------------------------------------------------------- page chrome
+
+def head(src, slug, name, desc):
+    h = src[: src.index("</head>") + len("</head>")]
+    h = h.replace('<link rel="canonical" href="https://freeplanlab.github.io/tools.html">',
+                  '<link rel="canonical" href="https://freeplanlab.github.io/tools/%s.html">' % slug)
+    h = re.sub(r"<title>.*?</title>", "<title>%s | FreePlan Lab</title>" % html.escape(name), h, count=1, flags=re.S)
+    h = re.sub(r'(<meta name="description" content=")[^"]*(")',
+               lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+               lambda m: m.group(1) + html.escape(name + " | FreePlan Lab", quote=True) + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+               lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), h, count=1)
+    h = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")',
+               lambda m: m.group(1) + html.escape(name + " | FreePlan Lab", quote=True) + m.group(2), h, count=1)
+    h = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
+               lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), h, count=1)
+    h = h.replace("https://freeplanlab.github.io/tools.html", "https://freeplanlab.github.io/tools/%s.html" % slug)
+    h = h.replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
+    return h
+
+
+def chrome(src, marker, end):
+    i = src.index(marker)
+    j = src.index(end, i) + len(end)
+    return (src[i:j].replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
+            .replace('href="index.html"', 'href="../index.html"')
+            .replace('href="tools.html"', 'href="../tools.html"')
+            .replace('href="videos.html"', 'href="../videos.html"')
+            .replace('href="compare.html"', 'href="../compare.html"')
+            .replace('href="trends.html"', 'href="../trends.html"')
+            .replace('href="ask.html"', 'href="../ask.html"')
+            .replace('href="whats-new.html"', 'href="../whats-new.html"'))
+
+
+# ---------------------------------------------------------------------- cards
+
+def short(text, limit=64):
+    text = text.strip().rstrip(".")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0]
+    return cut + "\u2026"
+
+
+def free_line(record):
+    """The amber line on a card. No free-plan claim unless the catalogue verified one."""
+    fp = record["free_plan"]
+    if fp["status"] != "verified" or not fp["facts"]:
+        return "Free plan: not verified"
+    facts = fp["facts"]
+    lead = next((f for f in facts if re.match(r"^\d", f.strip())), facts[0])
+    return "Free: " + short(lead)
+
+
+def card_html(tool, section, relative=False):
+    """A card for a catalogue tool, or the card the site already wrote for it."""
+    if tool["card"]:
+        return tool["card"].replace('data-kind="%s"' % re.search(r'data-kind="([^"]*)"', tool["card"]).group(1),
+                                    'data-kind="%s"' % section["id"])
+    r = tool["record"]
+    href = ("%s.html" if relative else "tools/%s.html") % tool["slug"]
+    key = " ".join(dict.fromkeys(
+        (r["name"] + " " + r["summary"] + " " + section["title"] + " " + r["slug"]).lower().replace("&", " ").split()))
+    return (
+        '  <a class="card" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
+        '    <div class="nm">%s</div>\n'
+        '    <div class="tl">%s</div>\n'
+        '    <div class="lim mono">%s</div>\n'
+        '    <div class="go">Checked %s</div>\n'
+        '  </a>\n'
+        % (html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
+           html.escape(key, quote=True), section["id"], href,
+           html.escape(r["name"]), html.escape(r["summary"]),
+           html.escape(free_line(r)), long_date(r["free_plan"]["read_date"]))
+    )
+
+
+def all_link(sec):
+    n = len(sec["tools"])
+    return "See all %d in %s &rarr;" % (n, html.escape(sec["title"]))
+
+
+# ------------------------------------------------------------------ tools.html
+
+def ksecs_block():
+    out = ['<div class="ksecs" style="margin-top:18px">']
+    for sec in SECTIONS:
+        out.append('  <section class="ksec" data-sect="%s">' % sec["id"])
+        out.append('    <div class="sec-h"><h2>%s</h2><a class="seelink mono" href="tools/%s.html">%s</a></div>'
+                   % (html.escape(sec["title"]), sec["file"], all_link(sec)))
+        out.append('    <div class="grid">')
+        for t in sec["tools"]:
+            out.append(card_html(t, sec).rstrip("\n"))
+        out.append('    </div>')
+        out.append('  </section>')
+    out.append('</div>')
+    return "\n  ".join(out)
+
+
+def chips_block(relative=False, current=None):
+    total = sum(len(s["tools"]) for s in SECTIONS)
+    out = ['<div class="chips" id="catChips" role="group" aria-label="Filter by category">']
+    out.append('<button class="chip" type="button" data-tag="all" aria-pressed="%s">All <span class="cnum">%d</span></button>'
+               % ("true" if current is None else "false", total))
+    for sec in SECTIONS:
+        label = html.escape(sec["title"])
+        if relative:
+            out.append('<a class="chip%s" href="%s.html">%s <span class="cnum">%d</span></a>'
+                       % (' aria-pressed="true"' if sec["id"] == current else "", sec["file"], label, len(sec["tools"])))
+        else:
+            out.append('<button class="chip" type="button" data-tag="%s" aria-pressed="false">%s <span class="cnum">%d</span></button>'
+                       % (sec["id"], label, len(sec["tools"])))
+    out.append("</div>")
+    return "\n  ".join(out)
+
+
+def between(text, start, end, new):
+    i = text.index(start) + len(start)
+    j = text.index(end, i)
+    return text[:i] + "\n  " + new + "\n  " + text[j:]
+
+
+def render_tools(src):
+    text = src
+    if "<!--ksecs:start-->" not in text:
+        i = text.index('<div class="ksecs"')
+        last = text.rindex("</section>", i)
+        j = text.index("</div>", last) + len("</div>")
+        text = text[:i] + "<!--ksecs:start-->\n" + text[i:j] + "\n<!--ksecs:end-->" + text[j:]
+    text = between(text, "<!--ksecs:start-->", "<!--ksecs:end-->", ksecs_block())
+    if "<!--chips:start-->" in text:
+        text = between(text, "<!--chips:start-->", "<!--chips:end-->", chips_block())
+    text = fix_counts(text)
+    return text
+
+
+# --------------------------------------------------------------- section page
+
+def section_page(src, sec):
+    header = chrome(src, '<header class="site">', "</header>")
+    footer = chrome(src, '<footer class="site">', "</footer>")
+    n = len(sec["tools"])
+    dates = []
+    for t in sec["tools"]:
+        if t["record"]:
+            dates.append(t["record"]["free_plan"]["read_date"])
+        elif t["card"]:
+            m = re.search(r"Checked (\d{1,2} [A-Za-z]+ \d{4})", t["card"])
+            if m:
+                import datetime as _dt
+                dates.append(_dt.datetime.strptime(m.group(1), "%d %B %Y").date().isoformat())
+    newest = long_date(max(dates)) if dates else ""
+    cards = "".join(card_html(t, sec, relative=True) for t in sec["tools"])
+    title = html.escape(sec["title"])
+    desc = ("%d %s, each with what its vendor's own page says about the free plan, read on the date shown."
+            % (n, title.lower()))
+    page = (
+        head(src, sec["file"], "%s tools" % sec["title"], desc)
+        + "\n<body>\n" + MARK_SECTION % sec["id"] + "\n" + header + """
+<main>
+<div class="wrap hero" style="padding-top:46px">
+  <div class="kicker mono"><span class="pulse"></span>%d %s</div>
+  <h1>%s, and the free limit on each.</h1>
+  <p class="lede">%s Where a free plan is verified, the amber line is what the vendor's own page says, read on the date shown. Where it is not verified, the card says so and no free-plan facts appear. Each tool keeps its own page.</p>
+  <div class="stamp mono">Latest read in this section: <span class="chk">checked %s</span></div>
+</div>
+<div class="wrap">
+  %s
+  <div class="grid" style="margin-top:18px">
+%s  </div>
+  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>
+</div>
+</main>
+""" % (n, title, title, html.escape(sec["blurb"]), newest, chips_block(relative=True, current=sec["id"]), cards)
+        + footer + "\n</body>\n</html>\n"
+    )
+    return page
+
+
+# ------------------------------------------------------------------ tool page
+
+COMMERCIAL = {
+    "allowed": "Allowed on the free plan, as the vendor's page states it.",
+    "not_allowed": "Not allowed on the free plan, as the vendor's page states it.",
+    "not_stated": "The page we read does not say.",
+    "unverified": "Not checked yet.",
+}
+
+
+def tool_page(src, sec, tool):
+    r = tool["record"]
+    header = chrome(src, '<header class="site">', "</header>")
+    footer = chrome(src, '<footer class="site">', "</footer>")
+    fp = r["free_plan"]
+    date = long_date(fp["read_date"])
+    src_url = html.escape(fp["source_url"], quote=True)
+    src_label = html.escape(fp["source_url"])
+    name = html.escape(r["name"])
+    vendor = html.escape(r["vendor"])
+    verified = fp["status"] == "verified" and bool(fp["facts"])
+
+    if verified:
+        answer = ("Yes, on %s's own page: it lists a free plan, read on %s. The limits it states are "
+                  "below, in our words, and nothing else is claimed about it." % (vendor, date))
+        facts = "".join("      <li>%s</li>\n" % html.escape(f) for f in fp["facts"])
+        free_box = (
+            '<div class="box">\n      <h3>What the free plan gives you</h3>\n      <ul>\n%s      </ul>\n'
+            '      <p class="src mono">Read on the vendor\'s own page: <a href="%s" target="_blank" rel="noopener">%s</a>, %s.</p>\n    </div>'
+            % (facts, src_url, src_label, date)
+        )
+        stat = ('  <div class="stat">\n    <div class="fig">%s</div>\n'
+                '    <div class="sub">The first limit the vendor\'s page lists for the free plan. Read on %s.</div>\n  </div>\n'
+                % (html.escape(short(fp["facts"][0], 70)), date))
+    else:
+        answer = ("Not verified. We read %s on %s and did not confirm a free plan there, so this page "
+                  "shows no free-plan facts and makes no claim about one." % (src_label, date))
+        free_box = (
+            '<div class="box no">\n      <h3>No free-plan claim</h3>\n'
+            '      <p>Nothing here says the free plan is free or that it is not. The page we read was '
+            '<a href="%s" target="_blank" rel="noopener">%s</a>, on %s, and it did not settle the question. '
+            'The tool stays listed because the tool itself is real; the free-plan line waits for a page that states it.</p>\n    </div>'
+            % (src_url, src_label, date)
+        )
+        stat = ""
+
+    also = ""
+    if r.get("also_in"):
+        names = [html.escape(next((s["title"] for s in SECTIONS if s["id"] == x), x)) for x in r["also_in"]]
+        also = ('<div class="box">\n      <h3>Also does</h3>\n      <p>%s work as well: %s.</p>\n    </div>\n    '
+                % (name, ", ".join(names)))
+
+    desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
+                      if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
+    page = (
+        head(src, r["slug"], "Is %s free?" % r["name"], desc)
+        + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
+<main>
+<div class="wrap">
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
+  <div class="toolhead">
+    <div class="mono amber">%(sectitle)s<span class="sep"> &nbsp;&middot;&nbsp; </span><span class="chk">checked %(date)s</span></div>
+    <h1>Is %(name)s free?</h1>
+    <p class="sf">%(summary)s</p>
+  </div>
+  <div class="answer">
+    <div class="lbl mono">The short answer</div>
+    <p>%(answer)s</p>
+  </div>
+%(stat)s  <div class="cols">
+    %(freebox)s
+    <div class="box">
+      <h3>Commercial use</h3>
+      <p>%(commercial)s%(commercialnote)s</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="box">
+      <h3>The tool</h3>
+      <p>%(name)s by %(vendor)s.%(origin)s</p>
+    </div>
+    %(also)s</div>
+  <div class="visit"><a class="visitbtn" href="%(official)s" target="_blank" rel="noopener">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
+  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+</div>
+</main>
+""" % {
+            "secfile": sec["file"],
+            "sectitle": html.escape(sec["title"]),
+            "name": name,
+            "date": date,
+            "summary": html.escape(r["summary"]),
+            "answer": answer,
+            "stat": stat,
+            "freebox": free_box,
+            "commercial": html.escape(r["commercial_use"].get("note") or "")
+            or COMMERCIAL.get(r["commercial_use"]["status"], COMMERCIAL["unverified"]),
+            "commercialnote": "",
+            "vendor": vendor,
+            "origin": (" From %s." % html.escape(r["origin"])) if r.get("origin") else "",
+            "also": also,
+            "official": html.escape(r["official_url"], quote=True),
+            "alllink": all_link(sec),
+        }
+        + footer + "\n</body>\n</html>\n"
+    )
+    return page
+
+
+# ---------------------------------------------------------------------- main
+
+def sweep(keep_sections, keep_tools):
+    """Delete a page this script wrote that the data no longer has."""
+    removed = []
+    for path in sorted(os.listdir(TOOLDIR)):
+        if not path.endswith(".html"):
+            continue
+        full = os.path.join(TOOLDIR, path)
+        text = read(full)
+        m = re.search(r"<!--section:([a-z0-9-]+)-->", text)
+        if m and m.group(1) not in keep_sections:
+            os.remove(full)
+            removed.append(path)
+            continue
+        m = re.search(r"<!--generated:([a-z0-9-]+)-->", text)
+        if m and m.group(1) not in keep_tools:
+            os.remove(full)
+            removed.append(path)
+    return removed
+
+
+def main():
+    src = read(TOOLS)
+    tools_page = render_tools(src)
+    with open(TOOLS, "w", encoding="utf-8") as f:
+        f.write(tools_page)
+
+    written, generated = [], []
+    for sec in SECTIONS:
+        out = os.path.join(TOOLDIR, sec["file"] + ".html")
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(section_page(src, sec))
+        written.append(sec["file"])
+        for t in sec["tools"]:
+            if t["record"] is None:
+                continue
+            path = os.path.join(TOOLDIR, t["slug"] + ".html")
+            if t["record"].get("existing_page") and os.path.exists(path):
+                continue
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(tool_page(src, sec, t))
+            generated.append(t["slug"])
+
+    keep_tools = {t["slug"] for s in SECTIONS for t in s["tools"]}
+    removed = sweep(set(written), keep_tools)
+
+    # the tool count on the home page folder row
+    total = len(keep_tools)
+    index = read(INDEX)
+    index = re.sub(r'(<span class="fcnt mono">)\d+ tools(</span>)', r'\g<1>%d tools\2' % total, index)
+    index = re.sub(r'\d+ tool pages, last re-checked between', '%d tool pages, last re-checked between' % total, index)
+    with open(INDEX, "w", encoding="utf-8") as f:
+        f.write(index)
+
+    print("sections:", len(SECTIONS), "tools:", total)
+    print("section pages:", ", ".join(written))
+    print("tool pages generated:", ", ".join(generated) or "none")
+    print("removed:", ", ".join(removed) or "none")
+
+
+if __name__ == "__main__":
+    main()

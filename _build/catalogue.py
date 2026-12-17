@@ -1,76 +1,157 @@
 #!/usr/bin/env python3
-"""The section structure, read from _data/catalogue.json.
+"""The site's sections, read from data.
 
-One place decides which sections the site has, what each is called, which page
-file carries it and which tools sit in it. Every builder imports from here, so
-adding a section, renaming one or moving a tool is a data edit plus a re-run,
-never a change to the generators.
+Two data files feed it:
+    data/catalogue.json      the tools catalogue another agent maintains: sections, tools,
+                             each tool's verified free plan, commercial use and links.
+    _data/site-sections.json the sections the site already had before the catalogue reached
+                             them, so the tools on those pages keep their home until the
+                             catalogue covers them.
+
+The site's own cards on tools.html say which section each tool the site already has belongs
+to. A card that is not in the catalogue stays where it is; a catalogue tool joins the section
+the catalogue gives it. A section with no tools is dropped, so an empty section can never be
+rendered.
 
 Exports
-    SECTIONS   list of dicts, in site order: key, label, label_plain, file, blurb, tools
-    KIND       slug -> section key
-    KINDFILE   section key -> page file under tools/
-    KINDLABEL  section key -> HTML-escaped label
-    KINDORDER  the section keys, in site order
-    check(known)  validation against the tools the site actually has
+    SECTIONS   sections in site order: id, title, label, blurb, file, tools
+    KIND       tool slug -> section id
+    KINDFILE   section id -> page file under tools/
+    KINDLABEL  section id -> HTML-escaped section title
+    KINDORDER  section ids in site order
 """
 import html
 import json
 import os
+import re
+import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-PATH = os.path.join(ROOT, "_data", "catalogue.json")
+CATALOGUE = os.path.join(ROOT, "data", "catalogue.json")
+SITE_SECTIONS = os.path.join(ROOT, "_data", "site-sections.json")
+TOOLS_PAGE = os.path.join(ROOT, "tools.html")
+
+# The kind an older site card carries -> the catalogue section that now holds that work.
+KIND_TO_SECTION = {
+    "video": "video",
+    "image": "image",
+    "research": "search",
+    "coding": "coding",
+    "assistants": "assistants",
+    "voice": "voice",
+    "music": "music",
+}
+
+CARD_RE = re.compile(r'  <a class="card[^"]*"[^>]*?href="tools/([a-z0-9-]+)\.html">.*?\n  </a>\n', re.S)
 
 
-def load(path=PATH):
+def read(path):
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        return f.read()
 
 
-_DATA = load()
+def long_date(iso):
+    """2026-12-17 -> 17 December 2026."""
+    d = datetime.date.fromisoformat(iso)
+    return "%d %s %d" % (d.day, d.strftime("%B"), d.year)
 
-SECTIONS = []
+
+def site_cards(html_text):
+    out = {}
+    for m in CARD_RE.finditer(html_text):
+        block = m.group(0)
+        kind = re.search(r'data-kind="([^"]*)"', block)
+        name = re.search(r'<div class="nm">([^<]*)', block)
+        out[m.group(1)] = {
+            "card": block,
+            "kind": kind.group(1) if kind else "",
+            "name": html.unescape(name.group(1)).strip() if name else m.group(1),
+        }
+    return out
+
+
+def build():
+    cat = json.loads(read(CATALOGUE))
+    extra = json.loads(read(SITE_SECTIONS))["sections"] if os.path.exists(SITE_SECTIONS) else []
+    cards = site_cards(read(TOOLS_PAGE))
+
+    sections, by_id = [], {}
+
+    def add(sec):
+        sections.append(sec)
+        by_id[sec["id"]] = sec
+
+    for s in cat["sections"]:
+        add({"id": s["id"], "title": s["title"], "blurb": s["blurb"], "file": s["id"], "tools": []})
+
+    def site_section(kind):
+        """The section a site card belongs to, created from site data when the catalogue has none."""
+        if kind in by_id:
+            return by_id[kind]
+        meta = next((x for x in extra if x["id"] == kind), None)
+        if meta is None:
+            return None
+        add({"id": kind, "title": meta["title"], "blurb": meta["blurb"], "file": kind, "tools": []})
+        return by_id[kind]
+
+    # catalogue tools, in the catalogue's own order
+    for t in cat["tools"]:
+        sec = by_id.get(t["section"])
+        if sec is None:
+            raise SystemExit("catalogue: %s sits in section %s, which the catalogue does not define" % (t["slug"], t["section"]))
+        sec["tools"].append({"slug": t["slug"], "name": t["name"], "record": t, "card": None})
+
+    # tools the site already has that the catalogue has not reached yet
+    in_cat = {t["slug"] for t in cat["tools"]}
+    for slug, info in cards.items():
+        if slug in in_cat:
+            continue
+        sec = site_section(KIND_TO_SECTION.get(info["kind"], info["kind"]))
+        if sec is None:
+            raise SystemExit("tools.html card %s carries kind %r, which no data file defines" % (slug, info["kind"]))
+        sec["tools"].append({"slug": slug, "name": info["name"], "record": None, "card": info["card"]})
+
+    # a catalogue tool that already has a page keeps the card the site wrote for it
+    for sec in sections:
+        for t in sec["tools"]:
+            if t["card"] is None and t["slug"] in cards:
+                t["card"] = cards[t["slug"]]["card"]
+
+    return [s for s in sections if s["tools"]]
+
+
+SECTIONS = build()
 KIND = {}
 KINDFILE = {}
 KINDLABEL = {}
 KINDORDER = []
-
-for _s in _DATA["sections"]:
-    _plain = _s["label"]
-    SECTIONS.append({
-        "key": _s["key"],
-        "label": html.escape(_plain, quote=False),
-        "label_plain": _plain,
-        "file": _s.get("file") or _s["key"],
-        "title": _s.get("title") or (_plain + " tools"),
-        "blurb": _s["blurb"],
-        "tools": list(_s["tools"]),
-    })
-    KINDORDER.append(_s["key"])
-    KINDFILE[_s["key"]] = _s.get("file") or _s["key"]
-    KINDLABEL[_s["key"]] = html.escape(_plain, quote=False)
+for _s in SECTIONS:
+    KINDORDER.append(_s["id"])
+    KINDFILE[_s["id"]] = _s["file"]
+    KINDLABEL[_s["id"]] = html.escape(_s["title"], quote=False)
+    _s["label"] = html.escape(_s["title"], quote=False)
     for _t in _s["tools"]:
-        if _t in KIND:
-            raise SystemExit("catalogue: %s is in two sections (%s and %s)" % (_t, KIND[_t], _s["key"]))
-        KIND[_t] = _s["key"]
+        if _t["slug"] in KIND:
+            raise SystemExit("catalogue: %s is listed in two sections (%s and %s)" % (_t["slug"], KIND[_t["slug"]], _s["id"]))
+        KIND[_t["slug"]] = _s["id"]
 
 
-def check(known):
-    """Return a list of problems; empty means the catalogue is sound.
+def tools():
+    return [t for s in SECTIONS for t in s["tools"]]
 
-    known: the tool slugs the site actually has pages and cards for.
-    """
+
+def check(card_slugs):
+    """Problems between the model and the page. Empty means the render can go ahead."""
     problems = []
-    known = set(known)
+    known = set(card_slugs)
     for s in SECTIONS:
         if not s["tools"]:
-            problems.append("section %s has no tools" % s["key"])
-        for t in s["tools"]:
-            if t not in known:
-                problems.append("section %s lists %s, which the site has no card for" % (s["key"], t))
-    for t in sorted(known - set(KIND)):
-        problems.append("%s has a card but no section" % t)
+            problems.append("section %s has no tools" % s["id"])
+    for slug in sorted(known - set(KIND)):
+        problems.append("%s has a card but no section" % slug)
+    for slug in sorted(set(KIND) - known):
+        problems.append("%s is in a section but has no card on tools.html" % slug)
     files = [s["file"] for s in SECTIONS]
     for f in set(files):
         if files.count(f) > 1:
@@ -80,5 +161,5 @@ def check(known):
 
 if __name__ == "__main__":
     for s in SECTIONS:
-        print("%-14s %-24s %2d  %s" % (s["key"], s["label_plain"], len(s["tools"]), s["file"]))
+        print("%-14s %-26s %2d  %s.html" % (s["id"], s["title"], len(s["tools"]), s["file"]))
     print("%d sections, %d tools" % (len(SECTIONS), len(KIND)))

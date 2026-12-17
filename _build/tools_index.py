@@ -15,7 +15,7 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tools_pages import KIND
-from catalogue import KINDLABEL as LABEL, KINDORDER as ORDER, SECTIONS, check as catalogue_check
+from catalogue import KINDLABEL as LABEL, KINDORDER as ORDER, check as catalogue_check
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -173,11 +173,25 @@ WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
          "seventeen", "eighteen", "nineteen", "twenty"]
 
 
+def card_stats(html):
+    """How many cards carry a verified free limit, how many are paid only, how many are not verified yet."""
+    free = paid = unver = 0
+    for m in re.finditer(r'<a class="card([^"]*)"[^>]*data-name="[^"]*"[^>]*>(.*?)</a>', html, re.S):
+        cls, body = m.group(1), m.group(2)
+        lim = re.search(r'<div class="lim mono">([^<]*)', body)
+        lim = (lim.group(1) if lim else "").strip()
+        if "paid" in cls:
+            paid += 1
+        elif lim.startswith("Free:"):
+            free += 1
+        else:
+            unver += 1
+    return free, paid, unver, free + paid + unver
+
+
 def fix_counts(html):
     """Every count printed on the tools page comes from the cards on it."""
-    free = len(re.findall(r'<a class="card" data-name=', html))
-    paid = len(re.findall(r'<a class="card paid" data-name=', html))
-    total = free + paid
+    free, paid, unver, total = card_stats(html)
     word = WORDS[paid] if paid < len(WORDS) else str(paid)
     html = re.sub(
         r'(<span class="pulse"></span>)\d+ free plans, and \d+ tools that have none',
@@ -190,21 +204,16 @@ def fix_counts(html):
         html,
     )
     html = re.sub(
-        r'The \w+ at the bottom have no free plan at all',
-        'The %s at the bottom have no free plan at all' % word,
-        html,
-    )
-    html = re.sub(
-        r'(?:The|Six|Seven|Eight) of them have no free plan at all',
+        r'(?:The|Six|Seven|Eight|Nine|Ten) of them have no free plan at all',
         '%s of them have no free plan at all' % word.capitalize(),
         html,
     )
+    html = re.sub(r'\d+ are listed but not verified yet', '%d are listed but not verified yet' % unver, html)
     html = re.sub(
         r'placeholder="Search all \d+ tools by name or by what they do"',
         'placeholder="Search all %d tools by name or by what they do"' % total,
         html,
     )
-    print("counts:", free, "free,", paid, "paid,", total, "total")
     return html
 
 
@@ -284,7 +293,6 @@ def main():
 
     titles = video_titles()
     html = fill(html, "featured", featured(html, titles))
-    html = fill(html, "chips", chips(html))
 
     # markers, added once
     if "<!--featured:start-->" not in html:
@@ -296,9 +304,7 @@ def main():
     if "<!--chips:start-->" not in html:
         anchor = '<p class="sect-sub" id="searchHint"'
         html = html.replace(anchor, "<!--chips:start-->\n<!--chips:end-->\n  " + anchor, 1)
-        html = fill(html, "chips", chips(html))
-
-    html = fix_counts(html)
+    
     open(page(), "w", encoding="utf-8").write(html)
     print("cards tagged:", len(re.findall(r'data-tags="', html)))
     print("featured:", [s for s, _ in sorted(coverage(titles).items(), key=lambda kv: -kv[1][0])[:4]])
