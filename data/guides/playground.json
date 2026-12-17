@@ -1,0 +1,31 @@
+{
+  "slug": "playground",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Playground makes AI images and designs from prompts and templates. You can use its Free credits to make a draft graphic, such as a social post concept.",
+  "finish": "You may have to wait before generating another design once you reach the limit.",
+  "limits": [
+    "6 credits per month.",
+    "Limited model access and slower generation at peak times.",
+    "The plan lists a worldwide, royalty-free commercial license."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://playground.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://playground.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://playground.com/",
+    "disclosure": ""
+  }
+}

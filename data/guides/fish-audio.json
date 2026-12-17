@@ -1,0 +1,31 @@
+{
+  "slug": "fish-audio",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Fish Audio turns text into speech and offers tools for voice creation. With the Free allowance, you can test how a short script sounds in a voice you have permission to use.",
+  "finish": "Treat the result as a personal preview, not as a client deliverable.",
+  "limits": [
+    "8,000 credits a month and up to 7 minutes of generation.",
+    "Up to 500 characters per generation and 3 public voice slots.",
+    "The vendor’s FAQ says Free output is personal, non-commercial only, despite inconsistent wording elsewhere on the pricing page."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://fish.audio/pricing"
+    ]
+  },
+  "sources": [
+    "https://fish.audio/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://fish.audio/",
+    "disclosure": ""
+  }
+}

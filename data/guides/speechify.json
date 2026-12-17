@@ -1,0 +1,31 @@
+{
+  "slug": "speechify",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Speechify reads text and files aloud. The Free plan lets you listen to a document you upload, such as a short article or study note.",
+  "finish": "This is for reading and listening, not a verified free route to an exported voice-over file.",
+  "limits": [
+    "10 standard voices and speed up to 1.5×.",
+    "Upload up to five files.",
+    "Voice typing is listed for mobile, desktop and web."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://speechify.com/pricing/"
+    ]
+  },
+  "sources": [
+    "https://speechify.com/pricing/"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://speechify.com/",
+    "disclosure": ""
+  }
+}

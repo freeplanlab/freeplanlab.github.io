@@ -1,0 +1,30 @@
+{
+  "slug": "krea",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Krea is a workspace for generating and editing images with AI models. You can use the Free daily allowance to test a prompt and make a first design variation.",
+  "finish": "The number of results depends on the tool you use and how many units it costs.",
+  "limits": [
+    "100 units per day.",
+    "No credit card is required for the Free plan."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.krea.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.krea.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.krea.ai/",
+    "disclosure": ""
+  }
+}

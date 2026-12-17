@@ -1,0 +1,35 @@
+{
+  "slug": "recraft",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Recraft generates images, illustrations and vectors from a prompt. The Free plan lets you make a public test graphic or try basic edits without a subscription.",
+  "finish": "It is suitable for learning the tool, not for delivering a client asset.",
+  "limits": [
+    "Recraft owns Free generations, and they are public and may appear in the community gallery.",
+    "Free output is not licensed for commercial use.",
+    "Up to three image uploads a day, and up to two results per prompt."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.recraft.ai/pricing",
+      "https://www.recraft.ai/docs/plans-and-billing/free-plan",
+      "https://www.recraft.ai/docs/plans-and-billing/commercial-rights-and-ownership"
+    ]
+  },
+  "sources": [
+    "https://www.recraft.ai/pricing",
+    "https://www.recraft.ai/docs/plans-and-billing/free-plan",
+    "https://www.recraft.ai/docs/plans-and-billing/commercial-rights-and-ownership"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.recraft.ai/",
+    "disclosure": ""
+  }
+}

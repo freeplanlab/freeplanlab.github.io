@@ -1,0 +1,31 @@
+{
+  "slug": "murf",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Murf turns text into voice-over. Its Free Studio plan lets you audition narration in a project, such as a short intro for a video.",
+  "finish": "You can listen to the result on Free, but Studio file downloads and commercial rights are not included.",
+  "limits": [
+    "Studio Free: 10 projects and 10 minutes of voice generation.",
+    "Studio Free does not include downloads or commercial rights.",
+    "Murf Dub’s separate Free plan lists 100 credits."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://murf.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://murf.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://murf.ai/",
+    "disclosure": ""
+  }
+}

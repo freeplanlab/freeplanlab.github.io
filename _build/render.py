@@ -536,7 +536,7 @@ def video_block(record, guide):
     if (v.get("status") or "none").lower() in ("", "none"):
         # the guide data can still say an episode is scheduled or coming, which plays nothing
         g = (guide or {}).get("video") or {}
-        if (g.get("status") or "").lower() in ("coming_soon", "scheduled"):
+        if (g.get("status") or "").lower() in ("coming_soon", "scheduled", "published") and (g.get("url") or g.get("status") != "published"):
             v = g
     status = (v.get("status") or "none").lower()
     url = v.get("url") or ""
@@ -647,12 +647,13 @@ def main():
             if t["record"] is None:
                 continue
             path = os.path.join(TOOLDIR, t["slug"] + ".html")
-            if t["record"].get("existing_page") and os.path.exists(path) and sec["id"] != "video":
+            short = sec["id"] in ("video", "image", "voice") and bool(load_guide(t["record"]))
+            if t["record"].get("existing_page") and os.path.exists(path) and not short:
                 if inject_blocks(path, sec, t):
                     injected.append(t["slug"])
                 continue
             with open(path, "w", encoding="utf-8") as f:
-                f.write(short_video_page(src, sec, t) if sec["id"] == "video" else tool_page(src, sec, t))
+                f.write(short_video_page(src, sec, t) if short else tool_page(src, sec, t))
             generated.append(t["slug"])
 
     keep_tools = {t["slug"] for s in SECTIONS for t in s["tools"]}

@@ -1,0 +1,33 @@
+{
+  "slug": "leonardo",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Leonardo.Ai generates images from prompts. On Free, you can use daily tokens to make an illustration or a product concept from a description.",
+  "finish": "The vendor allows commercial use of these generations, but that is not the same as owning them.",
+  "limits": [
+    "150 fast tokens a day.",
+    "Leonardo.Ai owns output made with Free tokens and grants you a license to use it.",
+    "Commercial use is allowed under the vendor’s terms even on Free."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://leonardo.ai/pricing",
+      "https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership"
+    ]
+  },
+  "sources": [
+    "https://leonardo.ai/pricing",
+    "https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://leonardo.ai/",
+    "disclosure": ""
+  }
+}

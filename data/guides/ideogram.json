@@ -1,0 +1,27 @@
+{
+  "slug": "ideogram",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Ideogram generates images from text prompts, including designs built around words in the picture. It can turn a short line of copy into a poster concept.",
+  "finish": "New accounts do not get free credits under the vendor’s current rules. Older free accounts with a weekly allowance are a separate case.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://about.ideogram.ai/faq"
+    ]
+  },
+  "sources": [
+    "https://about.ideogram.ai/faq"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://ideogram.ai/",
+    "disclosure": ""
+  }
+}

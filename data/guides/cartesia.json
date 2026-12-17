@@ -1,0 +1,31 @@
+{
+  "slug": "cartesia",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Cartesia provides text-to-speech and speech-to-text tools. The Free plan lets you generate a short voice sample or test transcription.",
+  "finish": "It is for evaluation and personal projects; Cartesia says commercial use requires a paid plan.",
+  "limits": [
+    "20,000 credits per month for text-to-speech and speech-to-text.",
+    "A small separate allowance is listed for voice agents.",
+    "Commercial use requires a paid plan."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://cartesia.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://cartesia.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://cartesia.ai/",
+    "disclosure": ""
+  }
+}
