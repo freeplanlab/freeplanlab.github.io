@@ -61,6 +61,7 @@ h1{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
 .bnav{display:flex;flex-wrap:nowrap;font-family:var(--mono);letter-spacing:.16em;font-weight:700;
   font-size:var(--nav);color:var(--navc);text-transform:var(--navcase)}
 .bnav a{color:inherit;text-decoration:none;white-space:nowrap;padding:6px 1px}
+.frame.desk .bnav{gap:4px 18px}
 .bwrap.navown{flex-wrap:wrap;row-gap:9px}
 .bwrap.navown .bnav{width:100%;justify-content:var(--navalign)}
 .bwrap.navsame .bnav{margin-left:18px}
@@ -68,7 +69,9 @@ h1{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
 .bwrap.navsame.navcenter .bnav{margin-left:auto;margin-right:auto}
 .frame.phone #band{background-image:var(--artp)}
 .frame.phone .bwrap{padding:12px 18px;min-height:var(--bandp)}
-.frame.phone .bnav{letter-spacing:.1em}
+.frame.phone .bnav{letter-spacing:.1em;gap:6px 13px}
+.frame.phone .bwrap{flex-wrap:wrap;row-gap:9px}
+.frame.phone .bnav{width:100%;justify-content:var(--navalign)}
 
 /* the writing under the band: real words from a real tool page */
 .pbody{background:#fff;padding:18px 24px 22px;font-family:var(--type)}
@@ -287,14 +290,14 @@ details[open] summary{border-bottom:1px solid #EDE9E1}
     <div class="acts"><button id="copy">Copy the code</button><button id="reset">Reset to live</button></div>
   </div>
   <p class="derived" id="derived"></p>
-  <p class="note">Every number here is what the site would use at both widths. The preview's phone frame is 390 px wide and the desktop one 1280 px, so the heading size and the band behave as they would there. All four typefaces are hosted on the site itself, no font is fetched from anywhere else. The desktop preview is half size on a phone; swipe it sideways, or open this page on a computer.</p>
+  <p class="note">Every number here is what the site would use at both widths, except that on a phone the links always take their own row, as they do today. The preview's phone frame is 390 px wide and the desktop one 1280 px, so the heading size and the band behave as they would there. All four typefaces are hosted on the site itself, no font is fetched from anywhere else. The desktop preview is half size on a phone; swipe it sideways, or open this page on a computer.</p>
 </main>
 <script>
 (function(){
   var LIVE={band:88,bandp:88,dark:72,bg:'art',bgc:'0A0E17',
     mark:'avatar',plate:'1',platec:'14120F',marksz:21,namesz:15,gap:10,namec:'FFFFFF',
     stack:'beside',align:'left',
-    navsz:12,navc:'F3A64C',navcase:'upper',navrow:'own',navalign:'left',
+    navsz:12,navc:'F3A64C',navcase:'upper',navrow:'same',navalign:'right',
     type:'neutral',weight:760,hl:'3d',hlc:'FACC15'};
   var FACE={neutral:'InterX',geometric:'OutfitX',serif:'PlayfairX',rounded:'NunitoX'};
   var PAL={bgc:['0A0E17','14120F','1B2434','2A2621','FFFFFF','FACC15'],
@@ -414,7 +417,7 @@ details[open] summary{border-bottom:1px solid #EDE9E1}
     $('s-lockup').textContent=(S.mark==='avatar'?'avatar':S.mark==='f'?'yellow F':'no mark')
       +(S.plate==='1'?' in a plate':' no plate')+', name '+S.stack+', '+S.align;
     $('s-nav').textContent=S.navsz+' px, '+(S.navcase==='upper'?'uppercase':'normal')+', '
-      +(S.navrow==='own'?'own row':'same line')+', '+S.navalign;
+      +(S.navrow==='own'?'own row':'same line')+', '+S.navalign+(S.navrow==='same'?', own row on a phone':'');
     $('s-head').textContent=S.type+', '+S.weight+', highlight '+S.hl+' #'+S.hlc;
     derived.textContent='Plate '+(S.plate==='1'?Math.round(S.marksz*1.613):S.marksz)+' px tall at these numbers';
 
