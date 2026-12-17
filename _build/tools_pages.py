@@ -382,11 +382,11 @@ TOOLS["elevenlabs"] = dict(
     visit_note='<p class="visitnote">Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you.</p>',
     name="ElevenLabs",
     cat="Text to speech",
-    checked="13 December 2026",
+    checked="17 December 2026",
     h1="Is ElevenLabs free?",
     sub="Yes, with 10,000 credits a month and a licence that stops at personal use. What the credits buy, and what ends first.",
     title="Is ElevenLabs free? Free credits, what they buy and the licence catch | FreePlan Lab",
-    desc="Yes, ElevenLabs is free with 10,000 credits a month, about ten minutes of speech at 1 credit per character, and the free plan is non-commercial only. Read on ElevenLabs' own pages on 11 December 2026.",
+    desc="Yes, ElevenLabs is free with 10,000 credits a month, about ten minutes of speech at 1 credit per character, and the free plan is non-commercial only. Read on ElevenLabs' own pages on 17 December 2026.",
     answer="<b>Yes.</b> ElevenLabs is free with 10,000 credits a month, and on the website text to speech costs 1 credit per character, so that is roughly 1,500 words or ten minutes of finished audio. The catch is the licence: a free account may only be used for non-commercial purposes, and the commercial licence starts on Starter.",
     stat_fig="10,000 credits a month",
     stat_sub="1 credit per character on the website, so about 1,500 words or ten minutes of audio. The credits do not roll over.",
@@ -460,6 +460,7 @@ TOOLS["elevenlabs"] = dict(
     <p class="attr">ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. FreePlan Lab is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program.</p>
   </div>
 """,
+    logo=("logo-elevenlabs.png", 170, 22, "ElevenLabs"),
     prev=("gamma", "Gamma"),
     next=("antigravity", "Google Antigravity"),
 )
