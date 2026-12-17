@@ -1,5 +1,5 @@
 {
- "schema_version": 1,
+ "schema_version": 2,
  "updated": "2026-12-17",
  "rules": [
   "A tool is listed only if it has an official site or official store listing. No dark web, piracy mirrors, repacks or licence dumps.",
@@ -72,6 +72,11 @@
    "id": "automation",
    "title": "Automation",
    "blurb": "Connecting apps and running tasks automatically."
+  },
+  {
+   "id": "3d",
+   "title": "3D",
+   "blurb": "Text or image to 3D models."
   }
  ],
  "tools": [
@@ -99,7 +104,16 @@
    "commercial_use": {
     "status": "not_stated",
     "note": "Not stated on the home page that was read."
-   }
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://pixverse.ai/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/pixverse.json"
   },
   {
    "slug": "pika",
@@ -127,7 +141,16 @@
    "commercial_use": {
     "status": "not_allowed",
     "note": "The pricing page lists a commercial licence as not included on the free plan."
-   }
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://pika.art/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/pika.json"
   },
   {
    "slug": "vidu",
@@ -151,7 +174,16 @@
    "commercial_use": {
     "status": "unverified",
     "note": "Not read."
-   }
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.vidu.com/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/vidu.json"
   },
   {
    "slug": "kling",
@@ -175,7 +207,16 @@
    "commercial_use": {
     "status": "unverified",
     "note": "Not stated on the page read."
-   }
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://kling.ai/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/kling.json"
   },
   {
    "slug": "midjourney",
@@ -200,7 +241,16 @@
    "commercial_use": {
     "status": "allowed",
     "note": "The page says you own what you create and may use it commercially, with a few exceptions set out in the terms. That is for subscribers."
-   }
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.midjourney.com/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/midjourney.json"
   },
   {
    "slug": "recraft",
@@ -225,6 +275,14 @@
    "commercial_use": {
     "status": "not_allowed",
     "note": "The FAQ says free-plan images are not licensed for commercial use."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.recraft.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -248,7 +306,16 @@
    "commercial_use": {
     "status": "unverified",
     "note": ""
-   }
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.freepik.com/pricing",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/magnific.json"
   },
   {
    "slug": "playground",
@@ -273,6 +340,14 @@
    "commercial_use": {
     "status": "allowed",
     "note": "The free plan lists a worldwide, royalty-free licence for commercial use."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://playground.com/",
+    "disclosure": ""
    }
   },
   {
@@ -298,6 +373,14 @@
    "commercial_use": {
     "status": "not_allowed",
     "note": "The free plan lists no commercial rights."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://murf.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -319,6 +402,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.udio.com/",
+    "disclosure": ""
    }
   },
   {
@@ -343,6 +434,14 @@
    "commercial_use": {
     "status": "not_stated",
     "note": "Not on the pricing page."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://windsurf.com/",
+    "disclosure": ""
    }
   },
   {
@@ -364,6 +463,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "The page read showed the paid Core plan (up to 30 hours of chat and 60 projects on Free Mode); a free plan was not shown there."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://replit.com/",
+    "disclosure": ""
    }
   },
   {
@@ -390,6 +497,14 @@
    "commercial_use": {
     "status": "not_stated",
     "note": "Not on the pricing page."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://lovable.dev/",
+    "disclosure": ""
    }
   },
   {
@@ -414,6 +529,14 @@
    "commercial_use": {
     "status": "not_stated",
     "note": "Not on the pricing page."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://v0.app/",
+    "disclosure": ""
    }
   },
   {
@@ -442,6 +565,14 @@
    "commercial_use": {
     "status": "not_stated",
     "note": "Not on the pricing page."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://mistral.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -463,6 +594,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://chat.deepseek.com/",
+    "disclosure": ""
    }
   },
   {
@@ -484,6 +623,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://chat.qwen.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -505,6 +652,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.kimi.com/",
+    "disclosure": ""
    }
   },
   {
@@ -530,6 +685,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://chatgpt.com/",
+    "disclosure": ""
    }
   },
   {
@@ -555,6 +718,17 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=5fEWnqwJJhg",
+    "title": "Gemini Tasks Is Free: One Run a Day, 15 at Once",
+    "date": null
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://gemini.google.com/",
+    "disclosure": ""
    }
   },
   {
@@ -580,6 +754,17 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/IkKaDQAAFO8",
+    "title": "ElevenLabs Free Is Not for Commercial Use",
+    "date": null
+   },
+   "outbound": {
+    "kind": "affiliate",
+    "url": "https://try.elevenlabs.io/sg39pegg8m3t",
+    "disclosure": "Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you."
    }
   },
   {
@@ -605,6 +790,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://notebooklm.google.com/",
+    "disclosure": ""
    }
   },
   {
@@ -630,6 +823,17 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/5v9XSjH32Uk",
+    "title": "Zapier's Free Plan: 100 Tasks a Month",
+    "date": null
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://zapier.com/",
+    "disclosure": ""
    }
   },
   {
@@ -655,6 +859,17 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/_0COCsU0MZU",
+    "title": "Gamma Gives You 400 Free Credits. They Never Refill.",
+    "date": null
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://gamma.app/",
+    "disclosure": ""
    }
   },
   {
@@ -680,6 +895,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://antigravity.google/",
+    "disclosure": ""
    }
   },
   {
@@ -700,11 +923,19 @@
      "Limited requests, no published number",
      "The free tier exists, and the size of it is not published."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-17: cursor.com/pricing now redirects to grok.com/pricing, which lists the Free plan with limited Chat requests and limited Grok Build agent requests, no numbers. So 'Cursor' is this entry."
    },
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://grok.com/",
+    "disclosure": ""
    }
   },
   {
@@ -730,6 +961,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://claude.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -757,6 +996,14 @@
    "commercial_use": {
     "status": "not_allowed",
     "note": "The pricing page lists commercial rights as not included on the free plan."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://suno.com/",
+    "disclosure": ""
    }
   },
   {
@@ -783,6 +1030,14 @@
    "commercial_use": {
     "status": "not_stated",
     "note": "Not on the pricing page."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://otter.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -808,6 +1063,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.notion.com/",
+    "disclosure": ""
    }
   },
   {
@@ -833,6 +1096,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.grammarly.com/",
+    "disclosure": ""
    }
   },
   {
@@ -858,6 +1129,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://github.com/features/copilot",
+    "disclosure": ""
    }
   },
   {
@@ -883,6 +1162,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.perplexity.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -908,6 +1195,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://bolt.new/",
+    "disclosure": ""
    }
   },
   {
@@ -933,6 +1228,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.beautiful.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -958,6 +1261,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.capcut.com/",
+    "disclosure": ""
    }
   },
   {
@@ -983,6 +1294,14 @@
    "commercial_use": {
     "status": "not_stated",
     "note": "Not on the pricing page."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://descript.com/",
+    "disclosure": ""
    }
   },
   {
@@ -1008,6 +1327,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.heygen.com/",
+    "disclosure": ""
    }
   },
   {
@@ -1033,6 +1360,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://ideogram.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -1058,6 +1393,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://invideo.io/",
+    "disclosure": ""
    }
   },
   {
@@ -1083,6 +1426,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.jasper.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -1108,6 +1459,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://leonardo.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -1133,6 +1492,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://lumalabs.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -1158,6 +1525,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://runwayml.com/",
+    "disclosure": ""
    }
   },
   {
@@ -1183,6 +1558,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.synthesia.io/",
+    "disclosure": ""
    }
   },
   {
@@ -1208,6 +1591,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.veed.io/",
+    "disclosure": ""
    }
   },
   {
@@ -1233,6 +1624,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.canva.com/dream-lab/",
+    "disclosure": ""
    }
   },
   {
@@ -1258,6 +1657,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.krea.ai/",
+    "disclosure": ""
    }
   },
   {
@@ -1283,6 +1690,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://firefly.adobe.com/",
+    "disclosure": ""
    }
   },
   {
@@ -1308,6 +1723,14 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://designer.microsoft.com/",
+    "disclosure": ""
    }
   },
   {
@@ -1333,6 +1756,296 @@
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://vids.new/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/vids.json"
+  },
+  {
+   "slug": "fish-audio",
+   "name": "Fish Audio",
+   "vendor": "Fish Audio",
+   "origin": "USA/China",
+   "official_url": "https://fish.audio/",
+   "section": "voice",
+   "also_in": [],
+   "summary": "Text to speech and voice cloning.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://fish.audio/pricing",
+    "facts": [
+     "8,000 credits monthly, no card.",
+     "Up to 7 minutes of generation and 500 characters per generation.",
+     "3 public voice slots, standard speed, enhanced voice cloning."
+    ],
+    "note": "Vendor page conflicts with itself: tier list says 'Commercial use', FAQ says free plan is personal, non-commercial only. Recorded as not_allowed on purpose. Do not change without re-reading the vendor page and its terms."
+   },
+   "commercial_use": {
+    "status": "not_allowed",
+    "note": "The FAQ says free-plan users can use generated content only for personal, non-commercial projects. The tier list also shows 'Commercial use', so the page contradicts itself; the FAQ wording is the stricter one."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://fish.audio/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "napkin",
+   "name": "Napkin AI",
+   "vendor": "Napkin",
+   "origin": "USA",
+   "official_url": "https://napkin.ai/",
+   "section": "design",
+   "also_in": [],
+   "summary": "Turns text into diagrams and visuals.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://napkin.ai/pricing",
+    "facts": [
+     "500 AI credits per week, about 1 credit per word selected.",
+     "Unlimited visual editing, file import and PNG and PDF export.",
+     "Built-in styles, fonts and icons."
+    ]
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "Not read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://napkin.ai/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "tripo",
+   "name": "Tripo AI",
+   "vendor": "VAST",
+   "origin": "China",
+   "official_url": "https://www.tripo3d.ai/",
+   "section": "3d",
+   "also_in": [],
+   "summary": "Text and image to 3D models.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://tripo3d.ai/pricing",
+    "facts": [
+     "200 monthly credits, about 13 models.",
+     "1 concurrent task, standard queue.",
+     "Models are public."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_allowed",
+    "note": "Free plan is listed as non-commercial use."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.tripo3d.ai/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "meshy",
+   "name": "Meshy",
+   "vendor": "Meshy",
+   "origin": "USA",
+   "official_url": "https://www.meshy.ai/",
+   "section": "3d",
+   "also_in": [],
+   "summary": "Text and image to 3D models.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.meshy.ai/pricing",
+    "facts": [
+     "100 monthly credits, up to 10 assets, no card.",
+     "1 concurrent task and low queue priority."
+    ]
+   },
+   "commercial_use": {
+    "status": "allowed",
+    "note": "The free plan lists a CC BY 4.0 licence: commercial use with attribution."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.meshy.ai/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "hailuo",
+   "name": "Hailuo AI (MiniMax)",
+   "vendor": "MiniMax",
+   "origin": "China",
+   "official_url": "https://hailuoai.video/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video generator from MiniMax.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://hailuoai.video/",
+    "facts": []
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://hailuoai.video/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "jimeng-seedance",
+   "name": "Jimeng / Seedance (ByteDance)",
+   "vendor": "ByteDance",
+   "origin": "China",
+   "official_url": "https://jimeng.jianying.com/",
+   "section": "video",
+   "also_in": [],
+   "summary": "ByteDance's own video and image generator, home of Seedance.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://jimeng.jianying.com/tools/jimeng-seedance-price",
+    "facts": [],
+    "note": "Official pricing page lists paid memberships and says free generation counts depend on the final campaign rules; no free allowance number is shown. Page is in Chinese."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://jimeng.jianying.com/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "wan",
+   "name": "Wan (Alibaba)",
+   "vendor": "Alibaba Cloud",
+   "origin": "China",
+   "official_url": "https://tongyi.aliyun.com/wan/",
+   "section": "video",
+   "also_in": [],
+   "summary": "Alibaba's video generator, Wan 3.0, with open model weights.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://tongyi.aliyun.com/wan/",
+    "facts": [],
+    "note": "Official site is read, but its pricing is behind a JavaScript link that did not open. Page is in Chinese."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://tongyi.aliyun.com/wan/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "hunyuan",
+   "name": "Tencent Hunyuan (Hy)",
+   "vendor": "Tencent",
+   "origin": "China",
+   "official_url": "https://hunyuan.tencent.com/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "Tencent's model family and products (Hy4, Yuanbao, Hy AI Studio).",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://hunyuan.tencent.com/",
+    "facts": [],
+    "note": "Official home page has no pricing or free-plan text. Page is in Chinese."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://hunyuan.tencent.com/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "z-ai-glm",
+   "name": "Z.ai (GLM)",
+   "vendor": "Zhipu AI",
+   "origin": "China",
+   "official_url": "https://chat.z.ai/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "Chat assistant on GLM models, with slides and site generation.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://chat.z.ai/",
+    "facts": [],
+    "note": "Guest page shows no plan or limit text."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://chat.z.ai/",
+    "disclosure": ""
    }
   }
  ]
