@@ -402,69 +402,27 @@ def guide_label(text):
 
 
 def guide_block(guide, record):
-    """The written guide: English, left to right, in the site's own type and spacing."""
-    if not guide:
+    """The short block: what the tool is and what you can finish on the free plan, then at most
+    three one-line limits the vendor's own page supports. No steps, no prerequisites, no
+    troubleshooting: the video carries the detail."""
+    if not guide or guide.get("steps"):
+        return ""  # the old long guide shape is never rendered
+    body = (guide.get("summary") or guide.get("what_it_is") or "").strip()
+    finish = (guide.get("finish") or guide.get("result") or "").strip()
+    text = " ".join(x for x in (body, finish) if x)
+    if not text:
         return ""
-    parts = ['  <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">']
-    parts.append('    <p class="howdate" style="margin:0">%s, written for a first run</p>' % esc(record["name"]))
-    parts.append("    %s" % guide_label("The guide"))
-    if guide.get("title"):
-        parts.append('    <h3 style="margin:10px 0 10px;font-size:22px;letter-spacing:-.01em">%s</h3>' % esc(guide["title"]))
-    if guide.get("overview"):
-        parts.append("    <p>%s</p>" % esc(guide["overview"]))
-    if guide.get("goal"):
-        parts.append("    %s" % guide_label("What you end up with"))
-        parts.append('    <p style="margin:0 0 4px">%s</p>' % esc(guide["goal"]))
-    if guide.get("prerequisites"):
-        parts.append("    %s" % guide_label("Before you start"))
-        parts.append("    <ul>")
-        for item in guide["prerequisites"]:
+    fp = guide.get("free_plan") or {}
+    limits = [l for l in (guide.get("limits") or fp.get("limits") or []) if str(l).strip()][:3]
+    if record["free_plan"]["status"] != "verified":
+        limits = []  # no quota on a page whose free plan is not verified
+    parts = ['  <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">',
+             "    <p>%s</p>" % esc(text)]
+    if limits:
+        parts.append('    <ul class="limits">')
+        for item in limits:
             parts.append("      <li>%s</li>" % esc(item))
         parts.append("    </ul>")
-    steps = guide.get("steps") or []
-    if steps:
-        parts.append("    %s" % guide_label("The steps"))
-        parts.append('    <ol class="steps">')
-        for i, st in enumerate(steps, 1):
-            device = (' <span class="mono" style="font-size:12px;opacity:.75">(%s)</span>'
-                      % esc(st["device"])) if st.get("device") else ""
-            parts.append('      <li><span class="n">%02d</span><div><p><b>%s</b>%s</p><p>%s</p></div></li>'
-                         % (i, esc(st.get("title", "")), device, esc(st.get("body", ""))))
-        parts.append("    </ol>")
-    fp = guide.get("free_plan") or {}
-    if record["free_plan"]["status"] != "verified":
-        fp = {}  # no quota on a page whose free plan is not verified
-    if fp.get("summary") or fp.get("limits"):
-        parts.append("    %s" % guide_label("The free plan, in the guide"))
-        if fp.get("summary"):
-            parts.append("    <p>%s</p>" % esc(fp["summary"]))
-        if fp.get("limits"):
-            parts.append("    <ul>")
-            for item in fp["limits"]:
-                parts.append("      <li>%s</li>" % esc(item))
-            parts.append("    </ul>")
-        for src in fp.get("sources") or []:
-            parts.append('    <p class="src mono"><a href="%s" target="_blank" rel="noopener">%s</a></p>'
-                         % (html.escape(src, quote=True), html.escape(src)))
-    trouble = guide.get("troubleshooting") or []
-    if trouble:
-        parts.append("    %s" % guide_label("If it goes wrong"))
-        for row in trouble:
-            parts.append("    <p><b>%s</b> %s</p>" % (esc(row.get("issue", "")), esc(row.get("fix", ""))))
-    if guide.get("result"):
-        parts.append("    %s" % guide_label("What you end up with"))
-        parts.append("    <p>%s</p>" % esc(guide["result"]))
-    if guide.get("sources"):
-        parts.append("    %s" % guide_label("Sources"))
-        parts.append("    <ul>")
-        for src in guide["sources"]:
-            url = src.get("url") if isinstance(src, dict) else src
-            name = src.get("title") if isinstance(src, dict) and src.get("title") else url
-            parts.append('      <li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
-                         % (html.escape(url, quote=True), html.escape(name)))
-        parts.append("    </ul>")
-    if guide.get("checked_on"):
-        parts.append('    <p class="src mono">written from a first run on %s</p>' % esc(guide["checked_on"]))
     parts.append("  </section>\n")
     return "\n".join(parts)
 
