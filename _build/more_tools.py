@@ -63,6 +63,16 @@ T["gemini-notebook"] = dict(
         ("https://support.google.com/gemininotebook/answer/16213268", "Learn about Gemini Notebook's plans",
          "The notebooks and sources per plan, and what the Google AI plans add."),
     ],
+    howto=dict(
+        note="Steps read from Google's own Gemini Notebook help on 17 December 2026.",
+        steps=[
+            "Open Gemini Notebook and sign in with a Google account. The free tier needs no card.",
+            "Select Create new notebook. A notebook is a collection of sources for one project, and each one is independent: Gemini Notebook cannot read across notebooks.",
+            "In the pop-up, select Upload a source, then add the files, links or discovered sources you want in this notebook.",
+            "The Chat panel shows a generated summary of all the sources. Ask questions about them, give instructions, or choose one of the suggested prompts.",
+            "The Studio panel is where outputs are made: notes, Audio Overviews, Video Overviews, mind maps and reports, all built from the sources you added.",
+        ],
+    ),
     prev=("gemini", "Gemini"),
     next=("zapier", "Zapier"),
 )
@@ -285,6 +295,16 @@ T["antigravity"] = dict(
         ("https://antigravity.google/docs/models", "Choose a model",
          "The per-plan model table: Neon, Carbon and Orchestrator are marked unavailable on Free and Google AI Plus, Hydrogen is available on every plan."),
     ],
+    howto=dict(
+        note="Steps read from Google's own Antigravity docs on 17 December 2026.",
+        steps=[
+            "Download the Antigravity installer for your system from antigravity.google/download. There is also a web app at antigravity.google.com for cloud Remote Agents, which needs a Google AI Pro or Ultra account, so on a free account use the desktop app.",
+            "Install it: on macOS open the .dmg and drag Antigravity into Applications; on Windows run the .exe setup wizard; on Linux extract the archive and launch ./Antigravity.",
+            "Launch Antigravity and sign in with a personal Google account.",
+            "Antigravity asks what best describes your work: Software Engineering, Knowledge Work, Data & Analytics, Science, Design or Other. That choice sets the starting layout, and Skip gives you the default Software Engineering setup.",
+            "Open a conversation and describe what you want built. The model picker shows which models your plan allows; the free plan is the one Google lists on its pricing page, not the whole list.",
+        ],
+    ),
     prev=("gamma", "Gamma"),
     next=("grok-build", "Grok Build"),
 )
@@ -1128,6 +1148,16 @@ T["heygen"] = dict(
         ("https://www.heygen.com/pricing", "HeyGen pricing",
          "The Free plan's 3 videos a month, the one-minute cap, the watermark, Avatar 6, Video Agent and the presenter and language counts."),
     ],
+    howto=dict(
+        note="Steps read from HeyGen's own help centre on 17 December 2026.",
+        steps=[
+            "Open HeyGen's Studio and start a new video.",
+            "Choose the avatar. The default avatar appears automatically; select the avatar icon on the right panel, then the avatar name, to switch to another public avatar or one of your own.",
+            "Write or paste the script in the editing panel. The Studio is built around editing the script and the avatar's delivery, not around a timeline.",
+            "Adjust the voice settings for that avatar before you generate.",
+            "Generate the video and review it. The free plan gives 3 videos a month.",
+        ],
+    ),
     prev=("descript", "Descript"),
     next=("ideogram", "Ideogram"),
 )
