@@ -703,8 +703,8 @@ header.site .vstamp{display:none}
   #htrack .tfree span{font-size:11px;line-height:1.4}
   #htrack .tlink{font-size:8.5px}
   #htrack .tmore{font-size:9.5px;letter-spacing:.1em;padding:2px 0 3px}
-  #htrack .tdate{left:8px;top:8px;font-size:8.5px;letter-spacing:.06em;padding:3px 7px}
-  #htrack .tnew{top:8px;right:8px;font-size:8px;padding:3px 6px;letter-spacing:.08em}
+  #htrack .tdate{left:7px;top:7px;font-size:7.6px;letter-spacing:.03em;padding:3px 6px}
+  #htrack .tnew{top:7px;right:7px;font-size:7.2px;padding:2px 5px;letter-spacing:.05em}
   .home-news .thint{display:none}
 }
 /* Desktop keeps three: the fourth story is the phone grid's extra box. */
