@@ -1296,7 +1296,7 @@ T["luma"] = dict(
          "The Plus and Ultra plans, the credit rates per second of video and per image, and the absence of a free tier."),
     ],
     prev=("leonardo", "Leonardo AI"),
-    next=("runway", "Runway"),
+    next=("canva", "Canva"),
 )
 
 T["runway"] = dict(
@@ -1350,7 +1350,7 @@ T["runway"] = dict(
         ("https://runwayml.com/pricing", "Runway pricing",
          "The free plan's 125 one-time credits, the model selection, 5GB storage, and the monthly credits on the paid plan."),
     ],
-    prev=("luma", "Luma"),
+    prev=("canva", "Canva"),
     next=("synthesia", "Synthesia"),
 )
 
@@ -1469,6 +1469,88 @@ T["veed"] = dict(
     ],
     prev=("synthesia", "Synthesia"),
     next=("chatgpt", "ChatGPT"),
+)
+
+T["canva"] = dict(
+    visit="https://www.canva.com/dream-lab/",
+    name="Canva",
+    cat="Design suite with an AI video studio",
+    checked="17 December 2026",
+    h1="Is Canva free?",
+    sub="Yes, and Dream Lab now makes video on the free plan. What the free AI allowance covers, and what it does not.",
+    title="Is Canva free? Dream Lab video on the free plan, and the AI allowance | FreePlan Lab",
+    desc="Yes. Canva's free plan needs no card, and the rebuilt Dream Lab makes video as well as images and audio, drawing on a limited AI allowance Canva does not put a number on. Read on Canva's own pages on 17 December 2026.",
+    answer="<b>Yes.</b> Canva's free plan is open to anyone who signs up, and the rebuilt Dream Lab is part of it: since 16 December 2026 it makes video as well as images and audio, with 15+ models in one picker. What the free plan will not give you is a published number for its AI allowance. Canva calls it a limited allowance, shared across its AI tools, and says how much a task costs depends on the model, the quality and the length. Premium models carry a gold crown in the picker, and those need an upgrade.",
+    stat_fig="Limited AI allowance",
+    stat_sub="Canva publishes no number for it. Dream Lab draws from the same allowance as Canva's other AI tools, and the usage bar shows what the next generation will spend.",
+    table=rows([
+        ("Dream Lab studio", "Included: video, image and audio generation", "y", "Same studio, larger AI allowance"),
+        ("AI allowance", "Limited, shared across Canva's AI tools, no number published", "w", "High on Pro, higher on Business"),
+        ("Video models", "The same picker; a gold crown means your plan cannot run it", "w", "Premium models unlocked on the paid plans"),
+        ("Video length", "A slider in the prompt box; the options vary by model", "y", "Same control, more allowance to spend"),
+        ("Reference images", "Up to 16, where the chosen model supports them", "y", "Same"),
+        ("Recipes", "Included, and video recipes too", "y", "Same"),
+        ("Canva Craft image quality", "Medium", "y", "High"),
+        ("Dream Lab video and audio", "Yes on Free, Pro and Business", "y", "Not yet on Enterprise, Nonprofit or Education"),
+    ]),
+    free=[
+        "Dream Lab, the studio for images, video, music and sound effects, reachable from the Canva homepage. Canva rebuilt it on 16 December 2026 and added video generation.",
+        "The video models Canva names: MiniMax H3 Max, Seedance 2.5, Seedance 2.0 and Kling 4.0 Flash. Image models include Canva Craft 1, Muse Image, GPT Image 2.6 Sunburst and Flare, Seedream 5, Ideogram 4.5, Krea 2, Lucid Origin and Z-Image Turbo; audio includes Eleven Music, Eleven Sound Effects and MiniMax Music 2.6.",
+        "A shared AI allowance. Canva's pricing page lists the free plan as a limited AI allowance across certain AI tools, and says usage varies by task and tool, with more complex tasks using more.",
+        "Recipes, which bundle a prompt, a model and settings for a format, and the Library, which keeps every take so you can compare and reuse settings.",
+        "The Canva editor itself: 1.6M+ templates, 4.7M+ elements, and one Brand Kit with up to three colours.",
+    ],
+    paid=[
+        "A high AI allowance on Pro and higher on Business, with an AI Pass add-on and top-ups on the paid plans.",
+        "The premium models marked with a gold crown in the picker. A grey crown means the model is included in your plan; no crown means everyone can run it while they have allowance left.",
+        "Canva Craft's High quality setting, which is paid only. Medium is the default and open to everyone.",
+        "More Brand Kits, 141M+ elements and 3.6M+ templates on the paid plans.",
+    ],
+    metered=[
+        "Canva publishes no number for the free AI allowance. Its pricing page says only that the allowance is limited and shared across certain AI tools, and that how much you use depends on the task and the tool.",
+        "Each Dream Lab generation spends a different amount: the model, the quality, the number of images and the video length all move the cost. The usage bar under Generate shows what the next generation will spend before you run it.",
+        "Some models cost more than others. Canva names Canva Craft as using more than Lucid Origin, and suggests a lower-cost model or Medium quality to make the allowance go further.",
+        "If a generation costs more than you have left, Canva says so and offers to get more AI rather than running it.",
+    ],
+    stops=[
+        "The AI allowance, before anything else: Dream Lab draws from the same allowance as Canva's other AI tools, so a morning of image generation is an afternoon without video.",
+        "A gold-crown model, which the free plan cannot run at all until you upgrade, however much allowance you have left.",
+    ],
+    faq=[
+        ("Is Canva free?",
+         "Yes. The free plan is open to anyone who signs up, and it includes Dream Lab for images, video, music and sound effects. The limit is the AI allowance, which Canva calls limited and does not put a number on."),
+        ("Does Dream Lab make video on the free plan?",
+         "Yes. Canva says the rebuilt Dream Lab is available for Free, Pro and Business users at canva.com/dream-lab or under More in the Canva navigation. Video generation draws on your AI allowance, and a longer or higher-quality clip spends more of it."),
+        ("How long can a Dream Lab video be?",
+         "Canva publishes no fixed length. The length is set with a slider in the prompt box, the clock button shows the current setting, such as 8s, and Canva says the options vary by model. A shorter clip spends less of the allowance."),
+        ("What resolution does Dream Lab video give me?",
+         "Canva's announcement says you set the length, resolution and aspect ratio, and that Dream Lab shows only the options your chosen model supports. It does not publish a resolution table for the free plan, so the honest answer is that it depends on the model you pick."),
+        ("Which models are free?",
+         "In the picker, no crown means available to everyone including the free plan, a grey crown means included in your plan, and a gold crown means you need to upgrade. Canva Craft, the default image model, has two quality levels: Medium for everyone and High for paid plans."),
+        ("Where do I find Dream Lab?",
+         "On the Canva homepage, under More, then Dream Lab. It is not inside the editor, and Canva lists that as the first reason people cannot find it."),
+    ],
+    howto=dict(
+        note="Steps read from Canva's help centre and its 16 December 2026 announcement, on 17 December 2026.",
+        steps=[
+            "Go to canva.com and sign in, then on the homepage select More and Dream Lab. It lives on the homepage, not inside the editor.",
+            "Switch to the Video tab and choose a model from the dropdown: MiniMax H3 Max, Seedance 2.5, Seedance 2.0 or Kling 4.0 Flash. A gold crown means your plan cannot run that one.",
+            "Set the length with the clock button in the prompt box, then the aspect ratio and whether you want sound. Length options vary by model, and the resolution control appears where that model supports one.",
+            "Describe the shot: subject, camera, lighting and motion. Canva says Dream Lab is optimised for English prompts, and that any text inside the video may come out in English.",
+            "Optionally add up to 16 reference images, if the chosen model supports them, to hold the look of a frame you already like.",
+            "Check the usage bar under Generate, then select Generate. Takes land in the Studio tab and in your Library, and one click opens any of them in the Canva editor to trim, caption, resize and publish.",
+        ],
+    ),
+    sources=[
+        ("https://www.canva.com/newsroom/news/dream-lab-video-generation/", "Introducing the new Dream Lab",
+         "Video generation added on 16 December 2026, the four video models, 15+ models in one picker, the length, resolution and aspect ratio controls, and availability for Free, Pro and Business."),
+        ("https://www.canva.com/help/generate-with-dreamlab/", "Canva help: generate image, video, or audio with Dream Lab",
+         "Where Dream Lab lives, the model dropdown, video length, aspect ratio and sound, up to 16 reference images, the crown tiers, the usage bar, and the Enterprise, Nonprofit and Education gap."),
+        ("https://www.canva.com/pricing/", "Plans and pricing",
+         "The free plan as a limited AI allowance shared across certain AI tools, with usage depending on the task and the tool."),
+    ],
+    prev=("luma", "Luma"),
+    next=("runway", "Runway"),
 )
 
 DATA = T

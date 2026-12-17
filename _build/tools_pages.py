@@ -71,7 +71,7 @@ TEMPLATE = """<!doctype html>
     <div class="lbl mono">The short answer</div>
     <p>{answer}</p>
   </div>
-{visit_top}
+{howto}{visit_top}
   <div class="stat">
     <div class="fig">{stat_fig}</div>
     <div class="sub">{stat_sub}</div>
@@ -183,7 +183,7 @@ TOOLS["chatgpt"] = dict(
     visit="https://chatgpt.com/",
     name="ChatGPT",
     cat="AI chat assistant",
-    checked="16 December 2026",
+    checked="17 December 2026",
     h1="Is ChatGPT free?",
     sub="Yes, and it needs no card. What the free plan gives, what it holds back, and the limits that stop you first.",
     title="Is ChatGPT free? Free plan limits and what it holds back | FreePlan Lab",
@@ -193,7 +193,7 @@ TOOLS["chatgpt"] = dict(
     stat_sub="Unlimited everyday text messages. OpenAI publishes no message count for the free tier, and the tools inside it have separate limits.",
     table=rows([
         ("Everyday text chat", "Yes, unlimited, subject to safeguards against abuse", "y", "Higher rate limits"),
-        ("Default model", "GPT-6 on OpenAI's pricing page; its free-tier FAQ still names GPT-5.6 Luna", "w", "GPT-6.3 on Plus, with advanced reasoning models"),
+        ("Default model", "GPT-6 Luna, per OpenAI's model guide read 17 December 2026; its free-tier FAQ still names GPT-5.6 Luna", "w", "Model and thinking-level picker from Plus up"),
         ("Web search, uploads, data analysis", "Yes, each with its own usage limit", "y", "Higher limits"),
         ("Image creation", "Yes, with its own limit and a reset time", "y", "Higher limits"),
         ("Voice chats", "Yes, limited", "w", "More voice chats on the paid plans"),
@@ -238,7 +238,7 @@ TOOLS["chatgpt"] = dict(
         ("Does ChatGPT free use my chats to train the model?",
          "On personal workspaces, including Free, data sharing is on by default. You can turn off Improve the model for everyone under Settings, then Data controls, and keep your chat history."),
         ("Which model does the free plan use?",
-         "OpenAI does not say the same thing on both pages. Its pricing page lists unlimited text chats with GPT-6 on Free; its free-tier FAQ still names GPT-5.6 Luna, with Think for longer reasoning. Both are quoted here with their source rather than one being asserted."),
+         "OpenAI's model guide, updated on 17 December 2026, says Free and Go use GPT-6 Luna by default in Chat, and that you cannot switch to another model on Free. Its free-tier FAQ still names GPT-5.6 Luna, and its pricing page says GPT-6, so the FAQ is the stale one. What you can do on Free is give the model more time to think for a single message."),
         ("Does ChatGPT free need a credit card?",
          "No. The free tier needs an account, not a payment method."),
     ],
@@ -258,9 +258,22 @@ TOOLS["chatgpt"] = dict(
          "Custom GPTs are retiring across all plans; existing GPTs are usable only before their applicable retirement date and subject to access permissions."),
         ("https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq", "Custom GPT retirement and migration FAQ",
          "Across all plans, standard retirement 11 December 2026 at 10 AM Pacific, FedRAMP and approved enterprise deferrals 28 February 2027; existing chats stay and plugins replace them."),
+        ("https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt", "Choosing a model in ChatGPT",
+         "Free and Go use GPT-6 Luna by default in Chat; Think on web and Think harder on mobile give one message more time; the model picker belongs to Plus, Pro and managed workspaces."),
         ("https://help.openai.com/en/articles/20001256-plugins-in-chatgpt", "Plugins in ChatGPT",
          "The plugin directory is available across ChatGPT plans; installing a plugin depends on your plan and workspace."),
     ],
+    howto=dict(
+        note="Steps read from OpenAI's own help centre on 17 December 2026.",
+        steps=[
+            "Go to chatgpt.com and sign in. A free account is all it takes; the free tier asks for no card.",
+            "Type in the message box and send. ChatGPT has already picked a model, so you can start on the first message.",
+            "On Free the model is GPT-6 Luna and you cannot switch to another one. What you can change is how long it thinks.",
+            "On the web, select Think in the message box before you send. On mobile, open the + menu and select Think harder. That buys one message more time, not a different model.",
+            "To add a plugin, open Plugins in the sidebar, pick one, read its apps and setup, then select Install plugin. If it asks, select Connect and sign in to that service's own account.",
+            "Once a plugin is installed you do not have to call it. ChatGPT uses it when it is relevant. To choose one yourself, type @ and its name, or use + or Plugins in the composer.",
+        ],
+    ),
     prev=("gemini", "Gemini"),
     next=("gemini-notebook", "Gemini Notebook"),
 )
@@ -503,11 +516,25 @@ def related_html(slug):
     )
 
 
+def howto_block(t):
+    """The steps a viewer needs to actually use the tool, from its own help docs."""
+    h = t.get("howto")
+    if not h:
+        return ""
+    items = "\n".join('    <li><span class="n">%02d</span><p>%s</p></li>' % (i + 1, step)
+                       for i, step in enumerate(h["steps"]))
+    return ('  <div class="notes howto" id="howto">\n'
+            '    <h3 class="mono amber" style="margin:0">How you actually use it</h3>\n'
+            '    <p class="howdate">%s</p>\n'
+            '    <ol class="steps">\n%s\n    </ol>\n'
+            '  </div>\n' % (h["note"], items))
+
+
 def build(slug, t):
     chk = t.get("checked", CHECKED)
     page = TEMPLATE.format(
         title=t["title"], desc=t["desc"].replace(CHECKED, chk), slug=slug, name=t["name"], cat=t["cat"], checked=chk,
-        h1=t["h1"], sub=t["sub"], answer=t["answer"],
+        h1=t["h1"], sub=t["sub"], answer=t["answer"], howto=howto_block(t),
         stat_fig=t["stat_fig"], stat_sub=t["stat_sub"], table=t["table"],
         free=li(t["free"]), paid=li(t["paid"]), metered=li(t["metered"]), stops=li(t["stops"]),
         extra=t.get("extra", "").replace("__VISIT__", t.get("visit", "")),
