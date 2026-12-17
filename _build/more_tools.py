@@ -130,6 +130,16 @@ T["zapier"] = dict(
         ("https://zapier.com/pricing", "Pricing",
          "The plan line-up above Free."),
     ],
+    howto=dict(
+        note="Steps read from Zapier's own help centre on 17 December 2026, for Classic Zaps.",
+        steps=[
+            "Sign in to Zapier and start a new Zap.",
+            "Choose the trigger: the app and the event that starts the Zap running.",
+            "Add one or more actions: the events the Zap performs once the trigger fires.",
+            "Test each step with real data, then publish. From then on it runs the actions every time the trigger event happens.",
+            "Watch the task count on the free plan: 100 tasks a month, shared between your Zaps and MCP server actions.",
+        ],
+    ),
     prev=("gemini-notebook", "Gemini Notebook"),
     next=("gamma", "Gamma"),
 )
@@ -203,6 +213,15 @@ T["gamma"] = dict(
     <a class="go" href="__VISIT__" target="_blank" rel="sponsored nofollow noopener">Open Gamma &rarr;</a>
   </div>
 """,
+    howto=dict(
+        note="Steps read from Gamma's own help centre on 17 December 2026.",
+        steps=[
+            "Sign in at gamma.app. Gamma 5 opens with a conversation: tell the agent what you are making and answer its questions, and it builds the gamma for you.",
+            "For the older generator, select Use classic generator at the top of the Home page, next to New from blank.",
+            "In the classic generator pick a mode: Generate drafts from a topic, Paste formats and refines text you have already written, and Import converts an existing file, deck or web page.",
+            "Give it the topic or the content and let it build the first version, then edit the cards, layout and theme yourself.",
+        ],
+    ),
     prev=("zapier", "Zapier"),
     next=("antigravity", "Google Antigravity"),
 )
@@ -792,6 +811,16 @@ T["perplexity"] = dict(
         ("https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html", "Which Perplexity plan is right for you",
          "What the free Standard plan includes, what Pro adds, and the plan comparison table with the free limits: 3 Pro searches a day, 1 Research query a month."),
     ],
+    howto=dict(
+        note="Steps read from Perplexity's own help centre on 17 December 2026.",
+        steps=[
+            "Sign in at perplexity.ai and type your question in plain language in the search box.",
+            "Perplexity searches the web, summarises what it finds, and shows the source for each part of the answer.",
+            "Each question starts a session, and follow-up questions stay in it, so you can refine an answer without starting over.",
+            "When a plain answer is not enough, switch to Pro Search for a guided search that explores the topic in depth. Free accounts get a small number of Pro searches a day.",
+            "Open the sources at the bottom of any answer before you rely on a number.",
+        ],
+    ),
     prev=("github-copilot", "GitHub Copilot"),
     next=("bolt", "Bolt"),
 )
@@ -853,6 +882,16 @@ T["bolt"] = dict(
         ("https://bolt.new/pricing", "Bolt plans and pricing",
          "The free plan's 300K daily and 1M monthly token limits, collaborators, branding, uploads, hosting and databases."),
     ],
+    howto=dict(
+        note="Steps read from Bolt's own QuickStart guide on 17 December 2026.",
+        steps=[
+            "Open bolt.new in Chrome or another Chromium browser.",
+            "In the chatbox, describe the app you want in one prompt. Bolt's own walkthrough builds a pet name picker with dropdowns for animal type and name category.",
+            "Bolt builds the app and shows it running. Refine it by prompting again rather than editing code by hand.",
+            "Add a database if the app needs to store anything, then test it.",
+            "Publish it to a live web address. Bolt notes that its full walkthrough uses just under 300K tokens, which is the free plan's daily limit.",
+        ],
+    ),
     prev=("perplexity", "Perplexity"),
     next=("beautiful-ai", "Beautiful.ai"),
 )
@@ -1337,15 +1376,16 @@ T["luma"] = dict(
     visit="https://lumalabs.ai/",
     name="Luma",
     cat="AI video and image",
+    checked="17 December 2026",
     h1="Is Luma free?",
-    sub="No. Luma's pricing starts at a paid plan, with no free tier.",
+    sub="No. As of 17 December 2026 Luma's pricing starts at a paid plan, with no free tier.",
     title="Is Luma free? No: the plans start at Plus | FreePlan Lab",
-    desc="No. Luma's pricing page starts at the Plus plan, with no free tier listed. Read on lumalabs.ai on 11 December 2026.",
-    answer="<b>No.</b> Luma has no free plan: its pricing page starts at Plus, then Ultra, with Team and Enterprise above that. The credits are what a plan buys, and the page prices video by the second of generation, so there is no free taste to try.",
+    desc="No. Luma's pricing page starts at the Plus plan, with no free tier listed. Read on lumalabs.ai on 17 December 2026.",
+    answer="<b>No.</b> Luma has no free plan: its pricing page as of 17 December 2026 starts at Plus, then Pro and Ultra, with Team and Enterprise above that. The credits are what a plan buys, and the page prices video by the second of generation, so there is no free taste to try.",
     stat_fig="No free plan listed",
     stat_sub="Luma's pricing page starts at the Plus plan. There is no free tier on it.",
     table=rows([
-        ("Free tier", "None on the pricing page", "n", "Plus, Ultra, Team, Enterprise"),
+        ("Free tier", "None on the pricing page", "n", "Plus, Pro, Ultra, Team, Enterprise"),
         ("Video generation", "Not without a plan", "n", "Credits per second, by model and resolution"),
         ("Image generation", "Not without a plan", "n", "Credits per image, by model"),
         ("Lip sync", "Not without a plan", "n", "Credits per second"),
@@ -1504,6 +1544,16 @@ T["synthesia"] = dict(
         ("https://www.synthesia.io/pricing", "Synthesia pricing",
          "The free allowance: 10 minutes of Studio video creation or dubbing, 500 Syren credits, one Syren video as a limited promo, and 3 survey responses."),
     ],
+    howto=dict(
+        note="Steps read from Synthesia's own help centre on 17 December 2026. This is the editor route, not Assistant, which Synthesia sells on Starter and above.",
+        steps=[
+            "Open your video in the Synthesia editor.",
+            "Scripts are per scene, not per video: choose a scene from the scene menu on the left of the canvas.",
+            "Select into the script box and type or paste what the avatar should say. You can upload an audio file instead if you already have the voice recorded.",
+            "Split a long script across several scenes: each scene break acts as a natural pause in the video.",
+            "To reuse a script elsewhere, open the Video actions menu next to the video title and select Copy script.",
+        ],
+    ),
     prev=("runway", "Runway"),
     next=("veed", "VEED"),
 )
