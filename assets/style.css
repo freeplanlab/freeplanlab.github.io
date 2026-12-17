@@ -186,13 +186,13 @@ table.cmp .cat{color:var(--muted);font-size:13px}
 .backtop{display:inline-block;margin-top:26px;color:var(--muted);font-size:13.5px;text-decoration:none}
 .backtop:hover{color:var(--ink)}
 .folders{display:grid;gap:14px;margin-top:6px}
-@media(min-width:780px){.folders{grid-template-columns:1fr 1fr}}
+@media(min-width:780px){.folders{grid-template-columns:1fr}}
 .folder{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(180deg,var(--panel2),#0C121C);border:1px solid var(--line);border-radius:16px;padding:19px 18px 17px;min-height:152px;transition:transform .18s ease,border-color .18s ease}
 .folder:hover{border-color:var(--line2);transform:translateY(-2px)}
 .ftop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
 .flbl{font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--ink)}
 .fcnt{font-size:11.5px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:999px;padding:3px 9px;white-space:nowrap}
-.folder p{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.folder p{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:64ch}
 .fgo{margin-top:auto;font-weight:750;font-size:14.5px;color:var(--amber)}
 .foldnote{color:var(--muted);font-size:13px;margin-top:18px}
 .quick{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
@@ -1151,5 +1151,5 @@ a.card .nm{display:block;line-height:1.15}
 @media(max-width:719px){.fgrid{grid-template-columns:1fr}}
 
 /* ---------- the home folder row: three cards in one row, one per row on a phone ---------- */
-@media(min-width:900px){.folders{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.folders{grid-template-columns:1fr}}
 @media(max-width:899px){.folders{grid-template-columns:1fr}}
