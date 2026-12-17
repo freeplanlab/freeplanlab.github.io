@@ -1446,8 +1446,10 @@ T["leonardo"] = dict(
 )
 
 T["luma"] = dict(
+    extra="""  <p class="sect-sub" style="margin:18px 0 0">New Luma accounts start in Luma Agents, Luma&rsquo;s own page says, and Dream Machine stays available to existing users. So anything you read elsewhere about Dream Machine describes the older interface, not what a new account opens into.</p>
+""",
     visit="https://lumalabs.ai/",
-    name="Luma",
+    name="Luma (Luma Agents)",
     cat="AI video and image",
     checked="17 December 2026",
     h1="Is Luma free?",
@@ -1492,6 +1494,9 @@ T["luma"] = dict(
     sources=[
         ("https://lumalabs.ai/pricing", "Luma plans and pricing",
          "The Plus and Ultra plans, the credit rates per second of video and per image, and the absence of a free tier."),
+        ("https://lumalabs.ai/models/luma-dream-machine-evolved-into-luma-agents",
+         "Dream Machine has evolved into Luma Agents",
+         "That new accounts start in Luma Agents and Dream Machine stays available to existing users."),
     ],
     prev=("designer", "Microsoft Designer"),
     next=("canva", "Canva"),
