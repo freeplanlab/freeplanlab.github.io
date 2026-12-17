@@ -1,0 +1,37 @@
+{
+  "slug": "runway",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Runway generates video from prompts and images. An image-to-video model can turn a still photo into a short clip, such as a leaf moving in the wind.",
+  "finish": "The Free plan gives you enough credits to test supported models and download a result, as long as your chosen clip fits the balance.",
+  "limits": [
+    "125 credits once. They do not expire, refresh or renew.",
+    "Model access varies; an Upgrade prompt means the model is not available on Free.",
+    "You need Standard or higher to buy additional credits."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://runwayml.com/pricing",
+      "https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details",
+      "https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4-Video",
+      "https://help.runwayml.com/hc/en-us/articles/18927776141715-Usage-rights"
+    ]
+  },
+  "sources": [
+    "https://runwayml.com/pricing",
+    "https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details",
+    "https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4-Video",
+    "https://help.runwayml.com/hc/en-us/articles/18927776141715-Usage-rights"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://runwayml.com/",
+    "disclosure": ""
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "heygen",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "HeyGen makes presenter videos from a script and an AI avatar. You can use a ready-made avatar for a short welcome video without filming anyone.",
+  "finish": "The Free plan lets you finish and share a watermarked video by link. HeyGen’s file-download instructions are for paid users.",
+  "limits": [
+    "Up to 3 videos a month, depending on region. Each is capped at one minute.",
+    "Free videos carry a watermark; HeyGen documents a 720p sharing link for its mobile Free plan.",
+    "Downloading the video file is documented for paid users."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.heygen.com/pricing",
+      "https://www.heygen.com/academy/ai-studio/how-to-create-a-new-project",
+      "https://help.heygen.com/en/articles/10207693-how-to-get-started-with-heygen-for-mobile",
+      "https://help.heygen.com/en/articles/9834825-how-to-download-or-export-a-video"
+    ]
+  },
+  "sources": [
+    "https://www.heygen.com/pricing",
+    "https://www.heygen.com/academy/ai-studio/how-to-create-a-new-project",
+    "https://help.heygen.com/en/articles/10207693-how-to-get-started-with-heygen-for-mobile",
+    "https://help.heygen.com/en/articles/9834825-how-to-download-or-export-a-video"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.heygen.com/",
+    "disclosure": ""
+  }
+}

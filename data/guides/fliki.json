@@ -1,0 +1,33 @@
+{
+  "slug": "fliki",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Fliki makes narrated videos from text and combines voice, visuals and captions. You can use the Free tier to turn a short script into a watermarked video for testing or personal use.",
+  "finish": "It is a way to hear how a script sounds before making a version for publication.",
+  "limits": [
+    "The Free plan card lists 3 credits per month.",
+    "Free video exports are 720p and carry a Fliki watermark.",
+    "Commercial rights are not included on Free."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://fliki.ai/pricing",
+      "https://fliki.ai/features/text-to-video"
+    ]
+  },
+  "sources": [
+    "https://fliki.ai/pricing",
+    "https://fliki.ai/features/text-to-video"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://fliki.ai/",
+    "disclosure": ""
+  }
+}

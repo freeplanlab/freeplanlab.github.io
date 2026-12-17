@@ -1,0 +1,37 @@
+{
+  "slug": "synthesia",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Synthesia turns a script into a video with an AI presenter. On Basic, you can make a short welcome or explainer video from a template and watch the watermarked result.",
+  "finish": "If you need a downloadable Studio MP4 rather than an in-app result, Basic does not include that.",
+  "limits": [
+    "Basic includes 10 minutes per month for Studio video creation or dubbing.",
+    "Basic Studio videos carry a Synthesia watermark and cannot be downloaded as a file.",
+    "Stock and synthetic avatars have commercial restrictions, including no paid advertising."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.synthesia.io/pricing",
+      "https://docs.synthesia.io/docs/video-creation",
+      "https://help.synthesia.io/en/articles/9317524-how-do-i-download-my-synthesia-studio-video",
+      "https://help.synthesia.io/en/articles/6341928-synthesia-video-licensing"
+    ]
+  },
+  "sources": [
+    "https://www.synthesia.io/pricing",
+    "https://docs.synthesia.io/docs/video-creation",
+    "https://help.synthesia.io/en/articles/9317524-how-do-i-download-my-synthesia-studio-video",
+    "https://help.synthesia.io/en/articles/6341928-synthesia-video-licensing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.synthesia.io/",
+    "disclosure": ""
+  }
+}

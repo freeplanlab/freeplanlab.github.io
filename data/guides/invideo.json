@@ -1,0 +1,33 @@
+{
+  "slug": "invideo",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "invideo combines a timeline editor with AI tools that can generate shots, voices and music. You can turn your own footage into a short MP4 by arranging and trimming it on the timeline.",
+  "finish": "The vendor says timeline edits and exports do not spend credits, but that does not establish a free AI generation plan.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://invideo.io/pricing/",
+      "https://help.invideo.io/getting-started/how-to-get-started-with-invideo-editor",
+      "https://help.invideo.io/projects-and-exports/how-to-export-video-audio-or-a-png-still-from-invideo-editor",
+      "https://help.invideo.io/credits-and-plans/invideo-plans-and-credits-everything-you-need-to-know"
+    ]
+  },
+  "sources": [
+    "https://invideo.io/pricing/",
+    "https://help.invideo.io/getting-started/how-to-get-started-with-invideo-editor",
+    "https://help.invideo.io/projects-and-exports/how-to-export-video-audio-or-a-png-still-from-invideo-editor",
+    "https://help.invideo.io/credits-and-plans/invideo-plans-and-credits-everything-you-need-to-know"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://invideo.io/",
+    "disclosure": ""
+  }
+}

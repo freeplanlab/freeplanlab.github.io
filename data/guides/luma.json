@@ -1,0 +1,33 @@
+{
+  "slug": "luma",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Luma Agents is the current workspace for new users of Luma’s image and video tools. Its project boards let you generate and compare shots from prompts or images.",
+  "finish": "You can use it to build a short video shot, but Luma’s current individual pricing page does not list a free generation allowance for new users.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://lumalabs.ai/pricing",
+      "https://lumalabs.ai/models/luma-dream-machine-evolved-into-luma-agents",
+      "https://lumalabs.ai/learning-center/articles/luma-UI-the-toolbar",
+      "https://lumalabs.ai/learning-center/articles/welcome-to-luma-agents"
+    ]
+  },
+  "sources": [
+    "https://lumalabs.ai/pricing",
+    "https://lumalabs.ai/models/luma-dream-machine-evolved-into-luma-agents",
+    "https://lumalabs.ai/learning-center/articles/luma-UI-the-toolbar",
+    "https://lumalabs.ai/learning-center/articles/welcome-to-luma-agents"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://lumalabs.ai/",
+    "disclosure": ""
+  }
+}

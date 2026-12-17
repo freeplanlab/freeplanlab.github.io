@@ -1,0 +1,35 @@
+{
+  "slug": "ltx-studio",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "LTX Studio turns prompts and story ideas into visual shots. It is useful for testing a short camera move or putting together a rough storyboard before you make a full video.",
+  "finish": "If your region and account are eligible, the Free allocation lets you generate a short test with an LTX model for personal use.",
+  "limits": [
+    "800 one-time credits where available. They do not expire or renew.",
+    "The Free plan includes access to at least one current image and video model, and Audio-to-Video.",
+    "The Free license is for personal use only. It excludes business, marketing and paid work."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://ltx.studio/pricing",
+      "https://help.ltx.io/hc/en-us/articles/32039381455122-Understanding-the-free-plan",
+      "https://ltx.io/studio/pricing"
+    ]
+  },
+  "sources": [
+    "https://ltx.studio/pricing",
+    "https://help.ltx.io/hc/en-us/articles/32039381455122-Understanding-the-free-plan",
+    "https://ltx.io/studio/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://ltx.studio/",
+    "disclosure": ""
+  }
+}

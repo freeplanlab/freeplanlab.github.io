@@ -1,0 +1,39 @@
+{
+  "slug": "vidu",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Vidu makes short videos from text, images or visual references. With Text to Video, you do not need to upload a photo.",
+  "finish": "With enough free credits, you can make and download a 540p Q4 test clip, such as a wave washing over sand.",
+  "limits": [
+    "The Free card lists Q4 at 540p for 2 credits per second, but does not show a credit allowance.",
+    "The Free card lists 10 references per month.",
+    "Vidu explicitly lists commercial use on Standard, not on Free."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.vidu.com/",
+      "https://www.vidu.com/pricing",
+      "https://www.vidu.com/create/text2video",
+      "https://www.vidu.com/ai-video-generator",
+      "https://www.vidu.com/ai-text-to-video"
+    ]
+  },
+  "sources": [
+    "https://www.vidu.com/",
+    "https://www.vidu.com/pricing",
+    "https://www.vidu.com/create/text2video",
+    "https://www.vidu.com/ai-video-generator",
+    "https://www.vidu.com/ai-text-to-video"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.vidu.com/",
+    "disclosure": ""
+  }
+}
