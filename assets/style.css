@@ -646,7 +646,6 @@ header.site .vstamp{display:none}
   .chip{flex:0 0 auto}
   #featured{padding-top:0}
 }
-@media(max-width:600px){.fgrid .card.feat:nth-child(n+3){display:none}}
 
 /* ---------- tool pages: the one button that opens the tool itself ---------- */
 .visit{margin:20px 0 0}
