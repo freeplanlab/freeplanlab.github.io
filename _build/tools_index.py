@@ -46,6 +46,9 @@ TAGS = {
     "capcut": ["video"],
     "grammarly": ["writing"],
     "invideo": ["video"],
+    "krea": ["image", "video"],
+    "firefly": ["image", "video"],
+    "designer": ["image"],
 }
 
 LABEL = {
@@ -91,6 +94,9 @@ MATCH = {
     "capcut": ["capcut"],
     "grammarly": ["grammarly"],
     "invideo": ["invideo"],
+    "krea": ["krea"],
+    "firefly": ["firefly"],
+    "designer": ["designer"],
 }
 
 
