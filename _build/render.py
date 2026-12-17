@@ -374,7 +374,8 @@ def guide_block(guide, record):
     lang = html.escape(guide.get("lang") or "ar-EG")
     direction = html.escape(guide.get("direction") or "rtl")
     parts = ['  <section class="notes guide" id="guide" lang="%s" dir="%s" style="margin-top:22px">' % (lang, direction)]
-    parts.append('    %s <span class="howdate" dir="ltr">%s, written for a first run</span>'
+    parts.append('    <p dir="ltr" lang="en" style="display:flex;gap:10px;align-items:baseline;margin:0">%s'
+                 '<span class="howdate">%s, written for a first run</span></p>'
                  % (label("The guide"), html.escape(record["name"])))
     if guide.get("title"):
         parts.append('    <h3 style="margin:10px 0 6px;font-size:22px;letter-spacing:-.01em">%s</h3>' % ltr(guide["title"]))
