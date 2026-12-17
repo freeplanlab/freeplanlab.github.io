@@ -639,8 +639,7 @@ header.site .vstamp{display:none}
 .card.feat .tl{margin-bottom:12px}
 .card.feat .go{color:var(--amber)}
 @media(max-width:600px){
-  .findbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:10px 0 10px;margin:14px 0 0;
-    box-shadow:0 1px 0 var(--line)}
+  .findbar{margin:14px 0 0}
   .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto}
