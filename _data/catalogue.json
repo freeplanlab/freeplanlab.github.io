@@ -64,7 +64,8 @@
         "chatgpt",
         "gemini",
         "claude"
-      ]
+      ],
+      "title": "General assistants"
     },
     {
       "key": "presentations",
@@ -74,7 +75,8 @@
       "tools": [
         "gamma",
         "beautiful-ai"
-      ]
+      ],
+      "title": "Presentation tools"
     },
     {
       "key": "writing",

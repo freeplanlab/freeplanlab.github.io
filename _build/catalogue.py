@@ -43,6 +43,7 @@ for _s in _DATA["sections"]:
         "label": html.escape(_plain, quote=False),
         "label_plain": _plain,
         "file": _s.get("file") or _s["key"],
+        "title": _s.get("title") or (_plain + " tools"),
         "blurb": _s["blurb"],
         "tools": list(_s["tools"]),
     })

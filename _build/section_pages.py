@@ -91,7 +91,7 @@ def main():
                 if mm:
                     _dates.append(mm.group(1))
         newest = max(_dates, key=lambda d: _dt.datetime.strptime(d, "%d %B %Y")) if _dates else "17 December 2026"
-        name = "%s tools" % label
+        name = sec["title"]
         desc = "%d %s with the free-plan limit that decides whether you can use them today, each read on the company's own page." % (n, name)
         others = "".join(
             '<a class="chip%s" href="%s.html">%s <span class="cnum">%d</span></a>'
