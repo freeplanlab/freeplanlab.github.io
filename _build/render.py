@@ -259,9 +259,21 @@ def tool_page(src, sec, tool):
         stat = ('  <div class="stat">\n    <div class="fig">%s</div>\n'
                 '    <div class="sub">The first limit the vendor\'s page lists for the free plan. Read on %s.</div>\n  </div>\n'
                 % (html.escape(short(fp["facts"][0], 70)), date))
+    elif fp["status"] == "none_listed":
+        answer = ("No free plan. %s's own page, read on %s, lists no free plan, so this page shows no "
+                  "free-plan facts and no free route. The guide below assumes a paid subscription."
+                  % (vendor, date))
+        free_box = (
+            '<div class="box no">\n      <h3>No free plan listed</h3>\n'
+            '      <p>%s\'s own page was read on %s and lists no free plan, so nothing on this page '
+            'assumes a free route. The tool stays listed because the tool itself is real.</p>\n    </div>'
+            % (vendor, date)
+        )
+        stat = ""
     else:
         answer = ("Not verified. We read %s on %s and did not confirm a free plan there, so this page "
                   "shows no free-plan facts and makes no claim about one." % (src_label, date))
+        stat = ""
         free_box = (
             '<div class="box no">\n      <h3>No free-plan claim</h3>\n'
             '      <p>Nothing here says the free plan is free or that it is not. The page we read was '
@@ -399,6 +411,8 @@ def guide_block(guide, record):
                          % (i, ltr(st.get("title", "")), device, ltr(st.get("body", ""))))
         parts.append("    </ol>")
     fp = guide.get("free_plan") or {}
+    if record["free_plan"]["status"] != "verified":
+        fp = {}  # no quota on a page whose free plan is not verified
     if fp.get("summary") or fp.get("limits"):
         parts.append('    <p style="margin:16px 0 4px">%s</p>' % label("The free plan, in the guide"))
         if fp.get("summary"):
