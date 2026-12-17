@@ -108,7 +108,7 @@ def card_html(tool, section, relative=False):
     key = " ".join(dict.fromkeys(
         (r["name"] + " " + r["summary"] + " " + section["title"] + " " + r["slug"]).lower().replace("&", " ").split()))
     return (
-        '  <a class="card" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
+        '  <a class="card" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
         '    <div class="nm">%s</div>\n'
         '    <div class="tl">%s</div>\n'
         '    <div class="lim mono">%s</div>\n'

@@ -61,6 +61,8 @@ def site_cards(html_text):
     out = {}
     for m in CARD_RE.finditer(html_text):
         block = m.group(0)
+        if 'data-src="cat"' in block:
+            continue  # a card this site's renderer wrote; it is rebuilt from the record every run
         kind = re.search(r'data-kind="([^"]*)"', block)
         name = re.search(r'<div class="nm">([^<]*)', block)
         out[m.group(1)] = {
@@ -116,7 +118,9 @@ def build():
     for sec in sections:
         for t in sec["tools"]:
             if t["card"] is None and t["slug"] in cards:
-                t["card"] = cards[t["slug"]]["card"]
+                # a hand-written card is kept only where the catalogue says the page already exists
+                if t["record"] is None or t["record"].get("existing_page"):
+                    t["card"] = cards[t["slug"]]["card"]
 
     return [s for s in sections if s["tools"]]
 
