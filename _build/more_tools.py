@@ -596,7 +596,7 @@ T["otter"] = dict(
          "300 monthly transcription minutes, the three lifetime imports, the Pro limits, and the Basic feature list."),
     ],
     howto=dict(
-        note="Steps read from Otter's own help centre on 17 December 2026.",
+        note=("Steps read from Otter's own help centre on 17 December 2026. The pictures are missing because Otter's app needs a signed-in session we do not have, and its help article carries no screenshots of its own."),
         steps=[
             "Sign in to Otter.ai in any browser.",
             "Select Record, next to Import in the upper corner of the page. The conversation is titled Note by default, and you can rename it while it records or afterwards.",
@@ -1116,7 +1116,7 @@ T["descript"] = dict(
          "The free plan's 60 media minutes a month, and the media minutes and AI credits on Hobbyist, Creator and Business."),
     ],
     howto=dict(
-        note="Steps read from Descript's own help centre on 17 December 2026.",
+        note=("Steps read from Descript's own help centre on 17 December 2026. The pictures are missing because Descript's editor needs a signed-in session we do not have, and its help article carries no screenshots of its own."),
         steps=[
             "Open Descript and go to the drive view.",
             "Select New project in the top-right corner, then choose the type of project. New projects save to your personal private workspace by default.",
