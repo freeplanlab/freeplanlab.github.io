@@ -452,6 +452,8 @@ TOOLS["elevenlabs"] = dict(
          "A free user may only use the service for non-commercial purposes, and a free account must use a personal email address."),
         ("https://elevenlabs.io/affiliates-terms", "Creator Affiliate Program terms",
          "The required attribution statement, and the rule that the affiliate disclosure sits next to the link rather than only in a footer."),
+        ("https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech", "Text to Speech product guide",
+         "Where the text box is, the voice picker at the bottom left, the settings order of importance, and Generate."),
     ],
     extra="""  <div class="aff">
     <div class="lbl mono amber">Affiliate link</div>
@@ -461,6 +463,17 @@ TOOLS["elevenlabs"] = dict(
   </div>
 """,
     logo=("logo-elevenlabs.png", 170, 22, "ElevenLabs"),
+    howto=dict(
+        note="Steps read from ElevenLabs' own product guide on 17 December 2026.",
+        steps=[
+            "Open ElevenCreative, ElevenLabs' browser app, and go to Text to Speech. The free plan needs a personal email address and is non-commercial.",
+            "Type or paste your text into the input box on the Text to Speech page.",
+            "Choose the voice from your Voices at the bottom left of the screen.",
+            "Adjust the voice settings if you want to. ElevenLabs ranks the voice first, the model second and the settings third for how much they change the result.",
+            "Select Generate to create the audio file.",
+            "Watch the character count before you generate: on the website text to speech costs 1 credit per character, so a 10,000-character script spends the whole free month.",
+        ],
+    ),
     prev=("gamma", "Gamma"),
     next=("antigravity", "Google Antigravity"),
 )

@@ -1296,7 +1296,19 @@ T["leonardo"] = dict(
     sources=[
         ("https://leonardo.ai/pricing", "Leonardo.Ai pricing",
          "150 fast tokens a day on Free, the monthly token counts on the paid plans, and the features each unlocks."),
+        ("https://intercom.help/leonardo-ai/en/articles/8942360-how-to-generate-images-with-leonardo-ai", "How to generate images with Leonardo.Ai",
+         "The prompt box on the home page, the AI creation tool, reference images, dimensions, styles and model choice."),
     ],
+    howto=dict(
+        note="Steps read from Leonardo's own help centre on 17 December 2026.",
+        steps=[
+            "Sign in at leonardo.ai and open the web app.",
+            "Fastest route: click the prompt box on the home page, type your prompt, and select Generate. Leonardo picks the model it thinks fits the prompt.",
+            "For control, open the AI creation tool instead: select Image under the prompt bar, or Image in the left sidebar on the home page.",
+            "In the creation tool the expanded prompt box lets you upload reference images, choose the image dimensions, pick a style, and choose the model yourself.",
+            "Select Generate. The result lands in your feed, where you can upscale it, animate it, or use it as a reference for the next generation.",
+        ],
+    ),
     prev=("jasper", "Jasper"),
     next=("krea", "Krea"),
 )
@@ -1402,7 +1414,19 @@ T["runway"] = dict(
     sources=[
         ("https://runwayml.com/pricing", "Runway pricing",
          "The free plan's 125 one-time credits, the model selection, 5GB storage, and the monthly credits on the paid plan."),
+        ("https://help.runwayml.com/hc/en-us/articles/37425232841875-Getting-Started-with-Generative-Video", "Getting started with generative video",
+         "Tools, Apps, Agent and Workflows, Sessions, and the Gen-4.5, Gen-4 and Gen-4 Turbo model choice."),
     ],
+    howto=dict(
+        note="Steps read from Runway's own getting-started guide on 17 December 2026.",
+        steps=[
+            "Open app.runwayml.com in Chrome and sign in.",
+            "Pick a mode: Tools gives precise control over inputs and settings, Apps are preset experiences for one job, Agent builds multi-shot videos through conversation, and Workflows is the node editor. Using Tools, Apps or Agent creates a Session, which keeps your outputs together.",
+            "Choose the model. Gen-4.5 supports text to video and image to video and gives the highest quality; Gen-4 and Gen-4 Turbo are older, faster and cost fewer credits.",
+            "Write the prompt, and add a starting image if the model takes one.",
+            "Generate. The clip lands in the Session, where you can extend it, re-run it with a changed prompt, or export it.",
+        ],
+    ),
     prev=("canva", "Canva"),
     next=("synthesia", "Synthesia"),
 )
