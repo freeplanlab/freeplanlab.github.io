@@ -15,16 +15,21 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from tools_pages import KIND, KINDFILE, KINDLABEL  # noqa: E402
+from tools_pages import KIND, KINDFILE, KINDLABEL, KINDORDER  # noqa: E402
 
 KINDS = [
     ("video", "Tools that make or edit moving pictures, from a prompt to a browser editor."),
-    ("image", "Tools that generate or edit still images."),
-    ("voice", "Tools for speech, music and sound."),
-    ("writing", "Assistants and document tools for text."),
-    ("coding", "Assistants and environments for writing code."),
-    ("automation", "Tools that connect your apps and run the work for you."),
+    ("image", "Tools that generate or edit still images and design work."),
     ("research", "Search and research tools that answer from sources rather than guessing."),
+    ("coding", "Assistants and environments for writing and shipping code."),
+    ("assistants", "The general-purpose chat assistants, the ones that are not built for one job."),
+    ("presentations", "Tools whose job is turning notes into slides."),
+    ("writing", "Tools that produce or correct written copy."),
+    ("voice", "Text turned into speech."),
+    ("music", "Tools that make music and songs."),
+    ("transcription", "Tools that turn speech into a written record."),
+    ("notes", "The AI inside a notes and documents workspace."),
+    ("automation", "Tools that connect your apps and run the work for you."),
 ]
 
 

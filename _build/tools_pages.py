@@ -591,19 +591,29 @@ def logo_html(t):
 
 
 KIND = {
-    "chatgpt": "writing", "gemini": "writing", "gemini-notebook": "research", "zapier": "automation",
-    "gamma": "writing", "elevenlabs": "voice", "antigravity": "coding", "grok-build": "coding",
-    "claude": "writing", "suno": "voice", "canva": "video", "runway": "video", "otter": "research",
-    "descript": "video", "github-copilot": "coding", "leonardo": "image", "krea": "image",
-    "firefly": "image", "designer": "image", "bolt": "coding", "heygen": "video", "synthesia": "video",
-    "perplexity": "research", "veed": "video", "capcut": "video", "grammarly": "writing",
-    "ideogram": "image", "jasper": "writing", "beautiful-ai": "writing", "notion-ai": "writing",
-    "luma": "video", "invideo": "video", "vids": "video",
+    "runway": "video", "descript": "video", "heygen": "video", "synthesia": "video",
+    "veed": "video", "vids": "video", "capcut": "video", "luma": "video", "invideo": "video",
+    "canva": "image", "leonardo": "image", "krea": "image", "firefly": "image",
+    "designer": "image", "ideogram": "image",
+    "antigravity": "coding", "grok-build": "coding", "github-copilot": "coding", "bolt": "coding",
+    "perplexity": "research", "gemini-notebook": "research",
+    "chatgpt": "assistants", "gemini": "assistants", "claude": "assistants",
+    "gamma": "presentations", "beautiful-ai": "presentations",
+    "grammarly": "writing", "jasper": "writing",
+    "elevenlabs": "voice", "suno": "music", "otter": "transcription",
+    "notion-ai": "notes", "zapier": "automation",
 }
-KINDFILE = {"video": "video", "image": "image", "voice": "voice", "writing": "writing",
-            "coding": "coding", "automation": "automation", "research": "search"}
-KINDLABEL = {"video": "Video", "image": "Image", "voice": "Voice", "writing": "Writing",
-             "coding": "Coding", "automation": "Automation", "research": "Search &amp; Research"}
+KINDFILE = {"video": "video", "image": "image", "coding": "coding", "research": "search",
+            "assistants": "assistants", "presentations": "presentations", "writing": "writing",
+            "voice": "voice", "music": "music", "transcription": "transcription",
+            "notes": "notes", "automation": "automation"}
+KINDLABEL = {"video": "Video", "image": "Image &amp; design", "coding": "Coding",
+             "research": "Search &amp; Research", "assistants": "General assistants",
+             "presentations": "Presentations", "writing": "Writing &amp; proofreading",
+             "voice": "Voice", "music": "Music", "transcription": "Transcription",
+             "notes": "Notes &amp; documents", "automation": "Automation"}
+KINDORDER = ["video", "image", "research", "coding", "assistants", "presentations",
+             "writing", "voice", "music", "transcription", "notes", "automation"]
 
 def build(slug, t):
     chk = t.get("checked", CHECKED)

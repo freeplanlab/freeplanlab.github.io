@@ -56,16 +56,15 @@ TAGS = {
 }
 
 LABEL = {
-    "video": "Video",
-    "image": "Image",
-    "voice": "Voice",
-    "writing": "Writing",
-    "coding": "Coding",
-    "automation": "Automation",
-    "research": "Search &amp; Research",
+    "video": "Video", "image": "Image &amp; design", "coding": "Coding",
+    "research": "Search &amp; Research", "assistants": "General assistants",
+    "presentations": "Presentations", "writing": "Writing &amp; proofreading",
+    "voice": "Voice", "music": "Music", "transcription": "Transcription",
+    "notes": "Notes &amp; documents", "automation": "Automation",
 }
 
-ORDER = ["video", "image", "voice", "writing", "coding", "automation", "research"]
+ORDER = ["video", "image", "research", "coding", "assistants", "presentations",
+         "writing", "voice", "music", "transcription", "notes", "automation"]
 
 # what a video title has to contain for it to count as coverage of that tool
 MATCH = {
@@ -159,7 +158,9 @@ def set_tags(html):
             return re.sub(r'\s*data-kind="[^"]*"', '', block, count=1)
         if "data-tags=" in block:
             block = re.sub(r'data-tags="[^"]*"', 'data-tags="%s"' % " ".join(tags), block, count=1)
-            if "data-kind=" not in block:
+            if "data-kind=" in block:
+                block = re.sub(r'data-kind="[^"]*"', 'data-kind="%s"' % kind, block, count=1)
+            else:
                 block = block.replace('data-tags="', 'data-kind="%s" data-tags="' % kind, 1)
             return block
         return block.replace(
@@ -199,6 +200,11 @@ def fix_counts(html):
     html = re.sub(
         r'The \w+ at the bottom have no free plan at all',
         'The %s at the bottom have no free plan at all' % word,
+        html,
+    )
+    html = re.sub(
+        r'(?:The|Six|Seven|Eight) of them have no free plan at all',
+        '%s of them have no free plan at all' % word.capitalize(),
         html,
     )
     html = re.sub(
