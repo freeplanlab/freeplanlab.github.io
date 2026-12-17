@@ -89,6 +89,14 @@ def main():
             by_slug[s].replace('href="tools/%s.html"' % s, 'href="%s.html"' % s) for s in mine if s in by_slug
         )
         n = len(mine)
+        import datetime as _dt
+        _dates = []
+        for sl in mine:
+            if sl in by_slug:
+                mm = re.search(r"Checked (\d{1,2} [A-Za-z]+ \d{4})", by_slug[sl])
+                if mm:
+                    _dates.append(mm.group(1))
+        newest = max(_dates, key=lambda d: _dt.datetime.strptime(d, "%d %B %Y")) if _dates else "17 December 2026"
         name = "%s tools" % label
         desc = "%d %s with the free-plan limit that decides whether you can use them today, each read on the company's own page." % (n, name)
         others = "".join(
@@ -105,15 +113,16 @@ def main():
   <div class="kicker mono"><span class="pulse"></span>%d %s</div>
   <h1>%s, and the free limit on each.</h1>
   <p class="lede">%s Every line below is the limit on that tool's free plan, read on the company's own page on the date shown. Each tool keeps its own page.</p>
+  <div class="stamp mono">Latest read in this section: <span class="chk">checked %s</span></div>
 </div>
 <div class="wrap">
-  <div class="chips kinds" aria-label="Other kinds of tool">%s</div>
+  <div class="chips" aria-label="Other kinds of tool">%s</div>
   <div class="grid" style="margin-top:18px">
 %s  </div>
   <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">All the tools, by kind &rarr;</a></p>
 </div>
 </main>
-""" % (n, name, label, blurb, others, cards_html)
+""" % (n, name, label, blurb, newest, others, cards_html)
             + footer + "\n</body>\n</html>\n"
         )
         out = os.path.join(ROOT, "tools", slug_file + ".html")
