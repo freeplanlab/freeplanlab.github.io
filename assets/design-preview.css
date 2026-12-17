@@ -139,3 +139,11 @@ h2{line-height:1.16}
 }
 @media (max-width:480px){.hero h1{text-shadow:
     1px 1px 0 var(--yellow),2px 2px 0 var(--yellow),3px 3px 0 var(--yellow),4px 4px 0 var(--yellow)}}
+/* the hero heading is .heroin .htag, which outranks a plain .hero h1 */
+.heroin .htag{
+  text-shadow:
+    1px 1px 0 var(--yellow), 2px 2px 0 var(--yellow), 3px 3px 0 var(--yellow),
+    4px 4px 0 var(--yellow), 5px 5px 0 var(--yellow), 6px 6px 0 var(--yellow);
+}
+@media (max-width:480px){.heroin .htag{text-shadow:
+    1px 1px 0 var(--yellow), 2px 2px 0 var(--yellow), 3px 3px 0 var(--yellow), 4px 4px 0 var(--yellow)}}
