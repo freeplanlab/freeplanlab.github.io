@@ -261,7 +261,7 @@ def featured(html, titles):
     ranked = sorted(
         counts.items(),
         key=lambda kv: (-kv[1][0], -kv[1][1], cards.get(kv[0], ("", ""))[0].lower()),
-    )[:4]
+    )[:3]
     rows = []
     for slug, (n, _starts) in ranked:
         name, line = cards.get(slug, (slug, ""))
