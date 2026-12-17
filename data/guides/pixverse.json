@@ -3,18 +3,39 @@
   "lang": "en",
   "direction": "ltr",
   "checked_on": "2026-12-17",
-  "summary": "PixVerse turns a written prompt or a still image into a short video. It's useful for testing how a shot moves before you put time into a full edit.",
+  "summary": "PixVerse turns a written prompt or a still image into a short video. It is useful for testing how a shot moves before you put time into a full edit.",
   "finish": "On the free Basic plan, you can make and download a short, watermarked clip, like steam rising from a cup of coffee. The credits you have determine which generation settings you can use.",
   "limits": [
-    "60 credits when you sign up.",
-    "30 credits each day you log in. Unused daily credits expire at the end of the UTC day.",
-    "Basic video is capped at 540p and carries a PixVerse watermark."
+    "60 sign-up credits and 30 daily login credits. Unused daily credits do not roll over.",
+    "Basic video is capped at 540p and carries a PixVerse watermark.",
+    "PixVerse only documents commercial permission for paid use of its own models. Third-party models have their own terms."
   ],
   "free_plan": {
     "read_date": "2026-12-17",
-    "sources": ["https://pixverse.ai/en", "https://app.pixverse.ai/subscribe"]
+    "sources": [
+      "https://pixverse.ai/",
+      "https://pixverse.ai/en",
+      "https://app.pixverse.ai/subscribe",
+      "https://pixverse.ai/en/help-center/models-features",
+      "https://pixverse.ai/en/product/text-to-video",
+      "https://pixverse.ai/en/blog/pixverse-web-creator-panel-4-power-features"
+    ]
   },
-  "sources": ["https://pixverse.ai/en", "https://app.pixverse.ai/subscribe", "https://pixverse.ai/en/product/text-to-video", "https://pixverse.ai/en/blog/pixverse-web-creator-panel-4-power-features"],
-  "video": {"status": "coming_soon", "url": null},
-  "outbound": {"kind": "official", "url": "https://pixverse.ai/", "disclosure": null}
+  "sources": [
+    "https://pixverse.ai/",
+    "https://pixverse.ai/en",
+    "https://app.pixverse.ai/subscribe",
+    "https://pixverse.ai/en/help-center/models-features",
+    "https://pixverse.ai/en/product/text-to-video",
+    "https://pixverse.ai/en/blog/pixverse-web-creator-panel-4-power-features"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://pixverse.ai/",
+    "disclosure": ""
+  }
 }

@@ -1,23 +1,29 @@
 {
-  "slug":"midjourney",
-  "lang":"ar-EG",
-  "direction":"rtl",
-  "checked_on":"2026-12-17",
-  "verification":"فتحنا موقع Midjourney الحالي لحد شاشة الدخول. أسماء أدوات Animate ومسارات التوليد والتنزيل متراجعة من الدليل الرسمي وصور واجهته؛ ما اختبرناش التوليد باشتراك جديد.",
-  "title":"حرّك أول صورة على Midjourney ونزّلها MP4",
-  "overview":"ميزة الفيديو في Midjourney بتبدأ بصورة ثابتة، وبتعمل منها لقطة متحركة. الوصف هنا للتحكم في الحركة؛ مش بديل للصورة الأولى.",
-  "goal":"حرّك صورة بسيطة لفنجان قهوة بخارُه بيطلع، ونزّل مقطع MP4 مدته الأولى 5 ثوانٍ.",
-  "prerequisites":["حساب Midjourney باشتراك نشط ورصيد وقت Fast كفاية.","صورة في معرض Midjourney، أو صورة من تصويرك أو عندك حق تستخدمها وترفعها.","على أندرويد افتح الموقع من المتصفح. لو تحكمات التحرير أو قائمة التنزيل ما ظهرتش، استخدم كمبيوتر للمسار الموثق بالقوائم."],
-  "steps":[
-    {"title":"افتح الصورة أو اختار صورة من جهازك", "body":"سجّل من Log in. لو الصورة في معرض Midjourney، افتحها ووسّع Animate في Creation actions. لو الصورة من عندك: من قائمة Image تحت Imagine bar بدّل Create إلى Video، ومن Start frame اختار صورتك من مكتبة Uploads.","device":"واجهة الويب؛ الاشتراك مطلوب للتوليد"},
-    {"title":"اكتب الحركة وضبّط الجودة", "body":"جرّب: Steam rises gently from the coffee cup, fixed camera, no other movement. استخدم Low Motion لو عايز حركة هادية، وSD للتجربة. HD يحتاج Standard أو Pro أو Mega وبوضع Fast. لو عايز تقلّل استهلاك وقت التوليد، اختار Batch Size = 1 بدل أربع نسخ.","device":"واجهة الويب؛ HD يحتاج خطة مؤهلة"},
-    {"title":"ولّد الفيديو وعاينه", "body":"لو فتحت الصورة من المعرض اضغط Animate. لو شغال من Imagine bar، اضغط زر الإرسال. شغّل النتيجة من أولها لآخرها. لو شكل الفنجان بيتغير، ثبت الكاميرا في الوصف وخليك على Low Motion قبل ما تعيد المحاولة.","device":"واجهة الويب؛ الاشتراك مطلوب"},
-    {"title":"نزّل النسخة الأصلية", "body":"من Create أو Organize على الكمبيوتر اعمل كليك يمين على الفيديو، واختار Download Original عشان ينزل MP4. فيه Download for Socials لو هترفعه على منصات التواصل، وDownload as Gif لو محتاج GIF. افتح الملف بعد التنزيل للتأكد.","device":"الخطوة الموثقة: كمبيوتر"}
+  "slug": "midjourney",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Midjourney makes images and can animate a still as the first frame of a video. A subscriber can use it to turn a photo into a five-second clip and save an MP4.",
+  "finish": "The pricing page lists no free video plan, so there is no verified free route for that task.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.midjourney.com/pricing",
+      "https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video"
+    ]
+  },
+  "sources": [
+    "https://www.midjourney.com/pricing",
+    "https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video"
   ],
-  "free_plan":{"summary":"ميزة توليد الفيديو تحتاج اشتراك Midjourney. صفحة الخطط اللي راجعناها ما بتعرضش خطة مجانية لها.","limits":["كل الاشتراكات تقدر تولّد فيديو في Fast ضمن وقت الخطة. Relax للفيديو متاح على Pro أو Mega وبجودة SD بس.","HD متاح على Standard أو Pro أو Mega في Fast. توليد نسخ أكتر بيستهلك وقت GPU أكتر.","لو هتستخدم الفيديو تجاريًا، راجع استثناءات الترخيص في صفحة الخطط وحقوق الصورة اللي بدأت منها."],"sources":["https://www.midjourney.com/pricing","https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video"]},
-  "troubleshooting":[{"issue":"خيار HD مش موجود","fix":"راجع الخطة ووضع التوليد. لو مش مؤهل، كمل على SD أو سيب خطوة HD لحد ما يبقى عندك اشتراك يدعمها."},{"issue":"عايز حركة أبسط","fix":"اختار Low Motion واطلب حركة واحدة. اتأكد إنك محدد Start frame لو بدأت من صورة من جهازك."}],
-  "result":"فيديو MP4 قصير من صورتك، ممكن تستورده في برنامج مونتاج بعد ما تتأكد من شروط الاستخدام المناسبة.",
-  "sources":["https://www.midjourney.com/home","https://www.midjourney.com/pricing","https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video"],
-  "video":{"status":"coming_soon","url":null},
-  "outbound":{"kind":"official","url":"https://www.midjourney.com/home","disclosure":null}
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.midjourney.com/",
+    "disclosure": ""
+  }
 }

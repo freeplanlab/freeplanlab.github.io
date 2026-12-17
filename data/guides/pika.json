@@ -1,24 +1,35 @@
 {
   "slug": "pika",
-  "lang": "ar-EG",
-  "direction": "rtl",
+  "lang": "en",
+  "direction": "ltr",
   "checked_on": "2026-12-17",
-  "verification": "راجعنا Video Studio على الويب في عرض بحجم أندرويد من غير تسجيل دخول، واستخدمنا شرح Pika ومركز المساعدة لتأكيد مسار الحفظ بعد تسجيل الدخول. ما استهلكناش رصيد عشان نعمل اختبار جديد.",
-  "title": "اعمل أول لقطة فيديو على Pika من وصف مكتوب",
-  "overview": "Pika Video Studio بيحوّل وصف أو ملفات مرجعية لمقطع. هنعمل لقطة واحدة من النص من غير رفع صورة أو تسجيل صوت.",
-  "goal": "مقطع أفقي قصير لمركب ورق بيتحرك فوق مية، محفوظ على جهازك كمسودة شخصية.",
-  "prerequisites": ["حساب Pika ورصيد كفاية للموديل والإعدادات اللي تختارها.", "لو معاك أندرويد، استخدم المتصفح. Pika بتقول إن تطبيقها الرسمي للموبايل متاح على iPhone، مش Android."],
-  "steps": [
-    {"title":"افتح Video Studio", "body":"افتح صفحة Video Studio من الرابط الرسمي. اختار Log in لو عندك حساب، أو Try Pika لو أول مرة. استخدم نفس طريقة الدخول كل مرة عشان ترجع لنفس الحساب.","device":"متصفح أندرويد أو كمبيوتر"},
-    {"title":"اوصف اللقطة في Prompt", "body":"جرّب: A small white paper boat drifts slowly across a shallow puddle after rain, soft daylight, fixed camera, no text. سيب Attach references فاضية عشان نجرب النص وحده.","device":"متصفح أندرويد أو كمبيوتر"},
-    {"title":"ظبّط المقاس وعدد المحاولات", "body":"خلّي Aspect Ratio على 16:9، وGenerations على 1. افتح Model وشوف الخيارات وتكلفة التوليد. اختار موديل يناسب الرصيد الظاهر. لو الموديل فيه Audio ومش محتاج صوت، اقفله لو الخيار متاح.","device":"متصفح أندرويد أو كمبيوتر"},
-    {"title":"ابدأ التوليد وراجع النتيجة", "body":"اضغط Start Generating بعد ما تتأكد من التكلفة بالـ Credits. شغّل النتيجة واتأكد إن المركب بيتحرك من غير ما شكله يتغير. لو هتعيد المحاولة، غيّر حاجة واحدة بس في الوصف، عشان تعرف إيه اللي فرق.","device":"متصفح أندرويد أو كمبيوتر"},
-    {"title":"احفظ الملف", "body":"افتح Library، اختار المقطع، واستخدم خيار التنزيل في صفحة النتيجة. شغّل الملف من التنزيلات. لو الهدف نشر تجاري أو شغل لعميل، الخطة Free ما بتديكش رخصة تجارية؛ استخدم خطة فيها الرخصة وتأكد إن معاك حقوق أي مادة رفعتها.","device":"متصفح أندرويد أو كمبيوتر"}
+  "summary": "Pika turns a prompt or reference image into a short clip. Video Studio lets you pick the model and shape of the shot.",
+  "finish": "With enough credits on Free, you can generate and download a personal test clip without a watermark.",
+  "limits": [
+    "The Free tier lists access to all models, but Pika does not list a guaranteed free credit allowance.",
+    "Free downloads have no Pika watermark.",
+    "Free does not include a commercial license."
   ],
-  "free_plan": {"summary":"خطة Free تعرض الوصول للموديلات والتنزيل من غير علامة مائية. الوصول للموديل مش معناه إن تشغيله من غير رصيد.","limits":["الموقع بيعرض تكلفة المحاولة حسب اختيارك. صفحة Free اللي راجعناها ما بتحددش رصيد مجاني شهري مضمون.","الرخصة التجارية مش موجودة على Free، حتى لو الملف نازل من غير علامة مائية.","Free ما فيهاش أولوية طابور ولا وصول مبكر للموديلات الجديدة."],"sources":["https://pika.art/pricing","https://pika.art/faq"]},
-  "troubleshooting":[{"issue":"الفيديو القديم عليه علامة مائية","fix":"Pika بتقول إن العلامة اللي اتحفظت في ملف قديم بتفضل فيه. الترقية ما بتغيرش نفس الملف القديم."},{"issue":"Library فاضية","fix":"اتأكد إنك داخل بنفس طريقة الدخول اللي بدأت بيها. اختيار طريقة دخول تانية ممكن يفتح حساب مختلف."}],
-  "result":"نسخة واحدة من الفيديو محفوظة عندك للاختبار أو الاستخدام الشخصي.",
-  "sources":["https://pika.art/apps/create-video","https://pika.art/pricing","https://pika.art/faq","https://pika.art/learn/pika-iphone-app-ai-videos"],
-  "video":{"status":"coming_soon","url":null},
-  "outbound":{"kind":"official","url":"https://pika.art/apps/create-video","disclosure":null}
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://pika.art/pricing",
+      "https://pika.art/faq",
+      "https://pika.art/apps/create-video"
+    ]
+  },
+  "sources": [
+    "https://pika.art/pricing",
+    "https://pika.art/faq",
+    "https://pika.art/apps/create-video"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://pika.art/",
+    "disclosure": ""
+  }
 }

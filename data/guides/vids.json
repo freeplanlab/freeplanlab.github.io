@@ -1,24 +1,37 @@
 {
-  "slug":"vids",
-  "lang":"ar-EG",
-  "direction":"rtl",
-  "checked_on":"2026-12-17",
-  "verification":"فتحنا رابط Google Vids الحالي لحد اختيار حساب Google. راجعنا مسار الإنشاء والإدراج والتصدير من أدلة Google الرسمية بتاريخ المراجعة وصور الواجهة المرفقة بيها؛ ما عملناش توليد جديد من حساب المستخدم.",
-  "title":"اعمل فيديو قهوة قصير في Google Vids وحمّله MP4",
-  "overview":"Google Vids محرر فيديو من Google. تقدر تجمع مشاهد ومقاطع موجودة عندك، أو تولّد لقطة بالذكاء الاصطناعي وتضيفها لمشروعك. هنا هنولّد لقطة واحدة ونصدّر المشروع.",
-  "goal":"ملف MP4 أفقي، قصير، فيه لقطة لبخار بيطلع من كوب قهوة. تقدر تفتحه على أندرويد بعد تنزيله.",
-  "prerequisites":["حساب Google شخصي أو حساب Google Workspace مؤهل، وجهاز كمبيوتر ومتصفح متوافق.","لو معاك أندرويد بس: Google بتقول تقدر تتفرج على فيديو جاهز من متصفح متوافق، لكن ما تقدرش تعدّل المشروع من الموبايل.","لو التوليد مش متاح في حسابك أو رصيدك خلص، جهّز فيديو قصير من تصويرك كبديل لنفس تمرين التصدير."],
-  "steps":[
-    {"title":"افتح مشروع فيديو جديد", "body":"على الكمبيوتر افتح Google Vids وسجّل بحسابك. في شاشة البداية اختار Landscape لو عايز المشروع أفقي. اضغط Create AI videos. لو عندك مشروع مفتوح، تقدر تفتح AI video من اللوحة الجانبية.","device":"كمبيوتر"},
-    {"title":"اوصف المشهد واضبط المقاس", "body":"من اللوحة اختار Create واكتب: Close-up of a white coffee cup on a wooden table by a window, steam rises gently, static camera, morning light, no text. من زر Omni اختار Landscape ومدّة قصيرة مثل 5 ثواني لو متاحة، و720p للتجربة.","device":"كمبيوتر؛ ميزة التوليد لازم تكون متاحة في حسابك"},
-    {"title":"ولّد اللقطة وحطّها في المشروع", "body":"اضغط Generate. شوف اللقطة، ولو مناسبة اضغط Insert تحتها عشان تدخل الفيديو في المشروع. مهم تعمل Insert قبل ما تقفل، عشان تقدر ترجع تعدّل اللقطة بعدين.","device":"كمبيوتر؛ ميزة التوليد لازم تكون متاحة في حسابك"},
-    {"title":"لو التوليد عليه حد أو مش ظاهر", "body":"سيب خطوة Generate لو رفضت بسبب الأهلية أو الحصة. افتح Blank Vid واستورد ملف فيديو من الكمبيوتر أو من Google Drive بدل التوليد؛ هتقدر تكمل تمرين المعاينة والتصدير على الملف اللي عندك. لو احتجت توليد بعد الحصة، راجع أهلية حسابك وحدوده قبل ما تقرر الترقية.","device":"كمبيوتر"},
-    {"title":"صدّر MP4 وافتحه على الموبايل", "body":"شغّل المشروع واتأكد إن اللقطة اتضافت. جنب Share اضغط Quick sharing options، اختار Export to Drive، وبعد ما يخلص اضغط Open now. افتح ملف MP4 من Google Drive على موبايلك، مش مشروع التحرير نفسه.","device":"التصدير من الكمبيوتر؛ المشاهدة متاحة على أندرويد"}
+  "slug": "vids",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Google Vids is Google’s video editor for assembling clips and adding AI-generated shots. On a computer, you can make a short video, add it to a project and export an MP4 to Drive.",
+  "finish": "Google’s seasonal offer lets personal and Workspace accounts generate up to 25 AI videos at no cost through January 31, 2027.",
+  "limits": [
+    "Up to 25 AI videos under the offer through January 31, 2027. Google does not say the 25 renew monthly.",
+    "The offer names Omni 2.1 Flash and Lyria 3.5.",
+    "You can watch finished videos on Android, but editing requires a computer."
   ],
-  "free_plan":{"summary":"Google أعلنت لحد 25 فيديو بالذكاء الاصطناعي بدون تكلفة لغاية 31 يناير 2027 لحسابات Google الشخصية وGoogle Workspace، على Omni 2.1 Flash وLyria 3.5 حسب الإعلان.","limits":["الإعلان ما بيقولش إن الـ25 بتتجدد شهريًا. ما تعتبرهاش رصيد شهري مضمون.","Google بتنشر حدود تانية مختلفة حسب نوع الحساب وطريقة الحساب، ومنها جداول بتحسب بالثواني. راجع المتاح في حسابك والرسالة اللي تظهر لك عند التوليد بدل ما تعتمد على رقم واحد لكل الحسابات.","إنشاء المشروع أو تعديله يحتاج كمبيوتر، بغض النظر عن الخطة."],"sources":["https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/","https://support.google.com/docs/answer/15609411?hl=en","https://support.google.com/docs/answer/15082958?hl=en"]},
-  "troubleshooting":[{"issue":"الملف اتصدّر من غير اللقطة","fix":"ارجع للمشروع وتأكد إنك ضغطت Insert بعد التوليد وإن اللقطة موجودة في التايملاين، وبعدين صدّر تاني."},{"issue":"الفيديو مش بيتعدّل من أندرويد","fix":"ده قيد في Google Vids. استخدم كمبيوتر للتعديل، وافتح النسخة الجاهزة أو MP4 من الموبايل للمشاهدة."},{"issue":"الصوت مش مسموع","fix":"قبل ما تعيد التوليد، اتأكد من صوت الكمبيوتر ومن إن مسار اللقطة مش مكتوم في التايملاين."}],
-  "result":"ملف MP4 في Google Drive تقدر تشغله على أندرويد أو الكمبيوتر، من غير ما تشارك مشروع التحرير نفسه.",
-  "sources":["https://vids.google.com/","https://support.google.com/docs/answer/15082958?hl=en","https://support.google.com/docs/answer/16143507?hl=en","https://support.google.com/docs/answer/14917464","https://support.google.com/docs/answer/15609411?hl=en","https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/"],
-  "video":{"status":"coming_soon","url":null},
-  "outbound":{"kind":"official","url":"https://vids.google.com/","disclosure":null}
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+      "https://support.google.com/docs/answer/15082958?hl=en",
+      "https://support.google.com/docs/answer/15609411?hl=en",
+      "https://support.google.com/docs/answer/16143507?hl=en"
+    ]
+  },
+  "sources": [
+    "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+    "https://support.google.com/docs/answer/15082958?hl=en",
+    "https://support.google.com/docs/answer/15609411?hl=en",
+    "https://support.google.com/docs/answer/16143507?hl=en"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://vids.new/",
+    "disclosure": ""
+  }
 }

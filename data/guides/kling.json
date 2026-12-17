@@ -1,24 +1,34 @@
 {
-  "slug":"kling",
-  "lang":"ar-EG",
-  "direction":"rtl",
-  "checked_on":"2026-12-17",
-  "verification":"فتحنا واجهة Kling AI العامة، وشوفنا Video Generation وGenerate في عرض بحجم أندرويد. خطوات المعاينة والتنزيل من شرح Kling الرسمي. ما عملناش توليد من حساب جديد.",
-  "title":"اعمل لقطة قصيرة من وصف مكتوب على Kling AI",
-  "overview":"Kling AI فيه مولّد فيديو بيبدأ من وصف أو صورة. المسار ده لقطة واحدة من النص، من غير صور بداية أو نهاية.",
-  "goal":"فيديو أفقي قصير لعجلة لعبة بتتحرك على ترابيزة، جاهز للتنزيل بعد المعاينة.",
-  "prerequisites":["حساب Kling AI، وإنترنت، ومساحة للتنزيل.","قبل التوليد راجع Credits المطلوبة ورصيد حسابك. لو واجهة التحرير مش ظاهرة كاملة على أندرويد، استخدم كمبيوتر."],
-  "steps":[
-    {"title":"افتح مسار الفيديو", "body":"افتح Kling AI، وسجّل من Sign In. من مساحة التوليد تأكد إن الوضع Video Generation، مش Image Generation.","device":"متصفح أندرويد أو كمبيوتر"},
-    {"title":"اكتب الحركة في خانة الوصف", "body":"جرّب: A small red toy car rolls slowly from left to right on a wooden desk, fixed side camera, natural light, no text. ما ترفعش صور في التجربة دي. عايز الحركة بسيطة عشان تعرف إذا النتيجة مطابقة للوصف.","device":"متصفح أندرويد أو كمبيوتر"},
-    {"title":"اختار نموذجًا وإعدادات مناسبة", "body":"راجع قائمة الموديلات اللي بيظهر فيها اسم زي Kling 4.5 Preview. اختار أقصر مدة مناسبة و16:9 لو الإعدادات دي متاحة للموديل. 480p Draft مثال لإعداد ظهر في الواجهة، مش وعد إنه مجاني أو متاح لكل حساب. راجع تكلفة الطلب قبل ما تكمل، وأي خيار عليه قفل يحتاج رصيد أو خطة مؤهلة حسب اللي يظهر لك.","device":"واجهة الويب؛ بعض الإعدادات تتطلب رصيد أو خطة مؤهلة"},
-    {"title":"ولّد وشوف النتيجة", "body":"اضغط Generate، ولما النتيجة تجهز شغّلها. اتأكد إن العربية ماشية في اتجاه واحد وما اختفتش منها أجزاء. لو حبيت تعيد، قلّل التفاصيل من الوصف وراجع التكلفة تاني.","device":"واجهة الويب"},
-    {"title":"نزّل المقطع", "body":"افتح نتيجة التوليد اللي اخترتها واستخدم خيار التنزيل. شغّل الملف من التنزيلات قبل ما تضيفه في برنامج مونتاج.","device":"واجهة الويب"}
+  "slug": "kling",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Kling AI makes video from a description or an image. You can use it to test whether a single shot moves the way you pictured it.",
+  "finish": "Kling says you can make a 480p draft without a paid subscription if you have enough account credits.",
+  "limits": [
+    "480p Draft in Kling 4.5 Preview does not require a paid subscription.",
+    "Each generation uses account credits; the vendor does not list a free credit allowance on this page."
   ],
-  "free_plan":{"summary":"حدود الخطة المجانية لسه مش مؤكدة في دليلنا.","limits":[],"sources":["https://kling.ai/feature/ai-video-generator"]},
-  "troubleshooting":[{"issue":"مش شايف إعدادات الفيديو","fix":"اتأكد إن الوضع Video Generation وإنك مش في محرر الصور. لو أجزاء من الواجهة مخفية في شاشة صغيرة، جرّب من كمبيوتر."},{"issue":"الرصيد مش مكفي للطلب","fix":"قلّل المدة أو اختار إعداد تاني متاح، وبص على الرصيد المطلوب قبل الضغط على Generate."}],
-  "result":"مقطع فيديو نازل على جهازك بعد ما اتأكدت من الحركة ومن تشغيل الملف.",
-  "sources":["https://kling.ai/app","https://kling.ai/feature/ai-video-generator","https://kling.ai/explore/download_kling_ai_video"],
-  "video":{"status":"coming_soon","url":null},
-  "outbound":{"kind":"official","url":"https://kling.ai/app","disclosure":null}
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://kling.ai/feature/ai-video-generator",
+      "https://kling.ai/app",
+      "https://kling.ai/explore/download_kling_ai_video"
+    ]
+  },
+  "sources": [
+    "https://kling.ai/feature/ai-video-generator",
+    "https://kling.ai/app",
+    "https://kling.ai/explore/download_kling_ai_video"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://kling.ai/",
+    "disclosure": ""
+  }
 }

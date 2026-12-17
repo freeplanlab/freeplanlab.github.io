@@ -272,7 +272,8 @@ def short_video_page(src, sec, tool):
 
     # commercial use decides whether the tool can be used for work: it stays in the three lines
     cu = r.get("commercial_use") or {}
-    if (cu.get("status") or "") == "not_allowed":
+    already = any("commercial" in str(x).lower() for x in limits)
+    if (cu.get("status") or "") == "not_allowed" and not already:
         note = (cu.get("note") or "").strip()
         if note:
             line = "Commercial use: " + note[0].lower() + note[1:]
