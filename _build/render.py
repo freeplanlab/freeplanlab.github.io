@@ -459,7 +459,12 @@ def video_block(record, guide):
         return ('  <div class="visit" style="display:block"><p class="sect-sub" style="margin:0">%s '
                 '<b>The episode for %s is coming.</b> Nothing is played here until it is out.</p></div>\n'
                 % (label("The video"), html.escape(record["name"])))
-    if status not in ("published", "scheduled") or not url:
+    if status == "scheduled":
+        when = v.get("scheduled_for") or v.get("date") or v.get("publish_at") or ""
+        return ('  <div class="visit" style="display:block"><p class="sect-sub" style="margin:0">%s '
+                '<b>Scheduled%s, not public yet.</b> The player appears here once the episode is live.</p></div>\n'
+                % (label("The video"), (" for " + html.escape(str(when))) if when else ""))
+    if status != "published" or not url:
         return ""
     ident = None
     m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/shorts/)([A-Za-z0-9_-]{6,})", url)
@@ -491,8 +496,31 @@ def outbound_block(record, guide):
                 '<a href="%s" target="_blank" rel="noopener sponsored">%s</a></p>\n'
                 '  <p class="sect-sub" style="margin:4px 0 0">%s</p>\n'
                 % (html.escape(url, quote=True), html.escape(record["name"]), html.escape(note)))
-    return ('  <p class="src mono" dir="ltr" style="margin-top:10px"><a href="%s" target="_blank" rel="noopener">%s</a></p>\n'
-            % (html.escape(url, quote=True), html.escape(url)))
+    return ""  # an official link is the page's own Open button; only an affiliate link is called out here
+
+
+
+def inject_blocks(path, sec, tool):
+    """Put the guide, the video and the link onto a page the site already had."""
+    record = tool["record"]
+    guide = load_guide(record)
+    block = guide_block(guide, record) + video_block(record, guide) + outbound_block(record, guide)
+    if not block:
+        return False
+    text = read(path)
+    if "<!--cat:blocks:start-->" in text:
+        i = text.index("<!--cat:blocks:start-->") + len("<!--cat:blocks:start-->")
+        j = text.index("<!--cat:blocks:end-->", i)
+        text = text[:i] + "\n" + block + text[j:]
+    else:
+        anchor = '<div class="visit">'
+        if anchor not in text:
+            return False
+        i = text.index(anchor)
+        text = text[:i] + "<!--cat:blocks:start-->\n" + block + "<!--cat:blocks:end-->\n  " + text[i:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
 
 
 # ---------------------------------------------------------------------- main
@@ -523,7 +551,7 @@ def main():
     with open(TOOLS, "w", encoding="utf-8") as f:
         f.write(tools_page)
 
-    written, generated = [], []
+    written, generated, injected = [], [], []
     for sec in SECTIONS:
         out = os.path.join(TOOLDIR, sec["file"] + ".html")
         with open(out, "w", encoding="utf-8") as f:
@@ -534,6 +562,8 @@ def main():
                 continue
             path = os.path.join(TOOLDIR, t["slug"] + ".html")
             if t["record"].get("existing_page") and os.path.exists(path):
+                if inject_blocks(path, sec, t):
+                    injected.append(t["slug"])
                 continue
             with open(path, "w", encoding="utf-8") as f:
                 f.write(tool_page(src, sec, t))
@@ -553,6 +583,7 @@ def main():
     print("sections:", len(SECTIONS), "tools:", total)
     print("section pages:", ", ".join(written))
     print("tool pages generated:", ", ".join(generated) or "none")
+    print("blocks injected into existing pages:", ", ".join(injected) or "none")
     print("removed:", ", ".join(removed) or "none")
 
 
