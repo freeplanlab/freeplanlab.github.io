@@ -730,3 +730,40 @@ footer.site img.flogo{height:26px;width:auto;display:block;align-self:center}
   header.hero .hbrand img.logo{height:38px}
   footer.site img.flogo{height:23px}
 }
+
+/* ---------- the dark band as the header on every page ----------
+   Same family as the homepage hero: the channel artwork behind, the lockup
+   and the nav row inside it, nothing outside the band. The old white bar and
+   the separate cover strip below it are both gone, so a page never shows two
+   dark bands stacked. Not fixed: it scrolls away with the page, like the hero. */
+header.site{
+  position:relative;top:auto;z-index:5;display:block;height:auto;aspect-ratio:auto;
+  padding:0;overflow:visible;border-bottom:0;box-shadow:none;backdrop-filter:none;
+  background:#0A0E17 url(hero-art.jpg) center 42%/cover no-repeat;color:#fff;isolation:isolate}
+header.site::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,9,16,.42),rgba(6,9,16,.72))}
+header.site .coverband{display:none}
+header.site .wrap{position:relative;z-index:2;order:0;left:auto;right:auto;top:auto;transform:none;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0 18px;
+  width:100%;max-width:1080px;margin:0 auto;height:88px;padding:0 24px}
+header.site .brand{color:#fff;gap:10px;font-size:19px;letter-spacing:-.02em;text-shadow:none}
+header.site .brand img.logo{height:34px;width:auto;display:block}
+header.site nav{margin-left:auto;width:auto;max-width:none;display:flex;flex-wrap:nowrap;
+  justify-content:flex-end;gap:4px clamp(10px,1.6vw,18px);overflow:visible;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}
+header.site nav a{color:#F3A64C;font-size:inherit;display:inline-block;padding:6px 1px;
+  text-shadow:none;white-space:nowrap}
+header.site nav a:hover{color:#FFC078}
+header.site nav a .em{display:none}
+@media(max-width:860px){
+  header.site .wrap{flex-wrap:wrap;height:auto;padding:12px 18px;row-gap:9px}
+  header.site .brand img.logo{height:30px}
+  header.site .brand{font-size:17px}
+  header.site nav{margin-left:0;width:100%;justify-content:flex-start;gap:6px 13px;
+    font-size:10.5px;letter-spacing:.1em;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  header.site nav::-webkit-scrollbar{display:none}
+}
+@media(max-width:600px){
+  header.site{background-image:url(hero-art-phone.jpg);background-position:center 0%}
+}
