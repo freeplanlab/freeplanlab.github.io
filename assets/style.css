@@ -1145,6 +1145,17 @@ a.card .nm .ic.word,.ucard .u-title .ic.word{height:.8em;vertical-align:-.06em;m
 a.card .nm{display:block;line-height:1.15}
 .ucard .u-title{line-height:1.15}
 
+
+/* ---------- the folder cards take the trend card's anatomy ---------- */
+.folders .tcard{flex:none;max-width:none}
+.fcard .fband{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:16/9;
+  background:radial-gradient(460px 160px at 50% 120%, rgba(234,179,8,.17), rgba(234,179,8,0) 72%),
+             linear-gradient(180deg,#111A29 0%,#0C101B 58%,#080A10 100%)}
+.fcard .fband svg{width:54px;height:54px;fill:none;stroke:#F3ECDD;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fcard .tbody{gap:9px}
+.fcard h3{font-size:19px}
+.fcard .u-pill{margin-top:2px}
+
 /* ---------- the featured strip is its own block, never three plus an orphan ---------- */
 @media(min-width:1000px){.fgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:720px) and (max-width:999px){.fgrid{grid-template-columns:repeat(2,1fr)}}
