@@ -180,5 +180,16 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})
 var on=false;function t(){var s=window.pageYOffset>700;if(s!==on){on=s;b.classList.toggle('on',s);}}
 window.addEventListener('scroll',t,{passive:true});t();})();
 </script>
+<script>
+(function(){var track=document.getElementById('htrack');if(!track)return;
+track.querySelectorAll('.tcard').forEach(function(card){
+var body=card.querySelector('.tbody');if(!body)return;
+var btn=document.createElement('button');
+btn.type='button';btn.className='tmore';btn.textContent='Read more';
+btn.setAttribute('aria-expanded','false');
+btn.addEventListener('click',function(){var open=card.classList.toggle('is-open');
+btn.textContent=open?'Show less':'Read more';btn.setAttribute('aria-expanded',open?'true':'false');});
+body.appendChild(btn);});})();
+</script>
 </body>
 </html>

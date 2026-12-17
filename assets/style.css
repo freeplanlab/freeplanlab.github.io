@@ -673,3 +673,17 @@ header.site .vstamp{display:none}
 .howfig figcaption{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:6px}
 .howfig .zoom{color:#8A8378}
 .howfig a{display:block}
+
+/* Home news row: a fixed-size card that shows the opening of the story,
+   with a Read more control that reveals the rest. Scoped to #htrack so the
+   trends page keeps its full-length cards. */
+#htrack .tcard{height:500px}
+#htrack .tcard h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#htrack .tcard p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#htrack .tfree{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#htrack .tcard.is-open{height:auto}
+#htrack .tcard.is-open h3,#htrack .tcard.is-open p,#htrack .tfree.is-open{display:block;overflow:visible;-webkit-line-clamp:unset}
+#htrack .tcard.is-open .tfree{display:block;overflow:visible;-webkit-line-clamp:unset}
+#htrack .tmore{margin-top:auto;align-self:flex-start;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);background:none;border:0;border-bottom:1px solid currentColor;padding:3px 0 4px;cursor:pointer}
+#htrack .tmore:hover,#htrack .tmore:focus-visible{color:var(--ink)}
+@media (max-width:700px){#htrack .tcard{height:478px}}
