@@ -541,13 +541,14 @@ T["suno"] = dict(
 )
 
 T["otter"] = dict(
+    checked="17 December 2026",
     visit="https://otter.ai/",
     name="Otter.ai",
     cat="Meeting notes",
     h1="Is Otter free?",
     sub="Yes, with 300 transcription minutes a month. What the Basic plan covers and where it stops.",
     title="Is Otter free? 300 minutes a month, and three imports for life | FreePlan Lab",
-    desc="Yes. Otter's Basic plan gives 300 transcription minutes a month, live transcription, speaker identification and three file imports for the life of the account. Read on otter.ai on 11 December 2026.",
+    desc="Yes. Otter's Basic plan gives 300 transcription minutes a month, live transcription, speaker identification and three file imports for the life of the account. Read on otter.ai on 17 December 2026.",
     answer="<b>Yes.</b> Otter is free on its Basic plan with 300 transcription minutes a month, live transcription, speaker identification and the mobile apps. The number that catches people is three: free accounts get three audio or video file imports for the life of the account, not three a month.",
     stat_fig="300 minutes a month",
     stat_sub="Transcription minutes on the Basic plan, and three file imports for the life of the account.",
@@ -1064,6 +1065,8 @@ T["capcut"] = dict(
 
 T["descript"] = dict(
     visit="https://descript.com/",
+    extra="""  <p class="sect-sub" style="margin:18px 0 0">Re-read on 17 December 2026: the pricing page showed the Free plan and that watermark-free export is not included, but not the 60-minute figure itself. This page therefore keeps what it read on 11 December 2026 rather than borrowing a later date it cannot support.</p>
+""",
     name="Descript",
     cat="Audio and video editing",
     h1="Is Descript free?",

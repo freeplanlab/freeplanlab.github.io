@@ -375,7 +375,8 @@ def ltr(text):
 
 
 def label(text):
-    return '<span class="mono amber en" dir="ltr" lang="en">%s</span>' % html.escape(text)
+    return ('<span class="mono amber en" dir="ltr" lang="en" style="display:block;margin:0">%s</span>'
+            % html.escape(text))
 
 
 def guide_block(guide, record):
@@ -393,16 +394,17 @@ def guide_block(guide, record):
     if guide.get("overview"):
         parts.append('    <p>%s</p>' % ltr(guide["overview"]))
     if guide.get("goal"):
-        parts.append('    <p>%s %s</p>' % (label("What you end up with"), ltr(guide["goal"])))
+        parts.append('    <p style="margin:16px 0 6px">%s</p>' % label("What you end up with"))
+        parts.append('    <p style="margin:0 0 4px">%s</p>' % ltr(guide["goal"]))
     if guide.get("prerequisites"):
-        parts.append('    <p style="margin:14px 0 4px">%s</p>' % label("Before you start"))
+        parts.append('    <p style="margin:20px 0 6px">%s</p>' % label("Before you start"))
         parts.append("    <ul>")
         for item in guide["prerequisites"]:
             parts.append("      <li>%s</li>" % ltr(item))
         parts.append("    </ul>")
     steps = guide.get("steps") or []
     if steps:
-        parts.append('    <p style="margin:16px 0 4px">%s</p>' % label("The steps"))
+        parts.append('    <p style="margin:20px 0 8px">%s</p>' % label("The steps"))
         parts.append('    <ol class="steps">')
         for i, st in enumerate(steps, 1):
             device = (' <span class="mono" dir="ltr" style="font-size:12px;opacity:.75">(%s)</span>'
@@ -414,7 +416,7 @@ def guide_block(guide, record):
     if record["free_plan"]["status"] != "verified":
         fp = {}  # no quota on a page whose free plan is not verified
     if fp.get("summary") or fp.get("limits"):
-        parts.append('    <p style="margin:16px 0 4px">%s</p>' % label("The free plan, in the guide"))
+        parts.append('    <p style="margin:20px 0 6px">%s</p>' % label("The free plan, in the guide"))
         if fp.get("summary"):
             parts.append("    <p>%s</p>" % ltr(fp["summary"]))
         if fp.get("limits"):
@@ -427,14 +429,14 @@ def guide_block(guide, record):
                          % (html.escape(src, quote=True), html.escape(src)))
     trouble = guide.get("troubleshooting") or []
     if trouble:
-        parts.append('    <p style="margin:16px 0 4px">%s</p>' % label("If it goes wrong"))
+        parts.append('    <p style="margin:20px 0 6px">%s</p>' % label("If it goes wrong"))
         for row in trouble:
             parts.append('    <p><b>%s</b> %s</p>' % (ltr(row.get("issue", "")), ltr(row.get("fix", ""))))
     if guide.get("result"):
-        parts.append('    <p style="margin:14px 0 4px">%s</p>' % label("What you end up with"))
+        parts.append('    <p style="margin:20px 0 6px">%s</p>' % label("What you end up with"))
         parts.append("    <p>%s</p>" % ltr(guide["result"]))
     if guide.get("sources"):
-        parts.append('    <p style="margin:14px 0 4px">%s</p>' % label("Sources"))
+        parts.append('    <p style="margin:20px 0 6px">%s</p>' % label("Sources"))
         parts.append('    <ul dir="ltr">')
         for src in guide["sources"]:
             url = src.get("url") if isinstance(src, dict) else src
