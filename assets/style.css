@@ -1150,3 +1150,7 @@ a.card .nm{display:block;line-height:1.15}
 @media(min-width:1000px){.fgrid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:720px) and (max-width:999px){.fgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:719px){.fgrid{grid-template-columns:1fr}}
+
+/* ---------- the home folder row: three cards in one row, one per row on a phone ---------- */
+@media(min-width:900px){.folders{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:899px){.folders{grid-template-columns:1fr}}
