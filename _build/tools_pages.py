@@ -469,7 +469,7 @@ TOOLS["elevenlabs"] = dict(
             "Open ElevenCreative, ElevenLabs' browser app, and go to Text to Speech. The free plan needs a personal email address and is non-commercial.",
             dict(t="Type or paste your text into the input box on the Text to Speech page.",
                  img="elevenlabs-01-compose.png", alt="ElevenLabs Text to Speech page with the text box, the chosen voice, the character counter and the Generate speech button",
-                 cap="The Text to Speech page: the text box, the voice you picked, the character count and Generate speech. Our own screen, December 2026.", w=490, h=560),
+                 cap="The Text to Speech page: the text box, the voice you picked, the character count and Generate speech. Our own screen, December 2026.", w=830, h=615),
             dict(t="Choose the voice from your Voices at the bottom left of the screen.",
                  img="elevenlabs-02-voices.png", alt="ElevenLabs voice picker open, with language and category filters on the left and the list of voices on the right",
                  cap="The voice picker: filter by language and category on the left, pick a voice on the right. Our own screen, December 2026.", w=1098, h=517),
