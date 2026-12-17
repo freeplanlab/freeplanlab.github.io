@@ -543,6 +543,16 @@ T["otter"] = dict(
         ("https://otter.ai/pricing", "Pricing",
          "300 monthly transcription minutes, the three lifetime imports, the Pro limits, and the Basic feature list."),
     ],
+    howto=dict(
+        note="Steps read from Otter's own help centre on 17 December 2026.",
+        steps=[
+            "Sign in to Otter.ai in any browser.",
+            "Select Record, next to Import in the upper corner of the page. The conversation is titled Note by default, and you can rename it while it records or afterwards.",
+            "Speak into your microphone, or use a supported headset or an external mic. The conversation starts transcribing as it records.",
+            "For a Zoom, Google Meet or Microsoft Teams meeting, use Otter Notetaker rather than recording the room: with Safari, a browser can only capture your own voice, not the other participants.",
+            "When you stop, the transcript is in your library, where you can edit it and share it with a person or a Channel.",
+        ],
+    ),
     prev=("suno", "Suno"),
     next=("notion-ai", "Notion AI"),
 )
@@ -1009,6 +1019,16 @@ T["descript"] = dict(
         ("https://descript.com/pricing", "Descript pricing",
          "The free plan's 60 media minutes a month, and the media minutes and AI credits on Hobbyist, Creator and Business."),
     ],
+    howto=dict(
+        note="Steps read from Descript's own help centre on 17 December 2026.",
+        steps=[
+            "Open Descript and go to the drive view.",
+            "Select New project in the top-right corner, then choose the type of project. New projects save to your personal private workspace by default.",
+            "To start another project later, open the menu in the top-left corner of a project and choose File, then New, then Project.",
+            "Add your recording or screen capture to the project. Descript transcribes it, and you edit the audio and video by editing the transcript.",
+            "A project can hold several compositions, so a rough cut and a final version live in the same place.",
+        ],
+    ),
     prev=("capcut", "CapCut"),
     next=("heygen", "HeyGen"),
 )
@@ -1544,6 +1564,16 @@ T["veed"] = dict(
         ("https://www.veed.io/pricing", "VEED pricing",
          "The plan line-up above Free."),
     ],
+    howto=dict(
+        note="Steps read from VEED's own help centre on 17 December 2026.",
+        steps=[
+            "Open VEED and sign in. Its dashboard home page is the fastest route to a finished video.",
+            "Describe the video in the prompt box on the home page, or paste a script you already have, and submit it.",
+            "Before it generates, set what you want: character, subtitle style, background music, audience, video type, tone of voice, platform and aspect ratio.",
+            "Choose roughly how long the finished video should be, then let VEED build the talking-character video.",
+            "To build it yourself instead, open a blank project in the editor, or record your screen and edit straight away.",
+        ],
+    ),
     prev=("synthesia", "Synthesia"),
     next=("chatgpt", "ChatGPT"),
 )
