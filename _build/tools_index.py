@@ -16,6 +16,18 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tools_pages import KIND
 from catalogue import KINDLABEL as LABEL, KINDORDER as ORDER, check as catalogue_check
+import json as _json
+MARKS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
+
+
+def nm_line(slug, name):
+    m = MARKS.get(slug) or {}
+    f = m.get("file", "")
+    if f and m.get("kind") == "word":
+        return '<div class="nm"><img class="ic word" src="assets/%s" alt="%s"></div>' % (f, name)
+    if f:
+        return '<div class="nm"><img class="ic" src="assets/%s" alt="">%s</div>' % (f, name)
+    return '<div class="nm">%s</div>' % name
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -108,7 +120,10 @@ def tool_cards(html):
         html,
         re.S,
     ):
-        name = re.search(r'<div class="nm">([^<]*)', m.group(3))
+        name = re.search(r'<div class="nm">(?:<img[^>]*alt="([^"]*)"[^>]*>)?([^<]*)', m.group(3))
+        if name:
+            nm = (name.group(1) or name.group(2) or "").strip()
+            name = type("M", (), {"group": lambda self, i, _v=nm: _v})()
         line = re.search(r'<div class="tl">([^<]*)', m.group(3))
         out[m.group(2)] = (
             name.group(1).strip() if name else m.group(1),
@@ -252,10 +267,11 @@ def featured(html, titles):
         name, line = cards.get(slug, (slug, ""))
         rows.append(
             '  <a class="card feat" href="tools/%s.html">\n'
-            '    <div class="nm">%s</div>\n'
+            '    <div class="u-line">%d video%s on the channel</div>\n'
+            '    %s\n'
             '    <div class="tl">%s</div>\n'
-            '    <div class="go mono">%d video%s on the channel</div>\n'
-            "  </a>" % (slug, name, line, n, "" if n == 1 else "s")
+            '    <span class="u-more">Read the page <span aria-hidden="true">\u2192</span></span>\n'
+            "  </a>" % (slug, n, "" if n == 1 else "s", nm_line(slug, name), line)
         )
     gemini = counts.get("gemini", (0, 0))[0]
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}

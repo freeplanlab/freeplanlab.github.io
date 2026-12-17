@@ -2258,27 +2258,25 @@
    "summary": "Text to speech and voice cloning.",
    "existing_page": false,
    "free_plan": {
-    "status": "verified",
-    "read_date": "2026-12-17",
-    "source_url": "https://play.ht/pricing/",
-    "facts": [
-     "1,000 characters.",
-     "1 instant voice clone.",
-     "Access to all voices and languages.",
-     "High-fidelity clones and attribution-free use are not included."
-    ]
+    "status": "closed"
    },
    "commercial_use": {
-    "status": "not_stated",
-    "note": "The free plan lists attribution-free use as not included; the page does not spell out the terms."
+    "status": "unverified",
+    "note": "The service has closed, so there are no terms to check."
    },
    "video": {
     "status": "none"
    },
    "outbound": {
-    "kind": "official",
-    "url": "https://play.ht/",
+    "kind": "none",
+    "url": "",
     "disclosure": ""
+   },
+   "listed": false,
+   "closed": {
+    "when": "July 2025",
+    "by": "Meta",
+    "text": "PlayHT traded as PlayAI. Meta acquired the company in July 2025. The service has closed: the site no longer answers, and play.ht and play.ai now sit on Meta's name servers with nothing serving a page. We could not verify a successor product, so none is named here."
    }
   },
   {

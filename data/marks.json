@@ -1,0 +1,278 @@
+{
+ "pixverse": {
+  "file": "ic-pixverse.svg",
+  "kind": "sym"
+ },
+ "pika": {
+  "file": "ic-pika.svg",
+  "kind": "sym"
+ },
+ "vidu": {
+  "file": "logo-vidu.svg",
+  "kind": "word"
+ },
+ "kling": {
+  "file": "ic-kling.png",
+  "kind": "sym"
+ },
+ "midjourney": {
+  "file": "ic-midjourney.png",
+  "kind": "sym"
+ },
+ "recraft": {
+  "file": "ic-recraft.png",
+  "kind": "sym"
+ },
+ "magnific": {
+  "file": "logo-magnific.svg",
+  "kind": "word"
+ },
+ "playground": {
+  "file": "ic-playground.png",
+  "kind": "sym"
+ },
+ "murf": {
+  "file": "ic-murf.png",
+  "kind": "sym"
+ },
+ "udio": {
+  "file": "ic-udio.png",
+  "kind": "sym"
+ },
+ "windsurf": {
+  "file": "ic-windsurf.svg",
+  "kind": "sym"
+ },
+ "replit": {
+  "file": "ic-replit.png",
+  "kind": "sym"
+ },
+ "lovable": {
+  "file": "ic-lovable.svg",
+  "kind": "sym"
+ },
+ "v0": {
+  "file": "logo-v0.svg",
+  "kind": "word"
+ },
+ "mistral-le-chat": {
+  "file": "logo-mistral-le-chat.svg",
+  "kind": "word"
+ },
+ "deepseek": {
+  "file": "ic-deepseek.png",
+  "kind": "sym"
+ },
+ "qwen": {
+  "file": "ic-qwen.png",
+  "kind": "sym"
+ },
+ "kimi": {
+  "file": "ic-kimi.png",
+  "kind": "sym"
+ },
+ "chatgpt": {
+  "file": "ic-chatgpt.svg",
+  "kind": "sym"
+ },
+ "gemini": {
+  "file": "ic-gemini.png",
+  "kind": "sym"
+ },
+ "elevenlabs": {
+  "file": "logo-elevenlabs.png",
+  "kind": "word"
+ },
+ "gemini-notebook": {
+  "file": "ic-gemini-notebook.png",
+  "kind": "sym"
+ },
+ "zapier": {
+  "file": "word-zapier.svg",
+  "kind": "word"
+ },
+ "gamma": {
+  "file": "logo-gamma.svg",
+  "kind": "word"
+ },
+ "antigravity": {
+  "file": "logo-antigravity.svg",
+  "kind": "word"
+ },
+ "grok-build": {
+  "file": "logo-grok-build.svg",
+  "kind": "word"
+ },
+ "claude": {
+  "file": "ic-claude.svg",
+  "kind": "sym"
+ },
+ "suno": {
+  "file": "logo-suno.svg",
+  "kind": "word"
+ },
+ "otter": {
+  "file": "ic-otter.png",
+  "kind": "sym"
+ },
+ "notion-ai": {
+  "file": "ic-notion-ai.png",
+  "kind": "sym"
+ },
+ "grammarly": {
+  "file": "ic-grammarly.svg",
+  "kind": "sym"
+ },
+ "github-copilot": {
+  "file": "ic-github-copilot.svg",
+  "kind": "sym"
+ },
+ "perplexity": {
+  "file": "ic-perplexity.svg",
+  "kind": "sym"
+ },
+ "bolt": {
+  "file": "ic-bolt.svg",
+  "kind": "sym"
+ },
+ "beautiful-ai": {
+  "file": "ic-beautiful-ai.png",
+  "kind": "sym"
+ },
+ "capcut": {
+  "file": "logo-capcut.svg",
+  "kind": "word"
+ },
+ "descript": {
+  "file": "logo-descript.svg",
+  "kind": "word"
+ },
+ "heygen": {
+  "file": "ic-heygen.png",
+  "kind": "sym"
+ },
+ "ideogram": {
+  "file": "ic-ideogram.svg",
+  "kind": "sym"
+ },
+ "invideo": {
+  "file": "ic-invideo.svg",
+  "kind": "sym"
+ },
+ "jasper": {
+  "file": "word-jasper.svg",
+  "kind": "word"
+ },
+ "leonardo": {
+  "file": "ic-leonardo.png",
+  "kind": "sym"
+ },
+ "luma": {
+  "file": "ic-luma.png",
+  "kind": "sym"
+ },
+ "runway": {
+  "file": "ic-runway.png",
+  "kind": "sym"
+ },
+ "synthesia": {
+  "file": "logo-synthesia.svg",
+  "kind": "word"
+ },
+ "veed": {
+  "file": "logo-veed.svg",
+  "kind": "word"
+ },
+ "canva": {
+  "file": "logo-canva.svg",
+  "kind": "word"
+ },
+ "krea": {
+  "file": "ic-krea.png",
+  "kind": "sym"
+ },
+ "firefly": {
+  "file": "ic-firefly.png",
+  "kind": "sym"
+ },
+ "designer": {
+  "file": "ic-designer.png",
+  "kind": "sym"
+ },
+ "vids": {
+  "file": "ic-vids.png",
+  "kind": "sym"
+ },
+ "fish-audio": {
+  "file": "ic-fish-audio.svg",
+  "kind": "sym"
+ },
+ "napkin": {
+  "file": "ic-napkin.png",
+  "kind": "sym"
+ },
+ "tripo": {
+  "file": "ic-tripo.png",
+  "kind": "sym"
+ },
+ "meshy": {
+  "file": "ic-meshy.png",
+  "kind": "sym"
+ },
+ "hailuo": {
+  "file": "ic-hailuo.png",
+  "kind": "sym"
+ },
+ "jimeng-seedance": {
+  "file": "ic-jimeng-seedance.png",
+  "kind": "sym"
+ },
+ "wan": {
+  "file": "ic-wan.png",
+  "kind": "sym"
+ },
+ "hunyuan": {
+  "file": "ic-hunyuan.svg",
+  "kind": "sym"
+ },
+ "z-ai-glm": {
+  "file": "ic-z-ai-glm.svg",
+  "kind": "sym"
+ },
+ "ltx-studio": {
+  "file": "ic-ltx-studio.png",
+  "kind": "sym"
+ },
+ "fliki": {
+  "file": "ic-fliki.png",
+  "kind": "sym"
+ },
+ "kapwing": {
+  "file": "ic-kapwing.svg",
+  "kind": "sym"
+ },
+ "vizard": {
+  "file": "ic-vizard.png",
+  "kind": "sym"
+ },
+ "speechify": {
+  "file": "logo-speechify.svg",
+  "kind": "word"
+ },
+ "playht": {
+  "file": "",
+  "kind": "sym"
+ },
+ "cartesia": {
+  "file": "ic-cartesia.svg",
+  "kind": "sym"
+ },
+ "quillbot": {
+  "file": "ic-quillbot.png",
+  "kind": "sym"
+ },
+ "wordtune": {
+  "file": "logo-wordtune.svg",
+  "kind": "word"
+ }
+}

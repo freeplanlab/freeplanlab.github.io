@@ -97,8 +97,13 @@ def build():
         add({"id": kind, "title": meta["title"], "blurb": meta["blurb"], "file": kind, "tools": []})
         return by_id[kind]
 
-    # catalogue tools, in the catalogue's own order
+    # catalogue tools, in the catalogue's own order. A tool marked listed:false (a service
+    # that has closed) keeps its own page but joins no section, so no card, no section list
+    # and no count ever includes it.
     for t in cat["tools"]:
+        if t.get("listed") is False:
+            CLOSED.append(t)
+            continue
         sec = by_id.get(t["section"])
         if sec is None:
             raise SystemExit("catalogue: %s sits in section %s, which the catalogue does not define" % (t["slug"], t["section"]))
@@ -113,7 +118,9 @@ def build():
     return [s for s in sections if s["tools"]]
 
 
+CLOSED = []
 SECTIONS = build()
+CLOSED_SLUGS = {t["slug"] for t in CLOSED}
 KIND = {}
 KINDFILE = {}
 KINDLABEL = {}

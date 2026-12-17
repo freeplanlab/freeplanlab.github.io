@@ -132,3 +132,6 @@ h2{line-height:1.16}
    shrinks below ~24px never get it. */
 header.hero h1, header.hero .htag, h3, h4, .nm, .fig{text-shadow:none}
 @media (max-width:360px){h1, h2{text-shadow:none}}
+
+/* the heading in the owner's picture is flat ink, no extrusion */
+h1,h2{text-shadow:none!important;-webkit-text-stroke:0!important}

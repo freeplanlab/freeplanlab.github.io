@@ -767,3 +767,381 @@ header.site nav a .em{display:none}
 @media(max-width:600px){
   header.site{background-image:url(hero-art-phone.jpg);background-position:center 0%}
 }
+
+
+/* ============ the bar, the cream page, and one card for every list ============
+   Built from the owner's own screenshot, 17 December 2026. One bar on every page:
+   lockup, nav, a search field and one amber button. One card shape for every list
+   on the site, taken from the trends card: a small line at the top, the title, a
+   short description, a tag pill and a read-more link. */
+:root{
+  --cream:#FAF7F1; --card:#FCF9F2; --hair:#E6DFD2; --hair2:#EFE8DC;
+  --bar:#0A0F16; --bar-ink:#98A2B3;
+  --amber-ui:#E9B77A; --amber-ui-hi:#F3C88F; --amber-ui-ink:#241A0C;
+  --tag-ink:#8A5A16; --tag-line:#E3C48D;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+body{background:var(--cream)}
+
+/* ---------- the bar ---------- */
+header.site{background:var(--bar);background-image:none;border-bottom:1px solid rgba(255,255,255,.07);
+  box-shadow:none;color:#fff;position:relative;top:auto;z-index:20}
+header.site::before{content:none;background:none}
+header.site .coverband{display:none}
+header.site .vstamp{display:none}
+header.site .wrap{display:flex;flex-direction:row;align-items:center;gap:16px;
+  width:100%;max-width:1080px;height:72px;padding:0 24px;margin:0 auto;
+  left:auto;right:auto;top:auto;transform:none}
+header.site .brand{margin:0;flex:0 0 auto;color:#fff}
+header.site .brand img.logo{height:30px}
+header.site nav{margin:0 auto;display:flex;flex-wrap:nowrap;align-items:center;
+  gap:clamp(10px,1.6vw,22px);font-family:var(--sans);font-size:15px;font-weight:500;
+  letter-spacing:0;text-transform:none;color:var(--bar-ink);width:auto;max-width:none;overflow:visible}
+header.site nav a{color:var(--bar-ink);font-size:inherit;padding:6px 0;white-space:nowrap;text-shadow:none}
+header.site nav a:hover{color:#fff}
+header.site nav a .em{display:none}
+header.site .hright{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.hsearch{display:flex;align-items:center;gap:8px;height:40px;width:186px;padding:0 12px;
+  background:#1B2231;border:1px solid rgba(255,255,255,.08);border-radius:9px}
+.hsearch .hmag{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#7C8798;stroke-width:2;stroke-linecap:round}
+.hsearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#E7EAF0;
+  font:500 14px/1 var(--sans);-webkit-appearance:none;appearance:none}
+.hsearch input::placeholder{color:#7C8798}
+.hsearch:focus-within{border-color:rgba(233,183,122,.55);background:#212A3B}
+.hcta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:9px;
+  background:var(--amber-ui);color:var(--amber-ui-ink);font-weight:700;font-size:14.5px;
+  letter-spacing:-.005em;text-decoration:none;white-space:nowrap;border:0}
+.hcta:hover{background:var(--amber-ui-hi)}
+@media(max-width:900px){
+  header.site .wrap{flex-wrap:wrap;height:auto;padding:10px 16px 9px;row-gap:9px;column-gap:10px}
+  header.site .brand img.logo{height:26px}
+  header.site .hright{margin-left:auto;gap:8px}
+  .hsearch{display:none}
+  .hcta{height:34px;padding:0 12px;font-size:13px;border-radius:8px}
+  header.site nav{margin:0;order:3;flex:1 0 100%;justify-content:center;gap:11px;font-size:13px}
+  header.site nav a{padding:2px 0}
+}
+
+/* ---------- the homepage panel: bar and hero inside one rounded dark card ---------- */
+.topwrap{margin:12px 12px 0;border-radius:20px;overflow:hidden;background:var(--bar)}
+.topwrap header.site{border-bottom:1px solid rgba(255,255,255,.08);border-radius:0}
+.topwrap header.hero{position:relative;display:block;height:auto;aspect-ratio:auto;min-height:0;
+  padding:0 0 30px;background:#0A0F16 url(hero-art.jpg) center 42%/cover no-repeat;
+  color:#fff;overflow:hidden;border:0;box-shadow:none}
+.topwrap header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,11,18,.78),rgba(8,11,18,.52) 42%,rgba(8,11,18,.86))}
+.topwrap header.hero .hmarks{position:relative;z-index:1;padding:22px 0 4px}
+.topwrap header.hero .hmarks+.heroin2{margin-top:0}
+.heroin2{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:0 24px;text-align:center}
+.heroin2 h1{margin:12px 0 0;font-size:clamp(31px,4.4vw,58px);line-height:1.07;
+  letter-spacing:-.035em;font-weight:800;color:#fff}
+.heroin2 .hsub{margin:18px auto 0;max-width:620px;font-size:clamp(14px,1.3vw,17px);
+  line-height:1.55;color:#AAB4C2}
+.heroin2 .hpill{display:inline-flex;align-items:center;gap:9px;margin:24px 0 0;padding:9px 16px;
+  border:1px solid rgba(233,183,122,.5);border-radius:999px;color:var(--amber-ui);
+  font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
+.heroin2 .hpill i{width:7px;height:7px;border-radius:50%;background:var(--amber-ui);
+  box-shadow:0 0 0 3px rgba(233,183,122,.16)}
+.heroin2 .hpick{margin:20px 0 0;font-size:15px;color:#8E98A6}
+.hstats{display:inline-flex;align-items:stretch;margin:26px 0 0;padding:0;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:11px;overflow:hidden}
+.hstats a{display:inline-flex;align-items:baseline;gap:7px;padding:13px 18px;color:#9AA4B2;
+  font-size:13px;text-decoration:none;white-space:nowrap}
+.hstats a:hover{background:rgba(255,255,255,.05);color:#E6EAF0}
+.hstats a+a{border-left:1px solid rgba(255,255,255,.1)}
+.hstats b{color:var(--amber-ui);font-weight:800;font-size:14px}
+@media(max-width:760px){
+  .topwrap{margin:8px 8px 0;border-radius:16px}
+  .topwrap header.hero{padding-bottom:24px}
+  .heroin2{padding:0 16px}
+  .heroin2 h1{font-size:clamp(26px,7.2vw,34px);margin-top:10px}
+  .heroin2 .hsub{margin-top:14px;font-size:14px}
+  .heroin2 .hpill{margin-top:18px;padding:8px 13px;font-size:9px;letter-spacing:.13em}
+  .heroin2 .hpick{margin-top:16px;font-size:13.5px}
+  .hstats{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:330px;margin-top:20px;border-radius:10px}
+  .hstats a{padding:10px 12px;font-size:11.5px;gap:6px}
+  .hstats a+a{border-left:0}
+  .hstats a:nth-child(2n){border-left:1px solid rgba(255,255,255,.1)}
+  .hstats a:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .hstats b{font-size:12.5px}
+}
+
+/* ---------- the trends heading on the home page ---------- */
+.home-news .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  padding-bottom:13px;border-bottom:1px solid var(--hair);margin-bottom:20px}
+.home-news .sec-h .sec-ttl{display:flex;flex-direction:column;gap:5px}
+.home-news .sec-h h2{font-size:30px;line-height:1;letter-spacing:-.03em;margin:0}
+.home-news .sec-h .sec-lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8C8477}
+.home-news .sec-h .seelink{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:0;
+  text-transform:none;color:#B45309;border:0;padding:0 0 2px;background:none}
+.home-news .sec-h .seelink:hover{color:#7A3A06}
+.home-news .sect-sub{margin:-6px 0 18px;font-size:14px;line-height:1.5;color:#6E6A61;max-width:78ch}
+@media(max-width:700px){
+  .home-news .sec-h{padding-bottom:10px;margin-bottom:14px}
+  .home-news .sec-h h2{font-size:24px}
+  .home-news .sect-sub{font-size:13px}
+}
+
+/* ---------- one card for every list ---------- */
+/* the shared parts */
+.u-line{font:700 10px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#8C8477}
+.u-pill{display:inline-flex;align-items:center;align-self:flex-start;padding:5px 10px;
+  border:1px solid var(--tag-line);border-radius:999px;color:var(--tag-ink);
+  font:700 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.u-more{display:inline-flex;align-items:center;gap:5px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;text-transform:uppercase;color:#B45309;text-decoration:none}
+.u-more:hover{color:#7A3A06}
+
+/* the trend card itself */
+.tcard{background:var(--card);border:1px solid var(--hair);border-radius:14px;box-shadow:none}
+.tcard .tmedia img{border-radius:13px 13px 0 0}
+.tcard .tbody{gap:10px}
+.tcard h3{font-size:17px;line-height:1.24;letter-spacing:-.015em}
+.tcard p{font-size:13.5px;line-height:1.5;color:#5E5A52}
+.tcard .tlink{font-size:9.5px;letter-spacing:.14em;color:#8C8477}
+.tcard .tlink span{color:#B45309}
+.tcard .tfree{background:none;border:1px solid var(--tag-line);border-radius:12px;padding:9px 11px}
+.tcard .tfree b{color:var(--tag-ink);font-size:9px;letter-spacing:.12em}
+.tcard .tfree span{font-size:12.5px;line-height:1.45;color:#4A4740}
+.tcard .tdate{background:rgba(10,15,22,.82);color:#F1E9DC;border:1px solid rgba(255,255,255,.14);
+  font-size:8.6px;letter-spacing:.1em;padding:4px 8px;border-radius:6px}
+.tcard .tnew{background:var(--amber-ui);color:#241A0C;border:0;font-size:8.4px;letter-spacing:.1em;
+  padding:4px 7px;border-radius:6px}
+#htrack .tmore{font-size:10.5px;letter-spacing:.12em;color:#B45309;border-bottom:1px solid currentColor}
+#htrack .tmore:hover{color:#7A3A06}
+
+/* the tool card: same shape, from the catalogue */
+a.card{background:var(--card);border:1px solid var(--hair);border-radius:14px;box-shadow:none;
+  display:flex;flex-direction:column;gap:7px;padding:16px 17px 15px;text-decoration:none}
+a.card:hover{border-color:#D9CDB6;background:#FFFDF7}
+a.card .u-line{order:0}
+a.card .nm{font-size:19px;line-height:1.2;letter-spacing:-.015em;font-weight:750;color:var(--ink)}
+a.card .tl{font-size:13.5px;line-height:1.45;color:#5E5A52}
+a.card .lim{font:500 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#3F3D37;
+  margin:2px 0 0;padding:0;border:0}
+a.card .warn{margin-top:4px}
+a.card .u-pill{margin-top:8px}
+a.card .u-more{margin-top:2px}
+a.card.feat{border-color:#E0CFA9}
+
+/* the folder cards on the home page */
+.folder{background:var(--card);border:1px solid var(--hair);border-radius:14px;box-shadow:none}
+.folder:hover{border-color:#D9CDB6;background:#FFFDF7}
+.folder .fcnt{border:1px solid var(--tag-line);border-radius:999px;background:none;color:var(--tag-ink);
+  font:700 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;padding:5px 10px}
+
+/* the video card */
+.vcard{background:var(--card);border:1px solid var(--hair);border-radius:14px;box-shadow:none;overflow:hidden}
+.vcard:hover{border-color:#D9CDB6}
+.vcard .vbody{padding:15px 17px 16px;display:flex;flex-direction:column;gap:8px}
+.vcard .vt{font-size:17px;line-height:1.24;letter-spacing:-.015em;margin:0}
+.vcard .vmeta{font:700 9.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#8C8477;margin:0;order:-1}
+.vcard .vn{font-size:13.5px;line-height:1.5;color:#5E5A52;margin:0}
+.vcard .vw{font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;
+  text-transform:uppercase;color:#B45309;margin-top:4px}
+.vcard .u-pill{margin-top:2px}
+
+/* ---------- pass 2: the bar centred, the art quieter, the trends title plain ---------- */
+header.site .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px}
+header.site .brand{justify-self:start;margin:0}
+header.site nav{justify-self:center;margin:0}
+header.site .hright{justify-self:end;margin:0}
+@media(max-width:900px){
+  header.site .wrap{display:flex;flex-wrap:wrap}
+  header.site .hright{margin-left:auto}
+  header.site nav{justify-self:auto}
+}
+.topwrap header.hero .hmrow svg{width:30px;height:30px;max-width:30px;max-height:30px;opacity:.11}
+@media(max-width:600px){.topwrap header.hero .hmrow svg{width:20px;height:20px;max-width:20px;max-height:20px;opacity:.1}}
+.home-news .sec-h h2{background:none;background-image:none;box-shadow:none;padding:0;
+  -webkit-text-fill-color:currentColor;color:var(--ink)}
+
+/* ---------- pass 3: measured off the picture, not guessed ---------- */
+/* the trends heading: title, label on a hairline, View All sitting on the right */
+.home-news .sec-h{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px;
+  border-bottom:0;padding:0 0 12px;margin-bottom:18px}
+.home-news .sec-h .sec-ttl{width:100%;display:flex;flex-direction:column;gap:6px}
+.home-news .sec-h h2{font-size:34px;line-height:1;letter-spacing:-.03em}
+.home-news .sec-h .sec-lbl{display:flex;align-items:center;gap:14px;font-family:var(--sans);
+  font-size:15px;letter-spacing:0;text-transform:none;color:#7C776D;font-weight:400}
+.home-news .sec-h .sec-lbl::after{content:"";flex:1;height:1px;background:var(--hair)}
+.home-news .sec-h .seelink{font-size:15px;font-weight:600;color:#B45309;padding:0 0 1px}
+.home-news .sect-sub{margin:0 0 18px;font-size:13.5px;line-height:1.5;color:#6E6A61;max-width:82ch}
+
+/* the trend card: white chip, filled NEW, outlined tag, plain amber Read More */
+.tcard{border-radius:11px;background:#FDFBF6;border:1px solid #E8E0D2;box-shadow:0 1px 2px rgba(20,18,15,.04)}
+.tcard .tmedia img{border-radius:10px 10px 0 0}
+.tcard .tdate{background:#fff;color:#1D1B17;border:1px solid rgba(20,18,15,.10);
+  font:600 11px/1 var(--sans);letter-spacing:0;text-transform:none;padding:6px 11px;border-radius:999px}
+.tcard .tnew{background:var(--amber-ui);color:#241A0C;border:0;font:700 10px/1 var(--sans);
+  letter-spacing:.02em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.tcard .tlink{font:700 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#8A7A5C}
+.tcard h3{font-size:19px;line-height:1.2;letter-spacing:-.02em;color:#141310}
+.tcard p{font-size:14px;line-height:1.5;color:#4E4A43}
+.tcard .tfree{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tcard .tfree b{display:inline-flex;align-items:center;border:1px solid var(--tag-line);border-radius:999px;
+  padding:6px 11px;color:var(--tag-ink);font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;text-transform:uppercase}
+.tcard .tfree span{font-size:13px;line-height:1.5;color:#4E4A43}
+#htrack .tmore{font:600 15px/1 var(--sans);letter-spacing:0;text-transform:none;color:#B45309;
+  border:0;padding:0;display:inline-flex;align-items:center;gap:6px}
+#htrack .tmore::after{content:"\2192";font-size:14px}
+#htrack .tmore:hover{color:#7A3A06}
+
+/* the folder card: filled count pill, bigger title, plain amber link */
+.folder{border-radius:16px;background:#FEF9F1;border:1px solid #EDE4D4;box-shadow:0 1px 2px rgba(20,18,15,.04);
+  padding:22px 24px 20px}
+.folder .flbl{font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:750;color:#141310}
+.folder .fcnt{background:var(--amber-ui);border:0;color:#241A0C;border-radius:999px;
+  font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;
+  text-transform:uppercase;padding:7px 12px}
+.folder p{font-size:15px;line-height:1.5;color:#4E4A43}
+.folder .fgo{font:600 16px/1 var(--sans);letter-spacing:0;text-transform:none;color:#B45309}
+.folder .fgo span{font-size:15px}
+@media(max-width:700px){
+  .home-news .sec-h h2{font-size:26px}
+  .home-news .sec-h .sec-lbl{font-size:13px}
+  .home-news .sec-h .seelink{font-size:13.5px}
+  .folder{padding:18px 18px 16px;border-radius:14px}
+  .folder .flbl{font-size:19px}
+  .folder p{font-size:13.5px}
+  .folder .fgo{font-size:14px}
+}
+
+/* ---------- pass 4: the tag and the sentence stack, and the list cards ---------- */
+#htrack .tfree{display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow:visible}
+#htrack .tfree b{flex:0 0 auto}
+#htrack .tfree span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#htrack .tcard.is-open .tfree{display:flex}
+#htrack .tcard.is-open .tfree span{display:block;-webkit-line-clamp:unset;overflow:visible}
+.tcard .tbody{gap:9px}
+.tcard .tfree{margin-top:2px}
+
+/* the shared list card (compare rows and any other list built from records) */
+.ucards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+@media(max-width:820px){.ucards{grid-template-columns:1fr;gap:12px}}
+.ucard{background:#FDFBF6;border:1px solid #E8E0D2;border-radius:11px;padding:18px 19px 16px;
+  display:flex;flex-direction:column;gap:9px;box-shadow:0 1px 2px rgba(20,18,15,.04)}
+.ucard .u-title{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.02em;font-weight:750}
+.ucard .u-title a{color:#141310;text-decoration:none}
+.ucard .u-title a:hover{color:#B45309}
+.ucard .u-desc{margin:0;font-size:14px;line-height:1.5;color:#4E4A43}
+.ucard .u-free{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:2px}
+.ucard .u-free b{display:inline-flex;align-items:center;border:1px solid var(--tag-line);border-radius:999px;
+  padding:6px 11px;color:var(--tag-ink);font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;text-transform:uppercase}
+.ucard .u-free span{font-size:13px;line-height:1.5;color:#4E4A43}
+.ucard .u-more{margin-top:auto;padding-top:4px}
+.ucard .u-pill{margin-top:2px}
+
+/* ---------- phone: one card per row, nothing clipped mid-sentence ---------- */
+@media(max-width:700px){
+  #htrack{display:block;overflow:visible;scroll-snap-type:none;padding:0;margin:0}
+  #htrack .tcard{display:flex;flex-direction:column;width:100%;max-width:none;height:auto;
+    margin:0 0 14px;scroll-snap-align:none}
+  #htrack .tcard h3{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:18px;line-height:1.22}
+  #htrack .tcard p{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:14px;line-height:1.5}
+  #htrack .tfree{display:flex;flex-direction:column;overflow:visible}
+  #htrack .tfree span{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:13px}
+  #htrack .tmore{margin-top:12px}
+  #htrack .tbody{padding:14px 15px 16px;gap:10px}
+  #htrack .tdate{font-size:10.5px;padding:5px 9px}
+  #htrack .tnew{font-size:9.5px;padding:5px 8px}
+  #htrack .tlink{font-size:10px}
+  .home-news .sect-sub{margin-bottom:14px}
+  /* every other list: one card per row on a phone */
+  .vcard .vt,.vcard .vn,a.card .nm,a.card .tl,.ucard .u-title,.ucard .u-desc{
+    display:block;overflow:visible;-webkit-line-clamp:unset}
+}
+
+/* ---------- the card's free-plan line: whole sentences ----------
+   The line is the vendor's own sentence now, not a character slice. Desktop clamps it to two
+   whole lines, so the cut lands between words; the phone shows the sentence to its end. */
+a.card .lim{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){
+  a.card .lim{display:block;overflow:visible;-webkit-line-clamp:unset}
+}
+
+/* the clamp breaks between words, and the tag and link sit at the foot of every card */
+a.card .lim{overflow-wrap:normal;word-break:normal}
+a.card .u-pill{margin-top:auto}
+a.card .u-more{margin-top:2px}
+
+/* the free-plan line is never cut, on any width: the vendor's sentence runs to its end */
+a.card .lim{display:block;overflow:visible;-webkit-line-clamp:unset;max-height:none}
+@media(max-width:700px){a.card .lim{display:block;overflow:visible;-webkit-line-clamp:unset}}
+
+/* ---------- the whole trends anatomy on every list: a media plate, the date chip on it ---------- */
+a.card{overflow:hidden;padding:16px 17px 15px}
+a.card .cmedia{margin:-16px -17px 11px;position:relative;height:126px;display:flex;
+  align-items:center;justify-content:center;overflow:hidden;
+  background:#0C1219 radial-gradient(190px 120px at 50% 62%, rgba(233,183,122,.15), rgba(12,18,25,0) 72%)}
+a.card .cmedia img{max-height:48px;max-width:152px;width:auto;height:auto;object-fit:contain;display:block}
+a.card .cmedia .cname{font:750 19px/1.2 var(--sans);letter-spacing:-.015em;color:#E9B77A;
+  text-align:center;padding:0 16px}
+a.card .cdate,.ucard .cdate{position:absolute;top:9px;left:9px;background:#fff;color:#1D1B17;box-shadow:0 1px 0 rgba(12,18,25,.10),0 5px 12px rgba(12,18,25,.20);
+  border-radius:999px;padding:5px 10px;font:600 10px/1 var(--sans);letter-spacing:0;white-space:nowrap}
+.ucard{overflow:hidden;padding:18px 19px 16px}
+.ucard .cmedia{margin:-18px -19px 11px;position:relative;height:132px;display:flex;
+  align-items:center;justify-content:center;overflow:hidden;
+  background:#0C1219 radial-gradient(200px 124px at 50% 62%, rgba(233,183,122,.15), rgba(12,18,25,0) 72%)}
+.ucard .cmedia img{max-height:48px;max-width:152px;width:auto;height:auto;object-fit:contain;display:block}
+.ucard .cmedia .cname{font:750 19px/1.2 var(--sans);letter-spacing:-.015em;color:#E9B77A;
+  text-align:center;padding:0 16px}
+/* the video card: the same chip, on its own thumbnail */
+.vcard .stage{position:relative}
+.vcard .stage .cdate{position:absolute;top:9px;left:9px;background:#fff;color:#1D1B17;border-radius:999px;
+  padding:5px 10px;font:600 10px/1 var(--sans);letter-spacing:0;white-space:nowrap}
+@media(max-width:700px){
+  a.card .cmedia{height:112px}
+  .ucard .cmedia{height:118px}
+  a.card .cmedia .cname,.ucard .cmedia .cname{font-size:17px}
+}
+
+/* a vendor mark sits on a white tile so a dark-on-transparent logo still reads on the plate */
+a.card .cmedia img,.ucard .cmedia img{background:#fff;border-radius:14px;padding:9px 13px;
+  box-shadow:0 8px 22px rgba(0,0,0,.38)}
+
+/* ---------- every list grid is three across on a desktop, one per row on a phone ---------- */
+@media(min-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .vidgrid,.vidgrid.shorts{grid-template-columns:repeat(3,1fr)}
+  .ucards{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:720px) and (max-width:999px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .vidgrid,.vidgrid.shorts{grid-template-columns:repeat(2,1fr)}
+  .ucards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:719px){
+  .grid,.vidgrid,.vidgrid.shorts,.ucards{grid-template-columns:1fr}
+}
+
+/* the tile hugs the mark: a logo chip, not a label */
+a.card .cmedia img,.ucard .cmedia img{padding:6px 9px;border-radius:10px;max-height:42px;max-width:132px}
+
+/* the mark sits a touch larger on the plate so it reads at card size */
+a.card .cmedia img,.ucard .cmedia img{max-height:50px;max-width:150px;padding:7px 11px}
+
+/* ---- plate v5: the mark is the subject of the plate, not a chip in it ---- */
+a.card .cmedia,.ucard .cmedia{height:120px;display:flex;align-items:center;justify-content:center;padding:32px 10px 8px}
+a.card .cmedia img,.ucard .cmedia img{max-height:64px;max-width:86%;width:auto;height:auto;object-fit:contain;display:block;background:none;padding:0;border-radius:0;box-shadow:none}
+a.card .cmedia img.tile,.ucard .cmedia img.tile{background:#fff;border-radius:12px;padding:10px 15px;max-height:72px;max-width:72%;box-sizing:border-box;box-shadow:none}
+a.card .cmedia .cname,.ucard .cmedia .cname{font:800 24px/1 var(--sans);letter-spacing:-.02em;color:#F3ECDD;text-align:center;padding:0 12px}
+@media (max-width:719px){
+  a.card .cmedia,.ucard .cmedia{height:108px;padding:28px 8px 6px}
+  a.card .cmedia img,.ucard .cmedia img{max-height:56px;max-width:84%}
+  a.card .cmedia img.tile,.ucard .cmedia img.tile{max-height:70px;padding:9px 13px}
+  a.card .cmedia .cname,.ucard .cmedia .cname{font-size:20px}
+}
+
+/* ---- the name line: the vendor's mark inline, sized to the cap height of the name ---- */
+a.card .nm .ic,.ucard .u-title .ic{height:.92em;width:auto;max-width:100%;display:inline-block;
+  vertical-align:-.11em;margin-right:.34em;object-fit:contain;border-radius:2px}
+a.card .nm .ic.word,.ucard .u-title .ic.word{height:.8em;vertical-align:-.06em;margin-right:0;border-radius:0}
+a.card .nm{display:block;line-height:1.15}
+.ucard .u-title{line-height:1.15}

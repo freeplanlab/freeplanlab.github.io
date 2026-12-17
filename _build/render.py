@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-from catalogue import SECTIONS, KINDORDER, KINDFILE, KINDLABEL, long_date, read  # noqa: E402
+from catalogue import SECTIONS, KINDORDER, KINDFILE, KINDLABEL, long_date, read, CLOSED, CLOSED_SLUGS  # noqa: E402
 from tools_index import fix_counts  # noqa: E402
 
 TOOLS = os.path.join(ROOT, "tools.html")
@@ -72,7 +72,8 @@ def chrome(src, marker, end):
             .replace('href="compare.html"', 'href="../compare.html"')
             .replace('href="trends.html"', 'href="../trends.html"')
             .replace('href="ask.html"', 'href="../ask.html"')
-            .replace('href="whats-new.html"', 'href="../whats-new.html"'))
+            .replace('href="whats-new.html"', 'href="../whats-new.html"')
+            .replace('action="tools.html"', 'action="../tools.html"'))
 
 
 # ---------------------------------------------------------------------- cards
@@ -97,8 +98,14 @@ def free_line(record):
     if lead is None:
         lead = next((f for f in facts if re.search(r"credit|minute|month|day|week|generation|video|image|word|prompt|resolution|export", f, re.I)), facts[0])
     lead = re.sub(r"^(The |A )?(free plan|free tier|page|FAQ|pricing page)\s+(lists?|says|shows|states)\s+", "", lead, flags=re.I)
-    lead = re.sub(r"^lists?\s+", "", lead, flags=re.I)
-    return "Free: " + short(lead)
+    lead = re.sub(r"^lists?\s+", "", lead, flags=re.I).strip()
+    # The vendor's own sentence, whole. A card never slices it mid-sentence: the phone shows
+    # all of it and the desktop clamps it to whole lines (see a.card .lim in style.css).
+    if lead and lead[-1] not in ".!?":
+        lead += "."
+    if len(lead) > 240:
+        lead = lead[:240].rsplit(" ", 1)[0] + "\u2026"
+    return "Free: " + lead
 
 
 def card_warn(r):
@@ -107,6 +114,36 @@ def card_warn(r):
         if wr.get("text"):
             return "Vendor warning: " + wr["text"].strip()
     return ""
+
+
+def read_day(r):
+    """The day we read the company's own page, as the card's top line."""
+    d = (r.get("free_plan") or {}).get("read_date") or ""
+    try:
+        y, m, dd = d.split("-")
+    except ValueError:
+        return "date on the page"
+    months = ["January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December"]
+    return "%d %s %s" % (int(dd), months[int(m) - 1], y)
+
+
+# The vendor's own mark, only where the repo already holds the file. Nothing is drawn or
+# fetched for a tool we have no mark for: that card carries the tool's name on the plate.
+MARKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
+
+
+def name_line(slug, name, prefix=""):
+    """The name line: the vendor's own mark, with the name in text only when the mark is a symbol."""
+    m = MARKS.get(slug) or {}
+    f = m.get("file", "")
+    if f and m.get("kind") == "word":
+        return ('    <div class="nm"><img class="ic word" src="%sassets/%s" alt="%s"></div>\n'
+                % (prefix, f, html.escape(name, quote=True)))
+    if f:
+        return ('    <div class="nm"><img class="ic" src="%sassets/%s" alt="">%s</div>\n'
+                % (prefix, f, html.escape(name)))
+    return '    <div class="nm">%s</div>\n' % html.escape(name)
 
 
 def card_html(tool, section, relative=False):
@@ -118,16 +155,22 @@ def card_html(tool, section, relative=False):
         (r["name"] + " " + r["summary"] + " " + section["title"] + " " + r["slug"]).lower().replace("&", " ").split()))
     return (
         '  <a class="card%s" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
-        '    <div class="nm">%s</div>\n'
+        '    <div class="u-line">%s</div>\n'
+        '%s'
         '    <div class="tl">%s</div>\n'
         '    <div class="lim mono">%s</div>\n'
         '%s'
+        '    <span class="u-pill">%s</span>\n'
+        '    <span class="u-more">Read the page <span aria-hidden="true">\u2192</span></span>\n'
         '  </a>\n'
         % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
            html.escape(key, quote=True), section["id"], href,
-           html.escape(r["name"]), html.escape(r["summary"]),
+           html.escape(read_day(r)),
+           name_line(r["slug"], r["name"], "../" if relative else ""),
+           html.escape(r["summary"]),
            html.escape(free_line(r)),
-           ('    <div class="warn mono">%s</div>\n' % html.escape(card_warn(r))) if card_warn(r) else "")
+           ('    <div class="warn mono">%s</div>\n' % html.escape(card_warn(r))) if card_warn(r) else "",
+           html.escape(section["title"]))
     )
 
 
@@ -472,8 +515,68 @@ def tool_page(src, sec, tool):
     return page
 
 
+def closed_tool_page(src, sec, tool):
+    """The page of a tool whose service has closed.
 
-# ------------------------------------------------- guide, video, affiliate link
+    It carries no free-plan claim, no read date and no outbound link, because there is no
+    vendor page left to read. The page stays up so anything that already links to it lands
+    on the truth instead of a 404.
+    """
+    r = tool["record"]
+    header = chrome(src, '<header class="site">', "</header>")
+    footer = chrome(src, '<footer class="site">', "</footer>")
+    name = html.escape(r["name"])
+    vendor = html.escape(r["vendor"])
+    closed = r.get("closed") or {}
+    body = html.escape(closed.get("text") or "The service has closed.")
+    same = (r.get("vendor") or "").strip().lower() == (r.get("name") or "").strip().lower()
+    byline = "%s%s.%s It generated speech from text, with voice cloning." % (
+        name,
+        "" if same else " by %s" % vendor,
+        (" Based in %s." % html.escape(("the " + r["origin"]) if r["origin"].strip().upper() in ("USA", "UK", "UAE", "NETHERLANDS") else r["origin"])) if r.get("origin") else "",
+    )
+    desc = "%s The service has closed, so there is no free plan to check and no page to open." % r["summary"]
+    return (
+        head(src, r["slug"], "%s has closed" % r["name"], desc)
+        + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
+<main>
+<div class="wrap">
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
+  <div class="toolhead">
+    <div class="mono amber">%(sectitle)s</div>
+    <h1>%(name)s has closed</h1>
+    <p class="sf">%(summary)s</p>
+  </div>
+  <div class="answer">
+    <div class="lbl mono">The short answer</div>
+    <p>No. %(name)s is no longer available, so there is no free plan to check. This page shows no free-plan facts and no read date, because there is no vendor page left to read.</p>
+  </div>
+  <div class="cols">
+    <div class="box no">
+      <h3>What happened</h3>
+      <p>%(body)s</p>
+    </div>
+    <div class="box">
+      <h3>The tool</h3>
+      <p>%(byline)s</p>
+    </div>
+  </div>
+  <p class="sect-sub" style="margin:26px 0 0"><a href="../%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+</div>
+</main>
+""" % {
+            "secfile": sec["file"],
+            "sectitle": html.escape(sec["title"]),
+            "name": name,
+            "vendor": vendor,
+            "origin": (" From %s." % html.escape(r["origin"])) if r.get("origin") else "",
+            "summary": html.escape(r["summary"]),
+            "body": body,
+            "byline": byline,
+            "alllink": all_link(sec),
+        }
+        + footer + "\n</body>\n</html>\n"
+    )
 
 GUIDES = os.path.join(ROOT, "data", "guides")
 
@@ -680,11 +783,21 @@ def main():
                 f.write(short_video_page(src, sec, t) if short else tool_page(src, sec, t))
             generated.append(t["slug"])
 
-    keep_tools = {t["slug"] for s in SECTIONS for t in s["tools"]}
+    keep_tools = {t["slug"] for s in SECTIONS for t in s["tools"]} | CLOSED_SLUGS
     removed = sweep(set(written), keep_tools)
 
-    # the tool count on the home page folder row
-    total = len(keep_tools)
+    # a closed tool keeps a page but is in no list: its page says so, with no free-plan claim
+    for r in CLOSED:
+        sec = next((s for s in SECTIONS if s["id"] == r["section"]), None)
+        if sec is None:
+            continue
+        path = os.path.join(TOOLDIR, r["slug"] + ".html")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(closed_tool_page(src, sec, {"slug": r["slug"], "name": r["name"], "record": r, "card": None}))
+        generated.append(r["slug"] + " (closed)")
+
+    # the tool count on the home page folder row counts the tools the site lists
+    total = len({t["slug"] for s in SECTIONS for t in s["tools"]})
     index = read(INDEX)
     index = re.sub(r'(<span class="fcnt mono">)\d+ tools(</span>)', r'\g<1>%d tools\2' % total, index)
     index = re.sub(r'\d+ tool pages, last re-checked between', '%d tool pages, last re-checked between' % total, index)
