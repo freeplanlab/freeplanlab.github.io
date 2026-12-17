@@ -125,7 +125,7 @@ def sq3(S):
 # load a webfont). Re-run this file to regenerate both marks after a change.
 HDR=36
 lockup,w=o2(HDR)
-open(os.path.join(OUT,"freeplanlab-lockup.svg"),"w").write(lockup+"\n")
+open(os.path.join(OUT,"freeplanlab-lockup.svg?v=2"),"w").write(lockup+"\n")
 mark=sq2(48)
 open(os.path.join(OUT,"freeplanlab-mark.svg"),"w").write(mark+"\n")
 print("freeplanlab-lockup.svg  %gx%d  (name set at %.1fpx)"%(w,HDR,0.425*HDR))
