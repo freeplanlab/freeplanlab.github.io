@@ -561,7 +561,7 @@ def closed_tool_page(src, sec, tool):
       <p>%(byline)s</p>
     </div>
   </div>
-  <p class="sect-sub" style="margin:26px 0 0"><a href="../%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
 """ % {
