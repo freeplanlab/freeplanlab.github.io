@@ -61,6 +61,8 @@ footer.site a:hover{color:var(--ink)}
 .crumbs a:hover{color:var(--ink)}
 .toolhead{padding:20px 0 0}
 .toolhead h1{font-size:clamp(32px,5.4vw,52px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 12px;font-weight:800}
+.toolhead .tlogo{display:inline-flex;align-items:center;height:28px;margin:14px 0 2px}
+.toolhead .tlogo img{height:28px;width:auto;max-width:170px;display:block}
 .toolhead .sf{color:var(--muted);font-size:clamp(16px,2vw,18.5px);max-width:60ch;margin:0}
 .stat{margin:30px 0 0;background:linear-gradient(180deg,#151D2A,#0E141F);border:1px solid var(--line2);
   border-radius:16px;padding:26px 26px 22px;border-left:3px solid var(--amber)}

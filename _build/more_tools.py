@@ -1506,6 +1506,7 @@ T["veed"] = dict(
 T["canva"] = dict(
     visit="https://www.canva.com/dream-lab/",
     name="Canva",
+    logo=("logo-canva.svg", 87, 28, "Canva"),
     cat="Design suite with an AI video studio",
     checked="17 December 2026",
     h1="Is Canva free?",

@@ -50,7 +50,7 @@ TEMPLATE = """<!doctype html>
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=4">
 {jsonld}
 </head>
 <body>
@@ -64,7 +64,7 @@ TEMPLATE = """<!doctype html>
   <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">🛠️</span>Tools</a> / {name}</div>
   <div class="toolhead">
     <div class="mono amber">{cat}<span class="sep"> &nbsp;&middot;&nbsp; </span><span class="chk">checked {checked}</span></div>
-    <h1>{h1}</h1>
+{logo}    <h1>{h1}</h1>
     <p class="sf">{sub}</p>
   </div>
   <div class="answer">
@@ -561,11 +561,21 @@ def howto_block(t):
             '  </div>\n' % (h["note"], items))
 
 
+def logo_html(t):
+    """The tool's own logo, from its brand or press page, above the question."""
+    lg = t.get("logo")
+    if not lg:
+        return ""
+    src, w, h, alt = lg
+    return ('    <div class="tlogo"><img src="../assets/%s" alt="%s logo" width="%s" height="%s" '
+            'loading="lazy" decoding="async"></div>\n' % (src, alt, w, h))
+
+
 def build(slug, t):
     chk = t.get("checked", CHECKED)
     page = TEMPLATE.format(
         title=t["title"], desc=t["desc"].replace(CHECKED, chk), slug=slug, name=t["name"], cat=t["cat"], checked=chk,
-        h1=t["h1"], sub=t["sub"], answer=t["answer"], howto=howto_block(t),
+        h1=t["h1"], sub=t["sub"], answer=t["answer"], howto=howto_block(t), logo=logo_html(t),
         stat_fig=t["stat_fig"], stat_sub=t["stat_sub"], table=t["table"],
         free=li(t["free"]), paid=li(t["paid"]), metered=li(t["metered"]), stops=li(t["stops"]),
         extra=t.get("extra", "").replace("__VISIT__", t.get("visit", "")),
