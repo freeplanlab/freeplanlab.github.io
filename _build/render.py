@@ -89,8 +89,12 @@ def free_line(record):
     fp = record["free_plan"]
     if fp["status"] != "verified" or not fp["facts"]:
         return "Free plan: not verified"
-    facts = fp["facts"]
-    lead = next((f for f in facts if re.match(r"^\d", f.strip())), facts[0])
+    facts = [f.strip() for f in fp["facts"]]
+    lead = next((f for f in facts if re.match(r"^\d", f)), None)
+    if lead is None:
+        lead = next((f for f in facts if re.search(r"credit|minute|month|day|week|generation|video|image|word|prompt|resolution|export", f, re.I)), facts[0])
+    lead = re.sub(r"^(The |A )?(free plan|free tier|page|FAQ|pricing page)\s+(lists?|says|shows|states)\s+", "", lead, flags=re.I)
+    lead = re.sub(r"^lists?\s+", "", lead, flags=re.I)
     return "Free: " + short(lead)
 
 
