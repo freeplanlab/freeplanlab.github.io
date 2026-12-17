@@ -125,3 +125,17 @@ h2{line-height:1.16}
   }
 }
 @media (prefers-contrast:more){h1,h2{text-shadow:none}}
+
+/* the homepage hero heading carries the same block: white face on the dark hero,
+   extrusion in the site's yellow */
+.hero h1{
+  text-shadow:
+    1px 1px 0 var(--yellow),
+    2px 2px 0 var(--yellow),
+    3px 3px 0 var(--yellow),
+    4px 4px 0 var(--yellow),
+    5px 5px 0 var(--yellow),
+    6px 6px 0 var(--yellow);
+}
+@media (max-width:480px){.hero h1{text-shadow:
+    1px 1px 0 var(--yellow),2px 2px 0 var(--yellow),3px 3px 0 var(--yellow),4px 4px 0 var(--yellow)}}
