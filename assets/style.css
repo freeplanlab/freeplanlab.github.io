@@ -720,3 +720,13 @@ a.chip{text-decoration:none}
   .ksec .sec-h{flex-wrap:wrap;gap:4px}
   .ksec .sec-h .seelink{font-size:11px}
 }
+
+/* ---------- brand: the site name lives inside the mark, not beside it ---------- */
+header.site .brand img.logo{height:34px;width:auto;display:block}
+header.hero .hbrand img.logo{height:clamp(40px,6.2vw,62px);width:auto;display:block;margin:0 auto}
+footer.site img.flogo{height:26px;width:auto;display:block;align-self:center}
+@media(max-width:520px){
+  header.site .brand img.logo{height:30px}
+  header.hero .hbrand img.logo{height:38px}
+  footer.site img.flogo{height:23px}
+}
