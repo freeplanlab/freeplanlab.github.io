@@ -35,6 +35,7 @@ header.hero .hmrow svg{display:block;width:36px;height:36px;max-width:36px;max-h
   header.hero .hmrow svg{width:17px;height:17px;max-width:17px;max-height:17px;opacity:.15}
   header.hero .hmrow svg:nth-child(n+5){display:none}
 }
+.rnum{font:800 46px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#F3ECDD}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-01NQ46GLC5"></script>
@@ -231,6 +232,19 @@ gtag('config', 'G-01NQ46GLC5');
   </div>
 </section>
 
+<section class="wrap home-news home-yt">
+  <div class="grid" style="margin-top:0">
+    <a class="card" href="https://youtube.com/@freeplanlab" target="_blank" rel="noopener" style="grid-column:1/-1">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div class="nm">YouTube</div>
+        <span class="u-pill" style="margin:0">Channel</span>
+      </div>
+      <div class="tl" style="max-width:78ch;margin:2px 0 6px">Every episode and every short, newest first, on the channel itself. Watch the test being run, then read the numbers on the page it came from.</div>
+      <span class="u-more">Open the channel <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </div>
+</section>
+
 <section class="wrap home-news home-compare">
   <div class="sec-h">
     <div class="sec-ttl"><h2>Compare</h2><span class="sec-lbl mono">Free plan against free plan</span></div>
@@ -291,14 +305,24 @@ gtag('config', 'G-01NQ46GLC5');
   <p class="foldnote">73 tool pages, last re-checked between 11 December 2026 and 17 December 2026.</p>
 </div>
 
-<section class="wrap" id="how" style="padding-top:46px">
-  <h2>How this gets checked</h2>
-  <p class="sect-sub">Three rules, applied to every page, every time.</p>
-  <ol class="steps">
-    <li><span class="n">01</span><p>We open the company's own pricing page, help pages and terms. Not a roundup, not a video, not a summary someone else wrote.</p></li>
-    <li><span class="n">02</span><p>We write down the limit, the date we read it, and the link to the page that says it. If the page changes, the date is how you know this page is older than the change.</p></li>
-    <li><span class="n">03</span><p>When a company publishes no number, the page says there is no published number. A guessed number is worse than an honest gap.</p></li>
-  </ol>
+<section class="wrap home-news" id="how">
+  <div class="sec-h">
+    <div class="sec-ttl"><h2>How this gets checked</h2><span class="sec-lbl mono">Three rules, applied to every page, every time</span></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <article class="card" style="cursor:default">
+      <div class="cband"><span class="rnum">01</span></div>
+      <div class="tl" style="margin:2px 0 0">We open the company's own pricing page, help pages and terms. Not a roundup, not a video, not a summary someone else wrote.</div>
+    </article>
+    <article class="card" style="cursor:default">
+      <div class="cband"><span class="rnum">02</span></div>
+      <div class="tl" style="margin:2px 0 0">We write down the limit, the date we read it, and the link to the page that says it. If the page changes, the date is how you know this page is older than the change.</div>
+    </article>
+    <article class="card" style="cursor:default">
+      <div class="cband"><span class="rnum">03</span></div>
+      <div class="tl" style="margin:2px 0 0">When a company publishes no number, the page says there is no published number. A guessed number is worse than an honest gap.</div>
+    </article>
+  </div>
   <div class="rules">
     <div class="rule"><b>No prices, ever</b><span>You will not find a dollar figure on this site. Plans change and currencies do not travel; the limit is the part that matters.</span></div>
     <div class="rule"><b>No paid placements</b><span>Nobody can buy a spot on this list. If a tool is here, it is because it has a free tier worth knowing about.</span></div>
