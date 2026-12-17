@@ -361,9 +361,22 @@ T["grok-build"] = dict(
     sources=[
         ("https://grok.com/pricing", "Pricing",
          "The free tier's limited chat and agent requests, and what Plus and the tiers above add."),
+        ("https://docs.grok.com/build/agents-window/get-started/quickstart", "Grok Build quickstart",
+         "Install per platform, sign in, pick a folder, open Agent with Cmd I or Ctrl I, and review the diff."),
         ("https://grok.com/news/cursor-is-now-grok-build", "Cursor is now Grok Build",
          "The rename, from xAI's own announcement."),
     ],
+    howto=dict(
+        note="Steps read from Grok Build's own docs on 17 December 2026.",
+        steps=[
+            "Download Grok Build for your platform: macOS 12 or later as a .dmg, Windows 10 or later as a .exe, or on Linux the apt or yum package (preferred, they add desktop icons, automatic updates and CLI tools) or the portable AppImage.",
+            "Open the app and sign in.",
+            "Pick a folder to work in, then start with a small task rather than a rewrite.",
+            "Open Agent with Cmd I on macOS or Ctrl I on Windows and Linux, and ask it to explain the codebase and point out the main areas to read first.",
+            "Ask for a small change, then review the diff before you keep it.",
+            "The free tier limits chat and agent requests and xAI does not publish the size of those limits, so the request that fails is how you find the ceiling.",
+        ],
+    ),
     prev=("antigravity", "Google Antigravity"),
     next=("claude", "Claude"),
 )
