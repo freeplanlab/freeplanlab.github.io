@@ -301,14 +301,13 @@ def tool_page(src, sec, tool):
       <p>%(commercial)s%(commercialnote)s</p>
     </div>
   </div>
-  <div class="cols">
+%(guide)s%(video)s%(outbound)s  <div class="cols">
     <div class="box">
       <h3>The tool</h3>
       <p>%(name)s by %(vendor)s.%(origin)s</p>
     </div>
     %(also)s</div>
-%(guide)s%(video)s  <div class="visit"><a class="visitbtn" href="%(official)s" target="_blank" rel="noopener">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
-%(outbound)s
+  <div class="visit"><a class="visitbtn" href="%(official)s" target="_blank" rel="noopener">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
   <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
