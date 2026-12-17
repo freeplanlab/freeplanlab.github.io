@@ -64,3 +64,30 @@ h1,h2{
 h2{font-size:clamp(1.5rem,4vw,1.875rem);line-height:1.2;letter-spacing:-0.018em;font-weight:720}
 h3{font-size:1.375rem;line-height:1.28;font-weight:680;letter-spacing:-0.012em}
    --------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------
+   Variant B: the heavier extrusion, parked. Switch with one class on <body>:
+   <body class="hx2">. Same two colours, same rule that the line box cannot
+   move: text-shadow only, no blur, no filter, no transform.
+   --------------------------------------------------------------------------- */
+body.hx2 h1, body.hx2 h2{
+  text-shadow:
+    0.014em 0.014em 0 var(--ink),
+    0.030em 0.030em 0 var(--line2),
+    0.046em 0.046em 0 rgba(180,83,9,.62),
+    0.062em 0.062em 0 rgba(180,83,9,.30);
+  -webkit-text-stroke:0.008em rgba(20,18,15,.14);
+}
+body.hx2 h3{
+  text-shadow:0.018em 0.018em 0 var(--line2);
+}
+@media (max-width:480px){
+  body.hx2 h1, body.hx2 h2{
+    text-shadow:
+      0.012em 0.012em 0 var(--ink),
+      0.026em 0.026em 0 var(--line2),
+      0.040em 0.040em 0 rgba(180,83,9,.62),
+      0.054em 0.054em 0 rgba(180,83,9,.30);
+  }
+}
+@media (prefers-contrast:more){body.hx2 h1,body.hx2 h2{text-shadow:none;-webkit-text-stroke:0}}
