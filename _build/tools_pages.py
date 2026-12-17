@@ -283,7 +283,7 @@ TOOLS["chatgpt"] = dict(
             "Once a plugin is installed you do not have to call it. ChatGPT uses it when it is relevant. To choose one yourself, type @ and its name, or use + or Plugins in the composer.",
         ],
     ),
-    prev=("gemini", "Gemini"),
+    prev=("vids", "Google Vids"),
     next=("gemini-notebook", "Gemini Notebook"),
 )
 

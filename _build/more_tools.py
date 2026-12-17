@@ -1701,7 +1701,7 @@ T["veed"] = dict(
         ],
     ),
     prev=("synthesia", "Synthesia"),
-    next=("chatgpt", "ChatGPT"),
+    next=("vids", "Google Vids"),
 )
 
 T["canva"] = dict(
@@ -2019,4 +2019,90 @@ T["designer"] = dict(
     next=("luma", "Luma"),
 )
 
+T["vids"] = dict(
+    visit="https://vids.new/",
+    name="Google Vids",
+    cat="AI video from a prompt or a deck",
+    checked="17 December 2026",
+    h1="Is Google Vids free?",
+    sub="Yes, with a personal Google account and no card. The allowance is where it gets strange: Google's own pages give four different numbers for it.",
+    title="Is Google Vids free? The 25-video offer, and the numbers Google cannot agree on | FreePlan Lab",
+    desc="Yes, Google Vids is free with a personal Google account and no card. Google's 16 December 2026 post offers up to 25 AI videos until 31 January 2027, up from four a month; its own help pages also say 60 seconds of clips a month, up to 50 videos a month and 500 seconds a month. Read on Google's own pages on 17 December 2026.",
+    answer="<b>Yes.</b> Google Vids is free with a personal Google account and asks for no card, and since 16 December 2026 there is a seasonal offer on top: up to 25 AI videos at no cost through 31 January 2027, up from four a month. The awkward part is the ordinary allowance. Google's own pages do not agree on it: one help page says a personal account gets 60 seconds of AI video clips a month, 6 AI avatars and 50 credits; the general limit block on that same page says up to 500 video clip seconds a month; another help page says most users can generate up to 50 videos a month and that generating clips needs an eligible Workspace subscription, which the 16 December post contradicts by naming personal accounts. We are not picking one of those numbers for you. Check inside Vids how much you have left before you plan a video around it.",
+    stat_fig="25 AI videos until 31 January 2027",
+    stat_sub="Google's own seasonal offer of 16 December 2026, up from four a month, on a personal Google account with no card. After that date Google has not said what the allowance becomes.",
+    table=rows([
+        ("The 25-video offer", "Up to 25 AI videos through 31 January 2027", "y", "The same offer covers Workspace accounts"),
+        ("Whether that is 25 in total or 25 a month", "Google does not say", "w", "Not stated either"),
+        ("The ordinary monthly allowance", "Google's pages disagree: 60 seconds of clips, 500 seconds, or 50 videos", "w", "Google AI Pro is listed at 500 seconds a month"),
+        ("AI avatars", "6 a month on a personal account", "y", "25 a month on Google AI Pro"),
+        ("Length of a generated clip", "3 to 15 seconds, set on a slider", "y", "The same slider, more allowance"),
+        ("Resolution and shape", "720p or 1080p, landscape or portrait", "y", "The same"),
+        ("Help me create (storyboard draft)", "Available, and costs 5 credits a use", "w", "Unlimited on the AI Pro plans"),
+        ("Card needed", "No, a personal Google account", "y", "Google AI plans are paid"),
+    ]),
+    free=[
+        "A personal Google account, no card, at vids.new.",
+        "Up to 25 AI videos at no cost through 31 January 2027, up from four video generations a month.",
+        "Generated clips of 3 to 15 seconds, at 720p or 1080p, landscape or portrait.",
+        "6 AI avatars a month, and 50 credits a month for the features Google meters that way.",
+        "The non-AI side of Vids: a blank video, your own recordings and images, slides turned into a video with an AI voice-over.",
+    ],
+    paid=[
+        "More AI video: the Google AI Pro plans are listed at 500 seconds of clips a month, and the higher AI plans at 2,500 and 10,000.",
+        "More avatars: 25 a month on AI Pro, 125 and 500 on the Ultra plans.",
+        "Unlimited Help me create and AI voice-over, which a personal account pays for in credits.",
+    ],
+    metered=[
+        "Two meters run at once on a personal account. Some features are counted in credits, 50 a month, where Help me create is 5 credits a use and a voice-over or an image action is 1. Others are counted in AI video clip seconds or avatar generations, on the limits table.",
+        "Google does not publish what a single AI video generation costs against the 25-video offer, or whether the 25 is a total pool or a monthly figure until the deadline.",
+    ],
+    stops=[
+        "The 31 January 2027 end date, which is on the offer and not on the help pages.",
+        "Whichever monthly allowance actually applies to your account: the help pages disagree, so the first place to look is the counter inside Vids after your first video.",
+        "A Workspace-only rule on one help page, which says generating clips needs an eligible Google Workspace subscription even though the offer names personal accounts.",
+    ],
+    howto=dict(
+        note="Steps read from Google's own Vids help pages on 17 December 2026. No pictures here: the AI clip panel sits behind a Google sign-in and we have no session to photograph.",
+        steps=[
+            "Open Google Vids at vids.new on a computer and sign in with a personal Google account.",
+            "From the start menu, select Create AI videos. In an existing video, the same panel is AI video on the right.",
+            "In the side panel, select Create, then describe the clip: subject, location, action, camera, lighting, dialogue, sounds and tone.",
+            "Optional: open Ingredients to add up to 7 reference images, or Avatar to put a talking avatar in the clip.",
+            "Optional: use the Omni pill at the bottom of the panel to set landscape or portrait, a duration from 3 to 15 seconds, and 720p or 1080p.",
+            "Select Generate. When the clip comes back, select Insert to drop it into your Vid, then edit it on its own track.",
+        ],
+    ),
+    logo=("logo-vids.png", 28, 28, "Google Vids"),
+    faq=[
+        ("Is Google Vids free?",
+         "Yes, with a personal Google account and no card. The 16 December 2026 offer adds up to 25 AI videos at no cost until 31 January 2027, up from four a month."),
+        ("How many free AI videos do I get?",
+         "Google's own pages give different answers: up to 25 under the offer, four a month as the ordinary figure the offer replaced, 60 seconds of clips a month in the personal-account limits table, up to 500 video clip seconds in the general limits block, and up to 50 videos a month on another help page. Check the counter inside Vids rather than trusting one of those."),
+        ("Do I need a Google Workspace subscription?",
+         "The 16 December post says personal Google accounts are included. One Vids help page says generating clips requires an eligible Google Workspace subscription, which does not match. A personal account is the one to try first."),
+        ("How long is each generated clip?",
+         "3 to 15 seconds, set on the duration slider in the Omni panel, at 720p or 1080p in landscape or portrait."),
+        ("What happens after 31 January 2027?",
+         "Google has not said. The post sets the offer's end date and does not say what the allowance returns to, so download anything you want to keep."),
+        ("Does it cost anything to try?",
+         "No. A personal Google account needs no card, and the offer is at no cost. We do not quote prices for the paid plans here."),
+    ],
+    sources=[
+        ("https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/", "Generate more AI videos in Google Vids through January 31",
+         "The 16 December 2026 offer: up to 25 AI videos at no cost through 31 January 2027, up from four video generations a month, on the Omni 2.1 Flash and Lyria 3.5 models, for personal Google and Workspace accounts."),
+        ("https://support.google.com/docs/answer/15609411", "Learn about availability of Gemini features in Google Vids",
+         "The limits tables: the general block lists up to 500 video clip seconds a month and 25 AI avatars; the personal-account table lists 60 seconds of AI video clips a month, 6 avatars and 50 credits; Google AI Pro is listed at 500 seconds."),
+        ("https://support.google.com/docs/answer/16143507", "Use AI to generate video clips in Google Vids",
+         "The steps, the 3 to 15 second duration, 720p and 1080p, landscape or portrait, and the two lines that clash with the offer: \"most users can generate up to 50 videos per month\" and \"this feature requires an eligible Google Workspace subscription\"."),
+        ("https://support.google.com/docs/answer/15067819", "Plan your video with AI in Google Vids",
+         "Help me create and Storyboard: a draft outline, scenes, media, a script and a voice-over from a prompt, with up to 50 video and 50 audio objects in a file."),
+        ("https://workspace.google.com/products/vids/", "Google Vids product page",
+         "What Vids is for: a video workspace that turns a prompt or a deck into a shareable video, with templates, avatars, captions and music."),
+    ],
+    prev=("veed", "VEED"),
+    next=("chatgpt", "ChatGPT"),
+)
+
 DATA = T
+

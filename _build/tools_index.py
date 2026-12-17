@@ -49,6 +49,7 @@ TAGS = {
     "krea": ["image", "video"],
     "firefly": ["image", "video"],
     "designer": ["image"],
+    "vids": ["video"],
 }
 
 LABEL = {
@@ -97,6 +98,7 @@ MATCH = {
     "krea": ["krea"],
     "firefly": ["firefly"],
     "designer": ["designer"],
+    "vids": ["vids", "google vids"],
 }
 
 
