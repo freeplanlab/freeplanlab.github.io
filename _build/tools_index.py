@@ -15,6 +15,7 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tools_pages import KIND
+from catalogue import KINDLABEL as LABEL, KINDORDER as ORDER, SECTIONS, check as catalogue_check
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -55,16 +56,7 @@ TAGS = {
     "vids": ["video"],
 }
 
-LABEL = {
-    "video": "Video", "image": "Image &amp; design", "coding": "Coding",
-    "research": "Search &amp; Research", "assistants": "General assistants",
-    "presentations": "Presentations", "writing": "Writing &amp; proofreading",
-    "voice": "Voice", "music": "Music", "transcription": "Transcription",
-    "notes": "Notes &amp; documents", "automation": "Automation",
-}
 
-ORDER = ["video", "image", "research", "coding", "assistants", "presentations",
-         "writing", "voice", "music", "transcription", "notes", "automation"]
 
 # what a video title has to contain for it to count as coverage of that tool
 MATCH = {
@@ -285,6 +277,9 @@ def fill(html, name, block):
 
 def main():
     html = open(page(), encoding="utf-8").read()
+    problems = catalogue_check(tool_cards(html))
+    if problems:
+        raise SystemExit("catalogue does not match the tools page:\n  " + "\n  ".join(problems))
     html = set_tags(html)
 
     titles = video_titles()

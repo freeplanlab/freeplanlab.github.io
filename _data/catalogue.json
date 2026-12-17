@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "note": "The site's section structure. One entry per section: key, label, page file, blurb, and the tools in it. Adding a section or moving a tool is an edit here plus a re-run of _build/section_pages.py, tools_index.py and tools_pages.py. Tools are listed by their page slug under /tools/.",
+  "sections": [
+    {
+      "key": "video",
+      "label": "Video",
+      "file": "video",
+      "blurb": "Tools that make or edit moving pictures, from a prompt to a browser editor.",
+      "tools": [
+        "runway",
+        "descript",
+        "heygen",
+        "synthesia",
+        "veed",
+        "vids",
+        "capcut",
+        "luma",
+        "invideo"
+      ]
+    },
+    {
+      "key": "image",
+      "label": "Image & design",
+      "file": "image",
+      "blurb": "Tools that generate or edit still images and design work.",
+      "tools": [
+        "canva",
+        "leonardo",
+        "krea",
+        "firefly",
+        "designer",
+        "ideogram"
+      ]
+    },
+    {
+      "key": "research",
+      "label": "Search & Research",
+      "file": "search",
+      "blurb": "Search and research tools that answer from sources rather than guessing.",
+      "tools": [
+        "perplexity",
+        "gemini-notebook"
+      ]
+    },
+    {
+      "key": "coding",
+      "label": "Coding",
+      "file": "coding",
+      "blurb": "Assistants and environments for writing and shipping code.",
+      "tools": [
+        "antigravity",
+        "grok-build",
+        "github-copilot",
+        "bolt"
+      ]
+    },
+    {
+      "key": "assistants",
+      "label": "General assistants",
+      "file": "assistants",
+      "blurb": "The general-purpose chat assistants, the ones that are not built for one job.",
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "claude"
+      ]
+    },
+    {
+      "key": "presentations",
+      "label": "Presentations",
+      "file": "presentations",
+      "blurb": "Tools whose job is turning notes into slides.",
+      "tools": [
+        "gamma",
+        "beautiful-ai"
+      ]
+    },
+    {
+      "key": "writing",
+      "label": "Writing & proofreading",
+      "file": "writing",
+      "blurb": "Tools that produce or correct written copy.",
+      "tools": [
+        "grammarly",
+        "jasper"
+      ]
+    },
+    {
+      "key": "voice",
+      "label": "Voice",
+      "file": "voice",
+      "blurb": "Text turned into speech.",
+      "tools": [
+        "elevenlabs"
+      ]
+    },
+    {
+      "key": "music",
+      "label": "Music",
+      "file": "music",
+      "blurb": "Tools that make music and songs.",
+      "tools": [
+        "suno"
+      ]
+    },
+    {
+      "key": "transcription",
+      "label": "Transcription",
+      "file": "transcription",
+      "blurb": "Tools that turn speech into a written record.",
+      "tools": [
+        "otter"
+      ]
+    },
+    {
+      "key": "notes",
+      "label": "Notes & documents",
+      "file": "notes",
+      "blurb": "The AI inside a notes and documents workspace.",
+      "tools": [
+        "notion-ai"
+      ]
+    },
+    {
+      "key": "automation",
+      "label": "Automation",
+      "file": "automation",
+      "blurb": "Tools that connect your apps and run the work for you.",
+      "tools": [
+        "zapier"
+      ]
+    }
+  ]
+}

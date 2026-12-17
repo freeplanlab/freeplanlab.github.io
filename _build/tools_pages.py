@@ -590,30 +590,8 @@ def logo_html(t):
 
 
 
-KIND = {
-    "runway": "video", "descript": "video", "heygen": "video", "synthesia": "video",
-    "veed": "video", "vids": "video", "capcut": "video", "luma": "video", "invideo": "video",
-    "canva": "image", "leonardo": "image", "krea": "image", "firefly": "image",
-    "designer": "image", "ideogram": "image",
-    "antigravity": "coding", "grok-build": "coding", "github-copilot": "coding", "bolt": "coding",
-    "perplexity": "research", "gemini-notebook": "research",
-    "chatgpt": "assistants", "gemini": "assistants", "claude": "assistants",
-    "gamma": "presentations", "beautiful-ai": "presentations",
-    "grammarly": "writing", "jasper": "writing",
-    "elevenlabs": "voice", "suno": "music", "otter": "transcription",
-    "notion-ai": "notes", "zapier": "automation",
-}
-KINDFILE = {"video": "video", "image": "image", "coding": "coding", "research": "search",
-            "assistants": "assistants", "presentations": "presentations", "writing": "writing",
-            "voice": "voice", "music": "music", "transcription": "transcription",
-            "notes": "notes", "automation": "automation"}
-KINDLABEL = {"video": "Video", "image": "Image &amp; design", "coding": "Coding",
-             "research": "Search &amp; Research", "assistants": "General assistants",
-             "presentations": "Presentations", "writing": "Writing &amp; proofreading",
-             "voice": "Voice", "music": "Music", "transcription": "Transcription",
-             "notes": "Notes &amp; documents", "automation": "Automation"}
-KINDORDER = ["video", "image", "research", "coding", "assistants", "presentations",
-             "writing", "voice", "music", "transcription", "notes", "automation"]
+# The section structure lives in _data/catalogue.json; catalogue.py reads it.
+from catalogue import KIND, KINDFILE, KINDLABEL, KINDORDER  # noqa: E402,F401
 
 def build(slug, t):
     chk = t.get("checked", CHECKED)

@@ -17,20 +17,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from tools_pages import KIND, KINDFILE, KINDLABEL, KINDORDER  # noqa: E402
 
-KINDS = [
-    ("video", "Tools that make or edit moving pictures, from a prompt to a browser editor."),
-    ("image", "Tools that generate or edit still images and design work."),
-    ("research", "Search and research tools that answer from sources rather than guessing."),
-    ("coding", "Assistants and environments for writing and shipping code."),
-    ("assistants", "The general-purpose chat assistants, the ones that are not built for one job."),
-    ("presentations", "Tools whose job is turning notes into slides."),
-    ("writing", "Tools that produce or correct written copy."),
-    ("voice", "Text turned into speech."),
-    ("music", "Tools that make music and songs."),
-    ("transcription", "Tools that turn speech into a written record."),
-    ("notes", "The AI inside a notes and documents workspace."),
-    ("automation", "Tools that connect your apps and run the work for you."),
-]
+from catalogue import SECTIONS, check as catalogue_check  # noqa: E402
 
 
 def read(path):
@@ -76,6 +63,9 @@ def chrome(src, marker, end):
 def main():
     src = read(os.path.join(ROOT, "tools.html"))
     by_slug = cards(src)
+    problems = catalogue_check(by_slug)
+    if problems:
+        raise SystemExit("catalogue does not match the tools page:\n  " + "\n  ".join(problems))
     header = chrome(src, '<header class="site">', "</header>")
     footer = chrome(src, '<footer class="site">', "</footer>")
 
@@ -85,9 +75,8 @@ def main():
     # keep the order the cards have on the tools page
     order = [m.group(1) for m in re.finditer(r'href="tools/([a-z0-9-]+)\.html"', src)]
 
-    for kind, blurb in KINDS:
-        slug_file = KINDFILE[kind]
-        label = KINDLABEL[kind]
+    for sec in SECTIONS:
+        kind, blurb, slug_file, label = sec["key"], sec["blurb"], sec["file"], sec["label"]
         mine = [s for s in order if KIND.get(s) == kind]
         mine = list(dict.fromkeys(mine))
         cards_html = "".join(
@@ -108,7 +97,7 @@ def main():
             '<a class="chip%s" href="%s.html">%s <span class="cnum">%d</span></a>'
             % (' aria-pressed="true"' if k == kind else '', KINDFILE[k], KINDLABEL[k],
                len([s for s in dict.fromkeys(order) if KIND.get(s) == k]))
-            for k, _ in KINDS
+            for k in KINDORDER
         )
         page = (
             head(src, slug_file, name, desc)
