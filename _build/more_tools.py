@@ -135,7 +135,9 @@ T["zapier"] = dict(
 )
 
 T["gamma"] = dict(
-    visit="https://gamma.app/",
+    visit="https://try.gamma.app/ga5dsy9pzmfm",
+    visit_rel="sponsored nofollow noopener",
+    visit_note='<p class="visitnote">Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you.</p>',
     name="Gamma",
     cat="Presentations",
     checked="13 December 2026",
@@ -195,6 +197,12 @@ T["gamma"] = dict(
         ("https://gamma.app/terms", "Terms of use",
          "The terms the free plan runs under."),
     ],
+    extra="""  <div class="aff">
+    <div class="lbl mono amber">Affiliate link</div>
+    <p>This is the channel&rsquo;s affiliate link for Gamma. The channel is an independent affiliate and may receive compensation if you sign up through it. It never changes the limit written on this page: 400 credits at signup, one time, and they do not refill.</p>
+    <a class="go" href="__VISIT__" target="_blank" rel="sponsored nofollow noopener">Open Gamma &rarr;</a>
+  </div>
+""",
     prev=("zapier", "Zapier"),
     next=("antigravity", "Google Antigravity"),
 )
