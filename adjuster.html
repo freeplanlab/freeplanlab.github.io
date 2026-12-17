@@ -5,29 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#EFEDE8">
-<title>Header adjuster</title>
+<title>Adjuster</title>
 <style>
-@font-face{font-family:Inter;src:url(assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--ink:#14120F;--amber:#F3A64C;--paper:#EFEDE8;--line:#D9D4C9}
+/* four self-hosted faces, all OFL, no third-party requests */
+@font-face{font-family:InterX;src:url(assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:OutfitX;src:url(assets/fonts/outfit-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:PlayfairX;src:url(assets/fonts/playfair-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:NunitoX;src:url(assets/fonts/nunito-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+:root{--ink:#14120F;--amber:#F3A64C;--paper:#EFEDE8;--line:#D9D4C9;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   -webkit-text-size-adjust:100%;padding:0 0 40px}
-main{max-width:1240px;margin:0 auto;padding:18px 16px 0}
+main{max-width:1240px;margin:0 auto;padding:14px 16px 0}
 h1{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
-.sub{margin:0 0 14px;font-size:14px;line-height:1.45;color:#4A443A}
-.toggle{display:flex;gap:8px;margin:0 0 10px}
-.toggle button{flex:1;min-height:48px;border:1px solid var(--line);background:#fff;color:var(--ink);
+.sub{margin:0 0 12px;font-size:14px;line-height:1.45;color:#4A443A}
+
+.stick{position:sticky;top:0;z-index:6;background:var(--paper);padding:6px 16px 10px;margin:0 -16px}
+.toggle{display:flex;gap:8px;margin:0 0 8px}
+.toggle button{flex:1;min-height:46px;border:1px solid var(--line);background:#fff;color:var(--ink);
   font:inherit;font-size:14px;font-weight:600;border-radius:12px;cursor:pointer}
 .toggle button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .stage{position:relative;overflow-x:auto;overflow-y:hidden;border-radius:12px;border:1px solid var(--line);
   background:#fff;-webkit-overflow-scrolling:touch;margin:0 auto}
 .pan{position:relative}
 .swipe{position:absolute;right:8px;top:8px;z-index:3;background:rgba(20,18,15,.82);color:#fff;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border-radius:99px;pointer-events:none;
-  opacity:0;transition:opacity .25s}
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 9px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .25s}
 .swipe.on{opacity:1}
 .frame{transform-origin:top left;will-change:transform}
 .frame.phone{width:390px}
@@ -35,52 +42,103 @@ h1{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
 
 /* the band, built the way the live header is built */
 #band{position:relative;isolation:isolate;overflow:hidden;color:#fff;
-  background:#0A0E17 url(assets/hero-art.jpg) center 42%/cover no-repeat}
-#band::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,9,16,.42),rgba(6,9,16,.72))}
+  background-color:var(--bgc);
+  background-image:var(--art);background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+#band::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--shade)}
 .bwrap{position:relative;z-index:2;display:flex;align-items:center;width:100%;max-width:1080px;margin:0 auto;
-  padding:0 24px;height:var(--band)}
+  padding:0 24px;min-height:var(--band);justify-content:var(--balign)}
 .brand{display:inline-flex;text-decoration:none}
-.plate{display:inline-flex;align-items:center;background:#14120F;
-  border-radius:calc(var(--mark)*.4355);
+.plate{display:inline-flex;align-items:center;background:var(--platec);border-radius:calc(var(--mark)*.4355);
   padding:calc(var(--mark)*.3065) calc(var(--mark)*.41) calc(var(--mark)*.3065) calc(var(--mark)*.387);
   gap:var(--gap)}
-.mark{display:block;height:var(--mark);width:var(--mark);border-radius:calc(var(--mark)*.19);object-fit:cover}
-.nm{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:var(--name);color:#fff;
+.plate.bare{background:transparent;padding:0;border-radius:0}
+.plate.under{flex-direction:column;gap:calc(var(--gap)*.7);padding:calc(var(--mark)*.24) calc(var(--mark)*.36)}
+.mark{display:block;height:var(--mark);width:var(--mark);object-fit:cover;border-radius:calc(var(--mark)*.19)}
+.mark.f{object-fit:contain;border-radius:0}
+.mark.none{display:none}
+.nm{font-family:InterX,system-ui,sans-serif;font-weight:800;font-size:var(--name);color:var(--namec);
   letter-spacing:-.02em;line-height:1;white-space:nowrap}
-.bnav{display:flex;flex-wrap:nowrap;margin-left:auto;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;
-  letter-spacing:.16em;font-weight:700;font-size:var(--nav)}
-.bnav a{color:var(--amber);text-decoration:none;white-space:nowrap;padding:6px 1px}
-.frame.desk .bnav{gap:4px 18px}
-.below{background:#fff;color:#6B6459;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px 15px;border-top:1px solid #EDE9E1}
+.bnav{display:flex;flex-wrap:nowrap;font-family:var(--mono);letter-spacing:.16em;font-weight:700;
+  font-size:var(--nav);color:var(--navc);text-transform:var(--navcase)}
+.bnav a{color:inherit;text-decoration:none;white-space:nowrap;padding:6px 1px}
+.bwrap.navown{flex-wrap:wrap;row-gap:9px}
+.bwrap.navown .bnav{width:100%;justify-content:var(--navalign)}
+.bwrap.navsame .bnav{margin-left:18px}
+.bwrap.navsame.navright .bnav{margin-left:auto}
+.bwrap.navsame.navcenter .bnav{margin-left:auto;margin-right:auto}
+.frame.phone #band{background-image:var(--artp)}
+.frame.phone .bwrap{padding:12px 18px;min-height:var(--bandp)}
+.frame.phone .bnav{letter-spacing:.1em}
 
-/* phone behaviour, mirroring the site's own breakpoints */
-.frame.phone #band{background-image:url(assets/hero-art-phone.jpg);background-position:center 0%}
-.frame.phone .bwrap{flex-wrap:wrap;height:auto;min-height:var(--band);padding:12px 18px;row-gap:9px}
-.frame.phone .bnav{margin-left:0;width:100%;justify-content:flex-start;gap:6px 13px;letter-spacing:.1em;
-  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-.frame.phone .bnav::-webkit-scrollbar{display:none}
+/* the writing under the band: real words from a real tool page */
+.pbody{background:#fff;padding:18px 24px 22px;font-family:var(--type)}
+.frame.phone .pbody{padding:16px 18px 20px}
+.pcrumb{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#6B6459;margin:0 0 14px}
+.ph1{margin:0 0 10px;color:var(--ink);letter-spacing:-.022em;line-height:1.08;
+  font-weight:var(--weight);paint-order:stroke fill}
+.frame.phone .ph1{font-size:32px}
+.frame.desk .ph1{font-size:52px}
+.psf{margin:0 0 14px;color:#57534E;font-weight:450}
+.frame.phone .psf{font-size:16px}
+.frame.desk .psf{font-size:18px}
+.pp{margin:0;color:#2C2721;line-height:1.6;font-weight:450}
+.frame.phone .pp{font-size:16px}
+.frame.desk .pp{font-size:17px;max-width:60ch}
 
-.controls{margin:18px 0 0;display:grid;gap:6px}
-.ctl{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 6px}
+/* the heading highlight */
+.hl-none{text-shadow:none}
+.hl-flat{text-shadow:.055em .055em 0 var(--hl)}
+.hl-3d{text-shadow:.018em .018em 0 var(--hl),.036em .036em 0 rgba(20,18,15,.22);
+  text-shadow:.018em .018em 0 var(--hl),.036em .036em 0 color-mix(in srgb,var(--hl) 45%,transparent);
+  -webkit-text-stroke:.006em rgba(20,18,15,.10)}
+.hl-outline{color:transparent;-webkit-text-stroke:.024em var(--hl)}
+@supports not (-webkit-text-stroke:1px red){.hl-outline{color:var(--ink)}}
+
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
+details summary{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 14px;cursor:pointer;
+  list-style:none}
+details summary::-webkit-details-marker{display:none}
+summary .t{font-size:15px;font-weight:700}
+summary .s{display:block;font-size:12px;color:#6B6459;margin-top:2px;font-weight:500}
+summary .caret{margin-left:auto;font-size:12px;color:#6B6459;transition:transform .2s}
+details[open] summary .caret{transform:rotate(180deg)}
+details[open] summary{border-bottom:1px solid #EDE9E1}
+.body{padding:6px 10px 12px;display:grid;gap:6px}
+.ctl{display:block;background:#FBF9F5;border:1px solid var(--line);border-radius:12px;padding:9px 12px 4px}
 .ctl .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .ctl .lbl{font-size:14px;font-weight:600}
-.ctl .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:#6B6459;
-  font-variant-numeric:tabular-nums}
-.ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;
-  touch-action:pan-y}
+.ctl .val{font-family:var(--mono);font-size:13px;color:#6B6459;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;margin:0;
+  background:transparent;touch-action:pan-y}
 .ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#E4DFD4}
-.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12px;
-  border-radius:50%;background:var(--ink);border:0;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;
+  margin-top:-12px;border-radius:50%;background:var(--ink);border:0;box-shadow:0 1px 3px rgba(0,0,0,.28)}
 .ctl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#E4DFD4}
 .ctl input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--ink)}
-.codebox{margin:16px 0 0;background:var(--ink);color:#fff;border-radius:12px;padding:14px}
-.codebox .code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:15px;line-height:1.4;letter-spacing:.02em;word-break:break-all;color:#FFC078}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0 8px}
+.seg button{flex:1 1 auto;min-width:64px;min-height:46px;padding:6px 10px;border:1px solid var(--line);
+  background:#fff;border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg .aa{font-size:19px;font-weight:760;letter-spacing:-.02em;margin-right:6px}
+.swrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0 8px}
+.swrow .sw{width:40px;height:40px;border-radius:50%;border:1px solid rgba(20,18,15,.18);cursor:pointer;
+  padding:0;position:relative}
+.swrow .sw.on{box-shadow:0 0 0 3px #FBF9F5,0 0 0 5px var(--ink)}
+.swrow .more{width:40px;height:40px;border-radius:50%;border:1px dashed #9A9285;background:transparent;
+  cursor:pointer;font-size:10px;font-weight:700;color:#6B6459;padding:0;font-family:var(--mono)}
+.swrow input[type=color]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 2px}
+.field .lbl{font-size:14px;font-weight:600}
+.field .val{font-family:var(--mono);font-size:12px;color:#6B6459}
+
+.codebox{margin:14px 0 0;background:var(--ink);color:#fff;border-radius:12px;padding:14px}
+.codebox .code{display:block;font-family:var(--mono);font-size:13px;line-height:1.55;letter-spacing:.01em;
+  word-break:break-word;color:#FFC078}
 .codebox .acts{display:flex;gap:8px;margin-top:12px}
-.codebox button{flex:1;min-height:48px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.codebox button{flex:1;min-height:48px;border:0;border-radius:10px;font:inherit;font-size:14px;
+  font-weight:600;cursor:pointer}
 #copy{background:var(--amber);color:#14120F}
 #reset{background:#2A2621;color:#fff;flex:0 0 40%}
 .derived{margin:10px 0 0;font-size:13px;color:#6B6459}
@@ -89,87 +147,291 @@ h1{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
 </head>
 <body>
 <main>
-  <h1>Header adjuster</h1>
-  <p class="sub">Move the five numbers and watch the band change. The code at the bottom is what you send.</p>
+  <h1>Adjuster</h1>
+  <p class="sub">The top of the site and the headings. Every choice lands in one code at the bottom.</p>
 
-  <div class="toggle" role="group" aria-label="Preview width">
-    <button id="bPhone" class="on" data-mode="phone" aria-pressed="true">Phone 390</button>
-    <button id="bDesk" data-mode="desk" aria-pressed="false">Desktop 1280</button>
-  </div>
-
-  <div class="stage" id="stage">
-    <span class="swipe" id="swipe">Swipe</span>
-    <div class="pan" id="pan">
-    <div class="frame phone" id="frame">
-      <div id="band">
-        <div class="bwrap">
-          <a class="brand" href="#" onclick="return false"><span class="plate"><img class="mark" src="assets/channel-avatar.jpg" alt=""><span class="nm">FreePlan Lab</span></span></a>
-          <nav class="bnav"><a href="#" onclick="return false">Tools</a><a href="#" onclick="return false">Videos</a><a href="#" onclick="return false">Compare</a><a href="#" onclick="return false">Trends</a><a href="#" onclick="return false">Ask</a><a href="#" onclick="return false">YouTube</a></nav>
+  <div class="stick">
+    <div class="toggle" role="group" aria-label="Preview width">
+      <button id="bPhone" class="on" aria-pressed="true">Phone 390</button>
+      <button id="bDesk" aria-pressed="false">Desktop 1280</button>
+    </div>
+    <div class="stage" id="stage">
+      <span class="swipe" id="swipe">Swipe</span>
+      <div class="pan" id="pan">
+        <div class="frame phone" id="frame">
+          <div id="band">
+            <div class="bwrap" id="bwrap">
+              <a class="brand" href="#" onclick="return false"><span class="plate" id="plate"><img class="mark" id="markimg" src="assets/channel-avatar.jpg" alt=""><span class="nm">FreePlan Lab</span></span></a>
+              <nav class="bnav" id="bnav"><a href="#" onclick="return false">Tools</a><a href="#" onclick="return false">Videos</a><a href="#" onclick="return false">Compare</a><a href="#" onclick="return false">Trends</a><a href="#" onclick="return false">Ask</a><a href="#" onclick="return false">YouTube</a></nav>
+            </div>
+          </div>
+          <div class="pbody" id="pbody">
+            <div class="pcrumb">FreePlan Lab / Tools / Video / PixVerse</div>
+            <h1 class="ph1 hl-3d" id="ph1">Is PixVerse free?</h1>
+            <p class="psf">AI video generator from text or images.</p>
+            <p class="pp">PixVerse turns a written prompt or a still image into a short video. On the free Basic plan you can make and download a short, watermarked clip.</p>
+          </div>
         </div>
       </div>
-      <div class="below">FreePlan Lab / Tools / Video / PixVerse</div>
-    </div>
     </div>
   </div>
 
-  <div class="controls">
-    <label class="ctl"><span class="row"><span class="lbl">Mark size</span><span class="val" id="v-mark">21 px</span></span>
-      <input type="range" id="mark" min="14" max="40" step="1" value="21"></label>
-    <label class="ctl"><span class="row"><span class="lbl">Name size</span><span class="val" id="v-name">15 px</span></span>
-      <input type="range" id="name" min="11" max="26" step="1" value="15"></label>
-    <label class="ctl"><span class="row"><span class="lbl">Band height</span><span class="val" id="v-band">88 px</span></span>
-      <input type="range" id="band-h" min="56" max="140" step="2" value="88"></label>
-    <label class="ctl"><span class="row"><span class="lbl">Nav size</span><span class="val" id="v-nav">12 px</span></span>
-      <input type="range" id="nav" min="9" max="18" step="1" value="12"></label>
-    <label class="ctl"><span class="row"><span class="lbl">Mark to name gap</span><span class="val" id="v-gap">10 px</span></span>
-      <input type="range" id="gap" min="4" max="24" step="1" value="10"></label>
-  </div>
+  <details open>
+    <summary><span><span class="t">The band</span><span class="s" id="s-band"></span></span><span class="caret">▾</span></summary>
+    <div class="body">
+      <label class="ctl"><span class="row"><span class="lbl">Height on desktop</span><span class="val" id="v-band"></span></span>
+        <input type="range" data-num="band" min="56" max="160" step="2"></label>
+      <label class="ctl"><span class="row"><span class="lbl">Height on phone</span><span class="val" id="v-bandp"></span></span>
+        <input type="range" data-num="bandp" min="56" max="180" step="2"></label>
+      <label class="ctl"><span class="row"><span class="lbl">How dark</span><span class="val" id="v-dark"></span></span>
+        <input type="range" data-num="dark" min="0" max="100" step="2"></label>
+      <div class="field"><span class="lbl">Background</span></div>
+      <div class="seg" data-seg="bg">
+        <button data-v="art">Hero art</button>
+        <button data-v="flat">Flat colour</button>
+      </div>
+      <div class="field"><span class="lbl">Colour behind the art</span></div>
+      <div class="swrow" data-col="bgc"></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span><span class="t">The lockup</span><span class="s" id="s-lockup"></span></span><span class="caret">▾</span></summary>
+    <div class="body">
+      <div class="field"><span class="lbl">The mark</span></div>
+      <div class="seg" data-seg="mark">
+        <button data-v="avatar">Channel avatar</button>
+        <button data-v="f">Yellow F</button>
+        <button data-v="none">None</button>
+      </div>
+      <div class="field"><span class="lbl">Plate behind it</span></div>
+      <div class="seg" data-seg="plate">
+        <button data-v="1">On</button>
+        <button data-v="0">Off</button>
+      </div>
+      <div class="field"><span class="lbl">Plate colour</span></div>
+      <div class="swrow" data-col="platec"></div>
+      <label class="ctl"><span class="row"><span class="lbl">Mark size</span><span class="val" id="v-marksz"></span></span>
+        <input type="range" data-num="marksz" min="14" max="52" step="1"></label>
+      <label class="ctl"><span class="row"><span class="lbl">Name size</span><span class="val" id="v-namesz"></span></span>
+        <input type="range" data-num="namesz" min="11" max="30" step="1"></label>
+      <label class="ctl"><span class="row"><span class="lbl">Gap between them</span><span class="val" id="v-gap"></span></span>
+        <input type="range" data-num="gap" min="0" max="28" step="1"></label>
+      <div class="field"><span class="lbl">Name colour</span></div>
+      <div class="swrow" data-col="namec"></div>
+      <div class="field"><span class="lbl">Name position</span></div>
+      <div class="seg" data-seg="stack">
+        <button data-v="beside">Beside the mark</button>
+        <button data-v="under">Under the mark</button>
+      </div>
+      <div class="field"><span class="lbl">Lockup side</span></div>
+      <div class="seg" data-seg="align">
+        <button data-v="left">Left</button>
+        <button data-v="center">Centred</button>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span><span class="t">The links</span><span class="s" id="s-nav"></span></span><span class="caret">▾</span></summary>
+    <div class="body">
+      <label class="ctl"><span class="row"><span class="lbl">Size</span><span class="val" id="v-navsz"></span></span>
+        <input type="range" data-num="navsz" min="9" max="20" step="1"></label>
+      <div class="field"><span class="lbl">Colour</span></div>
+      <div class="swrow" data-col="navc"></div>
+      <div class="field"><span class="lbl">Letter case</span></div>
+      <div class="seg" data-seg="navcase">
+        <button data-v="upper">UPPERCASE</button>
+        <button data-v="none">Normal case</button>
+      </div>
+      <div class="field"><span class="lbl">Where they sit</span></div>
+      <div class="seg" data-seg="navrow">
+        <button data-v="own">Own row</button>
+        <button data-v="same">Same line as the name</button>
+      </div>
+      <div class="field"><span class="lbl">Line up</span></div>
+      <div class="seg" data-seg="navalign">
+        <button data-v="left">Left</button>
+        <button data-v="center">Centre</button>
+        <button data-v="right">Right</button>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span><span class="t">The headings</span><span class="s" id="s-head"></span></span><span class="caret">▾</span></summary>
+    <div class="body">
+      <div class="field"><span class="lbl">The writing</span></div>
+      <div class="seg" data-seg="type">
+        <button data-v="neutral"><span class="aa" style="font-family:InterX">Aa</span>Clean</button>
+        <button data-v="geometric"><span class="aa" style="font-family:OutfitX">Aa</span>Geometric</button>
+        <button data-v="serif"><span class="aa" style="font-family:PlayfairX">Aa</span>Serif</button>
+        <button data-v="rounded"><span class="aa" style="font-family:NunitoX">Aa</span>Rounded</button>
+      </div>
+      <label class="ctl"><span class="row"><span class="lbl">Weight</span><span class="val" id="v-weight"></span></span>
+        <input type="range" data-num="weight" min="400" max="900" step="20"></label>
+      <div class="field"><span class="lbl">Highlight</span></div>
+      <div class="seg" data-seg="hl">
+        <button data-v="none">None</button>
+        <button data-v="flat"><span class="aa hl-flat" id="s-flat">Aa</span>Flat</button>
+        <button data-v="3d"><span class="aa hl-3d" id="s-3d">Aa</span>3D</button>
+        <button data-v="outline"><span class="aa hl-outline" id="s-outline">Aa</span>Outline</button>
+      </div>
+      <div class="field"><span class="lbl">Highlight colour</span></div>
+      <div class="swrow" data-col="hlc"></div>
+    </div>
+  </details>
 
   <div class="codebox">
-    <code class="code" id="code">mark21-name15-band88-nav12-gap10</code>
+    <code class="code" id="code"></code>
     <div class="acts"><button id="copy">Copy the code</button><button id="reset">Reset to live</button></div>
   </div>
-  <p class="derived" id="derived">Plate 34 px tall</p>
-  <p class="note">The numbers are the desktop ones. On a phone the site drops the nav by 1.5 px and the lockup to 88%, and the links move to a second row inside the band, so the phone preview shows that. The desktop preview is half size on a phone; swipe it sideways to see the links, or open this page on a computer to see it full size.</p>
+  <p class="derived" id="derived"></p>
+  <p class="note">Every number here is what the site would use at both widths. The preview's phone frame is 390 px wide and the desktop one 1280 px, so the heading size and the band behave as they would there. All four typefaces are hosted on the site itself, no font is fetched from anywhere else. The desktop preview is half size on a phone; swipe it sideways, or open this page on a computer.</p>
 </main>
 <script>
 (function(){
-  var LIVE={mark:21,name:15,band:88,nav:12,gap:10};
-  var el={}, band=document.getElementById('band'), frame=document.getElementById('frame'),
-      stage=document.getElementById('stage'), pan=document.getElementById('pan'),
-      code=document.getElementById('code'), derived=document.getElementById('derived');
-  var inputs={mark:'mark',name:'name',band:'band-h',nav:'nav',gap:'gap'};
-  Object.keys(inputs).forEach(function(k){ el[k]=document.getElementById(inputs[k]); });
+  var LIVE={band:88,bandp:88,dark:72,bg:'art',bgc:'0A0E17',
+    mark:'avatar',plate:'1',platec:'14120F',marksz:21,namesz:15,gap:10,namec:'FFFFFF',
+    stack:'beside',align:'left',
+    navsz:12,navc:'F3A64C',navcase:'upper',navrow:'own',navalign:'left',
+    type:'neutral',weight:760,hl:'3d',hlc:'FACC15'};
+  var FACE={neutral:'InterX',geometric:'OutfitX',serif:'PlayfairX',rounded:'NunitoX'};
+  var PAL={bgc:['0A0E17','14120F','1B2434','2A2621','FFFFFF','FACC15'],
+           platec:['14120F','000000','1B2434','FFFFFF','FACC15','8A3E06'],
+           namec:['FFFFFF','FACC15','F3A64C','14120F','0A0E17','8A3E06'],
+           navc:['F3A64C','FACC15','FFFFFF','14120F','94A3B8','8A3E06'],
+           hlc:['FACC15','F59E0B','B45309','14120F','2563EB','059669']};
+  var S={}, $=function(id){return document.getElementById(id);};
+  var band=$('band'), frame=$('frame'), stage=$('stage'), pan=$('pan'), bwrap=$('bwrap'),
+      plate=$('plate'), markimg=$('markimg'), bnav=$('bnav'), pbody=$('pbody'), ph1=$('ph1'),
+      code=$('code'), derived=$('derived');
 
-  function vals(){ var v={}; Object.keys(el).forEach(function(k){ v[k]=parseInt(el[k].value,10); }); return v; }
+  function copy(o){ var r={}; for(var k in o){ r[k]=o[k]; } return r; }
+  S=copy(LIVE);
+
+  /* sliders */
+  var nums=[].slice.call(document.querySelectorAll('input[data-num]'));
+  nums.forEach(function(inp){
+    inp.value=S[inp.getAttribute('data-num')];
+    inp.addEventListener('input',function(){ S[inp.getAttribute('data-num')]=parseInt(inp.value,10); paint(); });
+  });
+
+  /* segmented controls */
+  var segs=[].slice.call(document.querySelectorAll('[data-seg]'));
+  segs.forEach(function(seg){
+    var key=seg.getAttribute('data-seg');
+    [].slice.call(seg.querySelectorAll('button')).forEach(function(b){
+      b.addEventListener('click',function(){ S[key]=b.getAttribute('data-v'); paint(); });
+    });
+  });
+
+  /* colour rows */
+  var rows=[].slice.call(document.querySelectorAll('.swrow'));
+  rows.forEach(function(row){
+    var key=row.getAttribute('data-col');
+    PAL[key].forEach(function(hex){
+      var b=document.createElement('button');
+      b.className='sw'; b.type='button'; b.setAttribute('data-hex',hex);
+      b.style.background='#'+hex; b.setAttribute('aria-label','#'+hex);
+      b.addEventListener('click',function(){ S[key]=hex; paint(); });
+      row.appendChild(b);
+    });
+    var more=document.createElement('button');
+    more.className='more'; more.type='button'; more.textContent='More';
+    var inp=document.createElement('input'); inp.type='color'; inp.value='#'+S[key];
+    more.addEventListener('click',function(){ inp.click(); });
+    inp.addEventListener('input',function(){ S[key]=inp.value.replace('#','').toUpperCase(); paint(); });
+    row.appendChild(more); row.appendChild(inp);
+  });
+
+  function shade(){
+    var a=S.dark/100, top=Math.round(a*58)/100;
+    return 'linear-gradient(180deg,rgba(6,9,16,'+top+'),rgba(6,9,16,'+a+'))';
+  }
 
   function paint(){
-    var v=vals();
-    var phone = frame.classList.contains('phone');
-    /* the site itself drops the nav by 1.5 px and the lockup to 88% on a phone,
-       so the preview does the same: what you see is what the site will do */
-    var s = phone ? 0.88 : 1;
-    band.style.setProperty('--mark',(v.mark*s)+'px');
-    band.style.setProperty('--name',(v.name*s)+'px');
-    band.style.setProperty('--band',v.band+'px');
-    band.style.setProperty('--nav',(phone ? v.nav-1.5 : v.nav)+'px');
-    band.style.setProperty('--gap',(v.gap*s)+'px');
-    document.getElementById('v-mark').textContent=v.mark+' px';
-    document.getElementById('v-name').textContent=v.name+' px';
-    document.getElementById('v-band').textContent=v.band+' px';
-    document.getElementById('v-nav').textContent=v.nav+' px';
-    document.getElementById('v-gap').textContent=v.gap+' px';
-    code.textContent='mark'+v.mark+'-name'+v.name+'-band'+v.band+'-nav'+v.nav+'-gap'+v.gap;
-    derived.textContent='Plate '+Math.round(v.mark*1.613)+' px tall at these numbers';
+    /* band */
+    band.style.setProperty('--band',S.band+'px');
+    band.style.setProperty('--bandp',S.bandp+'px');
+    band.style.setProperty('--shade',shade());
+    band.style.setProperty('--bgc','#'+S.bgc);
+    var art=(S.bg==='art');
+    band.style.setProperty('--art',art?'url(assets/hero-art.jpg)':'none');
+    band.style.setProperty('--artp',art?'url(assets/hero-art-phone.jpg)':'none');
+    band.style.setProperty('--balign',S.align==='center'?'center':'flex-start');
+
+    /* lockup */
+    plate.className='plate'+(S.plate==='1'?'':' bare')+(S.stack==='under'?' under':'');
+    plate.style.setProperty('--platec',S.plate==='1'?('#'+S.platec):'transparent');
+    plate.style.setProperty('--mark',S.marksz+'px');
+    plate.style.setProperty('--name',S.namesz+'px');
+    plate.style.setProperty('--gap',S.gap+'px');
+    plate.style.setProperty('--namec','#'+S.namec);
+    markimg.className='mark'+(S.mark==='none'?' none':'')+(S.mark==='f'?' f':'');
+    markimg.src=(S.mark==='f')?'assets/logo/freeplanlab-mark.svg':'assets/channel-avatar.jpg';
+
+    /* links */
+    bnav.style.setProperty('--nav',S.navsz+'px');
+    bnav.style.setProperty('--navc','#'+S.navc);
+    bnav.style.setProperty('--navcase',S.navcase==='upper'?'uppercase':'none');
+    bwrap.className='bwrap '+(S.navrow==='own'?'navown':'navsame')
+      +(S.navalign==='right'?' navright':S.navalign==='center'?' navcenter':'');
+    bwrap.style.setProperty('--navalign',S.navalign==='center'?'center':S.navalign==='right'?'flex-end':'flex-start');
+
+    /* headings */
+    pbody.style.setProperty('--type',FACE[S.type]+',ui-sans-serif,system-ui,sans-serif');
+    pbody.style.setProperty('--weight',S.weight);
+    pbody.style.setProperty('--hl','#'+S.hlc);
+    ph1.className='ph1 hl-'+S.hl;
+    ['flat','3d','outline'].forEach(function(h){
+      var s=$('s-'+h); if(s) s.style.setProperty('--hl','#'+S.hlc);
+    });
+
+    /* reflect state back into the panel */
+    nums.forEach(function(inp){ inp.value=S[inp.getAttribute('data-num')]; });
+    segs.forEach(function(seg){
+      var key=seg.getAttribute('data-seg');
+      [].slice.call(seg.querySelectorAll('button')).forEach(function(b){
+        b.className=(b.getAttribute('data-v')===String(S[key]))?'on':'';
+      });
+    });
+    rows.forEach(function(row){
+      var key=row.getAttribute('data-col');
+      [].slice.call(row.querySelectorAll('.sw')).forEach(function(b){
+        b.className='sw'+((b.getAttribute('data-hex')===S[key])?' on':'');
+      });
+    });
+    $('v-band').textContent=S.band+' px';
+    $('v-bandp').textContent=S.bandp+' px';
+    $('v-dark').textContent=S.dark+'%';
+    $('v-marksz').textContent=S.marksz+' px';
+    $('v-namesz').textContent=S.namesz+' px';
+    $('v-gap').textContent=S.gap+' px';
+    $('v-navsz').textContent=S.navsz+' px';
+    $('v-weight').textContent=S.weight;
+    $('s-band').textContent=S.band+' px desktop, '+S.bandp+' px phone, '+(S.bg==='art'?'hero art':'flat')+', '+S.dark+'% dark';
+    $('s-lockup').textContent=(S.mark==='avatar'?'avatar':S.mark==='f'?'yellow F':'no mark')
+      +(S.plate==='1'?' in a plate':' no plate')+', name '+S.stack+', '+S.align;
+    $('s-nav').textContent=S.navsz+' px, '+(S.navcase==='upper'?'uppercase':'normal')+', '
+      +(S.navrow==='own'?'own row':'same line')+', '+S.navalign;
+    $('s-head').textContent=S.type+', '+S.weight+', highlight '+S.hl+' #'+S.hlc;
+    derived.textContent='Plate '+(S.plate==='1'?Math.round(S.marksz*1.613):S.marksz)+' px tall at these numbers';
+
+    code.textContent=
+      'band='+S.band+' bandp='+S.bandp+' dark='+S.dark+' bg='+S.bg+' bgc='+S.bgc
+      +' mark='+S.mark+' plate='+S.plate+' platec='+S.platec+' marksz='+S.marksz+' namesz='+S.namesz
+      +' gap='+S.gap+' namec='+S.namec+' stack='+S.stack+' align='+S.align
+      +' navsz='+S.navsz+' navc='+S.navc+' navcase='+S.navcase+' navrow='+S.navrow+' navalign='+S.navalign
+      +' type='+S.type+' weight='+S.weight+' hl='+S.hl+' hlc='+S.hlc;
     fit();
   }
 
   function fit(){
     var desk=frame.classList.contains('desk');
-    var avail=Math.min(stage.parentElement.clientWidth||stage.clientWidth||360,1200);
+    stage.style.maxWidth='none';
+    var avail=Math.min(stage.clientWidth||360,1200);
     var fw=frame.offsetWidth||1;
-    /* the desktop preview never shrinks past half size; below that it pans sideways
-       instead, so the band stays big enough to judge */
     var k=Math.min(1, Math.max(desk?0.5:0, avail/fw));
     var box=Math.ceil(fw*k);
     stage.style.maxWidth=desk?'none':(box+2)+'px';
@@ -177,38 +439,34 @@ h1{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
     frame.style.transform='translateX('+pad+'px) scale('+k+')';
     pan.style.width=Math.ceil(box+pad*2)+'px';
     pan.style.height=Math.ceil(frame.offsetHeight*k)+'px';
-    document.getElementById('swipe').className='swipe'+(pan.offsetWidth>stage.clientWidth+2?' on':'');
+    $('swipe').className='swipe'+(pan.offsetWidth>stage.clientWidth+4?' on':'');
   }
 
   function mode(m){
     frame.className='frame '+m;
-    document.getElementById('bPhone').className = m==='phone'?'on':'';
-    document.getElementById('bDesk').className  = m==='desk'?'on':'';
-    document.getElementById('bPhone').setAttribute('aria-pressed', m==='phone');
-    document.getElementById('bDesk').setAttribute('aria-pressed', m==='desk');
+    $('bPhone').className = m==='phone'?'on':'';
+    $('bDesk').className  = m==='desk'?'on':'';
+    $('bPhone').setAttribute('aria-pressed', m==='phone');
+    $('bDesk').setAttribute('aria-pressed', m==='desk');
     paint();
   }
+  $('bPhone').addEventListener('click',function(){ mode('phone'); });
+  $('bDesk').addEventListener('click',function(){ mode('desk'); });
 
-  Object.keys(el).forEach(function(k){ el[k].addEventListener('input',paint); el[k].addEventListener('change',paint); });
-  document.getElementById('bPhone').addEventListener('click',function(){ mode('phone'); });
-  document.getElementById('bDesk').addEventListener('click',function(){ mode('desk'); });
-  document.getElementById('reset').addEventListener('click',function(){
-    Object.keys(LIVE).forEach(function(k){ el[k].value=LIVE[k]; }); paint();
-  });
-  document.getElementById('copy').addEventListener('click',function(){
+  $('reset').addEventListener('click',function(){ S=copy(LIVE); paint(); });
+  $('copy').addEventListener('click',function(){
     var t=code.textContent, b=this, old='Copy the code';
     function done(){ b.textContent='Copied'; setTimeout(function(){ b.textContent=old; },1400); }
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(done,fallback);
-    } else { fallback(); }
     function fallback(){
       var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
       ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
       ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ b.textContent='Select the code above'; }
       document.body.removeChild(ta);
     }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,fallback); }
+    else { fallback(); }
   });
-  stage.addEventListener('scroll',function(){ document.getElementById('swipe').className='swipe'; },{passive:true});
+  stage.addEventListener('scroll',function(){ $('swipe').className='swipe'; },{passive:true});
   window.addEventListener('resize',fit);
   window.addEventListener('orientationchange',fit);
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(fit); }
