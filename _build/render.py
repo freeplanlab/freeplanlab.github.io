@@ -297,6 +297,7 @@ def short_video_page(src, sec, tool):
                       if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
     return (
         head(src, r["slug"], "Is %s free?" % r["name"], desc)
+        + (PREVIEW_HEAD if r["slug"] in PREVIEW_SLUGS else "")
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
@@ -451,6 +452,11 @@ def tool_page(src, sec, tool):
 # ------------------------------------------------- guide, video, affiliate link
 
 GUIDES = os.path.join(ROOT, "data", "guides")
+
+# Design preview on one page until the shape is approved: one typeface, one heading treatment.
+PREVIEW_SLUGS = {"pixverse"}
+PREVIEW_HEAD = ('\n<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
+                '\n<link rel="stylesheet" href="../assets/design-preview.css?v=1">')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9 ._/+&#39;-]{2,}")
 
 
