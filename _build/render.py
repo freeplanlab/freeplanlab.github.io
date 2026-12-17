@@ -113,12 +113,11 @@ def card_html(tool, section, relative=False):
         '    <div class="nm">%s</div>\n'
         '    <div class="tl">%s</div>\n'
         '    <div class="lim mono">%s</div>\n'
-        '    <div class="go">Checked %s</div>\n'
         '  </a>\n'
         % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
            html.escape(key, quote=True), section["id"], href,
            html.escape(r["name"]), html.escape(r["summary"]),
-           html.escape(free_line(r)), long_date(r["free_plan"]["read_date"]))
+           html.escape(free_line(r)))
     )
 
 
@@ -199,7 +198,7 @@ def section_page(src, sec):
     newest = long_date(max(dates)) if dates else ""
     cards = "".join(card_html(t, sec, relative=True) for t in sec["tools"])
     title = html.escape(sec["title"])
-    desc = ("%d %s, each with what its vendor's own page says about the free plan, read on the date shown."
+    desc = ("%d %s, each with what its vendor's own page says about the free plan."
             % (n, title.lower()))
     page = (
         head(src, sec["file"], "%s tools" % sec["title"], desc)
@@ -208,8 +207,8 @@ def section_page(src, sec):
 <div class="wrap hero" style="padding-top:46px">
   <div class="kicker mono"><span class="pulse"></span>%d %s</div>
   <h1>%s, and the free limit on each.</h1>
-  <p class="lede">%s Where a free plan is verified, the amber line is what the vendor's own page says, read on the date shown. Where it is not verified, the card says so and no free-plan facts appear. Each tool keeps its own page.</p>
-  <div class="stamp mono">Latest read in this section: <span class="chk">checked %s</span></div>
+  <p class="lede">%s Where a free plan is verified, the amber line is what the vendor's own page says, and each tool's own page carries the date it was read. Where it is not verified, the card says so and no free-plan facts appear. Each tool keeps its own page.</p>
+
 </div>
 <div class="wrap">
   %s
@@ -218,7 +217,7 @@ def section_page(src, sec):
   <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
-""" % (n, title, title, html.escape(sec["blurb"]), newest, chips_block(relative=True, current=sec["id"]), cards)
+""" % (n, title, title, html.escape(sec["blurb"]), chips_block(relative=True, current=sec["id"]), cards)
         + footer + "\n</body>\n</html>\n"
     )
     return page
@@ -303,12 +302,13 @@ def short_video_page(src, sec, tool):
 <div class="wrap">
   <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
   <div class="toolhead">
-    <div class="mono amber">%(sectitle)s<span class="sep"> &nbsp;&middot;&nbsp; </span><span class="chk">checked %(date)s</span></div>
+    <div class="mono amber">%(sectitle)s</div>
     <h1>Is %(name)s free?</h1>
 %(sf)s  </div>
   <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">
     <p>%(text)s</p>
-%(limits)s  </section>
+%(limits)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
+  </section>
 %(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
@@ -321,6 +321,8 @@ def short_video_page(src, sec, tool):
                    else '    <p class="sf">%s</p>\n' % html.escape(r["summary"])),
             "text": html.escape(text),
             "limits": limits_html,
+            "src_url": html.escape(fp["source_url"], quote=True),
+            "src_label": html.escape(fp["source_url"]),
             "video": video_block(r, meta),
             "out": out,
             "alllink": all_link(sec),
@@ -394,7 +396,7 @@ def tool_page(src, sec, tool):
 <div class="wrap">
   <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
   <div class="toolhead">
-    <div class="mono amber">%(sectitle)s<span class="sep"> &nbsp;&middot;&nbsp; </span><span class="chk">checked %(date)s</span></div>
+    <div class="mono amber">%(sectitle)s</div>
     <h1>Is %(name)s free?</h1>
     <p class="sf">%(summary)s</p>
   </div>

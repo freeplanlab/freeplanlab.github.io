@@ -165,15 +165,17 @@
    "free_plan": {
     "status": "verified",
     "read_date": "2026-12-17",
-    "source_url": "https://www.vidu.com/",
+    "source_url": "https://www.vidu.com/pricing",
     "facts": [
-     "The FAQ says all users receive a set amount of free credits.",
-     "The page does not state the number."
-    ]
+     "Free card: Q4 model at 540p costs 2 credits per second.",
+     "10 references a month.",
+     "The credits row says to log in to get bonus credits; no free credit amount is printed."
+    ],
+    "note": "Home page says all users get a set amount of free credits; the pricing page prints no number. Do not state one."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not read."
+    "status": "not_stated",
+    "note": "The Standard, Premium and Ultimate cards say generated content can be used commercially. The Free card says nothing either way, so no ban is claimed."
    },
    "video": {
     "status": "none"
@@ -2078,8 +2080,8 @@
     ]
    },
    "commercial_use": {
-    "status": "not_stated",
-    "note": "Not on the pricing page."
+    "status": "not_allowed",
+    "note": "The plan table lists a personal use licence for the Free plan: personal projects only, not for business, marketing or paid work. Commercial licence starts on a paid tier."
    },
    "video": {
     "status": "none"
@@ -2111,8 +2113,8 @@
     ]
    },
    "commercial_use": {
-    "status": "not_stated",
-    "note": "Not on the pricing page."
+    "status": "not_allowed",
+    "note": "The plan comparison table shows commercial rights as not included on Free; the FAQ says subscription plans get a commercial licence."
    },
    "video": {
     "status": "none"
