@@ -1390,7 +1390,7 @@ T["leonardo"] = dict(
     ]),
     free=[
         "150 fast tokens a day, refreshed daily.",
-        "The image models Leonardo offers on the free plan, with a shared generation queue.",
+        "With the free daily tokens you can generate with Auto Image or Auto Video. The named models on the list, such as Lucid Origin, Seedream and Nano Banana, need paid tokens from a subscription or a top-up, Leonardo's own help centre says.",
         "A perpetual licence to use what you make, even though Leonardo owns it.",
     ],
     paid=[
@@ -1429,9 +1429,13 @@ T["leonardo"] = dict(
         note="Steps read from Leonardo's own help centre on 17 December 2026.",
         steps=[
             "Sign in at leonardo.ai and open the web app.",
-            "Fastest route: click the prompt box on the home page, type your prompt, and select Generate. Leonardo picks the model it thinks fits the prompt.",
+            dict(t="Fastest route: click the prompt box on the home page, type your prompt, and select Generate. Leonardo picks the model it thinks fits the prompt.",
+                 img="leonardo-01-home.png", alt="Leonardo.Ai home page with the prompt box in the middle, the Image, Video, Audio, 3D and Upscaler buttons under it, and the app menu down the left side",
+                 cap="The home page a new visitor sees: the prompt box, the mode buttons under it, and the app menu on the left. Our own screen, December 2026.", w=1250, h=550),
             "For control, open the AI creation tool instead: select Image under the prompt bar, or Image in the left sidebar on the home page.",
-            "In the creation tool the expanded prompt box lets you upload reference images, choose the image dimensions, pick a style, and choose the model yourself.",
+            dict(t="In the creation tool the expanded prompt box lets you upload reference images, choose the image dimensions, pick a style, and choose the model yourself.",
+                 img="leonardo-02-creation.png", alt="Leonardo AI creation tool sidebar with model choice, style, generation mode, image dimensions, number of images and private mode, next to the models list",
+                 cap="The creation tool settings, and the models list beside them. Leonardo's own help-centre image, from its article on generating images.", w=643, h=642),
             "Select Generate. The result lands in your feed, where you can upscale it, animate it, or use it as a reference for the next generation.",
         ],
     ),
