@@ -101,14 +101,15 @@ body.hx2 h3{
    block between the lines.
    --------------------------------------------------------------------------- */
 h1, h2{
+  /* ink face on a bright extrusion: the two colours the site already owns, and enough
+     contrast between them that the face never muddies into the block */
   text-shadow:
-    1px 1px 0 var(--amber),
-    2px 2px 0 var(--amber),
-    3px 3px 0 var(--amber),
-    4px 4px 0 var(--amber),
-    5px 5px 0 var(--amber),
-    6px 6px 0 var(--amber),
-    7px 7px 0 var(--amber);
+    1px 1px 0 var(--yellow),
+    2px 2px 0 var(--yellow),
+    3px 3px 0 var(--yellow),
+    4px 4px 0 var(--yellow),
+    5px 5px 0 var(--yellow),
+    6px 6px 0 var(--yellow);
   -webkit-text-stroke:0;
 }
 h1{line-height:1.1;padding-bottom:0.02em}
@@ -117,10 +118,10 @@ h2{line-height:1.16}
   /* on a phone the heading is ~34px, so the block has to be shallower or it eats the face */
   h1, h2{
     text-shadow:
-      1px 1px 0 var(--amber),
-      2px 2px 0 var(--amber),
-      3px 3px 0 var(--amber),
-      4px 4px 0 var(--amber);
+      1px 1px 0 var(--yellow),
+      2px 2px 0 var(--yellow),
+      3px 3px 0 var(--yellow),
+      4px 4px 0 var(--yellow);
   }
 }
 @media (prefers-contrast:more){h1,h2{text-shadow:none}}
