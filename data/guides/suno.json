@@ -16,8 +16,16 @@
       "https://suno.com/pricing"
     ]
   },
+  "separate_allowance": {
+    "label": "Spin",
+    "text": "Free includes about 30 minutes of Spin per month, separate from song credits. Spin lets you shape upcoming songs as you listen. The allowance resets at the start of each month, and Spin is only available in the Suno app for iOS and Android (version 1.101 or later).",
+    "source_url": "https://help.suno.com/en/articles/15345601",
+    "read_date": "2026-12-17"
+  },
   "sources": [
-    "https://suno.com/pricing"
+    "https://suno.com/pricing",
+    "https://help.suno.com/en/articles/15345601",
+    "https://suno.com/blog/start-a-spin-a-new-way-to-create-on-suno"
   ],
   "video": {
     "status": "coming_soon",

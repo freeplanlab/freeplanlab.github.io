@@ -353,6 +353,15 @@ def short_video_page(src, sec, tool):
         limits_html = '  <ul class="limits">\n' + "".join(
             "    <li>%s</li>\n" % html.escape(x) for x in limits) + "  </ul>\n"
 
+    separate = ""
+    allowance = (guide or {}).get("separate_allowance") or {}
+    if verified and all(allowance.get(key) for key in ("label", "text", "source_url", "read_date")):
+        separate = ('    <p><b>%s:</b> %s</p>\n'
+                    '    <p class="src mono"><a href="%s" target="_blank" rel="noopener">%s source</a>, read %s.</p>\n'
+                    % (html.escape(allowance["label"]), html.escape(allowance["text"]),
+                       html.escape(allowance["source_url"], quote=True), html.escape(allowance["label"]),
+                       html.escape(long_date(allowance["read_date"]))))
+
     out = outbound_block(r, meta)
     if not out:
         out = ('  <div class="visit"><a class="visitbtn" href="%s" target="_blank" rel="noopener">Open %s '
@@ -375,7 +384,7 @@ def short_video_page(src, sec, tool):
   <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">
     <p>%(text)s</p>
 %(limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
-  </section>
+%(separate)s  </section>
 %(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
@@ -389,6 +398,7 @@ def short_video_page(src, sec, tool):
             "text": html.escape(text),
             "limits": limits_html,
             "warn": warn,
+            "separate": separate,
             "src_url": html.escape(fp["source_url"], quote=True),
             "src_label": html.escape(fp["source_url"]),
             "video": video_block(r, meta),
@@ -800,6 +810,7 @@ def main():
     total = len({t["slug"] for s in SECTIONS for t in s["tools"]})
     index = read(INDEX)
     index = re.sub(r'(<span class="fcnt mono">)\d+ tools(</span>)', r'\g<1>%d tools\2' % total, index)
+    index = re.sub(r'(<b>)\d+(</b> AI Tools)', r'\g<1>%d\g<2>' % total, index)
     index = re.sub(r'\d+ tool pages, last re-checked between', '%d tool pages, last re-checked between' % total, index)
     with open(INDEX, "w", encoding="utf-8") as f:
         f.write(index)
