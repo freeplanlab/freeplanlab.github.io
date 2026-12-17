@@ -455,6 +455,7 @@ T["claude"] = dict(
 T["suno"] = dict(
     visit="https://suno.com/",
     name="Suno",
+    checked="17 December 2026",
     logo=("logo-suno.svg", 114, 28, "Suno"),
     cat="AI music",
     h1="Is Suno free?",
