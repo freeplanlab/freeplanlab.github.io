@@ -104,7 +104,7 @@
   "kind": "word"
  },
  "claude": {
-  "file": "ic-claude.svg",
+  "file": "ic-claude.png",
   "kind": "sym"
  },
  "suno": {
@@ -168,7 +168,7 @@
   "kind": "sym"
  },
  "luma": {
-  "file": "ic-luma.png",
+  "file": "ic-luma.svg",
   "kind": "sym"
  },
  "runway": {

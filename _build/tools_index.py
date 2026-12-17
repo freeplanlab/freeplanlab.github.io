@@ -20,6 +20,17 @@ import json as _json
 MARKS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
 
 
+def band(slug, name):
+    m = MARKS.get(slug) or {}
+    f = m.get("file", "")
+    if f and m.get("plate") == "none":
+        return '    <div class="cband bare"><img src="assets/%s" alt="%s"></div>' % (f, name.replace('"', "&quot;"))
+    if f:
+        return '    <div class="cband"><span class="plate"><img src="assets/%s" alt="%s"></span></div>' % (
+            f, name.replace('"', "&quot;"))
+    return '    <div class="cband"><span class="cname">%s</span></div>' % name
+
+
 def nm_line(slug, name):
     m = MARKS.get(slug) or {}
     f = m.get("file", "")
@@ -267,11 +278,13 @@ def featured(html, titles):
         name, line = cards.get(slug, (slug, ""))
         rows.append(
             '  <a class="card feat" href="tools/%s.html">\n'
+            '%s\n'
             '    <div class="u-line">%d video%s on the channel</div>\n'
             '    %s\n'
             '    <div class="tl">%s</div>\n'
             '    <span class="u-more">Read the page <span aria-hidden="true">\u2192</span></span>\n'
-            "  </a>" % (slug, n, "" if n == 1 else "s", nm_line(slug, name), line)
+            "  </a>" % (slug, band(slug, name), n, "" if n == 1 else "s",
+                        '<div class="nm">%s</div>' % name, line)
         )
     gemini = counts.get("gemini", (0, 0))[0]
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}

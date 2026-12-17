@@ -133,8 +133,23 @@ def read_day(r):
 MARKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
 
 
-def name_line(slug, name, prefix=""):
+def band_html(slug, name, prefix=""):
+    """The image band: the vendor's own mark, large, centred on the hero's dark gradient."""
+    m = MARKS.get(slug) or {}
+    f = m.get("file", "")
+    if f and m.get("plate") == "none":
+        return ('    <div class="cband bare"><img src="%sassets/%s" alt="%s"></div>\n'
+                % (prefix, f, html.escape(name, quote=True)))
+    if f:
+        return ('    <div class="cband"><span class="plate"><img src="%sassets/%s" alt="%s"></span></div>\n'
+                % (prefix, f, html.escape(name, quote=True)))
+    return ('    <div class="cband"><span class="cname">%s</span></div>\n' % html.escape(name))
+
+
+def name_line(slug, name, prefix="", mark=True):
     """The name line: the vendor's own mark, with the name in text only when the mark is a symbol."""
+    if not mark:
+        return '    <div class="nm">%s</div>\n' % html.escape(name)
     m = MARKS.get(slug) or {}
     f = m.get("file", "")
     if f and m.get("kind") == "word":
@@ -146,7 +161,7 @@ def name_line(slug, name, prefix=""):
     return '    <div class="nm">%s</div>\n' % html.escape(name)
 
 
-def card_html(tool, section, relative=False):
+def card_html(tool, section, relative=False, band=False):
     """A card written from the catalogue record, so it carries nothing the catalogue does not."""
     r = tool["record"]
     paid = ' paid' if r["free_plan"]["status"] == "none_listed" else ""
@@ -155,6 +170,7 @@ def card_html(tool, section, relative=False):
         (r["name"] + " " + r["summary"] + " " + section["title"] + " " + r["slug"]).lower().replace("&", " ").split()))
     return (
         '  <a class="card%s" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
+        '%s'
         '    <div class="u-line">%s</div>\n'
         '%s'
         '    <div class="tl">%s</div>\n'
@@ -165,8 +181,9 @@ def card_html(tool, section, relative=False):
         '  </a>\n'
         % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
            html.escape(key, quote=True), section["id"], href,
+           band_html(r["slug"], r["name"], "../" if relative else "") if band else "",
            html.escape(read_day(r)),
-           name_line(r["slug"], r["name"], "../" if relative else ""),
+           name_line(r["slug"], r["name"], "../" if relative else "", mark=not band),
            html.escape(r["summary"]),
            html.escape(free_line(r)),
            ('    <div class="warn mono">%s</div>\n' % html.escape(card_warn(r))) if card_warn(r) else "",
@@ -189,7 +206,7 @@ def ksecs_block():
                    % (html.escape(sec["title"]), sec["file"], all_link(sec)))
         out.append('    <div class="grid">')
         for t in sec["tools"]:
-            out.append(card_html(t, sec).rstrip("\n"))
+            out.append(card_html(t, sec, band=True).rstrip("\n"))
         out.append('    </div>')
         out.append('  </section>')
     out.append('</div>')

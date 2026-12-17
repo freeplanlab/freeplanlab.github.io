@@ -1156,6 +1156,24 @@ a.card .nm{display:block;line-height:1.15}
 .fcard h3{font-size:19px}
 .fcard .u-pill{margin-top:2px}
 
+
+/* ---------- the tool card takes the trend-card anatomy: an image band on top ---------- */
+.card .cband{height:132px;border-radius:12px;margin:2px 2px 14px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(460px 160px at 50% 120%, rgba(234,179,8,.17), rgba(234,179,8,0) 72%),
+             linear-gradient(180deg,#111A29 0%,#0C101B 58%,#080A10 100%)}
+.card .cband .plate{color:#14120F;color-scheme:light;display:flex;align-items:center;justify-content:center;background:#fff;
+  border-radius:11px;width:216px;height:92px;max-width:86%;box-shadow:0 6px 18px rgba(0,0,0,.30)}
+.card .cband img{display:block;flex:0 0 auto;width:100%;height:100%;padding:14px;box-sizing:border-box;object-fit:contain}
+.card .cband.bare{color:#F3ECDD}
+.card .cband.bare img{flex:0 0 auto;width:auto;height:52px;max-height:56px;max-width:86%;padding:0}
+.card .cband .cname{font:800 22px/1.1 var(--sans);letter-spacing:-.02em;color:#F3ECDD;text-align:center;padding:0 14px}
+@media(max-width:719px){
+  .card .cband{height:118px}
+  .card .cband .plate{width:186px;height:82px}
+  .card .cband img{padding:11px}
+}
+
 /* ---------- the featured strip is its own block, never three plus an orphan ---------- */
 @media(min-width:1000px){.fgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:720px) and (max-width:999px){.fgrid{grid-template-columns:repeat(2,1fr)}}
