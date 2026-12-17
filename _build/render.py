@@ -234,6 +234,100 @@ COMMERCIAL = {
 }
 
 
+def short_video_page(src, sec, tool):
+    """A video tool page in the short shape: what the tool is and what you can finish on the
+    free plan, up to three limit lines, the video, then the tool's own link."""
+    r = tool["record"]
+    header = chrome(src, '<header class="site">', "</header>")
+    footer = chrome(src, '<footer class="site">', "</footer>")
+    fp = r["free_plan"]
+    guide = load_guide(r)
+    meta = load_guide_meta(r)
+    date = long_date(fp["read_date"])
+    name = html.escape(r["name"])
+    vendor = html.escape(r["vendor"])
+    verified = fp["status"] == "verified" and bool(fp["facts"])
+
+    # the paragraph: what the tool is, and what you can finish with it on the free plan
+    if guide:
+        text = " ".join(x.strip() for x in (guide.get("summary"), guide.get("finish")) if x and x.strip())
+    else:
+        text = r["summary"].strip()
+        if verified:
+            text += " Its own page lists a free plan, read on %s; the limits that decide what you can finish are below." % date
+        elif fp["status"] == "none_listed":
+            text += " Its own page lists no free plan, so there is no free route to finish anything there."
+        else:
+            text += " We have not confirmed a free plan for it, so this page claims none."
+
+    # up to three one-line limits, from the vendor's own page
+    if guide and guide.get("limits"):
+        limits = [str(x).strip() for x in guide["limits"] if str(x).strip()][:3]
+    elif verified:
+        limits = [f.strip() for f in fp["facts"] if f.strip()][:3]
+    elif fp["status"] == "none_listed":
+        limits = ["No free plan on the vendor's own page, read on %s." % date]
+    else:
+        limits = []
+
+    # commercial use decides whether the tool can be used for work: it stays in the three lines
+    cu = r.get("commercial_use") or {}
+    if (cu.get("status") or "") == "not_allowed":
+        note = (cu.get("note") or "").strip()
+        if note:
+            line = "Commercial use: " + note[0].lower() + note[1:]
+        else:
+            line = "Commercial use is not included on the free plan."
+        limits = limits[:2] + [line]
+    elif (cu.get("status") or "") == "allowed" and len(limits) < 3:
+        limits = limits + ["Commercial use is allowed on the free plan, as the vendor states it."]
+
+    limits_html = ""
+    if limits:
+        limits_html = '  <ul class="limits">\n' + "".join(
+            "    <li>%s</li>\n" % html.escape(x) for x in limits) + "  </ul>\n"
+
+    out = outbound_block(r, meta)
+    if not out:
+        out = ('  <div class="visit"><a class="visitbtn" href="%s" target="_blank" rel="noopener">Open %s '
+               '<span class="arw" aria-hidden="true">&#8599;</span></a></div>\n'
+               % (html.escape(r["official_url"], quote=True), name))
+
+    desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
+                      if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
+    return (
+        head(src, r["slug"], "Is %s free?" % r["name"], desc)
+        + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
+<main>
+<div class="wrap">
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
+  <div class="toolhead">
+    <div class="mono amber">%(sectitle)s<span class="sep"> &nbsp;&middot;&nbsp; </span><span class="chk">checked %(date)s</span></div>
+    <h1>Is %(name)s free?</h1>
+%(sf)s  </div>
+  <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">
+    <p>%(text)s</p>
+%(limits)s  </section>
+%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+</div>
+</main>
+""" % {
+            "secfile": sec["file"],
+            "sectitle": html.escape(sec["title"]),
+            "name": name,
+            "date": date,
+            "sf": ("" if text.startswith(r["summary"].strip())
+                   else '    <p class="sf">%s</p>\n' % html.escape(r["summary"])),
+            "text": html.escape(text),
+            "limits": limits_html,
+            "video": video_block(r, meta),
+            "out": out,
+            "alllink": all_link(sec),
+        }
+        + footer + "\n</body>\n</html>\n"
+    )
+
+
 def tool_page(src, sec, tool):
     r = tool["record"]
     header = chrome(src, '<header class="site">', "</header>")
@@ -544,12 +638,12 @@ def main():
             if t["record"] is None:
                 continue
             path = os.path.join(TOOLDIR, t["slug"] + ".html")
-            if t["record"].get("existing_page") and os.path.exists(path):
+            if t["record"].get("existing_page") and os.path.exists(path) and sec["id"] != "video":
                 if inject_blocks(path, sec, t):
                     injected.append(t["slug"])
                 continue
             with open(path, "w", encoding="utf-8") as f:
-                f.write(tool_page(src, sec, t))
+                f.write(short_video_page(src, sec, t) if sec["id"] == "video" else tool_page(src, sec, t))
             generated.append(t["slug"])
 
     keep_tools = {t["slug"] for s in SECTIONS for t in s["tools"]}
