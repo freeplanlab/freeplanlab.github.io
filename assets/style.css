@@ -679,6 +679,10 @@ header.site .vstamp{display:none}
    trends page keeps its full-length cards. */
 #htrack .tcard{height:500px}
 #htrack .tcard .tmedia img{display:block;width:100%;height:auto}
+/* The trailing label ("new", "paid only", "all plans") rides on the image as a
+   badge, next to the date chip, so the heading's line clamp can never clip it. */
+#htrack .tcard{position:relative}
+#htrack .tnew{position:absolute;top:10px;right:10px;margin-left:0;vertical-align:baseline;z-index:2;box-shadow:0 1px 5px rgba(20,18,15,.18)}
 #htrack .tcard h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 #htrack .tcard p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 #htrack .tfree{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
@@ -699,6 +703,8 @@ header.site .vstamp{display:none}
   #htrack .tfree span{font-size:11px;line-height:1.4}
   #htrack .tlink{font-size:8.5px}
   #htrack .tmore{font-size:9.5px;letter-spacing:.1em;padding:2px 0 3px}
+  #htrack .tdate{left:8px;top:8px;font-size:8.5px;letter-spacing:.06em;padding:3px 7px}
+  #htrack .tnew{top:8px;right:8px;font-size:8px;padding:3px 6px;letter-spacing:.08em}
   .home-news .thint{display:none}
 }
 /* Desktop keeps three: the fourth story is the phone grid's extra box. */
