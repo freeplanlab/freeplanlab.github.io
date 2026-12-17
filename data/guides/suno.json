@@ -1,0 +1,31 @@
+{
+  "slug": "suno",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Suno makes songs from a description or lyrics. The Free plan lets you generate and listen to a personal demo, such as a rough melody for a new song.",
+  "finish": "It is not a free source of music for ads, paid work or a monetized channel.",
+  "limits": [
+    "50 song credits per day on Free.",
+    "Free lists no monthly song downloads and no stem separation.",
+    "Commercial rights are not included on Free."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://suno.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://suno.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://suno.com/",
+    "disclosure": ""
+  }
+}

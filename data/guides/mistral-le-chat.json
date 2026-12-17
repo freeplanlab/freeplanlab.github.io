@@ -1,0 +1,31 @@
+{
+  "slug": "mistral-le-chat",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Mistral calls its current personal assistant Vibe. It can help you write, search the web or work through a small coding task.",
+  "finish": "The Free plan works on web and mobile and can finish a short draft or research answer within its usage limits.",
+  "limits": [
+    "Messages, web searches and coding sessions are limited.",
+    "Basic image generation and editing are included.",
+    "Mistral lists more than 100 connectors."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://mistral.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://mistral.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://mistral.ai/",
+    "disclosure": ""
+  }
+}

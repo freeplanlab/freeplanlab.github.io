@@ -101,6 +101,14 @@ def free_line(record):
     return "Free: " + short(lead)
 
 
+def card_warn(r):
+    """The vendor's own warning that decides whether the free plan is usable at all."""
+    for wr in (r.get("output_restrictions") or []):
+        if wr.get("text"):
+            return "Vendor warning: " + wr["text"].strip()
+    return ""
+
+
 def card_html(tool, section, relative=False):
     """A card written from the catalogue record, so it carries nothing the catalogue does not."""
     r = tool["record"]
@@ -113,11 +121,13 @@ def card_html(tool, section, relative=False):
         '    <div class="nm">%s</div>\n'
         '    <div class="tl">%s</div>\n'
         '    <div class="lim mono">%s</div>\n'
+        '%s'
         '  </a>\n'
         % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
            html.escape(key, quote=True), section["id"], href,
            html.escape(r["name"]), html.escape(r["summary"]),
-           html.escape(free_line(r)))
+           html.escape(free_line(r)),
+           ('    <div class="warn mono">%s</div>\n' % html.escape(card_warn(r))) if card_warn(r) else "")
     )
 
 
@@ -202,6 +212,7 @@ def section_page(src, sec):
             % (n, title.lower()))
     page = (
         head(src, sec["file"], "%s tools" % sec["title"], desc)
+        + (PREVIEW_HEAD if sec["id"] == "video" else "")
         + "\n<body>\n" + MARK_SECTION % sec["id"] + "\n" + header + """
 <main>
 <div class="wrap hero" style="padding-top:46px">
@@ -282,6 +293,18 @@ def short_video_page(src, sec, tool):
     elif (cu.get("status") or "") == "allowed" and len(limits) < 3:
         limits = limits + ["Commercial use is allowed on the free plan, as the vendor states it."]
 
+    warn = ""
+    for wr in (r.get("output_restrictions") or []):
+        text = (wr.get("text") or "").strip()
+        if not text:
+            continue
+        wsrc = wr.get("source_url") or ""
+        read = long_date(wr["read_date"]) if wr.get("read_date") else ""
+        dated = (" The vendor's article is dated %s." % long_date(wr["source_dated"])) if wr.get("source_dated") else ""
+        warn += ("  <p class=\"warnbox\"><b>The vendor&rsquo;s own words, read on %s:</b> %s%s "
+                 "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">Source</a></p>\n"
+                 % (read, html.escape(text), dated, html.escape(wsrc, quote=True)))
+
     limits_html = ""
     if limits:
         limits_html = '  <ul class="limits">\n' + "".join(
@@ -308,7 +331,7 @@ def short_video_page(src, sec, tool):
 %(sf)s  </div>
   <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">
     <p>%(text)s</p>
-%(limits)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
+%(limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
   </section>
 %(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
@@ -322,6 +345,7 @@ def short_video_page(src, sec, tool):
                    else '    <p class="sf">%s</p>\n' % html.escape(r["summary"])),
             "text": html.escape(text),
             "limits": limits_html,
+            "warn": warn,
             "src_url": html.escape(fp["source_url"], quote=True),
             "src_label": html.escape(fp["source_url"]),
             "video": video_block(r, meta),
@@ -536,7 +560,7 @@ def video_block(record, guide):
     if (v.get("status") or "none").lower() in ("", "none"):
         # the guide data can still say an episode is scheduled or coming, which plays nothing
         g = (guide or {}).get("video") or {}
-        if (g.get("status") or "").lower() in ("coming_soon", "scheduled", "published") and (g.get("url") or g.get("status") != "published"):
+        if (g.get("status") or "").lower() in ("coming_soon", "scheduled"):
             v = g
     status = (v.get("status") or "none").lower()
     url = v.get("url") or ""
@@ -647,7 +671,7 @@ def main():
             if t["record"] is None:
                 continue
             path = os.path.join(TOOLDIR, t["slug"] + ".html")
-            short = sec["id"] in ("video", "image", "voice") and bool(load_guide(t["record"]))
+            short = bool(load_guide(t["record"]))
             if t["record"].get("existing_page") and os.path.exists(path) and not short:
                 if inject_blocks(path, sec, t):
                     injected.append(t["slug"])

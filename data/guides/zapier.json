@@ -1,0 +1,33 @@
+{
+  "slug": "zapier",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Zapier connects apps so an event in one can trigger an action in another. Free can handle a simple workflow, such as adding a spreadsheet row when a new form response arrives.",
+  "finish": "Premium integrations and extra actions are not part of the normal Free workflow.",
+  "limits": [
+    "100 tasks a month shared across Zap workflows and MCP server actions.",
+    "A classic Free Zap has one trigger and one action.",
+    "Polling triggers check every 15 minutes."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan"
+    ]
+  },
+  "sources": [
+    "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan"
+  ],
+  "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/5v9XSjH32Uk",
+    "title": "Zapier's Free Plan: 100 Tasks a Month",
+    "date": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://zapier.com/",
+    "disclosure": ""
+  }
+}

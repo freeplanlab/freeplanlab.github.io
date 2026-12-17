@@ -1,0 +1,33 @@
+{
+  "slug": "gamma",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Gamma creates presentations and pages from an outline or prompt. On Free, you can use the starter credits to create and export a short deck, such as an overview for a project.",
+  "finish": "Gamma leaves its branding on Free output.",
+  "limits": [
+    "400 credits at sign-up. The starter balance does not renew.",
+    "Up to 10 slides per prompt.",
+    "Free lists export to PDF, PPTX, PNG and Google Slides."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://gamma.app/pricing"
+    ]
+  },
+  "sources": [
+    "https://gamma.app/pricing"
+  ],
+  "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/_0COCsU0MZU",
+    "title": "Gamma Gives You 400 Free Credits. They Never Refill.",
+    "date": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://gamma.app/",
+    "disclosure": ""
+  }
+}

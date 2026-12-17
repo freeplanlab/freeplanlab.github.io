@@ -1,0 +1,33 @@
+{
+  "slug": "gemini",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Gemini is Google’s AI assistant. On a supported free account, you can use it to summarize text, compare ideas or draft an answer.",
+  "finish": "Google measures usage by how much work the model does rather than promising a fixed number of prompts.",
+  "limits": [
+    "Usage is compute-based and varies with your prompts, model and features.",
+    "Five-hour and weekly limits can both apply.",
+    "Some features require a subscription, and some use more of your allowance."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://support.google.com/gemini/answer/16275805"
+    ]
+  },
+  "sources": [
+    "https://support.google.com/gemini/answer/16275805"
+  ],
+  "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=5fEWnqwJJhg",
+    "title": "Gemini Tasks Is Free: One Run a Day, 15 at Once",
+    "date": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://gemini.google.com/",
+    "disclosure": ""
+  }
+}

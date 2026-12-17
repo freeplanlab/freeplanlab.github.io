@@ -1,0 +1,31 @@
+{
+  "slug": "v0",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "v0 turns prompts into web interfaces and apps. On Free, you can make a simple page, edit the design visually and deploy it to Vercel.",
+  "finish": "Your message limit still applies while you iterate on the design.",
+  "limits": [
+    "7 messages per day.",
+    "Vercel deployment is listed on Free.",
+    "Design Mode and GitHub sync are included."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://v0.app/pricing"
+    ]
+  },
+  "sources": [
+    "https://v0.app/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://v0.app/",
+    "disclosure": ""
+  }
+}

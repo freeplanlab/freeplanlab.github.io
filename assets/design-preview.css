@@ -82,12 +82,46 @@ body.hx2 h3{
   text-shadow:0.018em 0.018em 0 var(--line2);
 }
 @media (max-width:480px){
+  /* on a phone the extrusion has to be bigger in absolute terms to read at all */
   body.hx2 h1, body.hx2 h2{
     text-shadow:
-      0.012em 0.012em 0 var(--ink),
-      0.026em 0.026em 0 var(--line2),
-      0.040em 0.040em 0 rgba(180,83,9,.62),
-      0.054em 0.054em 0 rgba(180,83,9,.30);
+      0.028em 0.028em 0 var(--ink),
+      0.056em 0.056em 0 var(--line2),
+      0.084em 0.084em 0 rgba(180,83,9,.62),
+      0.112em 0.112em 0 rgba(180,83,9,.30);
   }
 }
 @media (prefers-contrast:more){body.hx2 h1,body.hx2 h2{text-shadow:none;-webkit-text-stroke:0}}
+
+/* ---------------------------------------------------------------------------
+   The heading treatment, final direction: a solid extruded stack. Ink face, one
+   colour for the extrusion, seven one-pixel steps down and to the right, no blur
+   radius anywhere, nothing on hover. Text-shadow paints behind the glyphs, so the
+   ink face and every descender stay on top and a two-line heading fills as one
+   block between the lines.
+   --------------------------------------------------------------------------- */
+h1, h2{
+  text-shadow:
+    1px 1px 0 var(--amber),
+    2px 2px 0 var(--amber),
+    3px 3px 0 var(--amber),
+    4px 4px 0 var(--amber),
+    5px 5px 0 var(--amber),
+    6px 6px 0 var(--amber),
+    7px 7px 0 var(--amber);
+  -webkit-text-stroke:0;
+}
+h1{line-height:1.1;padding-bottom:0.02em}
+h2{line-height:1.16}
+@media (max-width:480px){
+  h1, h2{
+    text-shadow:
+      1px 1px 0 var(--amber),
+      2px 2px 0 var(--amber),
+      3px 3px 0 var(--amber),
+      4px 4px 0 var(--amber),
+      5px 5px 0 var(--amber),
+      6px 6px 0 var(--amber);
+  }
+}
+@media (prefers-contrast:more){h1,h2{text-shadow:none}}

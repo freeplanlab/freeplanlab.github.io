@@ -1,0 +1,33 @@
+{
+  "slug": "udio",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Udio generates and develops songs from prompts. The Free plan lets you make and listen to a short track in Udio, and the pricing page lists 10 credits per day and 100 per month with no rollover.",
+  "finish": "Udio Help says audio, video and stem downloads are disabled, so do not count on getting a local file.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.udio.com/",
+      "https://www.udio.com/pricing",
+      "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
+      "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"
+    ]
+  },
+  "sources": [
+    "https://www.udio.com/",
+    "https://www.udio.com/pricing",
+    "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
+    "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.udio.com/",
+    "disclosure": ""
+  }
+}

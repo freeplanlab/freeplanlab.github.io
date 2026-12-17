@@ -393,17 +393,22 @@
    "official_url": "https://www.udio.com/",
    "section": "music",
    "also_in": [],
-   "summary": "AI song generator.",
+   "summary": "AI song generator. Free plan exists, but the vendor's help centre says downloads are disabled.",
    "existing_page": false,
    "free_plan": {
-    "status": "unverified",
+    "status": "verified",
     "read_date": "2026-12-17",
-    "source_url": "https://www.udio.com/",
-    "facts": []
+    "source_url": "https://www.udio.com/pricing",
+    "facts": [
+     "10 credits per day and 100 per month, no rollovers.",
+     "Up to 4 songs at once.",
+     "Limit of 3 full-length (2:10) song generations per day."
+    ],
+    "note": "Pricing page read 2026-12-17."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": ""
+    "status": "not_stated",
+    "note": "Not stated on the pricing page."
    },
    "video": {
     "status": "none"
@@ -412,7 +417,17 @@
     "kind": "official",
     "url": "https://www.udio.com/",
     "disclosure": ""
-   }
+   },
+   "output_restrictions": [
+    {
+     "kind": "downloads_disabled",
+     "text": "Downloading of audio, video and stems is disabled on the service, so on any plan you can make songs but not save the files.",
+     "source_url": "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership",
+     "read_date": "2026-12-17",
+     "source_dated": "2026-02-17",
+     "caveat": "The help article is dated 17 February 2026 and was still published on the read date. Not independently tested."
+    }
+   ]
   },
   {
    "slug": "windsurf",
@@ -490,11 +505,12 @@
     "read_date": "2026-12-17",
     "source_url": "https://lovable.dev/pricing",
     "facts": [
-     "Free plan needs no card.",
-     "Unlimited collaborators and 5 lovable.app domains.",
-     "Publishing is invite-only, up to 10 people per project.",
-     "The free credit number was not in the page text that was read."
-    ]
+     "Daily grant of 5 build credits, up to 30 a month.",
+     "Monthly grant of 20 Cloud credits.",
+     "Small monthly credits for AI features in your apps and 1 credit a month for connectors billed by Lovable.",
+     "No card needed, unlimited collaborators, 5 lovable.app domains, invite-only publishing (up to 10 people per project)."
+    ],
+    "note": "Numbers from the pricing page FAQ, read 2026-12-17."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -689,7 +705,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=XSlOSSeijvU",
+    "title": "ChatGPT Free: What You Actually Get (Tested, With Sources)",
+    "date": "2026-12-16"
    },
    "outbound": {
     "kind": "official",

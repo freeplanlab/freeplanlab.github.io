@@ -1,0 +1,31 @@
+{
+  "slug": "gemini-notebook",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Gemini Notebook answers questions using the source material you put into a notebook. On a free personal account, you can add a set of documents and ask for a summary grounded in them.",
+  "finish": "A study notebook for one class is a good first project.",
+  "limits": [
+    "100 notebooks per user without an AI plan.",
+    "Up to 50 non-note sources per notebook.",
+    "Advanced sharing is listed for paid users."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://support.google.com/gemininotebook/answer/16213268"
+    ]
+  },
+  "sources": [
+    "https://support.google.com/gemininotebook/answer/16213268"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://notebooklm.google.com/",
+    "disclosure": ""
+  }
+}

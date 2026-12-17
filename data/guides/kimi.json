@@ -1,0 +1,27 @@
+{
+  "slug": "kimi",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Kimi is Moonshot AI’s assistant for questions and longer tasks. A simple use is to turn a short brief into an outline or a draft.",
+  "finish": "The official page we checked does not establish current free-plan limits, so no free allowance is promised here.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.kimi.com/"
+    ]
+  },
+  "sources": [
+    "https://www.kimi.com/"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.kimi.com/",
+    "disclosure": ""
+  }
+}

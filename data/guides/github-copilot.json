@@ -1,0 +1,31 @@
+{
+  "slug": "github-copilot",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "GitHub Copilot suggests code and explains it in compatible editors. With Copilot Free, you can write a small change with inline suggestions and use chat when you need an explanation.",
+  "finish": "Chat and agent use are limited separately from completions.",
+  "limits": [
+    "2,000 completions a month.",
+    "Limited chat and agent use.",
+    "The Free plan does not include buying additional GitHub AI Credits."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://github.com/features/copilot/plans"
+    ]
+  },
+  "sources": [
+    "https://github.com/features/copilot/plans"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://github.com/features/copilot",
+    "disclosure": ""
+  }
+}

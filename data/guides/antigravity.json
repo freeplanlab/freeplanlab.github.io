@@ -1,0 +1,31 @@
+{
+  "slug": "antigravity",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Google Antigravity is an editor that can use AI agents to help make changes to a codebase. A small task such as adding and testing a simple feature is a practical use of the baseline quota.",
+  "finish": "Google does not publish a fixed number of free requests.",
+  "limits": [
+    "The baseline allowance refreshes weekly.",
+    "Weekly rate limits also apply.",
+    "Google lists Gemini 4 Hydrogen for the baseline plan."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://antigravity.google/docs/plans"
+    ]
+  },
+  "sources": [
+    "https://antigravity.google/docs/plans"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://antigravity.google/",
+    "disclosure": ""
+  }
+}

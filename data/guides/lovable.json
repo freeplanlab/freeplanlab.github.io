@@ -1,0 +1,31 @@
+{
+  "slug": "lovable",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Lovable builds and edits small web apps from a written prompt. You can use Free build credits to make an app prototype and share it with a small group.",
+  "finish": "Free publishing is invite-only rather than a way to make the app open to everyone.",
+  "limits": [
+    "5 build credits daily, capped at 30 per month.",
+    "Free publishing allows up to 10 invited viewers per project.",
+    "Free includes 5 lovable.app domains."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://lovable.dev/pricing"
+    ]
+  },
+  "sources": [
+    "https://lovable.dev/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://lovable.dev/",
+    "disclosure": ""
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "z-ai-glm",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Z.ai Chat is an AI assistant built on GLM models. Its interface offers tasks such as preparing a draft, exploring a research question or building a presentation.",
+  "finish": "We did not verify how much you can finish on a free account, so no usage or export quota is promised here.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://chat.z.ai/"
+    ]
+  },
+  "sources": [
+    "https://chat.z.ai/"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://chat.z.ai/",
+    "disclosure": ""
+  }
+}

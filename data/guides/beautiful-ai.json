@@ -1,0 +1,27 @@
+{
+  "slug": "beautiful-ai",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Beautiful.ai helps you build presentations with layouts that adjust as you add content. You can use it to put together a project deck or pitch.",
+  "finish": "The vendor lists a 14-day trial rather than an ongoing Free plan, and the Pro trial requires a card. Do not treat it as a free tool that keeps working after the trial.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.beautiful.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.beautiful.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.beautiful.ai/",
+    "disclosure": ""
+  }
+}

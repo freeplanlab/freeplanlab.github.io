@@ -1,0 +1,31 @@
+{
+  "slug": "windsurf",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Windsurf is an editor with AI suggestions and a coding agent. You can use the Free plan to finish a small refactor or add a feature to a local project.",
+  "finish": "Routine inline edits and Tab completions do not use the limited agent quota.",
+  "limits": [
+    "Unlimited inline edits and Tab completions.",
+    "A light coding-agent quota, with no fixed number published on the plan page.",
+    "Model access is limited."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://windsurf.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://windsurf.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://windsurf.com/",
+    "disclosure": ""
+  }
+}

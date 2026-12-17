@@ -1,0 +1,31 @@
+{
+  "slug": "replit",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Replit is a browser-based workspace for building and running an app. Agent can help you turn a short description into a prototype.",
+  "finish": "The vendor says its Starter plan no longer accepts new builders. Eligible new users can try Core for three days, but Free Mode itself is not a separate free plan.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://replit.com/pricing",
+      "https://docs.replit.com/billing/plans/starter-plan",
+      "https://docs.replit.com/help/free-agent-mode"
+    ]
+  },
+  "sources": [
+    "https://replit.com/pricing",
+    "https://docs.replit.com/billing/plans/starter-plan",
+    "https://docs.replit.com/help/free-agent-mode"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://replit.com/",
+    "disclosure": ""
+  }
+}

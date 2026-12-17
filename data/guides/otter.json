@@ -1,0 +1,31 @@
+{
+  "slug": "otter",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Otter records and transcribes meetings or audio. On Free, you can make a searchable transcript from a short meeting, then use it to find decisions or notes.",
+  "finish": "Importing files uses a separate lifetime limit, so save those imports for recordings you already have.",
+  "limits": [
+    "300 transcription minutes per month.",
+    "Three audio or video file imports over the account’s lifetime.",
+    "Live transcription and speaker identification are listed on Free."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://otter.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://otter.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://otter.ai/",
+    "disclosure": ""
+  }
+}
