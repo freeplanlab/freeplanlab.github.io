@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo option: header band</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<style>
+header.site .brand img.hlogo{height:34px;width:auto;display:block}
+@media(max-width:520px){header.site .brand img.hlogo{height:30px}}
+header.hero .heroin{padding-top:clamp(34px,5vw,56px);padding-bottom:clamp(30px,4.5vw,50px)}
+header.hero .hbrand img.hlogo-lg{height:clamp(40px,6.2vw,62px);width:auto;display:block;margin:0 auto}
+.sqstrip{background:#fff;color:#14120F;padding:18px 24px 22px;font:600 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+.sqstrip .row{display:flex;align-items:flex-end;gap:26px;margin-top:10px}
+.sqstrip figure{margin:0;text-align:center}
+.sqstrip figcaption{font:500 10.5px/1.6 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7A7264}
+.sqstrip .cap{font:500 10.5px/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#7A7264}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#"><img class="hlogo" id="hdr" alt="FreePlan Lab"></a>
+  <nav><a href="#"><span class="em">🛠️</span>Tools</a><a href="#"><span class="em">🎬</span>Videos</a><a href="#"><span class="em">⚖️</span>Compare</a><a href="#"><span class="em">📈</span>Trends</a><a href="#"><span class="em">❓</span>Ask</a></nav>
+</div></header>
+
+<header class="hero"><div class="heroin">
+  <a class="hbrand" href="#"><img class="hlogo-lg" id="hero" alt="FreePlan Lab"></a>
+  <h1 class="htag">The real limit on every free AI plan, read at the source.</h1>
+  <nav class="hnav" aria-label="Main"><a href="#">Tools</a><a href="#">Videos</a><a href="#">Compare</a><a href="#">Trends</a><a href="#">Ask</a><a href="#">YouTube</a></nav>
+</div></header>
+
+<section class="sqstrip">
+  <div class="cap">The same option as a square mark, for the tab icon and the avatar</div>
+  <div class="row">
+    <figure><img id="sq48" width="48" height="48" alt=""><figcaption>48px</figcaption></figure>
+    <figure><img id="sq32" width="32" height="32" alt=""><figcaption>32px</figcaption></figure>
+    <figure><img id="sq16" width="16" height="16" alt=""><figcaption>16px</figcaption></figure>
+  </div>
+</section>
+
+<script>
+var o = (new URLSearchParams(location.search).get('o') || '1');
+var set = {
+  '1': ['o1-badge.svg','o1-square.svg'],
+  '2': ['o2-lockup.svg','o2-square.svg'],
+  '3': ['o3-monogram.svg','o3-square.svg']
+}[o];
+document.getElementById('hdr').src = 'assets/logo/' + set[0];
+document.getElementById('hero').src = 'assets/logo/' + set[0];
+document.getElementById('sq48').src = 'assets/logo/' + set[1];
+document.getElementById('sq32').src = 'assets/logo/' + set[1];
+document.getElementById('sq16').src = 'assets/logo/' + set[1];
+</script>
+</body>
+</html>

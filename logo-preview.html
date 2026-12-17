@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo options: preview</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+html,body{margin:0;background:#171B23;color:#E7ECF6;font:600 13px/1.4 ui-sans-serif,system-ui,sans-serif}
+.lbl{display:flex;align-items:baseline;gap:10px;padding:16px 0 10px 24px;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.14em;text-transform:uppercase;color:#F3A64C}
+.lbl b{color:#E7ECF6;font-weight:700}
+iframe{display:block;margin:0 0 0 24px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="lbl"><b id="t">Option</b><span id="w"></span></div>
+<iframe id="f" src="logo-band.html?o=1" width="390" height="560"></iframe>
+<script>
+var p = new URLSearchParams(location.search);
+var o = p.get('o') || '1', w = parseInt(p.get('w') || '390', 10);
+var names = {'1':'Option 1, the name inside a dark plate','2':'Option 2, glyph badge and name in one plate','3':'Option 3, FPL monogram with the name beside it'};
+document.getElementById('t').textContent = names[o] || 'Option';
+document.getElementById('w').textContent = w + 'px wide';
+var f = document.getElementById('f');
+f.src = 'logo-band.html?o=' + o;
+f.width = w;
+f.style.width = w + 'px';
+f.style.height = (w < 600 ? 560 : 520) + 'px';
+</script>
+</body>
+</html>
