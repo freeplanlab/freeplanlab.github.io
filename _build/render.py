@@ -87,6 +87,8 @@ def short(text, limit=64):
 def free_line(record):
     """The amber line on a card. No free-plan claim unless the catalogue verified one."""
     fp = record["free_plan"]
+    if fp["status"] == "none_listed":
+        return "No free plan listed"
     if fp["status"] != "verified" or not fp["facts"]:
         return "Free plan: not verified"
     facts = [f.strip() for f in fp["facts"]]
@@ -99,22 +101,20 @@ def free_line(record):
 
 
 def card_html(tool, section, relative=False):
-    """A card for a catalogue tool, or the card the site already wrote for it."""
-    if tool["card"]:
-        return tool["card"].replace('data-kind="%s"' % re.search(r'data-kind="([^"]*)"', tool["card"]).group(1),
-                                    'data-kind="%s"' % section["id"])
+    """A card written from the catalogue record, so it carries nothing the catalogue does not."""
     r = tool["record"]
+    paid = ' paid' if r["free_plan"]["status"] == "none_listed" else ""
     href = ("%s.html" if relative else "tools/%s.html") % tool["slug"]
     key = " ".join(dict.fromkeys(
         (r["name"] + " " + r["summary"] + " " + section["title"] + " " + r["slug"]).lower().replace("&", " ").split()))
     return (
-        '  <a class="card" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
+        '  <a class="card%s" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
         '    <div class="nm">%s</div>\n'
         '    <div class="tl">%s</div>\n'
         '    <div class="lim mono">%s</div>\n'
         '    <div class="go">Checked %s</div>\n'
         '  </a>\n'
-        % (html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
+        % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
            html.escape(key, quote=True), section["id"], href,
            html.escape(r["name"]), html.escape(r["summary"]),
            html.escape(free_line(r)), long_date(r["free_plan"]["read_date"]))

@@ -1,178 +1,1339 @@
 {
-  "schema_version": 1,
-  "updated": "2026-12-17",
-  "rules": [
-    "A tool is listed only if it has an official site or official store listing. No dark web, piracy mirrors, repacks or licence dumps.",
-    "free_plan.status 'verified' means the vendor's own page (source_url) said so on read_date. Anything else is 'unverified' or 'none_listed' and facts must be empty for 'unverified'.",
-    "facts are stated in credits, limits or features, never prices.",
-    "commercial_use.status is 'allowed', 'not_allowed', 'not_stated' or 'unverified', and note quotes what the vendor page said in our words."
-  ],
-  "sections": [
-    {"id": "video", "title": "Video", "blurb": "Tools whose main job is generating or editing video."},
-    {"id": "image", "title": "Images", "blurb": "Tools whose main job is generating or editing images."},
-    {"id": "voice", "title": "Voice & Audio", "blurb": "Text to speech, voiceover and dubbing."},
-    {"id": "music", "title": "Music", "blurb": "Song and music generation."},
-    {"id": "coding", "title": "Coding & App Building", "blurb": "Code editors, coding agents and prompt-to-app builders."},
-    {"id": "assistants", "title": "Assistants & Chat", "blurb": "General chat assistants."},
-    {"id": "search", "title": "Search & Research", "blurb": "Answer engines and research tools."}
-  ],
-  "tools": [
-    {
-      "slug": "pixverse", "name": "PixVerse", "vendor": "PixVerse", "origin": "China",
-      "official_url": "https://pixverse.ai/", "section": "video", "also_in": [],
-      "summary": "AI video generator from text or images.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://pixverse.ai/",
-        "facts": ["60 sign-up credits.", "30 free credits each day when you log in.", "Daily credits expire at the end of the UTC day and do not roll over.", "Basic video output is limited to 540p and carries a PixVerse watermark."]},
-      "commercial_use": {"status": "not_stated", "note": "Not stated on the home page that was read."}
-    },
-    {
-      "slug": "pika", "name": "Pika", "vendor": "Pika", "origin": "USA",
-      "official_url": "https://pika.art/", "section": "video", "also_in": ["image"],
-      "summary": "AI video and image generator with several models in one place.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://pika.art/pricing",
-        "facts": ["Free plan lists all models as included.", "Free plan lists no watermark.", "Free plan lists 2 video and 2 image generations in parallel.", "The page shows the free plan as 'try all models with credit packs'; it does not state a free credit number."]},
-      "commercial_use": {"status": "not_allowed", "note": "The pricing page lists a commercial licence as not included on the free plan."}
-    },
-    {
-      "slug": "vidu", "name": "Vidu", "vendor": "Shengshu", "origin": "China",
-      "official_url": "https://www.vidu.com/", "section": "video", "also_in": [],
-      "summary": "AI video generator from text, images and reference images.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://www.vidu.com/",
-        "facts": ["The FAQ says all users receive a set amount of free credits.", "The page does not state the number."]},
-      "commercial_use": {"status": "unverified", "note": "Not read."}
-    },
-    {
-      "slug": "kling", "name": "Kling AI", "vendor": "Kuaishou", "origin": "China",
-      "official_url": "https://klingai.com/", "section": "video", "also_in": [],
-      "summary": "AI video generator.",
-      "existing_page": false,
-      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://klingai.com/", "facts": []},
-      "commercial_use": {"status": "unverified", "note": ""}
-    },
-    {
-      "slug": "midjourney", "name": "Midjourney", "vendor": "Midjourney", "origin": "USA",
-      "official_url": "https://www.midjourney.com/", "section": "image", "also_in": ["video"],
-      "summary": "AI image and video generator.",
-      "existing_page": false,
-      "free_plan": {"status": "none_listed", "read_date": "2026-12-17", "source_url": "https://www.midjourney.com/pricing",
-        "facts": ["The pricing page lists only the Basic, Standard, Pro and Mega plans; no free plan is listed."]},
-      "commercial_use": {"status": "allowed", "note": "The page says you own what you create and may use it commercially, with a few exceptions set out in the terms. That is for subscribers."}
-    },
-    {
-      "slug": "recraft", "name": "Recraft", "vendor": "Recraft", "origin": "USA",
-      "official_url": "https://www.recraft.ai/", "section": "image", "also_in": [],
-      "summary": "AI image and vector generator for design work.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://www.recraft.ai/pricing",
-        "facts": ["A free plan exists.", "Images made on the free plan are owned by Recraft and shown in the public community gallery.", "The free number of credits was not in the page text that was read."]},
-      "commercial_use": {"status": "not_allowed", "note": "The FAQ says free-plan images are not licensed for commercial use."}
-    },
-    {
-      "slug": "magnific", "name": "Magnific (formerly Freepik)", "vendor": "Magnific", "origin": "Spain",
-      "official_url": "https://www.freepik.com/pricing", "section": "image", "also_in": ["video"],
-      "summary": "Creative suite with many image and video models.",
-      "existing_page": false,
-      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://www.freepik.com/pricing",
-        "facts": []},
-      "commercial_use": {"status": "unverified", "note": ""}
-    },
-    {
-      "slug": "playground", "name": "Playground", "vendor": "Playground", "origin": "USA",
-      "official_url": "https://playground.com/", "section": "image", "also_in": [],
-      "summary": "AI image and design generator.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://playground.com/pricing",
-        "facts": ["Free plan lists limited image generation and limited model access.", "6 monthly credits.", "Slower generation at peak hours and a waiting period after limits are reached."]},
-      "commercial_use": {"status": "allowed", "note": "The free plan lists a worldwide, royalty-free licence for commercial use."}
-    },
-    {
-      "slug": "murf", "name": "Murf AI", "vendor": "Murf", "origin": "USA/India",
-      "official_url": "https://murf.ai/", "section": "voice", "also_in": [],
-      "summary": "Text to speech voiceover studio and dubbing.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://murf.ai/pricing",
-        "facts": ["Studio free plan: 10 projects, 10 minutes of voice generation, 1 editor, no card.", "Studio free plan lists no downloads in the text read.", "Dub free plan: 100 credits at 2 credits per minute of dub."]},
-      "commercial_use": {"status": "not_allowed", "note": "The free plan lists no commercial rights."}
-    },
-    {
-      "slug": "udio", "name": "Udio", "vendor": "Udio", "origin": "USA",
-      "official_url": "https://www.udio.com/", "section": "music", "also_in": [],
-      "summary": "AI song generator.",
-      "existing_page": false,
-      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://www.udio.com/", "facts": []},
-      "commercial_use": {"status": "unverified", "note": ""}
-    },
-    {
-      "slug": "windsurf", "name": "Windsurf", "vendor": "Windsurf (Devin)", "origin": "USA",
-      "official_url": "https://windsurf.com/", "section": "coding", "also_in": [],
-      "summary": "AI code editor with coding agents.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://windsurf.com/pricing",
-        "facts": ["Free plan has a light quota to code with agents and limited model availability.", "Unlimited inline edits and Tab completions."]},
-      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
-    },
-    {
-      "slug": "replit", "name": "Replit", "vendor": "Replit", "origin": "USA",
-      "official_url": "https://replit.com/", "section": "coding", "also_in": [],
-      "summary": "Browser IDE and prompt-to-app agent.",
-      "existing_page": false,
-      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://replit.com/pricing",
-        "facts": []},
-      "commercial_use": {"status": "unverified", "note": "The page read showed the paid Core plan (up to 30 hours of chat and 60 projects on Free Mode); a free plan was not shown there."}
-    },
-    {
-      "slug": "lovable", "name": "Lovable", "vendor": "Lovable", "origin": "Sweden",
-      "official_url": "https://lovable.dev/", "section": "coding", "also_in": [],
-      "summary": "Prompt-to-app builder.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://lovable.dev/pricing",
-        "facts": ["Free plan needs no card.", "Unlimited collaborators and 5 lovable.app domains.", "Publishing is invite-only, up to 10 people per project.", "The free credit number was not in the page text that was read."]},
-      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
-    },
-    {
-      "slug": "v0", "name": "v0", "vendor": "Vercel", "origin": "USA",
-      "official_url": "https://v0.app/", "section": "coding", "also_in": [],
-      "summary": "Prompt-to-app and UI builder.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://v0.app/pricing",
-        "facts": ["Free plan: 7 messages per day.", "Deploy to Vercel, Design Mode, GitHub sync."]},
-      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
-    },
-    {
-      "slug": "mistral-le-chat", "name": "Mistral (Vibe / Le Chat)", "vendor": "Mistral AI", "origin": "France",
-      "official_url": "https://mistral.ai/", "section": "assistants", "also_in": ["coding"],
-      "summary": "Mistral's personal AI agent on web and mobile.",
-      "existing_page": false,
-      "free_plan": {"status": "verified", "read_date": "2026-12-17", "source_url": "https://mistral.ai/pricing",
-        "facts": ["Free plan on web and mobile.", "Limited messages, web searches and coding sessions.", "Basic image generation and editing.", "100+ connectors."]},
-      "commercial_use": {"status": "not_stated", "note": "Not on the pricing page."}
-    },
-    {
-      "slug": "deepseek", "name": "DeepSeek", "vendor": "DeepSeek", "origin": "China",
-      "official_url": "https://chat.deepseek.com/", "section": "assistants", "also_in": [],
-      "summary": "Chat assistant.",
-      "existing_page": false,
-      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://chat.deepseek.com/", "facts": []},
-      "commercial_use": {"status": "unverified", "note": ""}
-    },
-    {
-      "slug": "qwen", "name": "Qwen Chat", "vendor": "Alibaba", "origin": "China",
-      "official_url": "https://chat.qwen.ai/", "section": "assistants", "also_in": [],
-      "summary": "Alibaba's chat assistant.",
-      "existing_page": false,
-      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://chat.qwen.ai/", "facts": []},
-      "commercial_use": {"status": "unverified", "note": ""}
-    },
-    {
-      "slug": "kimi", "name": "Kimi", "vendor": "Moonshot AI", "origin": "China",
-      "official_url": "https://www.kimi.com/", "section": "assistants", "also_in": [],
-      "summary": "Chat and agent assistant.",
-      "existing_page": false,
-      "free_plan": {"status": "unverified", "read_date": "2026-12-17", "source_url": "https://www.kimi.com/", "facts": []},
-      "commercial_use": {"status": "unverified", "note": ""}
-    }
-  ]
+ "schema_version": 1,
+ "updated": "2026-12-17",
+ "rules": [
+  "A tool is listed only if it has an official site or official store listing. No dark web, piracy mirrors, repacks or licence dumps.",
+  "free_plan.status 'verified' means the vendor's own page (source_url) said so on read_date. Anything else is 'unverified' or 'none_listed' and facts must be empty for 'unverified'.",
+  "facts are stated in credits, limits or features, never prices.",
+  "commercial_use.status is 'allowed', 'not_allowed', 'not_stated' or 'unverified', and note quotes what the vendor page said in our words."
+ ],
+ "sections": [
+  {
+   "id": "video",
+   "title": "Video",
+   "blurb": "Tools whose main job is generating or editing video."
+  },
+  {
+   "id": "image",
+   "title": "Images",
+   "blurb": "Tools whose main job is generating or editing images."
+  },
+  {
+   "id": "voice",
+   "title": "Voice & Audio",
+   "blurb": "Text to speech, voiceover and dubbing."
+  },
+  {
+   "id": "music",
+   "title": "Music",
+   "blurb": "Song and music generation."
+  },
+  {
+   "id": "coding",
+   "title": "Coding & App Building",
+   "blurb": "Code editors, coding agents and prompt-to-app builders."
+  },
+  {
+   "id": "assistants",
+   "title": "Assistants & Chat",
+   "blurb": "General chat assistants."
+  },
+  {
+   "id": "search",
+   "title": "Search & Research",
+   "blurb": "Answer engines and research tools."
+  },
+  {
+   "id": "editing",
+   "title": "Audio & Video Editing",
+   "blurb": "Editors where you cut, clean up and finish recordings."
+  },
+  {
+   "id": "design",
+   "title": "Design",
+   "blurb": "Design suites and prompt-to-design tools."
+  },
+  {
+   "id": "transcription",
+   "title": "Meetings & Transcription",
+   "blurb": "Meeting notes and speech to text."
+  },
+  {
+   "id": "writing",
+   "title": "Writing",
+   "blurb": "Writing assistants and copy tools."
+  },
+  {
+   "id": "presentations",
+   "title": "Presentations",
+   "blurb": "Slide and deck generators."
+  },
+  {
+   "id": "automation",
+   "title": "Automation",
+   "blurb": "Connecting apps and running tasks automatically."
+  }
+ ],
+ "tools": [
+  {
+   "slug": "pixverse",
+   "name": "PixVerse",
+   "vendor": "PixVerse",
+   "origin": "China",
+   "official_url": "https://pixverse.ai/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video generator from text or images.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://pixverse.ai/",
+    "facts": [
+     "60 sign-up credits.",
+     "30 free credits each day when you log in.",
+     "Daily credits expire at the end of the UTC day and do not roll over.",
+     "Basic video output is limited to 540p and carries a PixVerse watermark."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not stated on the home page that was read."
+   }
+  },
+  {
+   "slug": "pika",
+   "name": "Pika",
+   "vendor": "Pika",
+   "origin": "USA",
+   "official_url": "https://pika.art/",
+   "section": "video",
+   "also_in": [
+    "image"
+   ],
+   "summary": "AI video and image generator with several models in one place.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://pika.art/pricing",
+    "facts": [
+     "Free plan lists all models as included.",
+     "Free plan lists no watermark.",
+     "Free plan lists 2 video and 2 image generations in parallel.",
+     "The page shows the free plan as 'try all models with credit packs'; it does not state a free credit number."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_allowed",
+    "note": "The pricing page lists a commercial licence as not included on the free plan."
+   }
+  },
+  {
+   "slug": "vidu",
+   "name": "Vidu",
+   "vendor": "Shengshu",
+   "origin": "China",
+   "official_url": "https://www.vidu.com/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video generator from text, images and reference images.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.vidu.com/",
+    "facts": [
+     "The FAQ says all users receive a set amount of free credits.",
+     "The page does not state the number."
+    ]
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "Not read."
+   }
+  },
+  {
+   "slug": "kling",
+   "name": "Kling AI",
+   "vendor": "Kuaishou",
+   "origin": "China",
+   "official_url": "https://kling.ai/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video generator.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://kling.ai/feature/ai-video-generator",
+    "facts": [
+     "480p Draft in Kling 4.5 Preview can be used without a paid subscription.",
+     "Each generation uses credits from your account; the page gives no credit number."
+    ]
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "Not stated on the page read."
+   }
+  },
+  {
+   "slug": "midjourney",
+   "name": "Midjourney",
+   "vendor": "Midjourney",
+   "origin": "USA",
+   "official_url": "https://www.midjourney.com/",
+   "section": "image",
+   "also_in": [
+    "video"
+   ],
+   "summary": "AI image and video generator.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.midjourney.com/pricing",
+    "facts": [
+     "The pricing page lists only the Basic, Standard, Pro and Mega plans; no free plan is listed."
+    ]
+   },
+   "commercial_use": {
+    "status": "allowed",
+    "note": "The page says you own what you create and may use it commercially, with a few exceptions set out in the terms. That is for subscribers."
+   }
+  },
+  {
+   "slug": "recraft",
+   "name": "Recraft",
+   "vendor": "Recraft",
+   "origin": "USA",
+   "official_url": "https://www.recraft.ai/",
+   "section": "image",
+   "also_in": [],
+   "summary": "AI image and vector generator for design work.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.recraft.ai/pricing",
+    "facts": [
+     "A free plan exists.",
+     "Images made on the free plan are owned by Recraft and shown in the public community gallery.",
+     "The free number of credits was not in the page text that was read."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_allowed",
+    "note": "The FAQ says free-plan images are not licensed for commercial use."
+   }
+  },
+  {
+   "slug": "magnific",
+   "name": "Magnific (formerly Freepik)",
+   "vendor": "Magnific",
+   "origin": "Spain",
+   "official_url": "https://www.freepik.com/pricing",
+   "section": "image",
+   "also_in": [
+    "video"
+   ],
+   "summary": "Creative suite with many image and video models.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.freepik.com/pricing",
+    "facts": []
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   }
+  },
+  {
+   "slug": "playground",
+   "name": "Playground",
+   "vendor": "Playground",
+   "origin": "USA",
+   "official_url": "https://playground.com/",
+   "section": "image",
+   "also_in": [],
+   "summary": "AI image and design generator.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://playground.com/pricing",
+    "facts": [
+     "Free plan lists limited image generation and limited model access.",
+     "6 monthly credits.",
+     "Slower generation at peak hours and a waiting period after limits are reached."
+    ]
+   },
+   "commercial_use": {
+    "status": "allowed",
+    "note": "The free plan lists a worldwide, royalty-free licence for commercial use."
+   }
+  },
+  {
+   "slug": "murf",
+   "name": "Murf AI",
+   "vendor": "Murf",
+   "origin": "USA/India",
+   "official_url": "https://murf.ai/",
+   "section": "voice",
+   "also_in": [],
+   "summary": "Text to speech voiceover studio and dubbing.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://murf.ai/pricing",
+    "facts": [
+     "Studio free plan: 10 projects, 10 minutes of voice generation, 1 editor, no card.",
+     "Studio free plan lists no downloads in the text read.",
+     "Dub free plan: 100 credits at 2 credits per minute of dub."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_allowed",
+    "note": "The free plan lists no commercial rights."
+   }
+  },
+  {
+   "slug": "udio",
+   "name": "Udio",
+   "vendor": "Udio",
+   "origin": "USA",
+   "official_url": "https://www.udio.com/",
+   "section": "music",
+   "also_in": [],
+   "summary": "AI song generator.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.udio.com/",
+    "facts": []
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   }
+  },
+  {
+   "slug": "windsurf",
+   "name": "Windsurf",
+   "vendor": "Windsurf (Devin)",
+   "origin": "USA",
+   "official_url": "https://windsurf.com/",
+   "section": "coding",
+   "also_in": [],
+   "summary": "AI code editor with coding agents.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://windsurf.com/pricing",
+    "facts": [
+     "Free plan has a light quota to code with agents and limited model availability.",
+     "Unlimited inline edits and Tab completions."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not on the pricing page."
+   }
+  },
+  {
+   "slug": "replit",
+   "name": "Replit",
+   "vendor": "Replit",
+   "origin": "USA",
+   "official_url": "https://replit.com/",
+   "section": "coding",
+   "also_in": [],
+   "summary": "Browser IDE and prompt-to-app agent.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://replit.com/pricing",
+    "facts": []
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "The page read showed the paid Core plan (up to 30 hours of chat and 60 projects on Free Mode); a free plan was not shown there."
+   }
+  },
+  {
+   "slug": "lovable",
+   "name": "Lovable",
+   "vendor": "Lovable",
+   "origin": "Sweden",
+   "official_url": "https://lovable.dev/",
+   "section": "coding",
+   "also_in": [],
+   "summary": "Prompt-to-app builder.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://lovable.dev/pricing",
+    "facts": [
+     "Free plan needs no card.",
+     "Unlimited collaborators and 5 lovable.app domains.",
+     "Publishing is invite-only, up to 10 people per project.",
+     "The free credit number was not in the page text that was read."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not on the pricing page."
+   }
+  },
+  {
+   "slug": "v0",
+   "name": "v0",
+   "vendor": "Vercel",
+   "origin": "USA",
+   "official_url": "https://v0.app/",
+   "section": "coding",
+   "also_in": [],
+   "summary": "Prompt-to-app and UI builder.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://v0.app/pricing",
+    "facts": [
+     "Free plan: 7 messages per day.",
+     "Deploy to Vercel, Design Mode, GitHub sync."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not on the pricing page."
+   }
+  },
+  {
+   "slug": "mistral-le-chat",
+   "name": "Mistral (Vibe / Le Chat)",
+   "vendor": "Mistral AI",
+   "origin": "France",
+   "official_url": "https://mistral.ai/",
+   "section": "assistants",
+   "also_in": [
+    "coding"
+   ],
+   "summary": "Mistral's personal AI agent on web and mobile.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://mistral.ai/pricing",
+    "facts": [
+     "Free plan on web and mobile.",
+     "Limited messages, web searches and coding sessions.",
+     "Basic image generation and editing.",
+     "100+ connectors."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not on the pricing page."
+   }
+  },
+  {
+   "slug": "deepseek",
+   "name": "DeepSeek",
+   "vendor": "DeepSeek",
+   "origin": "China",
+   "official_url": "https://chat.deepseek.com/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "Chat assistant.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://chat.deepseek.com/",
+    "facts": []
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   }
+  },
+  {
+   "slug": "qwen",
+   "name": "Qwen Chat",
+   "vendor": "Alibaba",
+   "origin": "China",
+   "official_url": "https://chat.qwen.ai/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "Alibaba's chat assistant.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://chat.qwen.ai/",
+    "facts": []
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   }
+  },
+  {
+   "slug": "kimi",
+   "name": "Kimi",
+   "vendor": "Moonshot AI",
+   "origin": "China",
+   "official_url": "https://www.kimi.com/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "Chat and agent assistant.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "unverified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.kimi.com/",
+    "facts": []
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": ""
+   }
+  },
+  {
+   "slug": "chatgpt",
+   "name": "ChatGPT",
+   "vendor": "ChatGPT",
+   "origin": "",
+   "official_url": "https://chatgpt.com/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "AI chat assistant",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+    "facts": [
+     "Free, no card",
+     "Unlimited everyday text messages. OpenAI publishes no message count for the free tier, and the tools inside it have separate limits."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "gemini",
+   "name": "Gemini",
+   "vendor": "Gemini",
+   "origin": "",
+   "official_url": "https://gemini.google.com/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "Google's AI assistant",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-13",
+    "source_url": "https://support.google.com/gemini/answer/16275805",
+    "facts": [
+     "Compute-based, resets every 5 hours",
+     "No published prompt count. The allowance refills every 5 hours until you reach a weekly limit."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "elevenlabs",
+   "name": "ElevenLabs",
+   "vendor": "ElevenLabs",
+   "origin": "",
+   "official_url": "https://elevenlabs.io/",
+   "section": "voice",
+   "also_in": [],
+   "summary": "Text to speech",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://elevenlabs.io/pricing",
+    "facts": [
+     "10,000 credits a month",
+     "1 credit per character on the website, so about 1,500 words or ten minutes of audio. The credits do not roll over."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "gemini-notebook",
+   "name": "Gemini Notebook",
+   "vendor": "Gemini Notebook",
+   "origin": "",
+   "official_url": "https://notebooklm.google.com/",
+   "section": "search",
+   "also_in": [],
+   "summary": "Research over your own files",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-13",
+    "source_url": "https://support.google.com/gemininotebook/answer/16213268",
+    "facts": [
+     "100 notebooks, 50 sources each",
+     "Free with a Google account. No card, no charge, and the limits do not reset or refill."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "zapier",
+   "name": "Zapier",
+   "vendor": "Zapier",
+   "origin": "",
+   "official_url": "https://zapier.com/",
+   "section": "automation",
+   "also_in": [],
+   "summary": "Automation between apps",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-13",
+    "source_url": "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan",
+    "facts": [
+     "100 tasks a month",
+     "Shared between Zap workflows and MCP server actions. Unlimited Zaps, one user, polling every 15 minutes."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "gamma",
+   "name": "Gamma",
+   "vendor": "Gamma",
+   "origin": "",
+   "official_url": "https://gamma.app/",
+   "section": "presentations",
+   "also_in": [],
+   "summary": "Presentations",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-13",
+    "source_url": "https://gamma.app/pricing",
+    "facts": [
+     "400 credits, one time",
+     "They do not refill. Up to 10 slides per prompt, and Gamma's branding stays on what you publish."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "antigravity",
+   "name": "Google Antigravity",
+   "vendor": "Google Antigravity",
+   "origin": "",
+   "official_url": "https://antigravity.google/",
+   "section": "coding",
+   "also_in": [],
+   "summary": "Agent-first coding",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-16",
+    "source_url": "https://antigravity.google/docs/plans",
+    "facts": [
+     "A weekly quota, no published number",
+     "Google calls it a meaningful quota and refreshes it weekly. The rate limit is weekly too."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "grok-build",
+   "name": "Grok Build (was Cursor)",
+   "vendor": "Grok Build (was Cursor)",
+   "origin": "",
+   "official_url": "https://grok.com/",
+   "section": "coding",
+   "also_in": [],
+   "summary": "Coding app",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://grok.com/pricing",
+    "facts": [
+     "Limited requests, no published number",
+     "The free tier exists, and the size of it is not published."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "claude",
+   "name": "Claude",
+   "vendor": "Claude",
+   "origin": "",
+   "official_url": "https://claude.ai/",
+   "section": "assistants",
+   "also_in": [],
+   "summary": "AI chat assistant",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://www.anthropic.com/pricing",
+    "facts": [
+     "Limited every 5 hours and every week",
+     "Anthropic publishes the shape of the limit, not a number."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "suno",
+   "name": "Suno",
+   "vendor": "Suno",
+   "origin": "",
+   "official_url": "https://suno.com/",
+   "section": "music",
+   "also_in": [],
+   "summary": "AI music",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://suno.com/pricing",
+    "facts": [
+     "50 song credits per day.",
+     "Free model only (v6-mini), standard features, shared queue.",
+     "Upload up to 8 minutes of audio.",
+     "No monthly song downloads and no stem separation on the free plan."
+    ],
+    "note": "Re-read from the vendor page today."
+   },
+   "commercial_use": {
+    "status": "not_allowed",
+    "note": "The pricing page lists commercial rights as not included on the free plan."
+   }
+  },
+  {
+   "slug": "otter",
+   "name": "Otter.ai",
+   "vendor": "Otter.ai",
+   "origin": "",
+   "official_url": "https://otter.ai/",
+   "section": "transcription",
+   "also_in": [],
+   "summary": "Meeting notes",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://otter.ai/pricing",
+    "facts": [
+     "300 monthly transcription minutes.",
+     "3 lifetime audio/video file imports.",
+     "Live transcription, speaker identification, AI chat across meetings, Zoom, Teams and Google Meet."
+    ],
+    "note": "Re-read from the vendor page today."
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not on the pricing page."
+   }
+  },
+  {
+   "slug": "notion-ai",
+   "name": "Notion AI",
+   "vendor": "Notion AI",
+   "origin": "",
+   "official_url": "https://www.notion.com/",
+   "section": "writing",
+   "also_in": [],
+   "summary": "AI inside a workspace",
+   "existing_page": true,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-11",
+    "source_url": "https://www.notion.com/pricing",
+    "facts": [
+     "No free AI",
+     "Free and Plus list only a trial of Notion AI. The AI features and the monthly credits sit on Business."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "grammarly",
+   "name": "Grammarly",
+   "vendor": "Grammarly",
+   "origin": "",
+   "official_url": "https://www.grammarly.com/",
+   "section": "writing",
+   "also_in": [],
+   "summary": "Writing assistant",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.grammarly.com/plans",
+    "facts": [
+     "Free, with 100 AI prompts a month",
+     "Spelling and grammar checking, plus 100 AI prompts a month. Pro raises the prompts to 2,000."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "github-copilot",
+   "name": "GitHub Copilot",
+   "vendor": "GitHub Copilot",
+   "origin": "",
+   "official_url": "https://github.com/features/copilot",
+   "section": "coding",
+   "also_in": [],
+   "summary": "Coding assistant",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://github.com/features/copilot/plans",
+    "facts": [
+     "2,000 completions a month",
+     "Inline suggestions on the Free plan, plus a limited chat and agent allowance."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "perplexity",
+   "name": "Perplexity",
+   "vendor": "Perplexity",
+   "origin": "",
+   "official_url": "https://www.perplexity.ai/",
+   "section": "search",
+   "also_in": [],
+   "summary": "AI search and answers",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-13",
+    "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html",
+    "facts": [
+     "3 Pro searches a day",
+     "And 1 Research query a month. Basic searches are practically unlimited."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "bolt",
+   "name": "Bolt",
+   "vendor": "Bolt",
+   "origin": "",
+   "official_url": "https://bolt.new/",
+   "section": "coding",
+   "also_in": [],
+   "summary": "App builder",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://bolt.new/pricing",
+    "facts": [
+     "300K tokens a day, 1M a month",
+     "Both limits apply on Free, with Bolt branding on anything you publish."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "beautiful-ai",
+   "name": "Beautiful.ai",
+   "vendor": "Beautiful.ai",
+   "origin": "",
+   "official_url": "https://www.beautiful.ai/",
+   "section": "presentations",
+   "also_in": [],
+   "summary": "Presentations",
+   "existing_page": true,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-11",
+    "source_url": "https://www.beautiful.ai/pricing",
+    "facts": [
+     "No free plan",
+     "Pro and Team plans, with a 14-day free trial instead of a free tier."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "capcut",
+   "name": "CapCut",
+   "vendor": "CapCut",
+   "origin": "",
+   "official_url": "https://www.capcut.com/",
+   "section": "editing",
+   "also_in": [],
+   "summary": "Video editing",
+   "existing_page": true,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.capcut.com/pricing",
+    "facts": [
+     "No free AI",
+     "The free plan is the editor and the templates. The AI features and the credits sit on Pro."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "descript",
+   "name": "Descript",
+   "vendor": "Descript",
+   "origin": "",
+   "official_url": "https://descript.com/",
+   "section": "editing",
+   "also_in": [],
+   "summary": "Audio and video editing",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.descript.com/pricing",
+    "facts": [
+     "60 media minutes per month.",
+     "Watermark-free video export is not included on the free plan."
+    ],
+    "note": "Re-read from the vendor page today."
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not on the pricing page."
+   }
+  },
+  {
+   "slug": "heygen",
+   "name": "HeyGen",
+   "vendor": "HeyGen",
+   "origin": "",
+   "official_url": "https://www.heygen.com/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video avatars",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://www.heygen.com/pricing",
+    "facts": [
+     "3 videos a month",
+     "Watermarked, and each video is capped at one minute on the Free plan."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "ideogram",
+   "name": "Ideogram",
+   "vendor": "Ideogram",
+   "origin": "",
+   "official_url": "https://ideogram.ai/",
+   "section": "image",
+   "also_in": [],
+   "summary": "AI image",
+   "existing_page": true,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-16",
+    "source_url": "https://about.ideogram.ai/faq",
+    "facts": [
+     "No free credits for new accounts since 26 November 2026.",
+     "Older free accounts keep a weekly allowance, with public images."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "invideo",
+   "name": "invideo",
+   "vendor": "invideo",
+   "origin": "",
+   "official_url": "https://invideo.io/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video",
+   "existing_page": true,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-11",
+    "source_url": "https://invideo.io/pricing/",
+    "facts": [
+     "No free plan listed",
+     "invideo's pricing page lists Starter, Business, Team and Max. There is no free tier on it."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "jasper",
+   "name": "Jasper",
+   "vendor": "Jasper",
+   "origin": "",
+   "official_url": "https://www.jasper.ai/",
+   "section": "writing",
+   "also_in": [],
+   "summary": "AI writing",
+   "existing_page": true,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-11",
+    "source_url": "https://www.jasper.ai/pricing",
+    "facts": [
+     "No free plan",
+     "Paid plans and a free trial. Nothing that keeps working for free."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "leonardo",
+   "name": "Leonardo AI",
+   "vendor": "Leonardo AI",
+   "origin": "",
+   "official_url": "https://leonardo.ai/",
+   "section": "image",
+   "also_in": [],
+   "summary": "AI image",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://leonardo.ai/pricing",
+    "facts": [
+     "150 fast tokens a day",
+     "The Free plan's daily allowance. Images made with free tokens are owned by Leonardo, licensed to you."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "luma",
+   "name": "Luma",
+   "vendor": "Luma",
+   "origin": "",
+   "official_url": "https://lumalabs.ai/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video and image",
+   "existing_page": true,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-17",
+    "source_url": "https://lumalabs.ai/pricing",
+    "facts": [
+     "No free plan listed",
+     "Luma's pricing page starts at the Plus plan. There is no free tier on it."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "runway",
+   "name": "Runway",
+   "vendor": "Runway",
+   "origin": "",
+   "official_url": "https://runwayml.com/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video and image",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://runwayml.com/pricing",
+    "facts": [
+     "125 credits, one time",
+     "Not a monthly allowance. When it is spent, it is spent."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "synthesia",
+   "name": "Synthesia",
+   "vendor": "Synthesia",
+   "origin": "",
+   "official_url": "https://www.synthesia.io/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://www.synthesia.io/pricing",
+    "facts": [
+     "10 minutes of video a month",
+     "Studio video creation or dubbing on the Free allowance, plus 500 credits for Syren."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "veed",
+   "name": "VEED",
+   "vendor": "VEED",
+   "origin": "",
+   "official_url": "https://www.veed.io/",
+   "section": "editing",
+   "also_in": [],
+   "summary": "AI video editing",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-11",
+    "source_url": "https://support.veed.io/en/articles/11662445-how-to-use-text-to-speech",
+    "facts": [
+     "10 minutes a month, where credits exist",
+     "Of text to speech on the free plan, in files up to 12 seconds, in the regions where free plans get AI credits."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "canva",
+   "name": "Canva",
+   "vendor": "Canva",
+   "origin": "",
+   "official_url": "https://www.canva.com/dream-lab/",
+   "section": "design",
+   "also_in": [],
+   "summary": "Design suite with an AI video studio",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.canva.com/newsroom/news/dream-lab-video-generation/",
+    "facts": [
+     "Limited AI allowance",
+     "Canva publishes no number for it. Dream Lab draws from the same allowance as Canva's other AI tools, and the usage bar shows what the next generation will spend."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "krea",
+   "name": "Krea",
+   "vendor": "Krea",
+   "origin": "",
+   "official_url": "https://www.krea.ai/",
+   "section": "image",
+   "also_in": [],
+   "summary": "Image and video generation, many models",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.krea.ai/pricing",
+    "facts": [
+     "100 units a day.",
+     "Free plan needs no credit card; the allowance is daily rather than a monthly pack."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "firefly",
+   "name": "Adobe Firefly",
+   "vendor": "Adobe Firefly",
+   "origin": "",
+   "official_url": "https://firefly.adobe.com/",
+   "section": "image",
+   "also_in": [],
+   "summary": "Adobe's image, video and audio generation",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.adobe.com/products/firefly/plans.html",
+    "facts": [
+     "Free daily generations, no number published.",
+     "Adobe's credits FAQ says free-plan credits are allocated on first use and expire one month later."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "designer",
+   "name": "Microsoft Designer",
+   "vendor": "Microsoft Designer",
+   "origin": "",
+   "official_url": "https://designer.microsoft.com/",
+   "section": "design",
+   "also_in": [],
+   "summary": "Designs and images from a prompt",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer",
+    "facts": [
+     "Free to use, with no published number",
+     "Microsoft's FAQ says Designer is free to use; its getting-started page asks for a Microsoft 365 Personal or Family account. Both read 17 December 2026."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  },
+  {
+   "slug": "vids",
+   "name": "Google Vids",
+   "vendor": "Google Vids",
+   "origin": "",
+   "official_url": "https://vids.new/",
+   "section": "video",
+   "also_in": [],
+   "summary": "AI video from a prompt or a deck",
+   "existing_page": true,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+    "facts": [
+     "25 AI videos until 31 January 2027",
+     "Google's own seasonal offer of 16 December 2026, up from four a month, on a personal Google account with no card. After that date Google has not said what the allowance becomes."
+    ],
+    "note": "Carried from the site's own tool page, with that page's read date."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "See the tool page on the site."
+   }
+  }
+ ]
 }

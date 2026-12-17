@@ -104,23 +104,11 @@ def build():
             raise SystemExit("catalogue: %s sits in section %s, which the catalogue does not define" % (t["slug"], t["section"]))
         sec["tools"].append({"slug": t["slug"], "name": t["name"], "record": t, "card": None})
 
-    # tools the site already has that the catalogue has not reached yet
-    in_cat = {t["slug"] for t in cat["tools"]}
-    for slug, info in cards.items():
-        if slug in in_cat:
-            continue
-        sec = site_section(KIND_TO_SECTION.get(info["kind"], info["kind"]))
-        if sec is None:
-            raise SystemExit("tools.html card %s carries kind %r, which no data file defines" % (slug, info["kind"]))
-        sec["tools"].append({"slug": slug, "name": info["name"], "record": None, "card": info["card"]})
-
-    # a catalogue tool that already has a page keeps the card the site wrote for it
-    for sec in sections:
-        for t in sec["tools"]:
-            if t["card"] is None and t["slug"] in cards:
-                # a hand-written card is kept only where the catalogue says the page already exists
-                if t["record"] is None or t["record"].get("existing_page"):
-                    t["card"] = cards[t["slug"]]["card"]
+    # Every card is written from the catalogue record, so a card can never carry a fact the
+    # catalogue does not hold. A card on the page that the catalogue does not know is an error.
+    stray = sorted(set(cards) - {t["slug"] for t in cat["tools"]})
+    if stray:
+        raise SystemExit("tools.html has cards the catalogue does not: " + ", ".join(stray))
 
     return [s for s in sections if s["tools"]]
 
