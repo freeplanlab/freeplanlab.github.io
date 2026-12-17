@@ -1,0 +1,31 @@
+{
+  "slug": "kapwing",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Kapwing is a browser video editor that can trim clips, add captions and export a finished video. On Free, you can put together a short edit and save a watermarked copy.",
+  "finish": "AI features such as automatic subtitles use credits, even though the plan lists unlimited watermarked exports.",
+  "limits": [
+    "10 credits on the Free plan.",
+    "Free video exports are watermarked, up to four minutes and at 720p.",
+    "The Free plan lists 5 GB of cloud storage."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.kapwing.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.kapwing.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.kapwing.com/",
+    "disclosure": ""
+  }
+}

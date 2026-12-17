@@ -1,0 +1,27 @@
+{
+  "slug": "jasper",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Jasper is a writing tool for marketing drafts and campaigns. You can use it to draft a product email or produce a first pass at an ad.",
+  "finish": "The vendor offers a seven-day Pro trial, not an ongoing Free plan. Do not count on continued free access after that trial.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.jasper.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.jasper.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.jasper.ai/",
+    "disclosure": ""
+  }
+}

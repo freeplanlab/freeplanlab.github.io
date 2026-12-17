@@ -1,0 +1,30 @@
+{
+  "slug": "veed",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "VEED is an online video editor with text-to-speech. If your Free account gets AI credits, you can make a short spoken line for a video.",
+  "finish": "Free AI credits are available only in some regions, so check before planning a narration around them.",
+  "limits": [
+    "Where Free accounts get AI credits, text-to-speech allows up to 10 minutes per month.",
+    "In those regions, an individual Free voice file is limited to 12 seconds."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://support.veed.io/en/articles/11662445-how-to-use-text-to-speech"
+    ]
+  },
+  "sources": [
+    "https://support.veed.io/en/articles/11662445-how-to-use-text-to-speech"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.veed.io/",
+    "disclosure": ""
+  }
+}

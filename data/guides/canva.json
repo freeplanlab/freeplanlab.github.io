@@ -1,0 +1,31 @@
+{
+  "slug": "canva",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Canva is a design editor with an AI image and video workspace called Dream Lab. Free accounts can access Dream Lab to try making a short shot and bring it into the Canva editor.",
+  "finish": "Canva does not publish a fixed free generation count on the page checked, so budget around the allowance shown in your account.",
+  "limits": [
+    "Dream Lab is available to Free, Pro and Business users.",
+    "A generation can be moved into the editor to trim or resize it."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.canva.com/newsroom/news/dream-lab-video-generation/"
+    ]
+  },
+  "sources": [
+    "https://www.canva.com/newsroom/news/dream-lab-video-generation/"
+  ],
+  "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=jrSQ1E6BWRk",
+    "title": "Canva’s Free Plan Now Makes AI Video"
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.canva.com/dream-lab/",
+    "disclosure": ""
+  }
+}

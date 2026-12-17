@@ -1657,7 +1657,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/jrSQ1E6BWRk",
+    "title": "Canva's Free Plan Now Makes AI Video",
+    "date": "2026-12-17"
    },
    "outbound": {
     "kind": "official",

@@ -1,0 +1,30 @@
+{
+  "slug": "grammarly",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Grammarly checks writing for spelling, grammar and clarity. On Free, you can polish a short email or draft and use AI prompts to try a different wording.",
+  "finish": "The AI prompt allowance is separate from ordinary writing checks.",
+  "limits": [
+    "100 AI prompts per month on Free.",
+    "Spelling and grammar checks are included."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.grammarly.com/plans"
+    ]
+  },
+  "sources": [
+    "https://www.grammarly.com/plans"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.grammarly.com/",
+    "disclosure": ""
+  }
+}

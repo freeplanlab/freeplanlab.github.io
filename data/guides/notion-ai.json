@@ -1,0 +1,27 @@
+{
+  "slug": "notion-ai",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Notion AI works inside Notion documents and workspaces. It can summarize a page or help rewrite a draft without leaving it.",
+  "finish": "Free and Plus list an AI trial, not ongoing free AI access. The Notion workspace plan and the AI allowance are separate.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.notion.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.notion.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.notion.com/",
+    "disclosure": ""
+  }
+}

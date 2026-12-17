@@ -1,0 +1,27 @@
+{
+  "slug": "capcut",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "CapCut is a video editor for cutting and arranging clips. Its Free editor and templates can help you make a short edit from footage you already have.",
+  "finish": "That does not establish a free allowance for the AI tools. CapCut’s Pro trial is separate from the basic editor.",
+  "limits": [],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.capcut.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.capcut.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.capcut.com/",
+    "disclosure": ""
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "designer",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Microsoft Designer makes images and layouts from a text prompt. Its free personal-use route can help you make a card or a simple graphic for yourself.",
+  "finish": "Microsoft says a subscription may be needed for more frequent creation, and its documentation does not give one guaranteed free generation count.",
+  "limits": [
+    "Microsoft lists Designer as free to use with a Microsoft account, subject to limits.",
+    "The Microsoft-account license is for personal, non-commercial use."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer"
+    ]
+  },
+  "sources": [
+    "https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://designer.microsoft.com/",
+    "disclosure": ""
+  }
+}

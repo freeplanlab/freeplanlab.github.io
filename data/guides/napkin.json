@@ -1,0 +1,31 @@
+{
+  "slug": "napkin",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Napkin AI turns text into visuals, such as a process diagram. On Free, you can select a short passage, generate a visual, edit it and export it as a PNG or PDF.",
+  "finish": "Longer text selections can use more of your weekly credits.",
+  "limits": [
+    "500 AI credits per week.",
+    "A generation currently uses about one credit per selected word.",
+    "Free lists unlimited visual editing and PNG and PDF export."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://napkin.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://napkin.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://napkin.ai/",
+    "disclosure": ""
+  }
+}

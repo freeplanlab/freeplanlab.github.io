@@ -1,0 +1,31 @@
+{
+  "slug": "descript",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Descript edits audio and video using the transcript. On Free, you can remove a few sentences from a recording and export a short video.",
+  "finish": "Free exports are watermarked, so this is best for testing an edit before committing to a plan.",
+  "limits": [
+    "60 media minutes per month.",
+    "Local video export is listed at 720p on Free.",
+    "Watermark-free video export is not included."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.descript.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.descript.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://descript.com/",
+    "disclosure": ""
+  }
+}

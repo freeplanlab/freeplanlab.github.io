@@ -1,0 +1,29 @@
+{
+  "slug": "wordtune",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Wordtune helps you revise sentences and catch writing mistakes. On Basic, you can make a small correction or polish a short message.",
+  "finish": "The free route is limited, so it is not a promise of unlimited rewrites for a long document.",
+  "limits": [
+    "Basic includes limited spelling and grammar assistance."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://wordtune.com/plans"
+    ]
+  },
+  "sources": [
+    "https://wordtune.com/plans"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.wordtune.com/",
+    "disclosure": ""
+  }
+}

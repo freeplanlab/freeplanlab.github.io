@@ -1,0 +1,31 @@
+{
+  "slug": "meshy",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Meshy turns text or images into 3D models. On Free, you can make a model of a small prop to try in a project.",
+  "finish": "The vendor allows commercial use of Free output under CC BY 4.0, which requires attribution.",
+  "limits": [
+    "100 credits per month.",
+    "One concurrent task, with lower queue priority than paid tiers.",
+    "Free output uses CC BY 4.0; commercial use requires attribution."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.meshy.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://www.meshy.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.meshy.ai/",
+    "disclosure": ""
+  }
+}

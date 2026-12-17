@@ -1,0 +1,31 @@
+{
+  "slug": "quillbot",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "QuillBot rewrites and checks short passages. On Free, you can paraphrase a paragraph, fix basic grammar or try a short summary.",
+  "finish": "Long passages may need to be split to fit the free word limit.",
+  "limits": [
+    "Paraphrase up to 125 words at a time in two modes.",
+    "Basic grammar suggestions and summaries are included.",
+    "Humanize is limited to 125 words per input and limited use."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.quillbot.com/premium"
+    ]
+  },
+  "sources": [
+    "https://www.quillbot.com/premium"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://quillbot.com/",
+    "disclosure": ""
+  }
+}

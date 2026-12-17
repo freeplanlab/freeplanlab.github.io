@@ -1,0 +1,31 @@
+{
+  "slug": "vizard",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Vizard turns long recordings into shorter clips. On Free, you can make and export a 720p highlight using Vizard Clipping.",
+  "finish": "Vizard Agent is a separate workflow and adds a watermark on Free.",
+  "limits": [
+    "60 credits per month.",
+    "Vizard Clipping exports at 720p without a watermark, with three-day storage.",
+    "Vizard Agent on Free is Flash-only and watermarks every video."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://vizard.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://vizard.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://vizard.ai/",
+    "disclosure": ""
+  }
+}

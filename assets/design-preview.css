@@ -126,24 +126,9 @@ h2{line-height:1.16}
 }
 @media (prefers-contrast:more){h1,h2{text-shadow:none}}
 
-/* the homepage hero heading carries the same block: white face on the dark hero,
-   extrusion in the site's yellow */
-.hero h1{
-  text-shadow:
-    1px 1px 0 var(--yellow),
-    2px 2px 0 var(--yellow),
-    3px 3px 0 var(--yellow),
-    4px 4px 0 var(--yellow),
-    5px 5px 0 var(--yellow),
-    6px 6px 0 var(--yellow);
-}
-@media (max-width:480px){.hero h1{text-shadow:
-    1px 1px 0 var(--yellow),2px 2px 0 var(--yellow),3px 3px 0 var(--yellow),4px 4px 0 var(--yellow)}}
-/* the hero heading is .heroin .htag, which outranks a plain .hero h1 */
-header.hero .htag{
-  text-shadow:
-    1px 1px 0 var(--yellow), 2px 2px 0 var(--yellow), 3px 3px 0 var(--yellow),
-    4px 4px 0 var(--yellow);
-}
-@media (max-width:480px){header.hero .htag{text-shadow:
-    1px 1px 0 var(--yellow), 2px 2px 0 var(--yellow)}}
+
+/* Floor: a heading earns the block only by being large enough to hold it. The site's
+   content headings are 32px and up at every width; the hero wordmark and anything that
+   shrinks below ~24px never get it. */
+header.hero h1, header.hero .htag, .hero h1, h3, h4, .nm, .fig{text-shadow:none}
+@media (max-width:360px){h1, h2{text-shadow:none}}
