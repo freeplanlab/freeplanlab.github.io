@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#EFEDE8">
+<title>Header adjuster</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#14120F;--amber:#F3A64C;--paper:#EFEDE8;--line:#D9D4C9}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;padding:0 0 40px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
+.sub{margin:0 0 14px;font-size:14px;line-height:1.45;color:#4A443A}
+.toggle{display:flex;gap:8px;margin:0 0 10px}
+.toggle button{flex:1;min-height:48px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-size:14px;font-weight:600;border-radius:12px;cursor:pointer}
+.toggle button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.stage{position:relative;overflow-x:auto;overflow-y:hidden;border-radius:12px;border:1px solid var(--line);
+  background:#fff;-webkit-overflow-scrolling:touch;margin:0 auto}
+.pan{position:relative}
+.swipe{position:absolute;right:8px;top:8px;z-index:3;background:rgba(20,18,15,.82);color:#fff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border-radius:99px;pointer-events:none;
+  opacity:0;transition:opacity .25s}
+.swipe.on{opacity:1}
+.frame{transform-origin:top left;will-change:transform}
+.frame.phone{width:390px}
+.frame.desk{width:1280px}
+
+/* the band, built the way the live header is built */
+#band{position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  background:#0A0E17 url(assets/hero-art.jpg) center 42%/cover no-repeat}
+#band::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,9,16,.42),rgba(6,9,16,.72))}
+.bwrap{position:relative;z-index:2;display:flex;align-items:center;width:100%;max-width:1080px;margin:0 auto;
+  padding:0 24px;height:var(--band)}
+.brand{display:inline-flex;text-decoration:none}
+.plate{display:inline-flex;align-items:center;background:#14120F;
+  border-radius:calc(var(--mark)*.4355);
+  padding:calc(var(--mark)*.3065) calc(var(--mark)*.41) calc(var(--mark)*.3065) calc(var(--mark)*.387);
+  gap:var(--gap)}
+.mark{display:block;height:var(--mark);width:var(--mark);border-radius:calc(var(--mark)*.19);object-fit:cover}
+.nm{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:var(--name);color:#fff;
+  letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.bnav{display:flex;flex-wrap:nowrap;margin-left:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;
+  letter-spacing:.16em;font-weight:700;font-size:var(--nav)}
+.bnav a{color:var(--amber);text-decoration:none;white-space:nowrap;padding:6px 1px}
+.frame.desk .bnav{gap:4px 18px}
+.below{background:#fff;color:#6B6459;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px 15px;border-top:1px solid #EDE9E1}
+
+/* phone behaviour, mirroring the site's own breakpoints */
+.frame.phone #band{background-image:url(assets/hero-art-phone.jpg);background-position:center 0%}
+.frame.phone .bwrap{flex-wrap:wrap;height:auto;min-height:var(--band);padding:12px 18px;row-gap:9px}
+.frame.phone .bnav{margin-left:0;width:100%;justify-content:flex-start;gap:6px 13px;letter-spacing:.1em;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.frame.phone .bnav::-webkit-scrollbar{display:none}
+
+.controls{margin:18px 0 0;display:grid;gap:6px}
+.ctl{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 6px}
+.ctl .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ctl .lbl{font-size:14px;font-weight:600}
+.ctl .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:#6B6459;
+  font-variant-numeric:tabular-nums}
+.ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;
+  touch-action:pan-y}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#E4DFD4}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12px;
+  border-radius:50%;background:var(--ink);border:0;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.ctl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#E4DFD4}
+.ctl input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--ink)}
+.codebox{margin:16px 0 0;background:var(--ink);color:#fff;border-radius:12px;padding:14px}
+.codebox .code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:15px;line-height:1.4;letter-spacing:.02em;word-break:break-all;color:#FFC078}
+.codebox .acts{display:flex;gap:8px;margin-top:12px}
+.codebox button{flex:1;min-height:48px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#copy{background:var(--amber);color:#14120F}
+#reset{background:#2A2621;color:#fff;flex:0 0 40%}
+.derived{margin:10px 0 0;font-size:13px;color:#6B6459}
+.note{margin:12px 0 0;font-size:13px;line-height:1.5;color:#4A443A}
+</style>
+</head>
+<body>
+<main>
+  <h1>Header adjuster</h1>
+  <p class="sub">Move the five numbers and watch the band change. The code at the bottom is what you send.</p>
+
+  <div class="toggle" role="group" aria-label="Preview width">
+    <button id="bPhone" class="on" data-mode="phone" aria-pressed="true">Phone 390</button>
+    <button id="bDesk" data-mode="desk" aria-pressed="false">Desktop 1280</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <span class="swipe" id="swipe">Swipe</span>
+    <div class="pan" id="pan">
+    <div class="frame phone" id="frame">
+      <div id="band">
+        <div class="bwrap">
+          <a class="brand" href="#" onclick="return false"><span class="plate"><img class="mark" src="assets/channel-avatar.jpg" alt=""><span class="nm">FreePlan Lab</span></span></a>
+          <nav class="bnav"><a href="#" onclick="return false">Tools</a><a href="#" onclick="return false">Videos</a><a href="#" onclick="return false">Compare</a><a href="#" onclick="return false">Trends</a><a href="#" onclick="return false">Ask</a><a href="#" onclick="return false">YouTube</a></nav>
+        </div>
+      </div>
+      <div class="below">FreePlan Lab / Tools / Video / PixVerse</div>
+    </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label class="ctl"><span class="row"><span class="lbl">Mark size</span><span class="val" id="v-mark">21 px</span></span>
+      <input type="range" id="mark" min="14" max="40" step="1" value="21"></label>
+    <label class="ctl"><span class="row"><span class="lbl">Name size</span><span class="val" id="v-name">15 px</span></span>
+      <input type="range" id="name" min="11" max="26" step="1" value="15"></label>
+    <label class="ctl"><span class="row"><span class="lbl">Band height</span><span class="val" id="v-band">88 px</span></span>
+      <input type="range" id="band-h" min="56" max="140" step="2" value="88"></label>
+    <label class="ctl"><span class="row"><span class="lbl">Nav size</span><span class="val" id="v-nav">12 px</span></span>
+      <input type="range" id="nav" min="9" max="18" step="1" value="12"></label>
+    <label class="ctl"><span class="row"><span class="lbl">Mark to name gap</span><span class="val" id="v-gap">10 px</span></span>
+      <input type="range" id="gap" min="4" max="24" step="1" value="10"></label>
+  </div>
+
+  <div class="codebox">
+    <code class="code" id="code">mark21-name15-band88-nav12-gap10</code>
+    <div class="acts"><button id="copy">Copy the code</button><button id="reset">Reset to live</button></div>
+  </div>
+  <p class="derived" id="derived">Plate 34 px tall</p>
+  <p class="note">The numbers are the desktop ones. On a phone the site drops the nav by 1.5 px and the lockup to 88%, and the links move to a second row inside the band, so the phone preview shows that. The desktop preview is half size on a phone; swipe it sideways to see the links, or open this page on a computer to see it full size.</p>
+</main>
+<script>
+(function(){
+  var LIVE={mark:21,name:15,band:88,nav:12,gap:10};
+  var el={}, band=document.getElementById('band'), frame=document.getElementById('frame'),
+      stage=document.getElementById('stage'), pan=document.getElementById('pan'),
+      code=document.getElementById('code'), derived=document.getElementById('derived');
+  var inputs={mark:'mark',name:'name',band:'band-h',nav:'nav',gap:'gap'};
+  Object.keys(inputs).forEach(function(k){ el[k]=document.getElementById(inputs[k]); });
+
+  function vals(){ var v={}; Object.keys(el).forEach(function(k){ v[k]=parseInt(el[k].value,10); }); return v; }
+
+  function paint(){
+    var v=vals();
+    var phone = frame.classList.contains('phone');
+    /* the site itself drops the nav by 1.5 px and the lockup to 88% on a phone,
+       so the preview does the same: what you see is what the site will do */
+    var s = phone ? 0.88 : 1;
+    band.style.setProperty('--mark',(v.mark*s)+'px');
+    band.style.setProperty('--name',(v.name*s)+'px');
+    band.style.setProperty('--band',v.band+'px');
+    band.style.setProperty('--nav',(phone ? v.nav-1.5 : v.nav)+'px');
+    band.style.setProperty('--gap',(v.gap*s)+'px');
+    document.getElementById('v-mark').textContent=v.mark+' px';
+    document.getElementById('v-name').textContent=v.name+' px';
+    document.getElementById('v-band').textContent=v.band+' px';
+    document.getElementById('v-nav').textContent=v.nav+' px';
+    document.getElementById('v-gap').textContent=v.gap+' px';
+    code.textContent='mark'+v.mark+'-name'+v.name+'-band'+v.band+'-nav'+v.nav+'-gap'+v.gap;
+    derived.textContent='Plate '+Math.round(v.mark*1.613)+' px tall at these numbers';
+    fit();
+  }
+
+  function fit(){
+    var desk=frame.classList.contains('desk');
+    var avail=Math.min(stage.parentElement.clientWidth||stage.clientWidth||360,1200);
+    var fw=frame.offsetWidth||1;
+    /* the desktop preview never shrinks past half size; below that it pans sideways
+       instead, so the band stays big enough to judge */
+    var k=Math.min(1, Math.max(desk?0.5:0, avail/fw));
+    var box=Math.ceil(fw*k);
+    stage.style.maxWidth=desk?'none':(box+2)+'px';
+    var pad=desk?Math.max(0,(avail-box)/2):0;
+    frame.style.transform='translateX('+pad+'px) scale('+k+')';
+    pan.style.width=Math.ceil(box+pad*2)+'px';
+    pan.style.height=Math.ceil(frame.offsetHeight*k)+'px';
+    document.getElementById('swipe').className='swipe'+(pan.offsetWidth>stage.clientWidth+2?' on':'');
+  }
+
+  function mode(m){
+    frame.className='frame '+m;
+    document.getElementById('bPhone').className = m==='phone'?'on':'';
+    document.getElementById('bDesk').className  = m==='desk'?'on':'';
+    document.getElementById('bPhone').setAttribute('aria-pressed', m==='phone');
+    document.getElementById('bDesk').setAttribute('aria-pressed', m==='desk');
+    paint();
+  }
+
+  Object.keys(el).forEach(function(k){ el[k].addEventListener('input',paint); el[k].addEventListener('change',paint); });
+  document.getElementById('bPhone').addEventListener('click',function(){ mode('phone'); });
+  document.getElementById('bDesk').addEventListener('click',function(){ mode('desk'); });
+  document.getElementById('reset').addEventListener('click',function(){
+    Object.keys(LIVE).forEach(function(k){ el[k].value=LIVE[k]; }); paint();
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=code.textContent, b=this, old='Copy the code';
+    function done(){ b.textContent='Copied'; setTimeout(function(){ b.textContent=old; },1400); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done,fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ b.textContent='Select the code above'; }
+      document.body.removeChild(ta);
+    }
+  });
+  stage.addEventListener('scroll',function(){ document.getElementById('swipe').className='swipe'; },{passive:true});
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',fit);
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(fit); }
+  mode(location.hash==='#desk' ? 'desk' : 'phone');
+})();
+</script>
+</body>
+</html>
