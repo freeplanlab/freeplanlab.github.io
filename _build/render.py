@@ -827,6 +827,7 @@ def main():
     total = len({t["slug"] for s in SECTIONS for t in s["tools"]})
     index = read(INDEX)
     index = re.sub(r'(<span class="fcnt mono">)\d+ tools(</span>)', r'\g<1>%d tools\2' % total, index)
+    index = re.sub(r'(<span class="tdate mono">)\d+ tools(</span>)', r'\g<1>%d tools\2' % total, index)
     index = re.sub(r'(<b>)\d+(</b> AI Tools)', r'\g<1>%d\g<2>' % total, index)
     index = re.sub(r'\d+ tool pages, last re-checked between', '%d tool pages, last re-checked between' % total, index)
     with open(INDEX, "w", encoding="utf-8") as f:

@@ -77,6 +77,11 @@
    "id": "3d",
    "title": "3D",
    "blurb": "Text or image to 3D models."
+  },
+  {
+   "id": "arenas",
+   "title": "Arenas & leaderboards",
+   "blurb": "Places that rank AI models on real votes, real usage or independent testing, where the numbers are public and free to read."
   }
  ],
  "tools": [
@@ -2376,6 +2381,181 @@
     "url": "https://www.wordtune.com/",
     "disclosure": ""
    }
+  },
+  {
+   "slug": "lmarena",
+   "name": "LMArena",
+   "vendor": "Arena Intelligence",
+   "origin": "",
+   "official_url": "https://arena.ai/",
+   "section": "arenas",
+   "also_in": [],
+   "summary": "The arena people vote in: two model answers side by side, you pick the better one, and the votes become the leaderboard. Now served from arena.ai.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://arena.ai/",
+    "facts": [
+     "Voting is what makes the ranking: the site's FAQ says votes feed a Bradley-Terry rating, and that the more you vote the more reliable the leaderboard becomes.",
+     "No price appears on the arena or leaderboard pages read on 17 December 2026; the leaderboards are public pages.",
+     "The leaderboard page reported 393,981,822 total sessions on 17 December 2026.",
+     "That day it put GPT-6.3 Astra first in Text - Max, Claude Fable 5.2 first on the Agent Arena index at 1,447, and Muse Video 2 first in text-to-video."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not stated on the pages that were read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://arena.ai/",
+    "disclosure": ""
+   },
+   "guide_path": null
+  },
+  {
+   "slug": "artificialanalysis",
+   "name": "Artificial Analysis",
+   "vendor": "Artificial Analysis",
+   "origin": "",
+   "official_url": "https://artificialanalysis.ai/",
+   "section": "arenas",
+   "also_in": [],
+   "summary": "Independent testing of models on the same tasks, so intelligence, time per task and cost per task can be compared side by side.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://artificialanalysis.ai/",
+    "facts": [
+     "The charts and leaderboards are public pages: intelligence, time per task and cost per task read without an account.",
+     "Pro is the paid tier, and the pricing page lists what it adds: API access, data export, custom charts and tables, and industry reports.",
+     "Enterprise adds higher API rate limits, compute market model access and advisory.",
+     "The site's own news line on 17 December 2026 reported Meta's Muse Ember 1.1 at 41 on the Intelligence Index, up 5 points at about 1.75x lower cost per task (article dated 8 December 2026)."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not stated on the pages that were read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://artificialanalysis.ai/",
+    "disclosure": ""
+   },
+   "guide_path": null
+  },
+  {
+   "slug": "designarena",
+   "name": "Design Arena",
+   "vendor": "Intelligence",
+   "origin": "",
+   "official_url": "https://www.designarena.ai/",
+   "section": "arenas",
+   "also_in": [],
+   "summary": "Model comparisons by kind of work: you pick the better of two outputs across websites, slides, spreadsheets, images, video, code and more.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://www.designarena.ai/",
+    "facts": [
+     "Thirteen boards are listed on the homepage: Website, Mobile App, Code, Art, Code to Video, PDF, Spreadsheet, Image, Video Game, Text-to-Speech, Slides, 3D Asset and SVG.",
+     "Each vote runs a five-battle tournament, and the methodology page says every battle feeds win rate and a Bradley-Terry model.",
+     "The Human Intelligence Index on 17 December 2026 was led by GPT-6.3 Astra at 61, then Claude Fable 5.2 at 54 and Claude Opus 5.5 at 50.",
+     "No price appears on the arena, leaderboard or methodology pages read on 17 December 2026."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not stated on the pages that were read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://www.designarena.ai/",
+    "disclosure": ""
+   },
+   "guide_path": null
+  },
+  {
+   "slug": "openrouter",
+   "name": "OpenRouter",
+   "vendor": "OpenRouter",
+   "origin": "",
+   "official_url": "https://openrouter.ai/",
+   "section": "arenas",
+   "also_in": [],
+   "summary": "One API in front of hundreds of models, with each model's price and context printed on its card, and a set of models priced at zero.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://openrouter.ai/",
+    "facts": [
+     "On 17 December 2026 the public model list held 473 models, 17 of them priced at $0 per million input tokens and $0 per million output tokens.",
+     "Free models carry request caps: the limits page describes free-model rate limits that return a 429 when exceeded, and says extra accounts or keys do not raise them.",
+     "The rankings page, with usage data through 16 December 2026, ranked DeepSeek V4.1 Flash 1017 first at 79.5T tokens, with Muse Ember 1.1 (free) third at 22.4T.",
+     "Prices, context length and seven-day token usage are printed on the public model list, without signing in."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not stated on the pages that were read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://openrouter.ai/",
+    "disclosure": ""
+   },
+   "guide_path": null
+  },
+  {
+   "slug": "hugging-face-spaces",
+   "name": "Hugging Face Spaces",
+   "vendor": "Hugging Face",
+   "origin": "",
+   "official_url": "https://huggingface.co/spaces",
+   "section": "arenas",
+   "also_in": [],
+   "summary": "Runnable demos of new models, published by the people who build them, free to open and try in the browser.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-17",
+    "source_url": "https://huggingface.co/spaces",
+    "facts": [
+     "Static Spaces are free for everyone, and the docs say the default CPU Basic hardware has no hourly cost.",
+     "Gradio and Docker Spaces run on compute and need a paid plan to create, but free personal accounts in good standing can host up to 2 Gradio Spaces on ZeroGPU.",
+     "Each Space is limited by default to 16GB RAM, 2 CPU cores and 50GB of non-persistent disk.",
+     "PRO raises the ZeroGPU quota 8x and gives the highest queue priority, which is what a busy free GPU Space is short of."
+    ]
+   },
+   "commercial_use": {
+    "status": "not_stated",
+    "note": "Not stated on the Spaces overview or pricing page that were read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://huggingface.co/spaces",
+    "disclosure": ""
+   },
+   "guide_path": null
   }
  ]
 }

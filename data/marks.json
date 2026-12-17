@@ -274,5 +274,25 @@
  "wordtune": {
   "file": "logo-wordtune.svg",
   "kind": "word"
+ },
+ "lmarena": {
+  "file": "ic-lmarena.png",
+  "kind": "sym"
+ },
+ "artificialanalysis": {
+  "file": "ic-artificialanalysis.png",
+  "kind": "sym"
+ },
+ "designarena": {
+  "file": "ic-designarena.png",
+  "kind": "sym"
+ },
+ "openrouter": {
+  "file": "ic-openrouter.png",
+  "kind": "sym"
+ },
+ "hugging-face-spaces": {
+  "file": "ic-huggingface.svg",
+  "kind": "sym"
  }
 }

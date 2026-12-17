@@ -56,14 +56,17 @@ def tool_dates():
     for path in sorted(glob.glob(os.path.join(ROOT, "tools", "*.html"))):
         html = open(path, encoding="utf-8").read()
         found = re.search(r'class="chk">checked ([^<]+)<', html)
-        if found:
-            dates[os.path.basename(path)] = parse(found.group(1))
+        if not found:
+            # tool pages print the day their free plan was read, not a "checked" line
+            found = re.search(r'read on (\d{1,2} [A-Za-z]+ \d{4})', html)
+        dates[os.path.basename(path)] = parse(found.group(1)) if found else None
     return dates
 
 
 def main():
     tools = tool_dates()
-    newest_tool = max(tools.values()) if tools else None
+    stamped = [d for d in tools.values() if d]
+    newest_tool = max(stamped) if stamped else None
 
     entries = []
     for filename, url in TOP:
@@ -87,6 +90,9 @@ def main():
         entries.append((BASE + url, date))
 
     for name, date in sorted(tools.items()):
+        if date is None:
+            raw = git_date(os.path.join("tools", name))
+            date = datetime.date.fromisoformat(raw) if raw else None
         entries.append((BASE + "tools/" + name, date))
 
     lines = [
