@@ -709,3 +709,14 @@ header.site .vstamp{display:none}
 }
 /* Desktop keeps three: the fourth story is the phone grid's extra box. */
 @media (min-width:701px){#htrack .tcard:nth-child(4){display:none}}
+
+/* Kind sections: the tools index grouped by what the tool does, one page per kind */
+.ksecs{display:block}
+.ksec+.ksec{margin-top:32px}
+.ksec .sec-h{margin:0 0 2px}
+a.chip{text-decoration:none}
+@media(max-width:700px){
+  .ksec+.ksec{margin-top:26px}
+  .ksec .sec-h{flex-wrap:wrap;gap:4px}
+  .ksec .sec-h .seelink{font-size:11px}
+}

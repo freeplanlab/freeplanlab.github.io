@@ -50,7 +50,7 @@ TEMPLATE = """<!doctype html>
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
-<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/style.css?v=8">
 {jsonld}
 </head>
 <body>
@@ -61,7 +61,7 @@ TEMPLATE = """<!doctype html>
 
 <main>
 <div class="wrap">
-  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">🛠️</span>Tools</a> / {name}</div>
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">🛠️</span>Tools</a> / <a href="{kindfile}.html">{kindlabel}</a> / {name}</div>
   <div class="toolhead">
     <div class="mono amber">{cat}<span class="sep"> &nbsp;&middot;&nbsp; </span><span class="chk">checked {checked}</span></div>
 {logo}    <h1>{h1}</h1>
@@ -589,6 +589,22 @@ def logo_html(t):
             'loading="lazy" decoding="async"></div>\n' % (src, alt, w, h))
 
 
+
+KIND = {
+    "chatgpt": "writing", "gemini": "writing", "gemini-notebook": "research", "zapier": "automation",
+    "gamma": "writing", "elevenlabs": "voice", "antigravity": "coding", "grok-build": "coding",
+    "claude": "writing", "suno": "voice", "canva": "video", "runway": "video", "otter": "research",
+    "descript": "video", "github-copilot": "coding", "leonardo": "image", "krea": "image",
+    "firefly": "image", "designer": "image", "bolt": "coding", "heygen": "video", "synthesia": "video",
+    "perplexity": "research", "veed": "video", "capcut": "video", "grammarly": "writing",
+    "ideogram": "image", "jasper": "writing", "beautiful-ai": "writing", "notion-ai": "writing",
+    "luma": "video", "invideo": "video", "vids": "video",
+}
+KINDFILE = {"video": "video", "image": "image", "voice": "voice", "writing": "writing",
+            "coding": "coding", "automation": "automation", "research": "search"}
+KINDLABEL = {"video": "Video", "image": "Image", "voice": "Voice", "writing": "Writing",
+             "coding": "Coding", "automation": "Automation", "research": "Search &amp; Research"}
+
 def build(slug, t):
     chk = t.get("checked", CHECKED)
     page = TEMPLATE.format(
@@ -606,6 +622,7 @@ def build(slug, t):
         prev='<a href="%s.html"><span class="lbl">Previous</span>%s</a>' % t["prev"],
         next='<a href="%s.html" style="text-align:right"><span class="lbl">Next</span>%s</a>' % t["next"],
         jsonld=jsonld(t["name"], t["faq"], slug),
+        kindfile=KINDFILE[KIND[slug]], kindlabel=KINDLABEL[KIND[slug]],
     )
     page = page.replace("</head>", GA_SNIPPET + "</head>", 1)
     path = os.path.join(ROOT, "tools", slug + ".html")

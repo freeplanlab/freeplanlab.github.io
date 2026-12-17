@@ -12,6 +12,9 @@ Run: python3 _build/tools_index.py
 import glob
 import os
 import re
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tools_pages import KIND
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -59,7 +62,7 @@ LABEL = {
     "writing": "Writing",
     "coding": "Coding",
     "automation": "Automation",
-    "research": "Research",
+    "research": "Search &amp; Research",
 }
 
 ORDER = ["video", "image", "voice", "writing", "coding", "automation", "research"]
@@ -151,8 +154,14 @@ def set_tags(html):
         if not tags:
             return match.group(0)
         block = match.group(0)
+        kind = KIND.get(slug, "")
+        if "data-name=" not in block:
+            return re.sub(r'\s*data-kind="[^"]*"', '', block, count=1)
         if "data-tags=" in block:
-            return re.sub(r'data-tags="[^"]*"', 'data-tags="%s"' % " ".join(tags), block, count=1)
+            block = re.sub(r'data-tags="[^"]*"', 'data-tags="%s"' % " ".join(tags), block, count=1)
+            if "data-kind=" not in block:
+                block = block.replace('data-tags="', 'data-kind="%s" data-tags="' % kind, 1)
+            return block
         return block.replace(
             'href="tools/%s.html"' % slug,
             'data-tags="%s" href="tools/%s.html"' % (" ".join(tags), slug),
@@ -204,9 +213,10 @@ def fix_counts(html):
 def chips(html):
     counts = {t: 0 for t in ORDER}
     total = 0
-    for m in re.finditer(r'data-tags="([^"]*)"', html):
+    for m in re.finditer(r'data-kind="([^"]*)"', html):
         total += 1
-        for t in m.group(1).split():
+        t = m.group(1)
+        if t:
             counts[t] = counts.get(t, 0) + 1
     out = ['<div class="chips" id="catChips" role="group" aria-label="Filter by category">']
     out.append(
