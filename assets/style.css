@@ -1145,3 +1145,8 @@ a.card .nm .ic,.ucard .u-title .ic{height:.92em;width:auto;max-width:100%;displa
 a.card .nm .ic.word,.ucard .u-title .ic.word{height:.8em;vertical-align:-.06em;margin-right:0;border-radius:0}
 a.card .nm{display:block;line-height:1.15}
 .ucard .u-title{line-height:1.15}
+
+/* ---------- the featured strip is its own block, never three plus an orphan ---------- */
+@media(min-width:1000px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:720px) and (max-width:999px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:719px){.fgrid{grid-template-columns:1fr}}
