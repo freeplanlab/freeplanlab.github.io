@@ -56,7 +56,10 @@ def main():
     found = list(CARD_ANY.finditer(region))
     if not found:
         sys.exit('the #htrack row holds no cards')
-    new_region = region[:found[0].start()] + want.rstrip('\n') + region[found[-1].end():]
+    # want already carries the two-space indent of each card, so the row is
+    # rebuilt from the first card's line start: no prefix, no doubled indent,
+    # and a second run changes nothing.
+    new_region = want.rstrip('\n') + region[found[-1].end():]
 
     if region == new_region:
         print('home row already matches the top %d of trends.html' % CARDS_IN_ROW)
