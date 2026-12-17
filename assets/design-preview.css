@@ -130,5 +130,5 @@ h2{line-height:1.16}
 /* Floor: a heading earns the block only by being large enough to hold it. The site's
    content headings are 32px and up at every width; the hero wordmark and anything that
    shrinks below ~24px never get it. */
-header.hero h1, header.hero .htag, .hero h1, h3, h4, .nm, .fig{text-shadow:none}
+header.hero h1, header.hero .htag, h3, h4, .nm, .fig{text-shadow:none}
 @media (max-width:360px){h1, h2{text-shadow:none}}
