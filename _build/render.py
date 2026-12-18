@@ -161,6 +161,20 @@ def name_line(slug, name, prefix="", mark=True):
     return '    <div class="nm">%s</div>\n' % html.escape(name)
 
 
+def name_line_band(slug, name, prefix=""):
+    """The name line on a card that already carries the mark in the band above it.
+
+    A symbol is repeated beside the name, because that is the mark the reader recognises.
+    A wordmark is not repeated: it already spells the name, so the name line keeps the name in
+    type and the band keeps the wordmark.
+    """
+    m = MARKS.get(slug) or {}
+    f = m.get("file", "")
+    if f and m.get("kind") == "sym":
+        return ('    <div class="nm"><img class="ic" src="%sassets/%s" alt="">%s</div>\n'
+                % (prefix, f, html.escape(name)))
+    return '    <div class="nm">%s</div>\n' % html.escape(name)
+
 def card_html(tool, section, relative=False, band=False):
     """A card written from the catalogue record, so it carries nothing the catalogue does not."""
     r = tool["record"]
@@ -183,7 +197,8 @@ def card_html(tool, section, relative=False, band=False):
            html.escape(key, quote=True), section["id"], href,
            band_html(r["slug"], r["name"], "../" if relative else "") if band else "",
            html.escape(read_day(r)),
-           name_line(r["slug"], r["name"], "../" if relative else "", mark=not band),
+           (name_line_band(r["slug"], r["name"], "../" if relative else "") if band
+            else name_line(r["slug"], r["name"], "../" if relative else "", mark=True)),
            html.escape(r["summary"]),
            html.escape(free_line(r)),
            ('    <div class="warn mono">%s</div>\n' % html.escape(card_warn(r))) if card_warn(r) else "",
@@ -787,11 +802,32 @@ def sweep(keep_sections, keep_tools):
     return removed
 
 
+MARK_IN_NAME = 'class="nm"><img'
+
+
+def write_tools(text):
+    """Write tools.html only when the page keeps every mark beside a name that it has now.
+
+    The card work lives in tools.html itself, so a render that would quietly drop it stops
+    here instead of shipping: the file is left exactly as it was and the run says why.
+    """
+    try:
+        old = read(TOOLS)
+    except FileNotFoundError:
+        old = ""
+    if old.count(MARK_IN_NAME) > text.count(MARK_IN_NAME):
+        raise SystemExit(
+            "refusing to write %s: the generated page carries %d marks beside names, the file has %d. "
+            "Nothing was written. Fix card_html/name_line_band before rendering again."
+            % (TOOLS, text.count(MARK_IN_NAME), old.count(MARK_IN_NAME)))
+    with open(TOOLS, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main():
     src = read(TOOLS)
     tools_page = render_tools(src)
-    with open(TOOLS, "w", encoding="utf-8") as f:
-        f.write(tools_page)
+    write_tools(tools_page)
 
     written, generated, injected = [], [], []
     for sec in SECTIONS:

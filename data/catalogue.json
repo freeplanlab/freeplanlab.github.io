@@ -2502,7 +2502,7 @@
     "read_date": "2026-12-17",
     "source_url": "https://openrouter.ai/",
     "facts": [
-     "On 17 December 2026 the public model list held 473 models, 17 of them priced at $0 per million input tokens and $0 per million output tokens.",
+     "On 17 December 2026 the public model list held 473 models, 17 of them priced at zero per million input tokens and zero per million output tokens.",
      "Free models carry request caps: the limits page describes free-model rate limits that return a 429 when exceeded, and says extra accounts or keys do not raise them.",
      "The rankings page, with usage data through 16 December 2026, ranked DeepSeek V4.1 Flash 1017 first at 79.5T tokens, with Muse Ember 1.1 (free) third at 22.4T.",
      "Prices, context length and seven-day token usage are printed on the public model list, without signing in."

@@ -3,7 +3,7 @@
 import json, sys, re, os
 d = json.load(open(os.path.join(os.path.dirname(__file__), "catalogue.json")))
 secs = {s["id"] for s in d["sections"]}
-FP = {"verified", "none_listed", "unverified"}
+FP = {"verified", "none_listed", "unverified", "closed"}
 CU = {"allowed", "not_allowed", "not_stated", "unverified"}
 seen, err = set(), []
 for t in d["tools"]:
@@ -18,11 +18,16 @@ for t in d["tools"]:
         if x not in secs: err.append(f"{s}: unknown also_in {x}")
     f = t["free_plan"]
     if f["status"] not in FP: err.append(f"{s}: bad free status")
-    if not re.fullmatch(r"\d{4}-\d\d-\d\d", f.get("read_date","")): err.append(f"{s}: read_date")
-    if not f.get("source_url","").startswith("https://"): err.append(f"{s}: source_url")
-    if f["status"] in ("verified","none_listed") and not f["facts"]: err.append(f"{s}: no facts")
-    if f["status"] == "unverified" and f["facts"]: err.append(f"{s}: unverified with facts")
-    if re.search(r"[$€£]\s?\d", " ".join(f["facts"])): err.append(f"{s}: price in facts")
+    facts = f.get("facts") or []
+    if f["status"] == "closed":
+        # a closed tool has no page left to read: no read date, no source, no facts to carry
+        if facts: err.append(f"{s}: closed with facts")
+    else:
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", f.get("read_date","")): err.append(f"{s}: read_date")
+        if not f.get("source_url","").startswith("https://"): err.append(f"{s}: source_url")
+        if f["status"] in ("verified","none_listed") and not facts: err.append(f"{s}: no facts")
+        if f["status"] == "unverified" and facts: err.append(f"{s}: unverified with facts")
+        if re.search(r"[$€£]\s?\d", " ".join(facts)): err.append(f"{s}: price in facts")
     if t["commercial_use"]["status"] not in CU: err.append(f"{s}: bad commercial status")
 print("tools:", len(d["tools"]), "errors:", len(err))
 for e in err: print(" ", e)

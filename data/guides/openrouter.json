@@ -7,10 +7,10 @@
   "finish": "It is a way to test several models on the same code before paying for the one you keep.",
   "limits": [
     "Free-model requests are rate limited and return a 429 when you pass the cap; extra accounts or keys do not raise the limit, the limits page read on 18 December 2026 says.",
-    "On 17 December 2026 the public model list held 473 models, 17 of them at $0 per million input and output tokens."
+    "On 17 December 2026 the public model list held 473 models, 17 of them at zero per million input and output tokens."
   ],
   "stat_fig": "17 free models",
-  "stat_sub": "Of 473 on the public model list on 17 December 2026, each at $0 per million input and output tokens.",
+  "stat_sub": "Of 473 on the public model list on 17 December 2026, each at zero per million input and output tokens.",
   "free_plan": {
     "read_date": "2026-12-18",
     "sources": [
