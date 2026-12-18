@@ -54,6 +54,9 @@ def git_date(path):
 def tool_dates():
     dates = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "tools", "*.html"))):
+        # a file the site does not serve is not a page: underscore files are scratch, never published
+        if os.path.basename(path).startswith(("_", ".")):
+            continue
         html = open(path, encoding="utf-8").read()
         found = re.search(r'class="chk">checked ([^<]+)<', html)
         if not found:
