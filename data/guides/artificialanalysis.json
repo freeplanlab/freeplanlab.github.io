@@ -1,0 +1,35 @@
+{
+  "slug": "artificialanalysis",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-18",
+  "summary": "Artificial Analysis runs the same tests across models and publishes intelligence, time per task and cost per task side by side. On the free plan every chart and leaderboard is readable without an account, which is enough to choose a model or provider for a job before you commit.",
+  "finish": "It is the page to check when two models look equal in a demo and you want to know which is cheaper or faster on real work.",
+  "limits": [
+    "Charts and leaderboards are public pages and read without an account.",
+    "Pro is the paid tier: API access, data export, custom charts and industry reports sit behind it.",
+    "Enterprise adds the highest API rate limits, compute market model access and advisory."
+  ],
+  "stat_fig": "No account needed",
+  "stat_sub": "Charts and leaderboards read free; Pro is the paid tier that adds API access, export and reports.",
+  "free_plan": {
+    "read_date": "2026-12-18",
+    "sources": [
+      "https://artificialanalysis.ai/",
+      "https://artificialanalysis.ai/pricing"
+    ]
+  },
+  "sources": [
+    "https://artificialanalysis.ai/",
+    "https://artificialanalysis.ai/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://artificialanalysis.ai/",
+    "disclosure": ""
+  }
+}

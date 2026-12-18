@@ -1,0 +1,33 @@
+{
+  "slug": "designarena",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-17",
+  "summary": "Design Arena shows two model outputs side by side for one kind of work, from websites and slides to images and 3D assets, and you vote on the better one. On the free plan you can choose a board, enter a brief and vote, which is a quick way to see which model suits the work you actually do.",
+  "finish": "Thirteen boards cover most kinds of work, so the comparison sits close to the job in front of you.",
+  "limits": [
+    "Thirteen boards are listed on the homepage, from Website and Mobile App to Slides, 3D Asset and SVG.",
+    "Each vote runs a five-battle tournament, and the methodology page says every battle feeds win rate and a Bradley-Terry model.",
+    "No price appears on the arena, leaderboard or methodology pages read on 17 December 2026."
+  ],
+  "stat_fig": "13 boards",
+  "stat_sub": "Kinds of work you can vote on, from Website to 3D Asset, as listed on the homepage on 17 December 2026.",
+  "free_plan": {
+    "read_date": "2026-12-17",
+    "sources": [
+      "https://www.designarena.ai/"
+    ]
+  },
+  "sources": [
+    "https://www.designarena.ai/"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://www.designarena.ai/",
+    "disclosure": ""
+  }
+}

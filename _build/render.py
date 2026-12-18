@@ -449,9 +449,11 @@ def tool_page(src, sec, tool):
             '      <p class="src mono">Read on the vendor\'s own page: <a href="%s" target="_blank" rel="noopener">%s</a>, %s.</p>\n    </div>'
             % (facts, src_url, src_label, date)
         )
+        fig = (guide or {}).get("stat_fig") or short(fp["facts"][0], 70)
+        sub = ((guide or {}).get("stat_sub") or "").strip()
         stat = ('  <div class="stat">\n    <div class="fig">%s</div>\n'
-                '    <div class="sub">The first limit the vendor\'s page lists for the free plan. Read on %s.</div>\n  </div>\n'
-                % (html.escape(short(fp["facts"][0], 70)), date))
+                '    <div class="sub">%s</div>\n  </div>\n'
+                % (html.escape(fig), html.escape(sub))) if sub else ""
     elif fp["status"] == "none_listed":
         answer = ("No free plan. %s's own page, read on %s, lists no free plan, so this page shows no "
                   "free-plan facts and no free route. The guide below assumes a paid subscription."

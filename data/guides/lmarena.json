@@ -1,0 +1,32 @@
+{
+  "slug": "lmarena",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-18",
+  "summary": "LMArena puts two model answers side by side and lets you pick the better one; the votes feed a public leaderboard. On the free plan you can send a prompt, compare both replies and vote, so a model is judged on your own task rather than on a demo.",
+  "finish": "That is enough to settle which model to try before you pay for one.",
+  "limits": [
+    "Conversations may be disclosed publicly to help support AI research, the site says on its homepage read on 18 December 2026.",
+    "No price appears on the arena or leaderboard pages read on 17 December 2026; voting and the leaderboards are public."
+  ],
+  "stat_fig": "393,981,822 sessions",
+  "stat_sub": "Reported on the leaderboard page on 17 December 2026. Voting and the leaderboards are public.",
+  "free_plan": {
+    "read_date": "2026-12-18",
+    "sources": [
+      "https://arena.ai/"
+    ]
+  },
+  "sources": [
+    "https://arena.ai/"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://arena.ai/",
+    "disclosure": ""
+  }
+}
