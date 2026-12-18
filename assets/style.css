@@ -77,6 +77,8 @@ footer.site a:hover{color:var(--ink)}
 .box li{margin:0 0 10px}
 .box li:last-child{margin-bottom:0}
 .notes{margin-top:26px}
+/* the guide block sits inside the column: it takes the paragraph rhythm, not the 46px page-section padding */
+.notes.guide{padding:0;margin-top:17px}
 .notes ul{margin:10px 0 0;padding-left:18px;color:#CBD5E1;font-size:15.5px}
 .notes li{margin-bottom:10px}
 .src{margin-top:14px;list-style:none;padding:0}

@@ -408,12 +408,12 @@ def short_video_page(src, sec, tool):
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
-  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html">Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
   <div class="toolhead">
     <div class="mono amber">%(sectitle)s</div>
     <h1>Is %(name)s free?</h1>
 %(sf)s  </div>
-  <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">
+  <section class="notes guide" id="guide" lang="en" dir="ltr">
     <p>%(text)s</p>
 %(limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
 %(separate)s  </section>
@@ -506,7 +506,7 @@ def tool_page(src, sec, tool):
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
-  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html">Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
   <div class="toolhead">
     <div class="mono amber">%(sectitle)s</div>
     <h1>Is %(name)s free?</h1>
@@ -585,7 +585,7 @@ def closed_tool_page(src, sec, tool):
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
-  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html"><span class="em">&#128736;&#65039;</span>Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
+  <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html">Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
   <div class="toolhead">
     <div class="mono amber">%(sectitle)s</div>
     <h1>%(name)s has closed</h1>
@@ -690,7 +690,7 @@ def guide_block(guide, record):
     limits = [l for l in (guide.get("limits") or fp.get("limits") or []) if str(l).strip()][:3]
     if record["free_plan"]["status"] != "verified":
         limits = []  # no quota on a page whose free plan is not verified
-    parts = ['  <section class="notes guide" id="guide" lang="en" dir="ltr" style="margin-top:22px">',
+    parts = ['  <section class="notes guide" id="guide" lang="en" dir="ltr">',
              "    <p>%s</p>" % esc(text)]
     if limits:
         parts.append('    <ul class="limits">')
