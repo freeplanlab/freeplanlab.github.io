@@ -236,7 +236,7 @@ def chips_block(relative=False, current=None):
     for sec in SECTIONS:
         label = html.escape(sec["title"])
         if relative:
-            out.append('<a class="chip%s" href="%s.html">%s <span class="cnum">%d</span></a>'
+            out.append('<a class="chip"%s href="%s.html">%s <span class="cnum">%d</span></a>'
                        % (' aria-pressed="true"' if sec["id"] == current else "", sec["file"], label, len(sec["tools"])))
         else:
             out.append('<button class="chip" type="button" data-tag="%s" aria-pressed="false">%s <span class="cnum">%d</span></button>'
@@ -284,9 +284,9 @@ def section_page(src, sec):
     cards = "".join(card_html(t, sec, relative=True) for t in sec["tools"])
     title = html.escape(sec["title"])
     desc = ("%d %s, each with what its vendor's own page says about the free plan."
-            % (n, title.lower()))
+            % (n, sec["title"]))
     page = (
-        head(src, sec["file"], "%s tools" % sec["title"], desc)
+        head(src, sec["file"], SECTION_PAGE_TITLE.get(sec["id"], "%s tools" % sec["title"]), desc)
         + (PREVIEW_HEAD if sec["id"] == "video" else "")
         + "\n<body>\n" + MARK_SECTION % sec["id"] + "\n" + header + """
 <main>
@@ -621,6 +621,9 @@ def closed_tool_page(src, sec, tool):
         }
         + footer + "\n</body>\n</html>\n"
     )
+
+# A section whose name does not read well with "tools" after it keeps its own page title.
+SECTION_PAGE_TITLE = {"arenas": "AI Websites"}
 
 GUIDES = os.path.join(ROOT, "data", "guides")
 

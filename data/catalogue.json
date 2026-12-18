@@ -1784,11 +1784,11 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-18",
     "source_url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
     "facts": [
      "25 AI videos until 31 January 2027",
-     "Google's own seasonal offer of 16 December 2026, up from four a month, on a personal Google account with no card. After that date Google has not said what the allowance becomes."
+     "Google's seasonal offer of 16 December 2026, up from four a month, on a personal Google account or a Workspace account with no card. After that date the monthly limits on Google's help pages are what remains, and those pages give three different numbers for the same feature."
     ],
     "note": "Carried from the site's own tool page, with that page's read date."
    },
@@ -1797,7 +1797,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=9w6R7BghJlM",
+    "title": "25 Free AI Videos in Google Vids, and No Counter Anywhere",
+    "date": "2026-12-18"
    },
    "outbound": {
     "kind": "official",

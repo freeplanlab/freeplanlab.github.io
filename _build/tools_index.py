@@ -7,6 +7,9 @@
 - the featured row counts the channel's own video titles in videos.html, so the
   claim is the channel's coverage, not a guess about popularity.
 
+Run this after _build/render.py: render_tools rewrites every card from its existing markup and
+drops the data-tags it does not own, so the tags, chips and featured row go down last.
+
 Run: python3 _build/tools_index.py
 """
 import glob
@@ -32,11 +35,11 @@ def band(slug, name):
 
 
 def nm_line(slug, name):
+    """The name line: a symbol is repeated beside the name, a wordmark is not, because the band
+    above already carries it and a wordmark shrunk to an icon beside the name is a defect."""
     m = MARKS.get(slug) or {}
     f = m.get("file", "")
-    if f and m.get("kind") == "word":
-        return '<div class="nm"><img class="ic word" src="assets/%s" alt="%s"></div>' % (f, name)
-    if f:
+    if f and m.get("kind") == "sym":
         return '<div class="nm"><img class="ic" src="assets/%s" alt="">%s</div>' % (f, name)
     return '<div class="nm">%s</div>' % name
 
@@ -284,7 +287,7 @@ def featured(html, titles):
             '    <div class="tl">%s</div>\n'
             '    <span class="u-more">Read the page <span aria-hidden="true">\u2192</span></span>\n'
             "  </a>" % (slug, band(slug, name), n, "" if n == 1 else "s",
-                        '<div class="nm">%s</div>' % name, line)
+                        nm_line(slug, name), line)
         )
     gemini = counts.get("gemini", (0, 0))[0]
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
