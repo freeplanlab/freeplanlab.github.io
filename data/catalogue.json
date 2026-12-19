@@ -2584,7 +2584,8 @@
      "Not on the free plan: Soul ID characters, fast-track generation, Start & End Frame control, Higgsfield Speak and the UGC builder.",
      "Free generations and Unlimited models work only on higgsfield.ai, not through MCP, CLI, Canvas or Supercomputer."
     ],
-    "note": "Read from the vendor's own pricing page and its help centre on 2026-12-19. The free plan exists and costs nothing, but the vendor prints no credit number for it because there is no allowance."
+    "note": "Read from the vendor's own pricing page and its help centre on 2026-12-19. The free plan exists and costs nothing, but the vendor prints no credit number for it because there is no allowance.",
+    "card_line": "No daily or monthly credits"
    },
    "commercial_use": {
     "status": "allowed",

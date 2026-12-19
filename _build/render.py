@@ -93,6 +93,9 @@ def free_line(record):
         return "No free plan listed"
     if fp["status"] != "verified" or not fp["facts"]:
         return "Free plan: not verified"
+    short = (fp.get("card_line") or "").strip()
+    if short:
+        return "Free: " + short
     facts = [f.strip() for f in fp["facts"]]
     lead = next((f for f in facts if re.match(r"^\d", f)), None)
     if lead is None:
