@@ -1106,6 +1106,9 @@ a.card .cdate,.ucard .cdate{position:absolute;top:9px;left:9px;background:#fff;c
 /* a vendor mark sits on a white tile so a dark-on-transparent logo still reads on the plate */
 a.card .cmedia img,.ucard .cmedia img{background:#fff;border-radius:14px;padding:9px 13px;
   box-shadow:0 8px 22px rgba(0,0,0,.38)}
+/* a mark that is its own black square reads as a stray dark box on a white tile: give it the tile
+   its own artwork already carries, so the mark shows and the card looks like its neighbours */
+a.card .cmedia img.on-dark,.ucard .cmedia img.on-dark{background:#000;box-shadow:0 8px 22px rgba(0,0,0,.5)}
 
 /* ---------- every list grid is three across on a desktop, one per row on a phone ---------- */
 @media(min-width:1000px){

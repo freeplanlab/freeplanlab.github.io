@@ -144,8 +144,9 @@ def band_html(slug, name, prefix=""):
         return ('    <div class="cband bare"><img src="%sassets/%s" alt="%s"></div>\n'
                 % (prefix, f, html.escape(name, quote=True)))
     if f:
-        return ('    <div class="cband"><span class="plate"><img src="%sassets/%s" alt="%s"></span></div>\n'
-                % (prefix, f, html.escape(name, quote=True)))
+        tile = ' class="on-dark"' if m.get("tile") == "dark" else ''
+        return ('    <div class="cband"><span class="plate"><img%s src="%sassets/%s" alt="%s"></span></div>\n'
+                % (tile, prefix, f, html.escape(name, quote=True)))
     return ('    <div class="cband"><span class="cname">%s</span></div>\n' % html.escape(name))
 
 
