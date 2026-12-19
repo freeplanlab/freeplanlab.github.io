@@ -774,10 +774,13 @@ def video_block(record, guide):
     if m:
         ident = m.group(1)
     title = html.escape(v.get("title") or ("%s on the channel" % record["name"]))
+    # a Short is vertical: in a 16:9 frame it would sit in black bars, so it keeps its own shape
+    shape = ('width:100%;max-width:340px;display:block;margin:0 auto;aspect-ratio:9/16'
+             if "/shorts/" in url else 'width:100%;aspect-ratio:16/9')
     inner = ('<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" '
              'allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture" '
-             'allowfullscreen style="width:100%%;aspect-ratio:16/9;border:0;border-radius:14px"></iframe>'
-             % (ident, title)) if ident else (
+             'allowfullscreen style="%s;border:0;border-radius:14px"></iframe>'
+             % (ident, title, shape)) if ident else (
         '<a class="visitbtn" href="%s" target="_blank" rel="noopener">Watch %s <span class="arw" aria-hidden="true">&#8599;</span></a>'
         % (html.escape(url, quote=True), title))
     return ('  <div class="vidframe" style="margin-top:22px">\n    <p style="margin:0 0 8px">%s <b>%s</b>%s</p>\n    %s\n  </div>\n'
