@@ -1561,25 +1561,30 @@
       "official_url": "https://runwayml.com/",
       "section": "video",
       "also_in": [],
-      "summary": "AI video and image",
+      "summary": "AI video and image; the free plan is a one-off grant of 125 credits, not a monthly allowance.",
       "existing_page": true,
       "free_plan": {
         "status": "verified",
         "read_date": "2026-12-19",
         "source_url": "https://runwayml.com/pricing",
         "facts": [
-          "125 credits, one time.",
-          "The Free plan is free forever, but the credits do not refresh.",
-          "No watermarks is listed as a paid-plan feature."
+          "125 credits, one time. They do not expire, and they do not refresh or renew once spent.",
+          "Credits cannot be bought on a free plan and there is no top-up.",
+          "All videos generated on a free plan carry a Runway watermark; \"No watermarks\" is listed as a paid-plan feature.",
+          "A new free account opened on 19 December 2026 showed 0 workspace credits and 0 one-time Free plan credits, with no credit usage in the last 30 days: the published 125 were never granted to that account.",
+          "Which models a free plan can reach is not published; Runway says to log in with a free account to see current availability.",
+          "Runway's credit prices, read 19 December 2026: Gen-4.5 5 seconds 60, Kling 4.5 Preview 1080p 5 seconds 123, Seedance 2.6 720p 4 seconds 128, Aleph 2.0 5 seconds 140."
         ],
-        "note": "Re-read 2026-12-19."
+        "note": "Pricing page and free-plan help page read 2026-12-19; the zero-credit finding was measured on a new free account the same day.",
+        "card_line": "125 credits once, none granted on a new account"
       },
       "commercial_use": {
-        "status": "unverified",
-        "note": "See the tool page on the site."
+        "status": "allowed",
+        "note": "Terms of Use section 4.4: the Company does not claim ownership of Inputs or Outputs and does not restrict commercial use of them; the same clause says Inputs and Outputs may be used to train Runway's models. Read 2026-12-19."
       },
       "video": {
-        "status": "none"
+        "status": "scheduled",
+        "note": "Explainer scheduled 24 December 2026, comparison against Kling, Dreamina and Flow on 25 December 2026."
       },
       "outbound": {
         "kind": "official",
