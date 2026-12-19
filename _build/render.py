@@ -135,6 +135,15 @@ def read_day(r):
 # fetched for a tool we have no mark for: that card carries the tool's name on the plate.
 MARKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
 
+# A page another agent has written by hand and committed is not ours to overwrite. The list lives in
+# data/hand_pages.json because it has to survive a catalogue refresh: the catalogue is replaced wholesale
+# when another agent ships a new copy, and a flag kept only there would be lost with it.
+HAND_PAGES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'hand_pages.json')
+try:
+    HAND_PAGES = set(json.load(open(HAND_PAGES_PATH)))
+except (OSError, ValueError):
+    HAND_PAGES = set()
+
 
 def band_html(slug, name, prefix=""):
     """The image band: the vendor's own mark, large, centred on the hero's dark gradient."""
@@ -846,7 +855,7 @@ def main():
     tools_page = render_tools(src)
     write_tools(tools_page)
 
-    written, generated, injected = [], [], []
+    written, generated, injected, kept_hand, kept_long = [], [], [], [], []
     for sec in SECTIONS:
         out = os.path.join(TOOLDIR, sec["file"] + ".html")
         with open(out, "w", encoding="utf-8") as f:
@@ -857,12 +866,23 @@ def main():
                 continue
             path = os.path.join(TOOLDIR, t["slug"] + ".html")
             short = bool(load_guide(t["record"]))
+            if t["slug"] in HAND_PAGES and os.path.exists(path):
+                kept_hand.append(t["slug"])
+                continue
             if t["record"].get("existing_page") and os.path.exists(path) and not short:
                 if inject_blocks(path, sec, t):
                     injected.append(t["slug"])
                 continue
+            text = short_video_page(src, sec, t) if short else tool_page(src, sec, t)
+            # a page longer than the one this record would produce is somebody else's work: keep it and
+            # say so, rather than quietly replacing it with a thinner page
+            if os.path.exists(path):
+                old_len = len(read(path))
+                if old_len > len(text) * 1.10:
+                    kept_long.append((t["slug"], old_len, len(text)))
+                    continue
             with open(path, "w", encoding="utf-8") as f:
-                f.write(short_video_page(src, sec, t) if short else tool_page(src, sec, t))
+                f.write(text)
             generated.append(t["slug"])
 
     keep_tools = {t["slug"] for s in SECTIONS for t in s["tools"]} | CLOSED_SLUGS
@@ -900,6 +920,8 @@ def main():
     print("section pages:", ", ".join(written))
     print("tool pages generated:", ", ".join(generated) or "none")
     print("blocks injected into existing pages:", ", ".join(injected) or "none")
+    print("hand pages kept:", ", ".join(kept_hand) or "none")
+    print("longer existing pages kept:", ", ".join("%s (%d kept vs %d generated)" % k for k in kept_long) or "none")
     print("removed:", ", ".join(removed) or "none")
 
 
