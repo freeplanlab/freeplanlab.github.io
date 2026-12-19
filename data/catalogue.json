@@ -2559,6 +2559,46 @@
     "disclosure": ""
    },
    "guide_path": null
+  },
+  {
+   "slug": "higgsfield",
+   "name": "Higgsfield",
+   "vendor": "Higgsfield, Inc.",
+   "origin": "United States",
+   "official_url": "https://higgsfield.ai/",
+   "section": "video",
+   "also_in": [
+    "image"
+   ],
+   "summary": "AI video and image generator with its own model lineup, Soul and Cinema among them, alongside third-party models.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-19",
+    "source_url": "https://higgsfield.ai/pricing.md",
+    "facts": [
+     "The free plan has no daily or monthly credit allowance; the vendor's own FAQ answers 'Does the free plan include daily credits?' with no.",
+     "Models open on the free plan still deduct credits, so generating needs credits or free generations on the account; credit packs cannot be bought without a subscription.",
+     "Only a limited set of models is open on the free plan, and it runs one generation at a time, so a batch of several images in one run is not available.",
+     "Free-plan generations can carry a visible Higgsfield watermark; files made on the free plan keep it after an upgrade.",
+     "Not on the free plan: Soul ID characters, fast-track generation, Start & End Frame control, Higgsfield Speak and the UGC builder.",
+     "Free generations and Unlimited models work only on higgsfield.ai, not through MCP, CLI, Canvas or Supercomputer."
+    ],
+    "note": "Read from the vendor's own pricing page and its help centre on 2026-12-19. The free plan exists and costs nothing, but the vendor prints no credit number for it because there is no allowance."
+   },
+   "commercial_use": {
+    "status": "allowed",
+    "note": "The vendor's help centre says the Terms of Use do not restrict commercial use of outputs and that this applies to all users, with no separate licence to buy. It adds that publishing watermarked free-plan output in commercial work may not be appropriate."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://higgsfield.ai/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/higgsfield.json"
   }
  ]
 }

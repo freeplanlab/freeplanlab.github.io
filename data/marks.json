@@ -294,5 +294,9 @@
  "hugging-face-spaces": {
   "file": "ic-huggingface.svg",
   "kind": "sym"
+ },
+ "higgsfield": {
+  "file": "ic-higgsfield.png",
+  "kind": "sym"
  }
 }
