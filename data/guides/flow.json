@@ -4,11 +4,11 @@
   "direction": "ltr",
   "checked_on": "2026-12-19",
   "summary": "Google Flow makes video and images from a prompt or a reference image, using Gemini Omni, Veo 3.1 and Nano Banana.",
-  "finish": "The daily 50 credits are enough to test a shot or two, and images keep working when video generation is blocked at peak hours.",
+  "finish": "The 50 daily credits cover about four short clips, and a free download stops at 720p.",
   "limits": [
-    "50 Google Flow credits a day, with or without a subscription.",
+    "50 Google Flow credits a day, with or without a subscription; one 4-second clip on Omni 1.2 Flash cost 12 credits in our test.",
     "At peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may be blocked from generating video; images and the Flow Agent still work.",
-    "Subscribers get extra credits on top: Plus adds 200 a month, Pro 1,000, and Ultra 10,000 or 25,000."
+    "Free downloads top out at 720p: 1080p and 4K are marked Upscaled and need an upgrade."
   ],
   "free_plan": {
     "read_date": "2026-12-19",
@@ -29,5 +29,32 @@
     "kind": "official",
     "url": "https://flow.google.com/",
     "disclosure": ""
+  },
+  "table": {
+    "title": "What the credits buy",
+    "caption": "Measured on a free account on 19 December 2026.",
+    "head": [
+      "Item",
+      "Credits"
+    ],
+    "rows": [
+      [
+        "Credits a day",
+        "50"
+      ],
+      [
+        "4-second clip, Omni 1.2 Flash",
+        "12"
+      ],
+      [
+        "Left after one generation",
+        "38"
+      ],
+      [
+        "Free download",
+        "720p; 270p as a GIF"
+      ]
+    ],
+    "source": "Google Flow help, credits page, read 19 December 2026."
   }
 }

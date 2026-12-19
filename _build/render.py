@@ -413,6 +413,16 @@ def short_video_page(src, sec, tool):
                '<span class="arw" aria-hidden="true">&#8599;</span></a></div>\n'
                % (html.escape(r["official_url"], quote=True), name))
 
+    table_html = ""
+    tb = (guide or {}).get("table") or {}
+    if tb.get("rows"):
+        head_cells = "".join("<th>%s</th>" % html.escape(str(h)) for h in (tb.get("head") or ["", ""]))
+        body_rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % html.escape(str(c)) for c in row) for row in tb["rows"])
+        cap = ('    <p>%s</p>\n' % html.escape(tb["caption"])) if tb.get("caption") else ""
+        src_line = ('    <p class="src mono">%s</p>\n' % html.escape(tb["source"])) if tb.get("source") else ""
+        table_html = ('  <div class="box">\n    <h3>%s</h3>\n%s    <table class="cmp">\n      <thead><tr>%s</tr></thead>\n      <tbody>%s</tbody>\n    </table>\n%s  </div>\n'
+                      % (html.escape(tb.get("title") or "The numbers"), cap, head_cells, body_rows, src_line))
+
     desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
                       if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
     return (
@@ -430,7 +440,7 @@ def short_video_page(src, sec, tool):
     <p>%(text)s</p>
 %(limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
 %(separate)s  </section>
-%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+%(table)s%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
 """ % {
@@ -444,6 +454,7 @@ def short_video_page(src, sec, tool):
             "limits": limits_html,
             "warn": warn,
             "separate": separate,
+            "table": table_html,
             "src_url": html.escape(fp["source_url"], quote=True),
             "src_label": html.escape(fp["source_url"]),
             "video": video_block(r, meta),

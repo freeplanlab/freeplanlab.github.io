@@ -2,15 +2,16 @@
   "slug": "kling",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "Kling AI makes video from a description or an image. You can use it to test whether a single shot moves the way you pictured it.",
-  "finish": "Kling says you can make a 480p draft without a paid subscription if you have enough account credits.",
+  "checked_on": "2026-12-19",
+  "summary": "Kling AI makes video from a description or an image, and it is built for testing a single shot before you commit to a full edit.",
+  "finish": "A new Basic account starts with 66 credits, which Kling's own price list turns into about three 720p takes.",
   "limits": [
-    "480p Draft in Kling 4.5 Preview does not require a paid subscription.",
-    "Each generation uses account credits; the vendor does not list a free credit allowance on this page."
+    "Kling's plan page lists no monthly credits for Basic; a new account showed 66 at sign-in, labelled \"Free monthly credits\" and expiring 19 January 2027.",
+    "66 credits is about three 720p takes: Kling's guide prices a 720p clip at about 20 credits, and 480p Draft in 4.5 Preview quoted 16 credits for 4 seconds.",
+    "Free output is watermarked \"KlingAI 4.5 Preview\" and the HD download needs a subscription. Kling's plan page lists commercial use as a paid benefit, and its terms say: \"Without our written permission, you may not use, reproduce, distribute, and create derivative works of, and make modifications to, the Output for any commercial purposes.\""
   ],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-19",
     "sources": [
       "https://kling.ai/feature/ai-video-generator",
       "https://kling.ai/app",
@@ -30,5 +31,36 @@
     "kind": "official",
     "url": "https://kling.ai/",
     "disclosure": ""
+  },
+  "table": {
+    "title": "What the credits buy",
+    "caption": "Measured on a new Basic account on 19 December 2026, against Kling's own credit prices.",
+    "head": [
+      "Item",
+      "Credits"
+    ],
+    "rows": [
+      [
+        "Credits at first sign-in",
+        "66, expiring 19 January 2027"
+      ],
+      [
+        "720p clip",
+        "about 20"
+      ],
+      [
+        "480p Draft, 4.5 Preview, 4 seconds",
+        "16"
+      ],
+      [
+        "480p Draft, 4.5 Preview, 15 seconds",
+        "60"
+      ],
+      [
+        "Wait on the free queue, our test",
+        "about 70 seconds"
+      ]
+    ],
+    "source": "Kling plan page, credit guide and terms, read 19 December 2026."
   }
 }
