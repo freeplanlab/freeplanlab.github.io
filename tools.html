@@ -869,7 +869,7 @@ gtag('config', 'G-01NQ46GLC5');
   <h2 id="paid" style="font-size:27px;letter-spacing:-.02em;margin:44px 0 0">Paid only, no free plan</h2>
   <p class="sect-sub" style="margin:6px 0 0">Well-known tools whose own pricing page shows no free tier. Same rule as the rest of the site: the date is the day we read that page, and there is no price anywhere on this site.</p>
     <div class="wrap">
-  <h2 id="paid" style="font-size:27px;letter-spacing:-.02em;margin:44px 0 0">The question behind each limit</h2>
+  <h2 style="font-size:27px;letter-spacing:-.02em;margin:44px 0 0">The question behind each limit</h2>
   <p class="sect-sub" style="margin:6px 0 0">Three questions that decide whether a free plan is usable at all, answered from the same vendor pages.</p>
   <div class="grid" id="qGrid" style="margin-top:18px">
   <a class="card" href="licence.html">
@@ -899,12 +899,12 @@ gtag('config', 'G-01NQ46GLC5');
   var cards=[].slice.call(document.querySelectorAll('.grid .card[data-name]'));
   var soon=document.querySelector('.grid .card.soon');
   var none=document.getElementById('noRes'), hint=document.getElementById('searchHint');
-  var paidGrid=document.getElementById('paidGrid'), paidHead=document.getElementById('paid');
-  var paidSub=paidGrid?paidGrid.previousElementSibling:null;
   var secs=[].slice.call(document.querySelectorAll('.ksec'));
+  var feat=document.getElementById('featured');
   var qGrid=document.getElementById('qGrid');
-  var qHead=document.getElementById('paid');
-  var qSub=qHead?qHead.nextElementSibling:null;
+  var qBlock=qGrid?qGrid.closest('.wrap'):null;
+  var head=document.querySelector('header.site');
+  var scrollDone=false;
   var tag='all';
   function run(){
     var q=box.value.trim().toLowerCase(), hits=0, paidHits=0;
@@ -918,16 +918,22 @@ gtag('config', 'G-01NQ46GLC5');
     var filtering=q||tag!=='all';
     if(soon) soon.style.display=filtering?'none':'';
     if(none) none.style.display=(filtering&&!hits)?'block':'none';
-    if(paidHead) paidHead.style.display=(filtering&&!paidHits)?'none':'';
-    if(paidSub) paidSub.style.display=(filtering&&!paidHits)?'none':'';
-    if(paidGrid) paidGrid.style.display=(filtering&&!paidHits)?'none':'';
-    if(qGrid) qGrid.style.display=filtering?'none':'';
-    if(qHead) qHead.style.display=filtering?'none':'';
-    if(qSub) qSub.style.display=filtering?'none':'';
+    // the featured row and the question row are not search results: while a search runs they push
+    // the one matching card off the screen, which reads as "nothing came back"
+    if(feat) feat.style.display=filtering?'none':'';
+    if(qBlock) qBlock.style.display=filtering?'none':'';
     secs.forEach(function(sec){
       var any=[].slice.call(sec.querySelectorAll('.card[data-name]')).some(function(c){return c.style.display!=='none';});
       sec.style.display=any?'':'none';
     });
+    // on a phone the results land below the fold, so the first search of a session brings the
+    // box to the top and leaves the match under it; clearing the box resets this
+    if(filtering && hits && !scrollDone && box.getBoundingClientRect().top < 0){
+      var off=box.getBoundingClientRect().top + window.pageYOffset - ((head?head.offsetHeight:0) + 12);
+      window.scrollTo({top:off, behavior:'smooth'});
+      scrollDone=true;
+    }
+    if(!filtering) scrollDone=false;
     if(hint){
       if(!filtering) hint.textContent='Type a name like Runway, or a job like voice or video.';
       else hint.textContent=hits?(hits+(hits===1?' tool matches':' of '+cards.length+' tools match')):'';
