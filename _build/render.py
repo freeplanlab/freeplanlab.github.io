@@ -842,8 +842,36 @@ def sweep(keep_sections, keep_tools):
 MARK_IN_NAME = 'class="nm"><img'
 
 
+CARD_TAG = re.compile(r'<a class="card[^"]*"(?=[^>]*data-name="([^"]+)")[^>]*data-tags="([^"]*)"[^>]*>')
+
+
+def carry_tags(text, old):
+    """Keep the data-tags a card already carries, because this render does not own them.
+
+    tools_index.py writes the tags and runs after this file; a render on its own would otherwise
+    blank every one of them, which is what happened when another agent's copy of this script was
+    run. Tags on the old page are matched by the card's data-name and put back on the new one.
+    """
+    if not old:
+        return text, 0
+    kept = {name: tags for name, tags in CARD_TAG.findall(old) if tags.strip()}
+    if not kept:
+        return text, 0
+
+    carried = [0]
+
+    def fix(m):
+        name, tags = m.group(1), m.group(2)
+        if tags.strip() or name not in kept:
+            return m.group(0)
+        carried[0] += 1
+        return m.group(0).replace('data-tags="%s"' % tags, 'data-tags="%s"' % kept[name], 1)
+
+    return CARD_TAG.sub(fix, text), carried[0]
+
+
 def write_tools(text):
-    """Write tools.html only when the page keeps every mark beside a name that it has now.
+    """Write tools.html only when the page keeps every mark beside a name, and every tag, that it has now.
 
     The card work lives in tools.html itself, so a render that would quietly drop it stops
     here instead of shipping: the file is left exactly as it was and the run says why.
@@ -857,8 +885,16 @@ def write_tools(text):
             "refusing to write %s: the generated page carries %d marks beside names, the file has %d. "
             "Nothing was written. Fix card_html/name_line_band before rendering again."
             % (TOOLS, text.count(MARK_IN_NAME), old.count(MARK_IN_NAME)))
+    text, carried = carry_tags(text, old)
+    lost = [name for name, tags in CARD_TAG.findall(old) if tags.strip()
+            and not dict(CARD_TAG.findall(text)).get(name, "").strip()]
+    if lost:
+        raise SystemExit(
+            "refusing to write %s: %d cards would lose their data-tags (%s). Nothing was written."
+            % (TOOLS, len(lost), ", ".join(sorted(lost)[:6])))
     with open(TOOLS, "w", encoding="utf-8") as f:
         f.write(text)
+    print("data-tags carried onto regenerated cards:", carried)
 
 
 def main():

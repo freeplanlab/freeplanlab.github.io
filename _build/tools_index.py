@@ -19,6 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tools_pages import KIND
 from catalogue import KINDLABEL as LABEL, KINDORDER as ORDER, check as catalogue_check
+from catalogue import SECTIONS as _SECTIONS
 import json as _json
 MARKS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
 
@@ -167,10 +168,24 @@ def coverage(titles):
     return counts
 
 
+DERIVED = {}
+for _s in _SECTIONS:
+    for _t in _s['tools']:
+        _rec = _t.get('record') or {}
+        _tags = [_s['id']] + [k for k in (_rec.get('also_in') or []) if k != _s['id']]
+        DERIVED.setdefault(_t['slug'], [])
+        DERIVED[_t['slug']] += [k for k in _tags if k not in DERIVED[_t['slug']]]
+
+
+def tags_for(slug):
+    """The hand list first, then the section the card sits in: no card is left without a tag."""
+    return TAGS.get(slug) or DERIVED.get(slug) or []
+
+
 def set_tags(html):
     def fix(match):
         slug = match.group(1)
-        tags = TAGS.get(slug)
+        tags = tags_for(slug)
         if not tags:
             return match.group(0)
         block = match.group(0)
