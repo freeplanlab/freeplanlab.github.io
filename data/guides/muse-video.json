@@ -1,0 +1,62 @@
+{
+  "slug": "muse-video",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-19",
+  "summary": "Muse Video 2 is Meta's video model inside Muse, the app that also makes images: you describe the clip and it returns one with sound, and it will take an image, a video or an audio track as a reference.",
+  "finish": "Muse is free with a usage limit, so clips can be made without paying, but Meta publishes no figure for how much the limit allows and the app is the only place to see what is left.",
+  "limits": [
+    "Free, with a usage limit Meta puts no number on: when it runs out you wait for the refresh or take a subscription.",
+    "Up to 30 seconds a clip from a prompt, with images, video or audio as references.",
+    "Meta's own prompting guide says about 10 seconds is the sweet spot, and that longer pieces work better as 10-second cuts."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-19",
+    "sources": [
+      "https://www.meta.com/help/subscriptions/1021145227643680/",
+      "https://research.meta.ai/blog/muse-video2-and-image2",
+      "https://dev.meta.ai/docs/skills/muse-video-2-guide.md"
+    ]
+  },
+  "sources": [
+    "https://www.meta.com/help/subscriptions/1021145227643680/",
+    "https://research.meta.ai/blog/muse-video2-and-image2",
+    "https://dev.meta.ai/docs/skills/muse-video-2-guide.md"
+  ],
+  "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/uqfaQAEhBOE"
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://muse.ai/",
+    "disclosure": ""
+  },
+  "table": {
+    "title": "What Meta says about the limits",
+    "caption": "Read on Meta's own pages on 19 December 2026.",
+    "head": [
+      "Item",
+      "What Meta says"
+    ],
+    "rows": [
+      [
+        "Free plan",
+        "Available, with a usage limit and no published figure"
+      ],
+      [
+        "When the limit runs out",
+        "Take a subscription, or wait for it to refresh"
+      ],
+      [
+        "Longest clip",
+        "Up to 30 seconds, from a prompt"
+      ],
+      [
+        "Meta's own advice",
+        "About 10 seconds is the sweet spot"
+      ]
+    ],
+    "source": "Meta's Muse subscription help page, the Muse Video 2 launch post and its prompting guide, read 19 December 2026."
+  }
+}

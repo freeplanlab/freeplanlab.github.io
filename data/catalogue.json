@@ -2618,6 +2618,46 @@
       "guide_path": "data/guides/flow.json"
     },
     {
+      "slug": "muse-video",
+      "name": "Muse Video 2",
+      "vendor": "Meta",
+      "origin": "United States",
+      "official_url": "https://muse.ai/",
+      "section": "video",
+      "also_in": [],
+      "summary": "Meta's video model inside Muse, the app that makes a clip from a prompt, with sound and reference images.",
+      "existing_page": false,
+      "free_plan": {
+        "status": "verified",
+        "read_date": "2026-12-19",
+        "source_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+        "facts": [
+          "Muse is available for free with a usage limit: Meta's own help page says so and publishes no figure for the limit.",
+          "When the free limit runs out, Meta offers a subscription or a wait for it to refresh; subscribing needs a country where Muse is available and an account 18 or over.",
+          "Muse Video 2 makes up to 30 seconds from a prompt, and takes images, video or audio as references.",
+          "Meta's own prompting guide calls about 10 seconds the sweet spot for quality and prompt-following, and says longer pieces are best made as pieces of about 10 seconds or less.",
+          "Muse is not offered in every country yet, and Meta says more places are coming."
+        ],
+        "note": "Help pages, the Muse Video 2 launch post and Meta's own prompting guide, all read 2026-12-19. The free tier's size is not published anywhere Meta controls, so no number is claimed.",
+        "card_line": "Usage limit only, no number published"
+      },
+      "commercial_use": {
+        "status": "unverified",
+        "note": "Not stated on the pages read."
+      },
+      "video": {
+        "status": "published",
+        "url": "https://www.youtube.com/shorts/uqfaQAEhBOE",
+        "title": "Muse Video 2 Free: Meta's Own Guide Says Use 10 Seconds, Not 30"
+      },
+      "outbound": {
+        "kind": "official",
+        "url": "https://muse.ai/",
+        "disclosure": ""
+      },
+      "guide_path": "data/guides/muse-video.json"
+    },
+    {
       "slug": "dreamina",
       "name": "Dreamina",
       "vendor": "CapCut (ByteDance)",

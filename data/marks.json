@@ -316,5 +316,9 @@
   "flux": {
     "file": "ic-flux.png",
     "kind": "sym"
+  },
+  "muse-video": {
+    "file": "ic-muse.png",
+    "kind": "sym"
   }
 }
