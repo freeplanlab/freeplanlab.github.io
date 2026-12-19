@@ -295,6 +295,14 @@ def section_page(src, sec):
                 dates.append(_dt.datetime.strptime(m.group(1), "%d %B %Y").date().isoformat())
     newest = long_date(max(dates)) if dates else ""
     cards = "".join(card_html(t, sec, relative=True) for t in sec["tools"])
+    # a tool that has closed keeps its page; the section it belonged to is the one natural place to
+    # link it from, so the page is not left findable only through the sitemap
+    closed_here = [r for r in CLOSED if (r.get("section") or "") == sec["id"]]
+    closed_line = ""
+    if closed_here:
+        closed_line = ('  <p class="sect-sub" style="margin:18px 0 0">Closed, and kept for the record: %s.</p>\n'
+                       % ", ".join('<a href="%s.html">%s</a>' % (r["slug"], html.escape(r["name"]))
+                                   for r in closed_here))
     title = html.escape(sec["title"])
     desc = ("%d %s, each with what its vendor's own page says about the free plan."
             % (n, sec["title"]))
@@ -319,6 +327,8 @@ def section_page(src, sec):
 """ % (n, title, title, html.escape(sec["blurb"]), chips_block(relative=True, current=sec["id"]), cards)
         + footer + "\n</body>\n</html>\n"
     )
+    if closed_line:
+        page = page.replace('  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', closed_line + '  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', 1)
     return page
 
 
