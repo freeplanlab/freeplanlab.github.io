@@ -928,7 +928,7 @@ gtag('config', 'G-01NQ46GLC5');
     });
     // on a phone the results land below the fold, so the first search of a session brings the
     // box to the top and leaves the match under it; clearing the box resets this
-    if(filtering && hits && !scrollDone && box.getBoundingClientRect().top < 0){
+    if(filtering && hits && !scrollDone){
       var off=box.getBoundingClientRect().top + window.pageYOffset - ((head?head.offsetHeight:0) + 12);
       window.scrollTo({top:off, behavior:'smooth'});
       scrollDone=true;
