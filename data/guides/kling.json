@@ -24,8 +24,8 @@
     "https://kling.ai/explore/download_kling_ai_video"
   ],
   "video": {
-    "status": "coming_soon",
-    "url": null
+    "status": "scheduled",
+    "scheduled_for": "Monday 21 December 2026"
   },
   "outbound": {
     "kind": "official",
