@@ -1,0 +1,33 @@
+{
+  "slug": "flow",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-19",
+  "summary": "Google Flow makes video and images from a prompt or a reference image, using Gemini Omni, Veo 3.1 and Nano Banana.",
+  "finish": "The daily 50 credits are enough to test a shot or two, and images keep working when video generation is blocked at peak hours.",
+  "limits": [
+    "50 Google Flow credits a day, with or without a subscription.",
+    "At peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may be blocked from generating video; images and the Flow Agent still work.",
+    "Subscribers get extra credits on top: Plus adds 200 a month, Pro 1,000, and Ultra 10,000 or 25,000."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-19",
+    "sources": [
+      "https://support.google.com/flow/answer/16526234",
+      "https://flow.google.com/"
+    ]
+  },
+  "sources": [
+    "https://support.google.com/flow/answer/16526234",
+    "https://flow.google.com/"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://flow.google.com/",
+    "disclosure": ""
+  }
+}

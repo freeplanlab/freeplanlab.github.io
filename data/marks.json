@@ -298,5 +298,21 @@
  "higgsfield": {
   "file": "ic-higgsfield.png",
   "kind": "sym"
+ },
+ "flow": {
+  "file": "ic-flow.png",
+  "kind": "sym"
+ },
+ "dreamina": {
+  "file": "ic-dreamina.png",
+  "kind": "sym"
+ },
+ "grok-imagine": {
+  "file": "ic-grok-imagine.png",
+  "kind": "sym"
+ },
+ "flux": {
+  "file": "ic-flux.png",
+  "kind": "sym"
  }
 }

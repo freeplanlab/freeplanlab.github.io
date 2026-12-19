@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "rules": [
   "A tool is listed only if it has an official site or official store listing. No dark web, piracy mirrors, repacks or licence dumps.",
   "free_plan.status 'verified' means the vendor's own page (source_url) said so on read_date. Anything else is 'unverified' or 'none_listed' and facts must be empty for 'unverified'.",
@@ -477,10 +477,14 @@
    "summary": "Browser IDE and prompt-to-app agent.",
    "existing_page": false,
    "free_plan": {
-    "status": "unverified",
-    "read_date": "2026-12-17",
+    "status": "verified",
+    "read_date": "2026-12-19",
     "source_url": "https://replit.com/pricing",
-    "facts": []
+    "facts": [
+     "Up to 30 hours of chat on Free Mode.",
+     "Up to 60 projects on Free Mode."
+    ],
+    "note": "Re-read 2026-12-19: the Free column lists Free Mode with these two caps."
    },
    "commercial_use": {
     "status": "unverified",
@@ -943,13 +947,14 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://grok.com/pricing",
     "facts": [
-     "Limited requests, no published number",
-     "The free tier exists, and the size of it is not published."
+     "Limited chat requests and limited Grok Build agent requests on the Free plan, with no number published.",
+     "Cloud agents, automations and Grok API access are not included on Free.",
+     "Image generation is listed as limited on Free; video generation is not included."
     ],
-    "note": "Re-read 2026-12-17: cursor.com/pricing now redirects to grok.com/pricing, which lists the Free plan with limited Chat requests and limited Grok Build agent requests, no numbers. So 'Cursor' is this entry."
+    "note": "Re-read 2026-12-19. cursor.com/pricing redirects here, so Cursor is this entry."
    },
    "commercial_use": {
     "status": "unverified",
@@ -976,13 +981,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://www.anthropic.com/pricing",
     "facts": [
-     "Limited every 5 hours and every week",
-     "Anthropic publishes the shape of the limit, not a number."
+     "Free is limited every 5 hours and every week; Anthropic publishes the shape of the limit, not a number.",
+     "Usage credits, API credits and the Fable model are not included on Free."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1078,13 +1083,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://www.notion.com/pricing",
     "facts": [
-     "No free AI",
-     "Free and Plus list only a trial of Notion AI. The AI features and the monthly credits sit on Business."
+     "No free AI allowance: the monthly AI credits sit on Business and Enterprise seats.",
+     "Free and Plus list a trial of Notion AI, not a standing allowance."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1144,13 +1149,15 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://github.com/features/copilot/plans",
     "facts": [
-     "2,000 completions a month",
-     "Inline suggestions on the Free plan, plus a limited chat and agent allowance."
+     "2,000 completions a month, no credit card required.",
+     "Chat and agent usage are limited on Free, with no number published.",
+     "Inline completions, agent mode in the editors and the CLI are included; extra AI credits cannot be bought on Free.",
+     "Code review and Copilot in the cloud are not included on Free."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1210,13 +1217,14 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://bolt.new/pricing",
     "facts": [
-     "300K tokens a day, 1M a month",
-     "Both limits apply on Free, with Bolt branding on anything you publish."
+     "1M tokens a month, with a 300K daily limit (about 3 prompts).",
+     "Public and private projects, up to 3 collaborators, and website hosting are included.",
+     "Custom domains, extra hosting capacity and custom branding are not included on Free."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19 in the cloud browser; the page renders its plans in JavaScript."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1243,13 +1251,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://www.beautiful.ai/pricing",
     "facts": [
-     "No free plan",
-     "Pro and Team plans, with a 14-day free trial instead of a free tier."
+     "No free plan: the pricing page offers a 14-day Pro trial instead.",
+     "The trial requires a credit card."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19. The page also offers a year free for students with a .edu address, which is an exception, not a free plan."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1342,13 +1350,14 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://www.heygen.com/pricing",
     "facts": [
-     "3 videos a month",
-     "Watermarked, and each video is capped at one minute on the Free plan."
+     "3 videos a month, watermarked.",
+     "Videos up to 1 minute each.",
+     "Avatar 6, Video Agent, one custom video avatar and the ready-made avatar library are included on Free."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1408,13 +1417,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://invideo.io/pricing/",
     "facts": [
-     "No free plan listed",
-     "invideo's pricing page lists Starter, Business, Team and Max. There is no free tier on it."
+     "No free plan: the pricing page lists Starter, Plus and Max, plus separate team and business plans.",
+     "The \"free\" labels on the page are guest seats bundled with paid plans, not a free tier."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19 in the cloud browser."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1441,13 +1450,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://www.jasper.ai/pricing",
     "facts": [
-     "No free plan",
-     "Paid plans and a free trial. Nothing that keeps working for free."
+     "No free plan: the pricing page offers a 7-day free trial of the Pro plan.",
+     "Nothing keeps working for free after the trial."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1474,13 +1483,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://leonardo.ai/pricing",
     "facts": [
-     "150 fast tokens a day",
-     "The Free plan's daily allowance. Images made with free tokens are owned by Leonardo, licensed to you."
+     "Free users get a daily token allowance that resets every day; the pricing page prints no number for it.",
+     "Token top-up packs can be bought on any plan, including Free, and do not expire while the account is open."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19. The page states a daily allowance without a number, so no number is claimed here."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1550,13 +1559,14 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://runwayml.com/pricing",
     "facts": [
-     "125 credits, one time",
-     "Not a monthly allowance. When it is spent, it is spent."
+     "125 credits, one time.",
+     "The Free plan is free forever, but the credits do not refresh.",
+     "No watermarks is listed as a paid-plan feature."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1583,13 +1593,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
+    "read_date": "2026-12-19",
     "source_url": "https://www.synthesia.io/pricing",
     "facts": [
-     "10 minutes of video a month",
-     "Studio video creation or dubbing on the Free allowance, plus 500 credits for Syren."
+     "500 credits a month on the Free allowance.",
+     "That allowance includes 10 minutes of Studio video a month."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1616,13 +1626,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-11",
-    "source_url": "https://support.veed.io/en/articles/11662445-how-to-use-text-to-speech",
+    "read_date": "2026-12-19",
+    "source_url": "https://support.veed.io/en/articles/10491439-how-to-sign-up-and-login-to-veed",
     "facts": [
-     "10 minutes a month, where credits exist",
-     "Of text to speech on the free plan, in files up to 12 seconds, in the regions where free plans get AI credits."
+     "VEED's help centre says the free plan can be used for as long as you like, with limitations on features and export quality.",
+     "The pricing page lists only Creator, Pro and Enterprise, and publishes no free-plan credit number or export cap."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-19: the help centre confirms a free plan; the pricing page gives no numbers for it."
    },
    "commercial_use": {
     "status": "unverified",
@@ -2284,7 +2294,8 @@
    "closed": {
     "when": "July 2025",
     "by": "Meta",
-    "text": "PlayHT traded as PlayAI. Meta acquired the company in July 2025. The service has closed: the site no longer answers, and play.ht and play.ai now sit on Meta's name servers with nothing serving a page. We could not verify a successor product, so none is named here."
+    "text": "PlayHT traded as PlayAI. Meta acquired the company in July 2025. The service has closed: the site no longer answers, and play.ht and play.ai now sit on Meta's name servers with nothing serving a page. We could not verify a successor product, so none is named here.",
+    "what": "It generated speech from text, with voice cloning."
    }
   },
   {
@@ -2559,6 +2570,184 @@
     "disclosure": ""
    },
    "guide_path": null
+  },
+  {
+   "slug": "flow",
+   "name": "Google Flow",
+   "vendor": "Google",
+   "origin": "USA",
+   "official_url": "https://flow.google.com/",
+   "section": "video",
+   "also_in": [
+    "image"
+   ],
+   "summary": "Google's AI video and image studio, built on Gemini Omni, Veo 3.1 and Nano Banana.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-19",
+    "source_url": "https://support.google.com/flow/answer/16526234",
+    "facts": [
+     "50 Google Flow credits a day, with or without a subscription.",
+     "At peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may not be able to generate video; images and the Flow Agent still work.",
+     "Subscribers get extra credits on top: Plus adds 200 a month, Pro 1,000, and Ultra 10,000 or 25,000.",
+     "The number of credits a generation costs depends on the model you pick."
+    ],
+    "note": "Re-read 2026-12-19."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "Not stated on the page read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://flow.google.com/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/flow.json"
+  },
+  {
+   "slug": "dreamina",
+   "name": "Dreamina",
+   "vendor": "CapCut (ByteDance)",
+   "origin": "China",
+   "official_url": "https://dreamina.capcut.com/",
+   "section": "video",
+   "also_in": [
+    "image"
+   ],
+   "summary": "CapCut's image and video generator, with Seedream for images and Seedance for video.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-19",
+    "source_url": "https://dreamina.capcut.com/ai-video/free-ai-video-credits-limits-exports",
+    "facts": [
+     "US free accounts get 120 credits a day; the daily amount varies by region.",
+     "Credits work with the models and features your account can open, so a paid-only model does not unlock just because credits are left.",
+     "Watermark-free downloads are a paid-plan feature."
+    ],
+    "note": "Re-read 2026-12-19, from two of Dreamina's own pages."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "The page read does not state whether free-plan output can be used commercially."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://dreamina.capcut.com/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/dreamina.json"
+  },
+  {
+   "slug": "grok-imagine",
+   "name": "Grok Imagine",
+   "vendor": "xAI",
+   "origin": "USA",
+   "official_url": "https://grok.com/",
+   "section": "image",
+   "also_in": [
+    "video"
+   ],
+   "summary": "xAI's image and video generator inside Grok.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-19",
+    "source_url": "https://grok.com/pricing",
+    "facts": [
+     "Image generation is listed as limited on the Free plan, with no number.",
+     "Video generation is not included on Free or on Plus; the pricing table starts it on Premium."
+    ],
+    "note": "Re-read 2026-12-19."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "Not stated on the page read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://grok.com/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/grok-imagine.json"
+  },
+  {
+   "slug": "flux",
+   "name": "FLUX",
+   "vendor": "Black Forest Labs",
+   "origin": "Germany",
+   "official_url": "https://bfl.ai/",
+   "section": "image",
+   "also_in": [
+    "video"
+   ],
+   "summary": "Black Forest Labs' image and video models, sold as pay-as-you-go access.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "none_listed",
+    "read_date": "2026-12-19",
+    "source_url": "https://bfl.ai/pricing",
+    "facts": [
+     "The pricing page is pay-as-you-go: video is priced per second and images per image, and no free plan or free allowance is listed."
+    ],
+    "note": "Re-read 2026-12-19. No free tier on the vendor's own page."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "Not stated on the page read."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://bfl.ai/",
+    "disclosure": ""
+   }
+  },
+  {
+   "slug": "sora",
+   "name": "Sora",
+   "vendor": "OpenAI",
+   "origin": "USA",
+   "official_url": "https://sora.chatgpt.com/",
+   "section": "video",
+   "also_in": [],
+   "summary": "OpenAI's video generator, discontinued in 2026.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "closed"
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "The service has closed, so there are no terms to check."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "none",
+    "url": "",
+    "disclosure": ""
+   },
+   "closed": {
+    "when": "26 April 2026",
+    "by": "OpenAI",
+    "text": "OpenAI shut the Sora app and web experience on 26 April 2026, and the Sora API on 24 September 2026. Its help page says data tied to your use will be deleted, offers an export at sora.chatgpt.com/sunset, and says purchased Sora credits can still be used for Codex.",
+    "what": "It generated video from a text prompt or an image."
+   },
+   "listed": false
   },
   {
    "slug": "higgsfield",

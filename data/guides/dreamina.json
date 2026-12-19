@@ -1,0 +1,33 @@
+{
+  "slug": "dreamina",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-19",
+  "summary": "Dreamina is CapCut's image and video generator, with Seedream for images and Seedance for video.",
+  "finish": "120 credits a day covers a few image attempts or a short video run, and a free export comes out with a watermark.",
+  "limits": [
+    "US free accounts get 120 credits a day; the daily amount varies by region.",
+    "Credits only work with the models your account can open, so a paid-only model does not unlock just because credits are left.",
+    "Watermark-free downloads are a paid-plan feature."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-19",
+    "sources": [
+      "https://dreamina.capcut.com/ai-video/free-ai-video-credits-limits-exports",
+      "https://dreamina.capcut.com/ai-image/dreamina-daily-credits-for-image-and-video"
+    ]
+  },
+  "sources": [
+    "https://dreamina.capcut.com/ai-video/free-ai-video-credits-limits-exports",
+    "https://dreamina.capcut.com/ai-image/dreamina-daily-credits-for-image-and-video"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://dreamina.capcut.com/",
+    "disclosure": ""
+  }
+}

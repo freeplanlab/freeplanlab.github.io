@@ -474,14 +474,22 @@ def tool_page(src, sec, tool):
                 % (html.escape(fig), html.escape(sub))) if sub else ""
     elif fp["status"] == "none_listed":
         answer = ("No free plan. %s's own page, read on %s, lists no free plan, so this page shows no "
-                  "free-plan facts and no free route. The guide below assumes a paid subscription."
-                  % (vendor, date))
-        free_box = (
-            '<div class="box no">\n      <h3>No free plan listed</h3>\n'
-            '      <p>%s\'s own page was read on %s and lists no free plan, so nothing on this page '
-            'assumes a free route. The tool stays listed because the tool itself is real.</p>\n    </div>'
-            % (vendor, date)
-        )
+                  "free-plan facts and no free route." % (vendor, date))
+        listed = fp.get("facts") or []
+        if listed:
+            free_box = (
+                '<div class="box no">\n      <h3>No free plan listed</h3>\n'
+                '      <p>%s\'s own page was read on %s and lists no free plan. What it does list:</p>\n'
+                '      <ul>\n%s      </ul>\n    </div>'
+                % (vendor, date, "".join("        <li>%s</li>\n" % html.escape(f) for f in listed))
+            )
+        else:
+            free_box = (
+                '<div class="box no">\n      <h3>No free plan listed</h3>\n'
+                '      <p>%s\'s own page was read on %s and lists no free plan, so nothing on this page '
+                'assumes a free route. The tool stays listed because the tool itself is real.</p>\n    </div>'
+                % (vendor, date)
+            )
         stat = ""
     else:
         answer = ("Not verified. We read %s on %s and did not confirm a free plan there, so this page "
@@ -577,9 +585,11 @@ def closed_tool_page(src, sec, tool):
     closed = r.get("closed") or {}
     body = html.escape(closed.get("text") or "The service has closed.")
     same = (r.get("vendor") or "").strip().lower() == (r.get("name") or "").strip().lower()
-    byline = "%s%s.%s It generated speech from text, with voice cloning." % (
+    what = (closed.get("what") or "").strip()
+    byline = "%s%s.%s%s" % (
         name,
         "" if same else " by %s" % vendor,
+        "" if not what else " " + html.escape(what),
         (" Based in %s." % html.escape(("the " + r["origin"]) if r["origin"].strip().upper() in ("USA", "UK", "UAE", "NETHERLANDS") else r["origin"])) if r.get("origin") else "",
     )
     desc = "%s The service has closed, so there is no free plan to check and no page to open." % r["summary"]
@@ -874,6 +884,14 @@ def main():
     index = re.sub(r'(<span class="tdate mono">)\d+ tools(</span>)', r'\g<1>%d tools\2' % total, index)
     index = re.sub(r'(<b>)\d+(</b> AI Tools)', r'\g<1>%d\g<2>' % total, index)
     index = re.sub(r'\d+ tool pages, last re-checked between', '%d tool pages, last re-checked between' % total, index)
+    # the date range in that sentence follows the catalogue's own read dates
+    ds = sorted({t["record"]["free_plan"]["read_date"] for s in SECTIONS for t in s["tools"]
+                 if t["record"] and t["record"]["free_plan"].get("read_date")})
+    if ds:
+        lo, hi = long_date(ds[0]), long_date(ds[-1])
+        claim = ("All %d tool pages were last re-checked on %s." % (total, lo) if lo == hi else
+                 "%d tool pages, last re-checked between %s and %s." % (total, lo, hi))
+        index = re.sub(r'<p class="foldnote">[^<]*</p>', '<p class="foldnote">%s</p>' % claim, index, count=1)
     with open(INDEX, "w", encoding="utf-8") as f:
         f.write(index)
 

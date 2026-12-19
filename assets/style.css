@@ -88,6 +88,7 @@ footer.site a:hover{color:var(--ink)}
 .src a:hover{border-color:var(--amber)}
 .src .u{color:#64748B;font-size:12.5px;display:block;margin-top:2px;word-break:break-all}
 .src .w{color:var(--muted);font-size:13.5px;display:block;margin-top:2px}
+.src.mono{overflow-wrap:anywhere;word-break:break-word}
 .pagenav{display:flex;justify-content:space-between;gap:16px;margin:40px 0 0;border-top:1px solid var(--line);padding-top:22px}
 .pagenav a{text-decoration:none;color:var(--muted);font-size:14px}
 .pagenav a:hover{color:var(--ink)}

@@ -1,0 +1,30 @@
+{
+  "slug": "grok-imagine",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-19",
+  "summary": "Grok Imagine is xAI's image and video generator inside Grok.",
+  "finish": "Images are limited on the free plan, and video generation is not on it at all.",
+  "limits": [
+    "Image generation is listed as limited on the Free plan, with no number.",
+    "Video generation is not included on Free or on Plus; the pricing table starts it on Premium."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-19",
+    "sources": [
+      "https://grok.com/pricing"
+    ]
+  },
+  "sources": [
+    "https://grok.com/pricing"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://grok.com/",
+    "disclosure": ""
+  }
+}
