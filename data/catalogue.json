@@ -2837,9 +2837,10 @@
         "status": "none"
       },
       "outbound": {
-        "kind": "official",
-        "url": "https://higgsfield.ai/",
-        "disclosure": ""
+        "kind": "affiliate",
+        "url": "https://higgsfield.ai?fpr=elgezouli-cb8164",
+        "disclosure": "Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you.",
+        "button": true
       },
       "guide_path": "data/guides/higgsfield.json"
     }

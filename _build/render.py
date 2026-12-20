@@ -418,10 +418,19 @@ def short_video_page(src, sec, tool):
                        html.escape(long_date(allowance["read_date"]))))
 
     out = outbound_block(r, meta)
+    o = r.get("outbound") or {}
+    aff = (o.get("kind") or "official").lower() == "affiliate"
+    # an affiliate record normally replaces the Open button with the disclosure line; when the record
+    # asks for both, the button earns too, and says sponsored
+    visit_url = (o.get("url") if aff and o.get("url") else r["official_url"])
+    visit_rel = "noopener sponsored" if aff else "noopener"
+    button = ('  <div class="visit"><a class="visitbtn" href="%s" target="_blank" rel="%s">Open %s '
+              '<span class="arw" aria-hidden="true">&#8599;</span></a></div>\n'
+              % (html.escape(visit_url, quote=True), visit_rel, name))
     if not out:
-        out = ('  <div class="visit"><a class="visitbtn" href="%s" target="_blank" rel="noopener">Open %s '
-               '<span class="arw" aria-hidden="true">&#8599;</span></a></div>\n'
-               % (html.escape(r["official_url"], quote=True), name))
+        out = button
+    elif aff and o.get("button"):
+        out = out + button
 
     table_html = ""
     tb = (guide or {}).get("table") or {}
@@ -571,7 +580,7 @@ def tool_page(src, sec, tool):
       <p>%(name)s by %(vendor)s.%(origin)s</p>
     </div>
     %(also)s</div>
-  <div class="visit"><a class="visitbtn" href="%(official)s" target="_blank" rel="noopener">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
+  <div class="visit"><a class="visitbtn" href="%(visit_url)s" target="_blank" rel="%(visit_rel)s">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
   <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
@@ -591,6 +600,10 @@ def tool_page(src, sec, tool):
             "origin": (" From %s." % html.escape(r["origin"])) if r.get("origin") else "",
             "also": also,
             "official": html.escape(r["official_url"], quote=True),
+            # an affiliate record sends the Open button through the affiliate link, and marks it sponsored
+            "visit_url": html.escape((r.get("outbound") or {}).get("url") or r["official_url"], quote=True)
+            if (r.get("outbound") or {}).get("kind", "official").lower() == "affiliate" else html.escape(r["official_url"], quote=True),
+            "visit_rel": "noopener sponsored" if (r.get("outbound") or {}).get("kind", "official").lower() == "affiliate" else "noopener",
             "guide": guide_block(guide, r),
             "video": video_block(r, meta),
             "outbound": outbound_block(r, meta),
