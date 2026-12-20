@@ -2,7 +2,7 @@
   "slug": "suno",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-20",
   "summary": "Suno makes songs from a description or lyrics. The Free plan lets you generate and listen to a personal demo, such as a rough melody for a new song.",
   "finish": "It is not a free source of music for ads, paid work or a monetized channel.",
   "limits": [
@@ -11,7 +11,7 @@
     "Commercial rights are not included on Free."
   ],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-20",
     "sources": [
       "https://suno.com/pricing"
     ]
