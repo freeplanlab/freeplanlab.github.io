@@ -2,7 +2,7 @@
   "slug": "zapier",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-20",
   "summary": "Zapier connects apps so an event in one can trigger an action in another. Free can handle a simple workflow, such as adding a spreadsheet row when a new form response arrives.",
   "finish": "Premium integrations and extra actions are not part of the normal Free workflow.",
   "limits": [
@@ -11,7 +11,7 @@
     "Polling triggers check every 15 minutes."
   ],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-20",
     "sources": [
       "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan"
     ]

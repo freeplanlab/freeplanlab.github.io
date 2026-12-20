@@ -2,7 +2,7 @@
   "slug": "gemini",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-20",
   "summary": "Gemini is Google’s AI assistant. On a supported free account, you can use it to summarize text, compare ideas or draft an answer.",
   "finish": "Google measures usage by how much work the model does rather than promising a fixed number of prompts.",
   "limits": [
@@ -11,7 +11,7 @@
     "Some features require a subscription, and some use more of your allowance."
   ],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-20",
     "sources": [
       "https://support.google.com/gemini/answer/16275805"
     ]

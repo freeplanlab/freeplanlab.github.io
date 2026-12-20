@@ -743,7 +743,7 @@
       "existing_page": true,
       "free_plan": {
         "status": "verified",
-        "read_date": "2026-12-13",
+        "read_date": "2026-12-20",
         "source_url": "https://support.google.com/gemini/answer/16275805",
         "facts": [
           "Compute-based, resets every 5 hours",
@@ -815,7 +815,7 @@
       "existing_page": true,
       "free_plan": {
         "status": "verified",
-        "read_date": "2026-12-13",
+        "read_date": "2026-12-20",
         "source_url": "https://support.google.com/gemininotebook/answer/16213268",
         "facts": [
           "100 notebooks, 50 sources each",
@@ -848,7 +848,7 @@
       "existing_page": true,
       "free_plan": {
         "status": "verified",
-        "read_date": "2026-12-13",
+        "read_date": "2026-12-20",
         "source_url": "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan",
         "facts": [
           "100 tasks a month",
@@ -884,7 +884,7 @@
       "existing_page": true,
       "free_plan": {
         "status": "verified",
-        "read_date": "2026-12-13",
+        "read_date": "2026-12-20",
         "source_url": "https://gamma.app/pricing",
         "facts": [
           "400 credits, one time",
@@ -920,7 +920,7 @@
       "existing_page": true,
       "free_plan": {
         "status": "verified",
-        "read_date": "2026-12-16",
+        "read_date": "2026-12-20",
         "source_url": "https://antigravity.google/docs/plans",
         "facts": [
           "A weekly quota, no published number",
@@ -1190,7 +1190,7 @@
       "existing_page": true,
       "free_plan": {
         "status": "verified",
-        "read_date": "2026-12-13",
+        "read_date": "2026-12-20",
         "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html",
         "facts": [
           "3 Pro searches a day",
@@ -1390,7 +1390,7 @@
       "existing_page": true,
       "free_plan": {
         "status": "none_listed",
-        "read_date": "2026-12-16",
+        "read_date": "2026-12-20",
         "source_url": "https://about.ideogram.ai/faq",
         "facts": [
           "No free credits for new accounts since 26 November 2026.",

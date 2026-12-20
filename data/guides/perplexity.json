@@ -2,7 +2,7 @@
   "slug": "perplexity",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-20",
   "summary": "Perplexity searches the web and writes answers with citations. On Standard, you can research a straightforward question and open the sources to check the claims yourself.",
   "finish": "More involved Pro or Research searches use separate allowances.",
   "limits": [
@@ -11,7 +11,7 @@
     "One Research query per month."
   ],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-20",
     "sources": [
       "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html"
     ]
