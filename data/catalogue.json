@@ -222,7 +222,10 @@
         "note": "The terms say you own the IP in what you make, then bar commercial use of the output without written permission; the plan FAQ says paid subscribers may use it commercially."
       },
       "video": {
-        "status": "none"
+        "status": "published",
+        "url": "https://www.youtube.com/shorts/HpwzHAYiW7Q",
+        "title": "Kling 4.5 Is Live, Free Access Isn't",
+        "date": "2026-12-21"
       },
       "outbound": {
         "kind": "official",
