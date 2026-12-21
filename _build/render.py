@@ -145,6 +145,21 @@ except (OSError, ValueError):
     HAND_PAGES = set()
 
 
+SRC_DATE = re.compile(r'Read on the vendor.{0,400}?,\s*(\d{1,2} [A-Za-z]+ \d{4})', re.S)
+
+
+def page_read_date(text):
+    """The read date a tool page already carries, as an iso string, or None if it has none."""
+    m = SRC_DATE.search(text)
+    if not m:
+        return None
+    import datetime as _dt
+    try:
+        return _dt.datetime.strptime(m.group(1), "%d %B %Y").date().isoformat()
+    except ValueError:
+        return None
+
+
 def band_html(slug, name, prefix=""):
     """The image band: the vendor's own mark, large, centred on the hero's dark gradient."""
     m = MARKS.get(slug) or {}
@@ -935,7 +950,7 @@ def main():
     tools_page = render_tools(src)
     write_tools(tools_page)
 
-    written, generated, injected, kept_hand, kept_long = [], [], [], [], []
+    written, generated, injected, kept_hand, kept_long, held_date = [], [], [], [], [], []
     for sec in SECTIONS:
         out = os.path.join(TOOLDIR, sec["file"] + ".html")
         with open(out, "w", encoding="utf-8") as f:
@@ -954,6 +969,14 @@ def main():
                     injected.append(t["slug"])
                 continue
             text = short_video_page(src, sec, t) if short else tool_page(src, sec, t)
+            # a page carrying a later read date than the catalogue is either a real re-read the
+            # catalogue has not caught up with, or a mistake: either way it is not ours to overwrite
+            if os.path.exists(path):
+                old_text = read(path)
+                old_date, new_date = page_read_date(old_text), (t["record"].get("free_plan") or {}).get("read_date")
+                if old_date and new_date and old_date > new_date:
+                    held_date.append((t["slug"], old_date, new_date))
+                    continue
             # a page longer than the one this record would produce is somebody else's work: keep it and
             # say so, rather than quietly replacing it with a thinner page
             if os.path.exists(path):
@@ -1002,6 +1025,8 @@ def main():
     print("blocks injected into existing pages:", ", ".join(injected) or "none")
     print("hand pages kept:", ", ".join(kept_hand) or "none")
     print("longer existing pages kept:", ", ".join("%s (%d kept vs %d generated)" % k for k in kept_long) or "none")
+    print("held for a date conflict (page vs catalogue):",
+          ", ".join("%s (page %s, catalogue %s)" % k for k in held_date) or "none")
     print("removed:", ", ".join(removed) or "none")
 
 
