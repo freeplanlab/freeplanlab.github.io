@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://freeplanlab.github.io/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/tools.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/tools.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeplanlab.github.io/videos.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/compare.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/compare.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeplanlab.github.io/trends.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeplanlab.github.io/ask.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/whats-new.html</loc><lastmod>2026-12-19</lastmod></url>
@@ -35,7 +35,7 @@
   <url><loc>https://freeplanlab.github.io/tools/firefly.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/fish-audio.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/fliki.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/tools/flow.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/tools/flow.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/flux.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/gamma.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/gemini-notebook.html</loc><lastmod>2026-12-20</lastmod></url>

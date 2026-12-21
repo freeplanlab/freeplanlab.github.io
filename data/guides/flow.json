@@ -2,7 +2,7 @@
   "slug": "flow",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-21",
   "summary": "Google Flow makes video and images from a prompt or a reference image, using Gemini Omni, Veo 3.1 and Nano Banana.",
   "finish": "The 50 daily credits cover about four short clips, and a free download stops at 720p.",
   "limits": [
@@ -11,7 +11,7 @@
     "Free downloads top out at 720p: 1080p and 4K are marked Upscaled and need an upgrade."
   ],
   "free_plan": {
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-21",
     "sources": [
       "https://support.google.com/flow/answer/16526234",
       "https://flow.google.com/"
