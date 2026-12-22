@@ -518,5 +518,7 @@ body.v2 .wrap.hero + .wrap{padding-top:26px}
 /* the hero marks behind the home heading: present and readable, still behind the words */
 body.v2 header.hero .hmrow svg{opacity:.40}
 @media(max-width:760px){
-  body.v2 header.hero .hmrow svg{width:22px;height:22px;max-width:22px;max-height:22px;opacity:.46}
+  /* all six marks in each row, not just the first four */
+  body.v2 header.hero .hmrow svg{width:19px;height:19px;max-width:19px;max-height:19px;opacity:.46}
+  body.v2 header.hero .hmrow svg:nth-child(n+5){display:block}
 }

@@ -1019,7 +1019,7 @@ def write_tools(text):
 # ---------------------------------------------------------------- design system
 # One stylesheet and one body class on every page, generated or hand-written, applied
 # after the build has written its files so nothing can miss it.
-V2_VER = 14
+V2_VER = 15
 V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
 V2_JS = """<script>
 (function(){
