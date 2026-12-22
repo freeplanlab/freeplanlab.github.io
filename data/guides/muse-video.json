@@ -58,5 +58,15 @@
       ]
     ],
     "source": "Meta's Muse subscription help page, the Muse Video 2 launch post and its prompting guide, read 19 December 2026."
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-muse-video-home.jpg",
+      "alt": "Muse Video 2's page on 22 December 2026: Muse Video 2 turns your ideas, images and footage into finished scenes, with Start building and Documentation.",
+      "text": "What Muse Video 2's page shows:",
+      "caption": "Muse Video 2's page on 22 December 2026: Muse Video 2 turns your ideas, images and footage into finished scenes, with Start building and Documentation.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

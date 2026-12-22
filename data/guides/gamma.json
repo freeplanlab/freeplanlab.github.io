@@ -29,5 +29,15 @@
     "kind": "affiliate",
     "url": "https://try.gamma.app/ga5dsy9pzmfm",
     "disclosure": "Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you."
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-gamma-home.jpg",
+      "alt": "Gamma's page on 22 December 2026: Visual storytelling without limits, with a Start for free button.",
+      "text": "What Gamma's page shows:",
+      "caption": "Gamma's page on 22 December 2026: Visual storytelling without limits, with a Start for free button.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

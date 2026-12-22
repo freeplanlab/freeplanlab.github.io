@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://www.canva.com/dream-lab/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-canva-home.jpg",
+      "alt": "Canva's page on 22 December 2026, signed out: Meet Cora, your creative AI assistant in Canva, with a Try Cora button.",
+      "text": "What Canva's page shows:",
+      "caption": "Canva's page on 22 December 2026, signed out: Meet Cora, your creative AI assistant in Canva, with a Try Cora button.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

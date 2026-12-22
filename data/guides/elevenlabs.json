@@ -31,5 +31,15 @@
     "kind": "affiliate",
     "url": "https://try.elevenlabs.io/sg39pegg8m3t",
     "disclosure": "Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you."
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-elevenlabs-home.jpg",
+      "alt": "ElevenLabs' page on 22 December 2026: Bringing technology to life, with ElevenCreative and ElevenAgents tabs over character, narration and conversational voices.",
+      "text": "What ElevenLabs' page shows:",
+      "caption": "ElevenLabs' page on 22 December 2026: Bringing technology to life, with ElevenCreative and ElevenAgents tabs over character, narration and conversational voices.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

@@ -1,37 +1,47 @@
 {
- "slug": "gemini-notebook",
- "lang": "en",
- "direction": "ltr",
- "checked_on": "2026-12-22",
- "summary": "Gemini Notebook answers questions using the source material you put into a notebook. On a free personal account, you can add a set of documents and ask for a summary grounded in them.",
- "finish": "A study notebook for one class is a good first project.",
- "limits": [
-  "100 notebooks per user without an AI plan.",
-  "Up to 50 non-note sources per notebook.",
-  "Advanced sharing is listed for paid users.",
-  "Usage limits are compute-based: the quota refreshes every five hours until you reach the weekly limit.",
-  "When the limit is gone the chat says so and names the time it returns; Generate later can queue a job for when it does."
- ],
- "free_plan": {
-  "read_date": "2026-12-22",
+  "slug": "gemini-notebook",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-22",
+  "summary": "Gemini Notebook answers questions using the source material you put into a notebook. On a free personal account, you can add a set of documents and ask for a summary grounded in them.",
+  "finish": "A study notebook for one class is a good first project.",
+  "limits": [
+    "100 notebooks per user without an AI plan.",
+    "Up to 50 non-note sources per notebook.",
+    "Advanced sharing is listed for paid users.",
+    "Usage limits are compute-based: the quota refreshes every five hours until you reach the weekly limit.",
+    "When the limit is gone the chat says so and names the time it returns; Generate later can queue a job for when it does."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-22",
+    "sources": [
+      "https://support.google.com/gemininotebook/answer/16213268",
+      "https://support.google.com/gemininotebook/answer/17670842"
+    ]
+  },
   "sources": [
-   "https://support.google.com/gemininotebook/answer/16213268",
-   "https://support.google.com/gemininotebook/answer/17670842"
+    "https://support.google.com/gemininotebook/answer/16213268",
+    "https://support.google.com/gemininotebook/answer/17670842"
+  ],
+  "video": {
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=TaoAfD0HHec",
+    "title": "Gemini Notebook Free: 100 Notebooks, 50 Sources, and a 5-Hour Wait",
+    "date": "2026-12-22"
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://notebooklm.google.com/",
+    "disclosure": ""
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-gemini-notebook-home.jpg",
+      "alt": "Gemini Notebook's page on 22 December 2026: Turn your files into Slide Decks, with a Try Gemini Notebook button under it.",
+      "text": "What Gemini Notebook's page shows:",
+      "caption": "Gemini Notebook's page on 22 December 2026: Turn your files into Slide Decks, with a Try Gemini Notebook button under it.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
   ]
- },
- "sources": [
-  "https://support.google.com/gemininotebook/answer/16213268",
-  "https://support.google.com/gemininotebook/answer/17670842"
- ],
- "video": {
-  "status": "published",
-  "url": "https://www.youtube.com/watch?v=TaoAfD0HHec",
-  "title": "Gemini Notebook Free: 100 Notebooks, 50 Sources, and a 5-Hour Wait",
-  "date": "2026-12-22"
- },
- "outbound": {
-  "kind": "official",
-  "url": "https://notebooklm.google.com/",
-  "disclosure": ""
- }
 }

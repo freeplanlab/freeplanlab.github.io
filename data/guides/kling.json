@@ -64,5 +64,15 @@
       ]
     ],
     "source": "Kling plan page, credit guide and terms, read 19 December 2026."
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-kling-home.jpg",
+      "alt": "Kling's page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button.",
+      "text": "What Kling's page shows:",
+      "caption": "Kling's page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

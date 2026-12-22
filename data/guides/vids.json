@@ -35,5 +35,15 @@
     "kind": "official",
     "url": "https://vids.new/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-vids-home.jpg",
+      "alt": "Google Vids' page on 22 December 2026: AI video creation for work, with Sign in to Vids and Try Vids for work.",
+      "text": "What Google Vids' page shows:",
+      "caption": "Google Vids' page on 22 December 2026: AI video creation for work, with Sign in to Vids and Try Vids for work.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
