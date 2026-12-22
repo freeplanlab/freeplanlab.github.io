@@ -751,8 +751,7 @@ PREVIEW_SLUGS = {"pixverse"}
 
 # Design v2 preview: a lit, dark surface on one page until the shape is approved.
 REDESIGN_SLUGS = {"free-ai"}
-REDESIGN_HEAD = ('\n<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
-                 '\n<link rel="stylesheet" href="../assets/design-v2.css?v=3">')
+REDESIGN_HEAD = ('\n<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>')
 REDESIGN_JS = """
 <script>
 (function(){
@@ -869,16 +868,18 @@ def video_block(record, guide):
     if m:
         ident = m.group(1)
     title = html.escape(v.get("title") or ("%s on the channel" % record["name"]))
-    # the heading sits above the player, never inside it: .vidframe is a positioned box and an iframe
-    # placed in it covers anything else in there
-    heading = ('  <p style="margin:22px 0 0">%s <b>%s</b>%s</p>\n'
-               % (label("The video"), title,
+    # only the short label sits above the player: the player carries its own title and channel plate
+    # at the top of the frame, so a second long title above it reads as a collision, especially on a
+    # phone where the frame is the full width of the column. The episode title goes under the player.
+    heading = ('  <p class="vidkick">%s%s</p>\n'
+               % (label("The video"),
                   ' <span class="mono" dir="ltr" style="font-size:12px">scheduled</span>'
                   if status == "scheduled" else ""))
+    caption = '  <p class="vidcap"><b>%s</b></p>\n' % title
     if not ident:
         return heading + ('  <div class="visit"><a class="visitbtn" href="%s" target="_blank" rel="noopener">'
                           'Watch %s <span class="arw" aria-hidden="true">&#8599;</span></a></div>\n'
-                          % (html.escape(url, quote=True), title))
+                          % (html.escape(url, quote=True), title)) + caption
     # a Short is vertical, so its frame keeps that shape and the frame itself is as wide as the player
     vertical = "/shorts/" in url
     frame = ('  <div class="vidframe vertical">\n    <iframe src="https://www.youtube-nocookie.com/embed/%s" '
@@ -888,7 +889,7 @@ def video_block(record, guide):
              '  <div class="vidframe">\n    <iframe src="https://www.youtube-nocookie.com/embed/%s" '
              'title="%s" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; '
              'picture-in-picture" allowfullscreen></iframe>\n  </div>\n' % (ident, title))
-    return heading + frame
+    return heading + frame + caption
 
 
 def outbound_block(record, guide):
@@ -1018,7 +1019,8 @@ def write_tools(text):
 # ---------------------------------------------------------------- design system
 # One stylesheet and one body class on every page, generated or hand-written, applied
 # after the build has written its files so nothing can miss it.
-V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=4">'
+V2_VER = 5
+V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
 V2_JS = """<script>
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
@@ -1035,6 +1037,20 @@ V2_JS = """<script>
 def v2ify(path):
     """Put the design system on one page: the body class, the stylesheet, the reveal."""
     text = read(path)
+    # keep one stylesheet link per page and keep its version current
+    stamped = re.sub(r"design-v2\.css\?v=\d+", "design-v2.css?v=%d" % V2_VER, text)
+    kept, seen = [], False
+    for ln in stamped.split("\n"):
+        if "design-v2.css" in ln:
+            if seen:
+                continue
+            seen = True
+        kept.append(ln)
+    stamped = "\n".join(kept)
+    if stamped != text:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(stamped)
+        text = stamped
     if "design-v2.css" in text and re.search(r'class="[^"]*\bv2\b', text):
         return False
     m = re.search(r"<body([^>]*)>", text)

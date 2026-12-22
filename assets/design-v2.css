@@ -207,8 +207,28 @@ body.v2 .vidframe{
   box-shadow:0 46px 110px -50px rgba(0,0,0,.95),0 26px 70px -44px rgba(47,227,245,.55);
   margin:18px 0 8px;
 }
-body.v2 .vidframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.v2 .vidframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 body.v2 .vidframe.vertical{aspect-ratio:9/16;max-width:420px;margin-left:auto;margin-right:auto}
+body.v2 .vidkick{margin:26px 0 0;font:700 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--amber,#F2B33D)}
+body.v2 .vidkick b{font:inherit}
+body.v2 .vidcap{margin:14px 0 0;color:#A9B6CE;font-size:14.5px;line-height:1.5;text-align:center}
+body.v2 .vidcap b{color:#EDF1FA;font-weight:600}
+@media(max-width:719px){
+  body.v2 .vidkick{margin-top:22px}
+  body.v2 .vidframe{margin:12px 0 0}
+  body.v2 .vidcap{margin-top:12px;font-size:13.5px}
+}
+
+/* the ask form is a third-party frame, so it sits in our own dark card as an inset panel */
+body.v2 .formcard{
+  margin:18px 0 0;padding:12px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(18,24,38,.92),rgba(10,14,24,.92));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 40px 90px -46px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+}
+body.v2 .formcard iframe{display:block;width:100%;border:0;border-radius:12px;background:#fff}
+
 
 /* ---------------------------------------------------------------- action */
 body.v2 .visit{margin:38px 0 6px}
