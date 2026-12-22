@@ -357,6 +357,22 @@ COMMERCIAL = {
 }
 
 
+def table_block(guide):
+    """A guide's numbers table: its own head row, rows, caption and source line, in the site's
+    own table style. Empty when the guide carries no rows."""
+    tb = (guide or {}).get("table") or {}
+    if not tb.get("rows"):
+        return ""
+    head_cells = "".join("<th>%s</th>" % html.escape(str(h)) for h in (tb.get("head") or ["", ""]))
+    body_rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % html.escape(str(c)) for c in row)
+                        for row in tb["rows"])
+    cap = ('    <p>%s</p>\n' % html.escape(tb["caption"])) if tb.get("caption") else ""
+    src_line = ('    <p class="src mono">%s</p>\n' % html.escape(tb["source"])) if tb.get("source") else ""
+    return ('  <div class="box">\n    <h3>%s</h3>\n%s    <table class="cmp">\n      <thead><tr>%s</tr></thead>\n'
+            '      <tbody>%s</tbody>\n    </table>\n%s  </div>\n'
+            % (html.escape(tb.get("title") or "The numbers"), cap, head_cells, body_rows, src_line))
+
+
 def short_video_page(src, sec, tool):
     """A video tool page in the short shape: what the tool is and what you can finish on the
     free plan, up to three limit lines, the video, then the tool's own link."""
@@ -383,11 +399,11 @@ def short_video_page(src, sec, tool):
         else:
             text += " We have not confirmed a free plan for it, so this page claims none."
 
-    # up to three one-line limits, from the vendor's own page
+    # every one-line limit the vendor's own page supports
     if guide and guide.get("limits"):
-        limits = [str(x).strip() for x in guide["limits"] if str(x).strip()][:3]
+        limits = [str(x).strip() for x in guide["limits"] if str(x).strip()]
     elif verified:
-        limits = [f.strip() for f in fp["facts"] if f.strip()][:3]
+        limits = [f.strip() for f in fp["facts"] if f.strip()]
     elif fp["status"] == "none_listed":
         limits = ["No free plan on the vendor's own page, read on %s." % date]
     else:
@@ -395,15 +411,16 @@ def short_video_page(src, sec, tool):
 
     # commercial use decides whether the tool can be used for work: it stays in the three lines
     cu = r.get("commercial_use") or {}
-    already = any("commercial" in str(x).lower() for x in limits)
+    covered = ("commercial", "personal use", "paid work", "business use")
+    already = any(any(k in str(x).lower() for k in covered) for x in limits)
     if (cu.get("status") or "") == "not_allowed" and not already:
         note = (cu.get("note") or "").strip()
         if note:
             line = "Commercial use: " + note[0].lower() + note[1:]
         else:
             line = "Commercial use is not included on the free plan."
-        limits = limits[:2] + [line]
-    elif (cu.get("status") or "") == "allowed" and len(limits) < 3:
+        limits = limits + [line]
+    elif (cu.get("status") or "") == "allowed" and not already:
         limits = limits + ["Commercial use is allowed on the free plan, as the vendor states it."]
 
     warn = ""
@@ -447,15 +464,7 @@ def short_video_page(src, sec, tool):
     elif aff and o.get("button"):
         out = out + button
 
-    table_html = ""
-    tb = (guide or {}).get("table") or {}
-    if tb.get("rows"):
-        head_cells = "".join("<th>%s</th>" % html.escape(str(h)) for h in (tb.get("head") or ["", ""]))
-        body_rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % html.escape(str(c)) for c in row) for row in tb["rows"])
-        cap = ('    <p>%s</p>\n' % html.escape(tb["caption"])) if tb.get("caption") else ""
-        src_line = ('    <p class="src mono">%s</p>\n' % html.escape(tb["source"])) if tb.get("source") else ""
-        table_html = ('  <div class="box">\n    <h3>%s</h3>\n%s    <table class="cmp">\n      <thead><tr>%s</tr></thead>\n      <tbody>%s</tbody>\n    </table>\n%s  </div>\n'
-                      % (html.escape(tb.get("title") or "The numbers"), cap, head_cells, body_rows, src_line))
+    table_html = table_block(guide)
 
     desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
                       if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
@@ -762,7 +771,7 @@ def guide_block(guide, record):
     if not text:
         return ""
     fp = guide.get("free_plan") or {}
-    limits = [l for l in (guide.get("limits") or fp.get("limits") or []) if str(l).strip()][:3]
+    limits = [l for l in (guide.get("limits") or fp.get("limits") or []) if str(l).strip()]
     if record["free_plan"]["status"] != "verified":
         limits = []  # no quota on a page whose free plan is not verified
     parts = ['  <section class="notes guide" id="guide" lang="en" dir="ltr">',
@@ -846,7 +855,8 @@ def inject_blocks(path, sec, tool):
     record = tool["record"]
     guide = load_guide(record)
     meta = load_guide_meta(record)
-    block = guide_block(guide, record) + video_block(record, meta) + outbound_block(record, meta)
+    block = (guide_block(guide, record) + table_block(guide) + video_block(record, meta)
+             + outbound_block(record, meta))
     text = read(path)
     if "<!--cat:blocks:start-->" in text:
         i = text.index("<!--cat:blocks:start-->") + len("<!--cat:blocks:start-->")
