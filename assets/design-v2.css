@@ -536,5 +536,5 @@ body.v2 header.hero .hmrow svg{opacity:.40}
 .ic-chip.play{font-size:12px;padding-left:2px;color:#EFE9FF}
 
 /* the AI Websites row carries four cards: two by two on a laptop, four across on a wide screen */
-@media(min-width:1000px){ .home-news.home-arenas .grid{grid-template-columns:repeat(2,1fr)} }
-@media(min-width:1280px){ .home-news.home-arenas .grid{grid-template-columns:repeat(4,1fr)} }
+@media(min-width:1000px){ .home-news.home-tools .grid,.home-news.home-videos .grid,.home-news.home-compare .grid,.home-news.home-arenas .grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1280px){ .home-news.home-tools .grid,.home-news.home-videos .grid,.home-news.home-compare .grid,.home-news.home-arenas .grid{grid-template-columns:repeat(4,1fr)} }
