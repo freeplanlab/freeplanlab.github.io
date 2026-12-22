@@ -94,9 +94,9 @@
   "shots": [
     {
       "src": "../assets/shot-free-ai-chat.jpg",
-      "alt": "free.ai chat on a free account, showing the question typed and Qwen4 35B's reply about the plan",
-      "text": "Asked plainly on a free account, the chat answers with what the plan includes and what needs bought tokens:",
-      "caption": "The question we typed, and Qwen4 35B answering it. The model picker in the corner is the free self-hosted one; the 6,000 and 30,000 figures it quotes are the daily pool.",
+      "alt": "free.ai chat on a free account: the question 'What can I do on the free plan?' typed, and Qwen4 35B's reply listing the daily token allowance and the tools",
+      "text": "Asked plainly on a free account, the chat answers with the day's allowance and what the tools cover:",
+      "caption": "Asked on a free account, free.ai's chat answers that anonymous users get 6,000 tokens a day and free accounts with a confirmed email get 30,000, then lists chat, image generation, video, text to speech, music, AI search, code, writing, translation, OCR and PDF tools. The model answering is the free self-hosted Qwen4 35B.",
       "date": "2026-12-22",
       "after": "summary"
     },
