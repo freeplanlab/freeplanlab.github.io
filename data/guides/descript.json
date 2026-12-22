@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://descript.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-descript-home.jpg",
+      "alt": "Descript's homepage on 22 December 2026: AI-editing for every kind of video, with the Get started for free button and the Underlord panel",
+      "text": "What Descript shows a new visitor:",
+      "caption": "Descript's page says AI-editing for every kind of video, and its Get started for free button sits above a demo of Underlord, the assistant that takes an instruction and cuts the video for you.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

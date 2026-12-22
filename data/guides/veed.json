@@ -26,5 +26,15 @@
     "kind": "official",
     "url": "https://www.veed.io/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-veed-home.jpg",
+      "alt": "VEED's homepage on 22 December 2026: The video agent that edits for you, with the prompt box and the styles row",
+      "text": "What VEED leads with today:",
+      "caption": "VEED now sells itself as the video agent that edits for you: a prompt box under Create AI video, with a row of style templates beneath it. The page is built around describing the video rather than cutting it by hand.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

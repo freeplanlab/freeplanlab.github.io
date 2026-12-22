@@ -33,5 +33,15 @@
     "kind": "official",
     "url": "https://www.heygen.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-heygen-home.jpg",
+      "alt": "HeyGen's homepage on 22 December 2026: AI videos starring you, made in minutes, with the avatar examples under Legal and Finance",
+      "text": "What HeyGen puts on its homepage:",
+      "caption": "HeyGen's homepage reads AI videos starring you, made in minutes, with Get started for free and a strip of avatar videos sorted by use: online courses, legal, finance, real estate. It also advertises an app on the App Store.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
