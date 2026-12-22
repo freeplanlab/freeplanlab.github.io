@@ -822,20 +822,24 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-20",
+    "read_date": "2026-12-22",
     "source_url": "https://support.google.com/gemininotebook/answer/16213268",
     "facts": [
      "100 notebooks, 50 sources each",
-     "Free with a Google account. No card, no charge, and the limits do not reset or refill."
+     "Free with a Google account. No card, no charge; the notebook and source caps are caps, not credits that refill.",
+     "Usage limits are compute-based: the quota refreshes every five hours until a weekly limit is reached."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Read on the vendor's own plans page and its usage-limits page on 22 December 2026."
    },
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=TaoAfD0HHec",
+    "title": "Gemini Notebook Free: 100 Notebooks, 50 Sources, and a 5-Hour Wait",
+    "date": "2026-12-22"
    },
    "outbound": {
     "kind": "official",
