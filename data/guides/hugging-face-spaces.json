@@ -1,35 +1,45 @@
 {
-  "slug": "hugging-face-spaces",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-18",
-  "summary": "Hugging Face Spaces hosts runnable demos of new models, published by the people who built them, and you open one in the browser and try it. On the free plan you can run any public Space and host up to two Gradio Spaces of your own on ZeroGPU.",
-  "finish": "It is the quickest way to try a model before deciding whether it belongs in your work.",
-  "limits": [
-    "Static Spaces are free for everyone; Gradio and Docker Spaces need a paid plan to create, and free accounts in good standing can host up to 2 Gradio Spaces on ZeroGPU.",
-    "Each Space is limited by default to 16GB RAM, 2 CPU cores and 50GB of non-persistent disk.",
-    "PRO raises the ZeroGPU quota 8x and gives the highest queue priority."
-  ],
-  "stat_fig": "2 Gradio Spaces",
-  "stat_sub": "What a free personal account can host on ZeroGPU. Static Spaces are free for everyone.",
-  "free_plan": {
-    "read_date": "2026-12-18",
-    "sources": [
-      "https://huggingface.co/docs/hub/spaces-overview",
-      "https://huggingface.co/pricing"
-    ]
-  },
+ "slug": "hugging-face-spaces",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-22",
+ "summary": "Hugging Face Spaces hosts runnable demos of new models, published by the people who built them, and you open one in the browser and try it. On the free plan you can run any public Space and host up to two Gradio Spaces of your own on ZeroGPU.",
+ "finish": "It is the quickest way to try a model before deciding whether it belongs in your work.",
+ "limits": [
+  "Static Spaces are free for everyone; Gradio and Docker Spaces need a paid plan to create, and free accounts in good standing can host up to 2 Gradio Spaces on ZeroGPU.",
+  "Each Space is limited by default to 16GB RAM, 2 CPU cores and 50GB of non-persistent disk.",
+  "PRO raises the ZeroGPU quota 8x and gives the highest queue priority."
+ ],
+ "stat_fig": "2 Gradio Spaces",
+ "stat_sub": "What a free personal account can host on ZeroGPU. Static Spaces are free for everyone.",
+ "free_plan": {
+  "read_date": "2026-12-22",
   "sources": [
-    "https://huggingface.co/docs/hub/spaces-overview",
-    "https://huggingface.co/pricing"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://huggingface.co/spaces",
-    "disclosure": ""
+   "https://huggingface.co/docs/hub/spaces-overview",
+   "https://huggingface.co/pricing"
+  ]
+ },
+ "sources": [
+  "https://huggingface.co/docs/hub/spaces-overview",
+  "https://huggingface.co/pricing"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://huggingface.co/spaces",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-hugging-face-spaces.jpg",
+   "alt": "Hugging Face Spaces directory on 22 December 2026 showing Spaces of the week and running apps",
+   "text": "The Spaces directory on 22 December:",
+   "caption": "Spaces of the week and the running apps, each card naming the hardware it runs on, from RTX PRO 6000 down to ZeroGPU, with the total count on the page.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }

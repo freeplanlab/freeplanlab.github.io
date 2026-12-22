@@ -1,33 +1,43 @@
 {
-  "slug": "openrouter",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-18",
-  "summary": "OpenRouter puts hundreds of models behind one API key, with each model's price and context length printed on its card, and a set of models priced at zero. On the free plan you can call the free models with your own key and get a working prototype running without a card.",
-  "finish": "It is a way to test several models on the same code before paying for the one you keep.",
-  "limits": [
-    "Free-model requests are rate limited and return a 429 when you pass the cap; extra accounts or keys do not raise the limit, the limits page read on 18 December 2026 says.",
-    "On 17 December 2026 the public model list held 473 models, 17 of them at zero per million input and output tokens."
-  ],
-  "stat_fig": "17 free models",
-  "stat_sub": "Of 473 on the public model list on 17 December 2026, each at zero per million input and output tokens.",
-  "free_plan": {
-    "read_date": "2026-12-18",
-    "sources": [
-      "https://openrouter.ai/models"
-    ]
-  },
+ "slug": "openrouter",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-22",
+ "summary": "OpenRouter puts hundreds of models behind one API key, with each model's price and context length printed on its card, and a set of models priced at zero. On the free plan you can call the free models with your own key and get a working prototype running without a card.",
+ "finish": "It is a way to test several models on the same code before paying for the one you keep.",
+ "limits": [
+  "Free-model requests are rate limited and return a 429 when you pass the cap; extra accounts or keys do not raise the limit, the limits page read on 18 December 2026 says.",
+  "On 17 December 2026 the public model list held 473 models, 17 of them at zero per million input and output tokens."
+ ],
+ "stat_fig": "17 free models",
+ "stat_sub": "Of 473 on the public model list on 17 December 2026, each at zero per million input and output tokens.",
+ "free_plan": {
+  "read_date": "2026-12-22",
   "sources": [
-    "https://openrouter.ai/docs/api-reference/limits",
-    "https://openrouter.ai/models"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://openrouter.ai/",
-    "disclosure": ""
+   "https://openrouter.ai/models"
+  ]
+ },
+ "sources": [
+  "https://openrouter.ai/docs/api-reference/limits",
+  "https://openrouter.ai/models"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://openrouter.ai/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-openrouter-models.jpg",
+   "alt": "OpenRouter public model list on 22 December 2026 with the filter rail and per-model prices",
+   "text": "The public model list on 22 December:",
+   "caption": "The list needs no account: filters for input modality, context length, prompt and output pricing on the left, and each model with its own price, newest first.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }
