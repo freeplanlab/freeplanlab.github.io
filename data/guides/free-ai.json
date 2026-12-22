@@ -118,9 +118,9 @@
     },
     {
       "src": "../assets/shot-free-ai-image.jpg",
-      "alt": "free.ai image generator on a free account, showing one generated lantern street scene",
-      "text": "One render from that pool, made while the page was showing its error:",
-      "caption": "Stable Diffusion XL on the free account: the file was generated and saved, and the download, share and upscale buttons all worked, while the page reported it could not reach the image service.",
+      "alt": "free.ai chat on a free account: the prompt 'make me an image of a paper lantern glowing on a rainy night street' and the lantern street image Qwen4 35B made from it",
+      "text": "The same free account asked in chat for an image, which comes back with the picture:",
+      "caption": "Asked in chat on 22 December 2026, the free self-hosted Qwen4 35B made this lantern street picture from the prompt \"make me an image of a paper lantern glowing on a rainy night street\". On the separate image page the same prompt produced a file that was saved to the account while the page itself reported it could not reach the image service, so chat is the way that showed the result.",
       "date": "2026-12-22",
       "after": "table"
     }
