@@ -13,20 +13,20 @@
 }
 
 body.v2{
-  --bg:#080B14;
-  --panel:rgba(255,255,255,.045);
-  --panel2:rgba(255,255,255,.028);
-  --line:rgba(255,255,255,.10);
-  --line2:rgba(255,255,255,.17);
-  --ink:#EEF2FB;
-  --muted:#A7B3CD;
+  --bg:#141D32;
+  --panel:rgba(255,255,255,.075);
+  --panel2:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.135);
+  --line2:rgba(255,255,255,.22);
+  --ink:#F5F8FF;
+  --muted:#BCC9E2;
   --amber:#8FA2FF;
   --soft:rgba(140,120,255,.16);
   --violet:#7C5CFF;
   --cyan:#2FE3F5;
   --accent:linear-gradient(120deg,#8B7BFF 0%,#5AA6FF 52%,#2FE3F5 100%);
   font-family:"InterVar",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  background:#080B14;color:var(--ink);
+  background:#141D32;color:var(--ink);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 
@@ -34,10 +34,10 @@ body.v2{
 body.v2::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(920px 640px at 6% -12%, rgba(124,92,255,.45), transparent 62%),
-    radial-gradient(760px 540px at 94% -6%, rgba(47,227,245,.22), transparent 60%),
-    radial-gradient(1100px 780px at 50% 116%, rgba(124,92,255,.20), transparent 64%),
-    linear-gradient(180deg,#0A0F1D 0%,#080B14 42%,#070A12 100%);
+    radial-gradient(920px 640px at 6% -12%, rgba(124,92,255,.40), transparent 62%),
+    radial-gradient(760px 540px at 94% -6%, rgba(47,227,245,.20), transparent 60%),
+    radial-gradient(1100px 780px at 50% 116%, rgba(124,92,255,.17), transparent 64%),
+    linear-gradient(180deg,#1C2745 0%,#16203A 44%,#131C30 100%);
 }
 body.v2::after{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
@@ -53,7 +53,7 @@ body.v2 h1,body.v2 h2,body.v2 h3,body.v2 .nm,body.v2 .mono{font-family:"InterVar
 
 /* ---------------------------------------------------------------- header */
 body.v2 header.site{
-  background:rgba(8,11,20,.70);border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(20,29,50,.72);border-bottom:1px solid rgba(255,255,255,.10);
   box-shadow:0 1px 0 rgba(255,255,255,.03);
   -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
 }
@@ -153,7 +153,7 @@ body.v2 figure.shot>p{
   max-width:66ch;color:#A9B6D2;font-size:15px;line-height:1.6;margin:0 0 14px;font-weight:450;
 }
 body.v2 figure.shot img{
-  display:block;width:100%;height:auto;border-radius:18px;background:#0D1220;
+  display:block;width:100%;height:auto;border-radius:18px;background:#1A2440;
   border:1px solid rgba(255,255,255,.11);
   box-shadow:0 40px 90px -46px rgba(0,0,0,.95),0 0 0 1px rgba(124,92,255,.07),
              0 22px 60px -40px rgba(124,92,255,.55);
@@ -223,7 +223,7 @@ body.v2 .vidcap b{color:#EDF1FA;font-weight:600}
 /* the ask form is a third-party frame, so it sits in our own dark card as an inset panel */
 body.v2 .formcard{
   margin:18px 0 0;padding:12px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(18,24,38,.92),rgba(10,14,24,.92));
+  background:linear-gradient(180deg,rgba(28,38,62,.95),rgba(20,29,50,.95));
   border:1px solid rgba(255,255,255,.12);
   box-shadow:0 40px 90px -46px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
 }
@@ -355,7 +355,7 @@ body.v2 .seelink:hover{border-bottom-color:#D6DEFF}
 body.v2 header.hero{color:#fff}
 body.v2 header.hero::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,11,20,.35),rgba(8,11,20,.85) 78%,#080B14 100%);
+  background:linear-gradient(180deg,rgba(20,29,50,.26),rgba(20,29,50,.76) 78%,#141D32 100%);
 }
 body.v2 header.hero .wrap{position:relative;z-index:1}
 body.v2 .hero h1{
@@ -392,3 +392,49 @@ body.v2 .article,body.v2 .post,body.v2 .notes>p{color:#CFD8EC}
 body.v2 table.cmp{color:#D6DFF1}
 body.v2 .cmp th{color:#8FA0C0}
 body.v2 .cmp td{border-bottom-color:rgba(255,255,255,.07)}
+
+
+/* ---------------------------------------------------------------- lighter pass (22 Dec)
+   He read the first cut as too dark: the page wash comes up a step, the surfaces lift with
+   it, and the section headings carry white text over a brighter label and rule so the side
+   headings read at a glance on a phone. Nothing here changes layout or copy. */
+body.v2{
+  --panel:rgba(255,255,255,.085);
+  --panel2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.15);
+  --line2:rgba(255,255,255,.24);
+  --ink:#F6F9FF;
+  --muted:#C1CDE6;
+}
+body.v2::before{
+  background:
+    radial-gradient(920px 640px at 6% -12%, rgba(124,92,255,.34), transparent 62%),
+    radial-gradient(760px 540px at 94% -6%, rgba(47,227,245,.17), transparent 60%),
+    radial-gradient(1100px 780px at 50% 116%, rgba(124,92,255,.14), transparent 64%),
+    linear-gradient(180deg,#1E2A4A 0%,#18223C 44%,#141D32 100%);
+}
+body.v2::after{opacity:.42}
+
+/* surfaces: cards, boxes, tables and panels all lift with the wash */
+body.v2 .card,body.v2 .fcard,body.v2 .vcard,body.v2 .tcard,body.v2 .box,body.v2 .limits,
+body.v2 .rule,body.v2 .folder,body.v2 .changelog li,body.v2 .cmpwrap{
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05));
+  border-color:rgba(255,255,255,.15);
+}
+body.v2 .tcard{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.055))}
+body.v2 .tcard .tfree{background:rgba(124,92,255,.16);border-color:rgba(150,132,255,.38)}
+body.v2 .askform,body.v2 .formcard{background:linear-gradient(180deg,rgba(30,41,66,.96),rgba(23,32,54,.96))}
+
+/* headings: white, and the label beside them carries the accent so the side headings show */
+body.v2 h1,body.v2 h2,body.v2 h3,body.v2 .sec-h h2,body.v2 .sec-h .sec-ttl h2,
+body.v2 .tcard h3,body.v2 .box h3,body.v2 .vt{color:#FFFFFF}
+body.v2 .sec-h h2{letter-spacing:-.022em}
+body.v2 .sec-h .sec-lbl,body.v2 .sec-lbl{
+  color:#B9C8FF;font-weight:760;letter-spacing:.15em;
+  text-shadow:0 0 18px rgba(124,92,255,.45);
+}
+body.v2 .sec-h .sec-lbl .pulse{box-shadow:0 0 12px rgba(124,92,255,1)}
+body.v2 .sect-sub,body.v2 .stamp,body.v2 .foldnote,body.v2 .changelog .when,
+body.v2 .hint-mouse,body.v2 .hint-touch,body.v2 .vcard .vmeta{color:#A9B8D6}
+body.v2 .tcard p,body.v2 .box p,body.v2 .notes>p,body.v2 .article,body.v2 .post{color:#D3DDEF}
+body.v2 footer.site{background:rgba(23,32,54,.9);border-top-color:rgba(255,255,255,.10)}
