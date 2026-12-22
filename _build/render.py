@@ -744,7 +744,7 @@ PREVIEW_SLUGS = {"pixverse"}
 # Design v2 preview: a lit, dark surface on one page until the shape is approved.
 REDESIGN_SLUGS = {"free-ai"}
 REDESIGN_HEAD = ('\n<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
-                 '\n<link rel="stylesheet" href="../assets/design-v2.css?v=1">')
+                 '\n<link rel="stylesheet" href="../assets/design-v2.css?v=2">')
 REDESIGN_JS = """
 <script>
 (function(){

@@ -107,8 +107,8 @@ body.v2 .toolhead h1{
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 body.v2 .toolhead .sf{
-  color:#AEBBD8;font-size:clamp(16.5px,1.55vw,19px);line-height:1.55;max-width:58ch;
-  margin:18px 0 0;font-weight:430;
+  color:#C2CEE8;font-size:clamp(17.5px,1.8vw,21px);line-height:1.52;max-width:56ch;
+  margin:20px 0 0;font-weight:450;letter-spacing:-.006em;
 }
 body.v2 .toolhead::after{
   content:"";display:block;width:74px;height:3px;border-radius:3px;margin:26px 0 0;
@@ -121,7 +121,7 @@ body.v2 section.notes.guide>p{
   max-width:68ch;font-size:17px;line-height:1.78;color:#CFD8EC;margin:0 0 22px;font-weight:400;
 }
 body.v2 section.notes.guide>p:first-of-type{
-  max-width:64ch;font-size:20px;line-height:1.66;color:#E4EAF8;font-weight:420;
+  max-width:68ch;font-size:17.5px;line-height:1.76;color:#DDE5F6;font-weight:430;
 }
 body.v2 section.notes.guide>p:first-of-type::first-letter{color:#fff}
 body.v2 .limits{list-style:none;padding:0;margin:26px 0 6px;max-width:68ch}
@@ -140,7 +140,8 @@ body.v2 .limits li:last-child::after{display:none}
 
 /* source lines */
 body.v2 .src,body.v2 p.src{
-  max-width:68ch;color:#8A97B4;font-size:12px;letter-spacing:.06em;line-height:1.7;
+  max-width:68ch;color:#8A97B4;font-size:12.5px;letter-spacing:0;line-height:1.7;
+  text-transform:none;font-family:"InterVar",ui-sans-serif,system-ui,sans-serif;
   margin:26px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);word-break:break-word;
 }
 body.v2 .src a{color:#A9B8FF;text-decoration:none;border-bottom:1px solid rgba(169,184,255,.35)}
@@ -181,6 +182,10 @@ body.v2 .box{
 body.v2 .box h3{
   font-size:21px;font-weight:700;letter-spacing:-.018em;color:#F3F6FF;margin:0 0 16px;
 }
+body.v2 .box h3::before{
+  content:"";display:block;width:34px;height:3px;border-radius:3px;margin:0 0 14px;
+  background:var(--accent);box-shadow:0 0 16px rgba(124,92,255,.7);
+}
 body.v2 .box p{color:#B6C2DA;font-size:14.5px;line-height:1.62;margin:0 0 12px;max-width:66ch}
 body.v2 table.cmp{width:100%;border-collapse:collapse;font-size:15px}
 body.v2 table.cmp th{
@@ -208,7 +213,7 @@ body.v2 .vidframe.vertical{aspect-ratio:9/16;max-width:420px;margin-left:auto;ma
 /* ---------------------------------------------------------------- action */
 body.v2 .visit{margin:38px 0 6px}
 body.v2 .visitbtn{
-  display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:11px;padding:18px 36px;border-radius:999px;
   background:var(--accent);color:#07101E;font-weight:750;font-size:16px;text-decoration:none;
   box-shadow:0 18px 44px -18px rgba(124,92,255,.95);
   transition:transform .18s ease,box-shadow .18s ease;
