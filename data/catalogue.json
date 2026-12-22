@@ -81,7 +81,7 @@
   {
    "id": "arenas",
    "title": "AI Websites",
-   "blurb": "Places that rank AI models on real votes, real usage or independent testing, where the numbers are public and free to read."
+   "blurb": "Places that rank AI models on real votes, real usage or independent testing, and one that runs open models on its own hardware, where the numbers are public and free to read."
   }
  ],
  "tools": [
@@ -2906,7 +2906,7 @@
    "vendor": "Muddy Holdings LLC",
    "origin": "United States",
    "official_url": "https://free.ai/",
-   "section": "assistants",
+   "section": "arenas",
    "also_in": [
     "image",
     "video",
