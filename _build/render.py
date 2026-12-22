@@ -66,6 +66,7 @@ def chrome(src, marker, end):
     i = src.index(marker)
     j = src.index(end, i) + len(end)
     return (src[i:j].replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
+            .replace('href="index.html#how"', 'href="../index.html#how"')
             .replace('href="index.html"', 'href="../index.html"')
             .replace('href="tools.html"', 'href="../tools.html"')
             .replace('href="videos.html"', 'href="../videos.html"')
@@ -1037,6 +1038,9 @@ V2_JS = """<script>
 def v2ify(path):
     """Put the design system on one page: the body class, the stylesheet, the reveal."""
     text = read(path)
+    # a page in tools/ that links the footer's "How we check" must climb out of the folder
+    if os.path.basename(os.path.dirname(path)) == os.path.basename(TOOLDIR):
+        text = text.replace('href="index.html#how"', 'href="../index.html#how"')
     # keep one stylesheet link per page and keep its version current
     stamped = re.sub(r"design-v2\.css\?v=\d+", "design-v2.css?v=%d" % V2_VER, text)
     kept, seen = [], False

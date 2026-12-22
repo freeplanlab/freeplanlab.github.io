@@ -714,13 +714,15 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-18",
+    "read_date": "2026-12-22",
     "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
     "facts": [
-     "Free, no card",
-     "Unlimited everyday text messages. OpenAI publishes no message count for the free tier, and the tools inside it have separate limits."
+     "Free to use with a ChatGPT account.",
+     "OpenAI publishes no fixed message count: it says the default model and the limits can change over time.",
+     "Free includes web search, file and image uploads, data analysis, image creation and a 512 MB Library.",
+     "Ads may appear in the Free tier in certain countries."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Read on OpenAI's own free-tier FAQ on 22 December 2026."
    },
    "commercial_use": {
     "status": "unverified",
