@@ -324,5 +324,9 @@
   "skydive": {
     "file": "ic-skydive.svg",
     "kind": "sym"
+  },
+  "free-ai": {
+    "file": "ic-free-ai.svg",
+    "kind": "sym"
   }
 }

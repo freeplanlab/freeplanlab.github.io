@@ -2893,6 +2893,54 @@
     "url": "https://openai.com/index/meet-skydive/",
     "disclosure": ""
    }
+  },
+  {
+   "slug": "free-ai",
+   "name": "free.ai",
+   "vendor": "Muddy Holdings LLC",
+   "origin": "United States",
+   "official_url": "https://free.ai/",
+   "section": "assistants",
+   "also_in": [
+    "image",
+    "video",
+    "voice",
+    "music",
+    "coding",
+    "writing"
+   ],
+   "summary": "One site running open-source models on its own GPUs, Qwen4 35B for chat and Stable Diffusion XL or FLUX for images, next to resold GPT, Claude and Gemini, all paid from a single daily token pool.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-22",
+    "source_url": "https://free.ai/models/",
+    "facts": [
+     "6,000 tokens a day with no account and 30,000 a day with a free account, reset every 24 hours at midnight UTC; the vendor's own page puts it as '30,000 tokens a day with a free account, 6,000 without one'.",
+     "A new account only reaches 30,000 after the emailed code is entered: ours read 6,000/6,000 straight after signup and 30,000/30,000 after confirming the code, on 22 December 2026.",
+     "The daily pool pays for the self-hosted models only: about 100 tokens a chat message on Qwen4 35B, about 1,000 an image on Stable Diffusion XL, about 5,000 on FLUX.2 Klein, about 2,000 a song, about 30,000 a minute of video.",
+     "Measured on our account on 22 December 2026: a three-sentence chat reply cost 60 tokens in the account's own history (the chat page showed 103 for the same reply), an SDXL image cost 1,000 and a FLUX.2 Klein image cost 5,000.",
+     "Premium models run on purchased tokens, not the free pool: picking GPT, Claude or Gemini answers 'Your free daily tokens only work with the free self-hosted model (Qwen4 35B)'. Our account held 0 purchased tokens and was refused on GPT-6 Astra, Claude Haiku 5.5 and gpt-oss-120b.",
+     "Video is never on the free pool: the video page says 'Video generation is for paid accounts' and the clip-length selector stays locked on a free account.",
+     "The chat model picker offers a group of third-party models under '5 of 5 free messages left today'; on our free account two of them, Claude Haiku 5.5 and gpt-oss-120b, refused with 'requires purchased tokens to use'.",
+     "The terms call the daily allowance best-effort and let the vendor adjust it at any time without notice."
+    ],
+    "note": "Read on the vendor's own pages and measured on a free account created for this page on 22 December 2026. Every token figure is either the vendor's published cost or the figure in the account's own generation history; no prices are quoted.",
+    "card_line": "6,000 tokens a day, 30,000 with an account"
+   },
+   "commercial_use": {
+    "status": "allowed",
+    "note": "The vendor's own FAQ answers 'Can you use results commercially?' with yes, for personal and commercial use, and each tool page carries 'Commercial use OK'. Its about page says the self-hosted models are MIT or Apache 2.0 licensed, so outputs are the user's. Models resold from other providers stay under those providers' terms."
+   },
+   "video": {
+    "status": "none"
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://free.ai/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/free-ai.json"
   }
  ]
 }
