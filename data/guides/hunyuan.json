@@ -1,27 +1,37 @@
 {
-  "slug": "hunyuan",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "Hunyuan is Tencent’s model family, with a range of products and interfaces rather than one tool with one plan. Its models can support tasks such as answering a question or drafting text.",
-  "finish": "We did not verify a common consumer free allowance that applies across those products.",
-  "limits": [],
-  "free_plan": {
-    "read_date": "2026-12-17",
-    "sources": [
-      "https://hunyuan.tencent.com/"
-    ]
-  },
+ "slug": "hunyuan",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-17",
+ "summary": "Hunyuan is Tencent’s model family, with a range of products and interfaces rather than one tool with one plan. Its models can support tasks such as answering a question or drafting text.",
+ "finish": "We did not verify a common consumer free allowance that applies across those products.",
+ "limits": [],
+ "free_plan": {
+  "read_date": "2026-12-17",
   "sources": [
-    "https://hunyuan.tencent.com/"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://hunyuan.tencent.com/",
-    "disclosure": ""
+   "https://hunyuan.tencent.com/"
+  ]
+ },
+ "sources": [
+  "https://hunyuan.tencent.com/"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://hunyuan.tencent.com/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-hunyuan-home.jpg",
+   "alt": "Tencent's Hy page on 22 December 2026: Tencent Hy, flagship intelligence built for real-world productivity, with a Learn More button and a play control.",
+   "text": "What Tencent's Hy page shows:",
+   "caption": "Tencent's Hy page on 22 December 2026: Tencent Hy, flagship intelligence built for real-world productivity, with a Learn More button and a play control.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }

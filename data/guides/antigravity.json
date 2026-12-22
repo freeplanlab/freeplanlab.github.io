@@ -1,31 +1,41 @@
 {
-  "slug": "antigravity",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-20",
-  "summary": "Google Antigravity is an editor that can use AI agents to help make changes to a codebase. A small task such as adding and testing a simple feature is a practical use of the baseline quota.",
-  "finish": "Google does not publish a fixed number of free requests.",
-  "limits": [
-    "The baseline allowance refreshes weekly.",
-    "Weekly rate limits also apply.",
-    "Google lists Gemini 4 Hydrogen for the baseline plan."
-  ],
-  "free_plan": {
-    "read_date": "2026-12-20",
-    "sources": [
-      "https://antigravity.google/docs/plans"
-    ]
-  },
+ "slug": "antigravity",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-20",
+ "summary": "Google Antigravity is an editor that can use AI agents to help make changes to a codebase. A small task such as adding and testing a simple feature is a practical use of the baseline quota.",
+ "finish": "Google does not publish a fixed number of free requests.",
+ "limits": [
+  "The baseline allowance refreshes weekly.",
+  "Weekly rate limits also apply.",
+  "Google lists Gemini 4 Hydrogen for the baseline plan."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-20",
   "sources": [
-    "https://antigravity.google/docs/plans"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://antigravity.google/",
-    "disclosure": ""
+   "https://antigravity.google/docs/plans"
+  ]
+ },
+ "sources": [
+  "https://antigravity.google/docs/plans"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://antigravity.google/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-antigravity-home.jpg",
+   "alt": "Google Antigravity's homepage on 22 December 2026: Experience liftoff with the next-gen agent platform, with Open web app and Download buttons.",
+   "text": "What Google Antigravity's homepage shows:",
+   "caption": "Google Antigravity's homepage on 22 December 2026: Experience liftoff with the next-gen agent platform, with Open web app and Download buttons.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }

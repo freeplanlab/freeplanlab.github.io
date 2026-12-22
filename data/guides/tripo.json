@@ -1,31 +1,41 @@
 {
-  "slug": "tripo",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "Tripo makes 3D models from text or images. On Free, you can use it to prototype a simple object and see how it looks in 3D.",
-  "finish": "Free models are public and the plan is not for client work or other commercial use.",
-  "limits": [
-    "200 credits per month, shared across Studio and MCP.",
-    "One task at a time in the standard queue.",
-    "Models are public and licensed for non-commercial use only."
-  ],
-  "free_plan": {
-    "read_date": "2026-12-17",
-    "sources": [
-      "https://tripo3d.ai/pricing"
-    ]
-  },
+ "slug": "tripo",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-17",
+ "summary": "Tripo makes 3D models from text or images. On Free, you can use it to prototype a simple object and see how it looks in 3D.",
+ "finish": "Free models are public and the plan is not for client work or other commercial use.",
+ "limits": [
+  "200 credits per month, shared across Studio and MCP.",
+  "One task at a time in the standard queue.",
+  "Models are public and licensed for non-commercial use only."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-17",
   "sources": [
-    "https://tripo3d.ai/pricing"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://www.tripo3d.ai/",
-    "disclosure": ""
+   "https://tripo3d.ai/pricing"
+  ]
+ },
+ "sources": [
+  "https://tripo3d.ai/pricing"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://www.tripo3d.ai/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-tripo-home.jpg",
+   "alt": "Tripo's homepage on 22 December 2026: Tripo AI 3D Model Generator, Easy to Create, Ready to Use, with an upload box for an image, photo or sketch.",
+   "text": "What Tripo's homepage shows:",
+   "caption": "Tripo's homepage on 22 December 2026: Tripo AI 3D Model Generator, Easy to Create, Ready to Use, with an upload box for an image, photo or sketch.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }

@@ -1,60 +1,70 @@
 {
-  "slug": "flow",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-21",
-  "summary": "Google Flow makes video and images from a prompt or a reference image, using Gemini Omni, Veo 3.1 and Nano Banana.",
-  "finish": "The 50 daily credits cover about four short clips, and a free download stops at 720p.",
-  "limits": [
-    "50 Google Flow credits a day, with or without a subscription; one 4-second clip on Omni 1.2 Flash cost 12 credits in our test.",
-    "At peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may be blocked from generating video; images and the Flow Agent still work.",
-    "Free downloads top out at 720p: 1080p and 4K are marked Upscaled and need an upgrade."
-  ],
-  "free_plan": {
-    "read_date": "2026-12-21",
-    "sources": [
-      "https://support.google.com/flow/answer/16526234",
-      "https://flow.google.com/"
-    ]
-  },
+ "slug": "flow",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-21",
+ "summary": "Google Flow makes video and images from a prompt or a reference image, using Gemini Omni, Veo 3.1 and Nano Banana.",
+ "finish": "The 50 daily credits cover about four short clips, and a free download stops at 720p.",
+ "limits": [
+  "50 Google Flow credits a day, with or without a subscription; one 4-second clip on Omni 1.2 Flash cost 12 credits in our test.",
+  "At peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may be blocked from generating video; images and the Flow Agent still work.",
+  "Free downloads top out at 720p: 1080p and 4K are marked Upscaled and need an upgrade."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-21",
   "sources": [
-    "https://support.google.com/flow/answer/16526234",
-    "https://flow.google.com/"
+   "https://support.google.com/flow/answer/16526234",
+   "https://flow.google.com/"
+  ]
+ },
+ "sources": [
+  "https://support.google.com/flow/answer/16526234",
+  "https://flow.google.com/"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://flow.google.com/",
+  "disclosure": ""
+ },
+ "table": {
+  "title": "What the credits buy",
+  "caption": "Measured on a free account on 19 December 2026.",
+  "head": [
+   "Item",
+   "Credits"
   ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://flow.google.com/",
-    "disclosure": ""
-  },
-  "table": {
-    "title": "What the credits buy",
-    "caption": "Measured on a free account on 19 December 2026.",
-    "head": [
-      "Item",
-      "Credits"
-    ],
-    "rows": [
-      [
-        "Credits a day",
-        "50"
-      ],
-      [
-        "4-second clip, Omni 1.2 Flash",
-        "12"
-      ],
-      [
-        "Left after one generation",
-        "38"
-      ],
-      [
-        "Free download",
-        "720p; 270p as a GIF"
-      ]
-    ],
-    "source": "Google Flow help, credits page, read 19 December 2026."
+  "rows": [
+   [
+    "Credits a day",
+    "50"
+   ],
+   [
+    "4-second clip, Omni 1.2 Flash",
+    "12"
+   ],
+   [
+    "Left after one generation",
+    "38"
+   ],
+   [
+    "Free download",
+    "720p; 270p as a GIF"
+   ]
+  ],
+  "source": "Google Flow help, credits page, read 19 December 2026."
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-flow-home.jpg",
+   "alt": "Google Flow's homepage on 22 December 2026: a greeting and a box asking what should we create, with Create an ad, short film, moodboard, and a card for the new image editor.",
+   "text": "What Google Flow's homepage shows:",
+   "caption": "Google Flow's homepage on 22 December 2026: a greeting and a box asking what should we create, with Create an ad, short film, moodboard, and a card for the new image editor.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }
