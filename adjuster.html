@@ -167,8 +167,9 @@ details[open] summary{border-bottom:1px solid #EDE9E1}
 #reset{background:#2A2621;color:#fff;flex:0 0 40%}
 .note{margin:12px 0 0;font-size:13px;line-height:1.5;color:#4A443A}
 </style>
+<link rel="stylesheet" href="assets/design-v2.css?v=4">
 </head>
-<body>
+<body class="v2">
 <main>
   <h1>Theme panel</h1>
   <p class="sub">Type, colour, the band, the lockup, the heading, cards, buttons and the footer. Every choice lands in one code at the bottom.</p>
@@ -567,6 +568,17 @@ details[open] summary{border-bottom:1px solid #EDE9E1}
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(fit); }
   renderPage();
   mode(location.hash==='#desk'?'desk':'phone');
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
+  if(!('IntersectionObserver' in window)||!els.length){return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
+    {rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  els.forEach(function(e,i){e.classList.add('reveal');
+    e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
 })();
 </script>
 </body>

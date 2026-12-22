@@ -268,3 +268,107 @@ body.v2 .reveal.in{opacity:1;transform:none}
   body.v2 figure.shot img{border-radius:14px}
   body.v2 .visitbtn{width:100%;justify-content:center}
 }
+
+/* ================================================================ site-wide pass
+   The same system on every page type: cards, chips, inputs, heroes, section heads,
+   the video grid, the trends rail, the changelog. Colours that style.css hard-codes
+   for the light theme are re-pointed here at the tokens above. */
+
+body.v2 .card,body.v2 .door,body.v2 .folder,body.v2 .stats li,body.v2 .stat,
+body.v2 .tcard,body.v2 .vcard,body.v2 .vid,body.v2 a.card,body.v2 .a.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+body.v2 .card:hover,body.v2 .door:hover,body.v2 .folder:hover,body.v2 .vcard:hover,
+body.v2 .vid:hover,body.v2 a.card:hover{
+  border-color:rgba(140,120,255,.55);
+  box-shadow:0 22px 50px -28px rgba(0,0,0,.95),0 0 0 1px rgba(124,92,255,.20),
+             0 18px 46px -30px rgba(124,92,255,.65);
+  transform:translateY(-2px);
+}
+body.v2 .card .nm,body.v2 .card .tl{color:#E8EEFA}
+body.v2 .card .tl,body.v2 .card .go,body.v2 .card.soon .lim,body.v2 .card.paid .lim{color:#93A1BE}
+body.v2 .card .lim{color:#B9C6E8;border-top:1px solid rgba(255,255,255,.10)}
+body.v2 .card.paid{border-left:3px solid rgba(140,120,255,.75)}
+body.v2 .card.soon{border-style:dashed;background:rgba(255,255,255,.02)}
+
+body.v2 .kicker{
+  border:1px solid rgba(140,120,255,.35);background:rgba(124,92,255,.14);color:#CFD6FF;
+  border-radius:999px;letter-spacing:.10em;
+}
+body.v2 .kicker .pulse{background:var(--accent);box-shadow:0 0 10px rgba(124,92,255,.9)}
+
+body.v2 .searchbox{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);color:#E8EEFA;
+  border-radius:12px;
+}
+body.v2 .searchbox::placeholder{color:#8C99B5}
+body.v2 .searchbox:focus{outline:2px solid rgba(140,120,255,.55);outline-offset:1px;border-color:rgba(140,120,255,.7)}
+
+body.v2 .chips li{border:1px solid rgba(255,255,255,.12);color:#C2CDE6;background:rgba(255,255,255,.035)}
+body.v2 .chips li.on{background:var(--accent);color:#07101E;border-color:transparent}
+
+body.v2 .rule{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);
+  border-left:2px solid transparent;border-image:linear-gradient(180deg,#8B7BFF,#2FE3F5) 1;
+  border-radius:12px}
+body.v2 .rule b{color:#F1F5FF}
+body.v2 .rule span{color:#A7B3CD}
+
+body.v2 .askform{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:18px}
+
+body.v2 .tcard{box-shadow:0 24px 60px -40px rgba(0,0,0,.95)}
+body.v2 .tlink{color:#A9B8FF;border-bottom-color:rgba(169,184,255,.35)}
+body.v2 .tcard h3{color:#F1F5FF}
+body.v2 .tcard p{color:#A7B3CD}
+body.v2 .tcard .tfree{background:rgba(124,92,255,.12);border:1px solid rgba(140,120,255,.28);
+  border-left:3px solid transparent;border-image:linear-gradient(180deg,#8B7BFF,#2FE3F5) 1}
+body.v2 .tcard .tfree b{color:#B9C4FF}
+body.v2 .tcard .tfree span{color:#E6ECF9}
+
+body.v2 .u-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#C7D2E9}
+body.v2 .stamp,body.v2 .sect-sub,body.v2 .foldnote,body.v2 .backtop{color:#8A97B4}
+body.v2 .seelink{color:#A9B8FF;border-bottom-color:rgba(169,184,255,.35)}
+body.v2 .seelink:hover{border-bottom-color:#D6DEFF}
+
+/* heroes: the home page keeps its artwork, the others get the light */
+body.v2 header.hero{color:#fff}
+body.v2 header.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,11,20,.35),rgba(8,11,20,.85) 78%,#080B14 100%);
+}
+body.v2 header.hero .wrap{position:relative;z-index:1}
+body.v2 .hero h1{
+  background:linear-gradient(178deg,#FFFFFF 12%,#C9D4FF 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.038em;
+}
+body.v2 header.hero h1{background:none;-webkit-text-fill-color:#fff;color:#fff}
+body.v2 .hero .lede,body.v2 .hero .sub2{color:#B4C0DA}
+body.v2 .hero .stamp{color:#8A97B4}
+
+/* section heads carry the same label + rule as the tool pages */
+body.v2 .sec-h .sec-lbl{color:#93A1BE;letter-spacing:.16em}
+body.v2 .sec-h .sec-ttl h2,body.v2 .sec-h h2{color:#F2F6FF}
+body.v2 .sec-ttl::after,body.v2 .sec-h::after{content:none}
+
+/* video grid + trends rail */
+body.v2 .vidgrid .vcard{border-radius:18px}
+body.v2 .vt{color:#F1F5FF}
+body.v2 .vn{color:#A7B3CD}
+body.v2 .vcard .play{background:var(--accent);color:#07101E}
+body.v2 .trackwrap .tarrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#E8EEFA}
+body.v2 .hint-mouse,body.v2 .hint-touch{color:#7C89A6}
+
+/* changelog + article pages */
+body.v2 .changelog{border-top:1px solid rgba(255,255,255,.10)}
+body.v2 .changelog li{border-bottom:1px solid rgba(255,255,255,.08)}
+body.v2 .changelog .when{color:#B9C4FF}
+body.v2 .changelog b{color:#F1F5FF}
+body.v2 .changelog p{color:#A7B3CD}
+body.v2 .article,body.v2 .post,body.v2 .notes>p{color:#CFD8EC}
+
+/* tables outside a card */
+body.v2 table.cmp{color:#D6DFF1}
+body.v2 .cmp th{color:#8FA0C0}
+body.v2 .cmp td{border-bottom-color:rgba(255,255,255,.07)}

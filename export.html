@@ -33,8 +33,9 @@ gtag('js', new Date());
 gtag('config', 'G-01NQ46GLC5');
 </script>
 <style>.noband .coverband{display:none}.noband .wrap{padding-top:18px}</style>
+<link rel="stylesheet" href="assets/design-v2.css?v=4">
 </head>
-<body>
+<body class="v2">
 <header class="site noband"><div class="coverband" aria-hidden="true"></div><div class="wrap">
   <a class="brand" href="index.html"><img class="logo" src="assets/logo/freeplanlab-lockup.svg?v=2" alt="FreePlan Lab" height="34"></a>
   <nav><a href="tools.html"><span class="em">🛠️</span>Tools</a><a href="videos.html"><span class="em">🎬</span>Videos</a><a href="compare.html"><span class="em">⚖️</span>Compare</a><a href="trends.html"><span class="em">📈</span>Trends</a><a href="ask.html"><span class="em">❓</span>Ask</a><a href="https://youtube.com/@freeplanlab"><span class="em">▶️</span>YouTube</a></nav>
@@ -128,6 +129,17 @@ gtag('config', 'G-01NQ46GLC5');
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 var on=false;function t(){var s=window.pageYOffset>700;if(s!==on){on=s;b.classList.toggle('on',s);}}
 window.addEventListener('scroll',t,{passive:true});t();})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
+  if(!('IntersectionObserver' in window)||!els.length){return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
+    {rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  els.forEach(function(e,i){e.classList.add('reveal');
+    e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
+})();
 </script>
 </body>
 </html>

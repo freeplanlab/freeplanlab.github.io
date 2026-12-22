@@ -417,7 +417,7 @@ def short_video_page(src, sec, tool):
     name = html.escape(r["name"])
     vendor = html.escape(r["vendor"])
     verified = fp["status"] == "verified" and bool(fp["facts"])
-    v2 = r["slug"] in REDESIGN_SLUGS
+    v2 = True  # the design system is on every page now
 
     # the paragraph: what the tool is, and what you can finish with it on the free plan
     if guide:
@@ -500,9 +500,7 @@ def short_video_page(src, sec, tool):
                       if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
     return (
         head(src, r["slug"], "Is %s free?" % r["name"], desc)
-        + (PREVIEW_HEAD if r["slug"] in PREVIEW_SLUGS else "")
-        + (REDESIGN_HEAD if v2 else "")
-        + "\n<body%s>\n" % (' class="v2"' if v2 else "") + MARK_GENERATED % r["slug"] + "\n" + header + """
+        + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
   <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html">Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
@@ -540,7 +538,6 @@ def short_video_page(src, sec, tool):
             "out": out,
             "alllink": all_link(sec),
         }
-        + (REDESIGN_JS if v2 else "")
         + footer + "\n</body>\n</html>\n"
     )
 
@@ -1018,6 +1015,54 @@ def write_tools(text):
     print("data-tags carried onto regenerated cards:", carried)
 
 
+# ---------------------------------------------------------------- design system
+# One stylesheet and one body class on every page, generated or hand-written, applied
+# after the build has written its files so nothing can miss it.
+V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=4">'
+V2_JS = """<script>
+(function(){
+  var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
+  if(!('IntersectionObserver' in window)||!els.length){return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
+    {rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  els.forEach(function(e,i){e.classList.add('reveal');
+    e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
+})();
+</script>"""
+
+
+def v2ify(path):
+    """Put the design system on one page: the body class, the stylesheet, the reveal."""
+    text = read(path)
+    if "design-v2.css" in text and re.search(r'class="[^"]*\bv2\b', text):
+        return False
+    m = re.search(r"<body([^>]*)>", text)
+    if not m or "</head>" not in text:
+        return False
+    attrs = m.group(1)
+    if 'class="' in attrs:
+        attrs = re.sub(r'class="([^"]*)"', lambda mm: 'class="%s v2"' % mm.group(1).strip(), attrs, count=1)
+    else:
+        attrs = attrs + ' class="v2"'
+    text = text[:m.start()] + "<body%s>" % attrs + text[m.end():]
+    prefix = "" if os.path.dirname(os.path.abspath(path)) == ROOT else "../"
+    text = text.replace("</head>", (V2_LINK % prefix) + "\n</head>", 1)
+    text = text.replace("</body>", V2_JS + "\n</body>", 1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
+
+
+def v2ify_all():
+    n = 0
+    for folder in (ROOT, TOOLDIR):
+        for name in sorted(os.listdir(folder)):
+            if name.endswith(".html"):
+                n += 1 if v2ify(os.path.join(folder, name)) else 0
+    return n
+
+
 def main():
     src = read(TOOLS)
     tools_page = render_tools(src)
@@ -1101,6 +1146,7 @@ def main():
     print("held for a date conflict (page vs catalogue):",
           ", ".join("%s (page %s, catalogue %s)" % k for k in held_date) or "none")
     print("removed:", ", ".join(removed) or "none")
+    print("design system applied to %d page(s)" % v2ify_all())
 
 
 if __name__ == "__main__":
