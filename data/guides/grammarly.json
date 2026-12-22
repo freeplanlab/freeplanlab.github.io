@@ -26,5 +26,15 @@
     "kind": "official",
     "url": "https://www.grammarly.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-grammarly-home.jpg",
+      "alt": "Grammarly's homepage on 22 December 2026: You're the writer, Grammarly's here to help, with a Sign up it's free button",
+      "text": "What Grammarly's homepage shows:",
+      "caption": "Grammarly's homepage on 22 December 2026: You're the writer, Grammarly's here to help, with a Sign up it's free button and examples of its writing suggestions.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

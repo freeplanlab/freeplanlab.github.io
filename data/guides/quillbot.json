@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://quillbot.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-quillbot-home.jpg",
+      "alt": "QuillBot's homepage on 22 December 2026: Create something great today, with a text box and Create, Paraphraser, AI Humanizer and AI Detector",
+      "text": "What QuillBot's homepage shows:",
+      "caption": "QuillBot's homepage on 22 December 2026: Create something great today, over a write or paste box with Create, Paraphraser, AI Humanizer and AI Detector buttons.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
