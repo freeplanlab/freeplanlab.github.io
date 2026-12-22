@@ -636,7 +636,7 @@ def tool_page(src, sec, tool):
             or COMMERCIAL.get(r["commercial_use"]["status"], COMMERCIAL["unverified"]),
             "commercialnote": "",
             "vendor": vendor,
-            "origin": (" From %s." % html.escape(r["origin"])) if r.get("origin") else "",
+            "origin": "",
             "also": also,
             "official": html.escape(r["official_url"], quote=True),
             # an affiliate record sends the Open button through the affiliate link, and marks it sponsored
@@ -678,7 +678,7 @@ def closed_tool_page(src, sec, tool):
         name,
         "" if same else " by %s" % vendor,
         "" if not what else " " + html.escape(what),
-        (" Based in %s." % html.escape(("the " + r["origin"]) if r["origin"].strip().upper() in ("USA", "UK", "UAE", "NETHERLANDS") else r["origin"])) if r.get("origin") else "",
+        "",
     )
     desc = "%s The service has closed, so there is no free plan to check and no page to open." % r["summary"]
     return (
@@ -714,7 +714,7 @@ def closed_tool_page(src, sec, tool):
             "sectitle": html.escape(sec["title"]),
             "name": name,
             "vendor": vendor,
-            "origin": (" From %s." % html.escape(r["origin"])) if r.get("origin") else "",
+            "origin": "",
             "summary": html.escape(r["summary"]),
             "body": body,
             "byline": byline,
