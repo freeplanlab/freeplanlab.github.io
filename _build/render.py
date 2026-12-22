@@ -357,6 +357,17 @@ COMMERCIAL = {
 }
 
 
+def says_the_same(lede, text, need=0.55):
+    """True when the article's opening already carries the lede: most of the lede's
+    distinctive words appear in the first 300 characters of the article. Used on the
+    preview page, where a lede repeating the first paragraph reads as a stutter."""
+    stems = {w[:5] for w in re.findall(r"[a-z0-9][a-z0-9\-]{3,}", lede.lower())}
+    if not stems:
+        return False
+    head = text[:300].lower()
+    return sum(1 for w in stems if w in head) / len(stems) >= need
+
+
 def shots_block(guide, anchor="end"):
     """Real captures of the tool itself, placed under the paragraph each one illustrates.
     A shot names its anchor (summary, limits, allowance, table or end) and may carry the
@@ -406,6 +417,7 @@ def short_video_page(src, sec, tool):
     name = html.escape(r["name"])
     vendor = html.escape(r["vendor"])
     verified = fp["status"] == "verified" and bool(fp["facts"])
+    v2 = r["slug"] in REDESIGN_SLUGS
 
     # the paragraph: what the tool is, and what you can finish with it on the free plan
     if guide:
@@ -483,7 +495,6 @@ def short_video_page(src, sec, tool):
         out = button
 
     table_html = table_block(guide)
-    v2 = r["slug"] in REDESIGN_SLUGS
 
     desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
                       if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
@@ -511,7 +522,7 @@ def short_video_page(src, sec, tool):
             "sectitle": html.escape(sec["title"]),
             "name": name,
             "date": date,
-            "sf": ("" if text.startswith(r["summary"].strip())
+            "sf": ("" if text.startswith(r["summary"].strip()) or (v2 and says_the_same(r["summary"], text))
                    else '    <p class="sf">%s</p>\n' % html.escape(r["summary"])),
             "text": html.escape(text),
             "limits": limits_html,
