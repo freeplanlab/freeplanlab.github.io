@@ -31,5 +31,15 @@
     "kind": "official",
     "url": "https://pika.art/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-pika-home.jpg",
+      "alt": "Pika's homepage on 22 December 2026: AI creative tools built for creatives, with the prompt box and the model row",
+      "text": "What Pika's homepage shows:",
+      "caption": "Pika's page reads AI creative tools built for creatives, with a prompt box, example prompts tagged Video, Image and Photo edit, and a model row naming Pika 2.5, HappyWan, GPT Image 2.6, Grok Imagine 1.5 and Pika Audio.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
