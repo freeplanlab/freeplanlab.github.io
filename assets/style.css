@@ -1188,3 +1188,11 @@ a.card .nm{display:block;line-height:1.15}
 /* ---------- the home folder row: three cards in one row, one per row on a phone ---------- */
 @media(min-width:900px){.folders{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:899px){.folders{grid-template-columns:1fr}}
+
+/* real captures of a tool on a page with no video */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:26px 0 0}
+.shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--ink);border-top:1px solid var(--line)}
+.shots figcaption .cap-date{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8C8477}
+@media(max-width:640px){.shots{grid-template-columns:1fr}}

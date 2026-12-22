@@ -357,6 +357,23 @@ COMMERCIAL = {
 }
 
 
+def shots_block(guide):
+    """Real captures of the tool itself, each with the line that says what it shows and the day
+    it was taken. Only for a page with no video to play."""
+    shots = [x for x in ((guide or {}).get("shots") or []) if x.get("src")]
+    if not shots:
+        return ""
+    rows = []
+    for sh in shots:
+        cap = html.escape(sh.get("caption") or "")
+        when = ('<span class="cap-date">Captured %s</span>' % html.escape(long_date(sh["date"]))) if sh.get("date") else ""
+        rows.append('    <figure><img src="%s" alt="%s" loading="lazy">'
+                    '<figcaption>%s%s</figcaption></figure>'
+                    % (html.escape(sh["src"], quote=True),
+                       html.escape(sh.get("alt") or sh.get("caption") or "", quote=True), cap, when))
+    return '  <div class="shots">\n' + "\n".join(rows) + "\n  </div>\n"
+
+
 def table_block(guide):
     """A guide's numbers table: its own head row, rows, caption and source line, in the site's
     own table style. Empty when the guide carries no rows."""
@@ -461,8 +478,6 @@ def short_video_page(src, sec, tool):
               % (html.escape(visit_url, quote=True), visit_rel, name))
     if not out:
         out = button
-    elif aff and o.get("button"):
-        out = out + button
 
     table_html = table_block(guide)
 
@@ -483,7 +498,7 @@ def short_video_page(src, sec, tool):
     <p>%(text)s</p>
 %(limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
 %(separate)s  </section>
-%(table)s%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+%(table)s%(shots)s%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
 """ % {
@@ -498,6 +513,7 @@ def short_video_page(src, sec, tool):
             "warn": warn,
             "separate": separate,
             "table": table_html,
+            "shots": shots_block(guide),
             "src_url": html.escape(fp["source_url"], quote=True),
             "src_label": html.escape(fp["source_url"]),
             "video": video_block(r, meta),
@@ -604,8 +620,7 @@ def tool_page(src, sec, tool):
       <p>%(name)s by %(vendor)s.%(origin)s</p>
     </div>
     %(also)s</div>
-  <div class="visit"><a class="visitbtn" href="%(visit_url)s" target="_blank" rel="%(visit_rel)s">Open %(name)s <span class="arw" aria-hidden="true">&#8599;</span></a></div>
-  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+%(visit)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
 """ % {
@@ -630,7 +645,12 @@ def tool_page(src, sec, tool):
             "visit_rel": "noopener sponsored" if (r.get("outbound") or {}).get("kind", "official").lower() == "affiliate" else "noopener",
             "guide": guide_block(guide, r),
             "video": video_block(r, meta),
-            "outbound": outbound_block(r, meta),
+            "outbound": "" if (r.get("outbound") or {}).get("kind", "official").lower() == "affiliate" else outbound_block(r, meta),
+            "visit": (outbound_block(r, meta) if (r.get("outbound") or {}).get("kind", "official").lower() == "affiliate"
+                      else '  <div class="visit"><a class="visitbtn" href="%s" target="_blank" rel="%s">Open %s '
+                           '<span class="arw" aria-hidden="true">&#8599;</span></a></div>\n'
+                           % (html.escape((r.get("outbound") or {}).get("url") or r["official_url"], quote=True),
+                              "noopener", html.escape(r["name"]))),
             "alllink": all_link(sec),
         }
         + footer + "\n</body>\n</html>\n"
@@ -842,9 +862,11 @@ def outbound_block(record, guide):
     kind = (o.get("kind") or "official").lower()
     if kind == "affiliate":
         note = o.get("disclosure") or "This is an affiliate link: the site may earn a commission if you sign up through it, at no cost to you."
-        return ('  <p class="src mono" dir="ltr" style="margin-top:10px"><b>Affiliate link</b> &middot; '
-                '<a href="%s" target="_blank" rel="noopener sponsored">%s</a></p>\n'
-                '  <p class="sect-sub" style="margin:4px 0 0">%s</p>\n'
+        # the button earns, and says so: it goes through the affiliate link, marked sponsored,
+        # with the disclosure paragraph underneath it
+        return ('  <div class="visit"><a class="visitbtn" href="%s" target="_blank" rel="noopener sponsored">'
+                'Open %s <span class="arw" aria-hidden="true">&#8599;</span></a></div>\n'
+                '  <p class="sect-sub" style="margin:10px 0 0">%s</p>\n'
                 % (html.escape(url, quote=True), html.escape(record["name"]), html.escape(note)))
     return ""  # an official link is the page's own Open button; only an affiliate link is called out here
 
@@ -855,8 +877,8 @@ def inject_blocks(path, sec, tool):
     record = tool["record"]
     guide = load_guide(record)
     meta = load_guide_meta(record)
-    block = (guide_block(guide, record) + table_block(guide) + video_block(record, meta)
-             + outbound_block(record, meta))
+    block = (guide_block(guide, record) + table_block(guide) + shots_block(guide)
+             + video_block(record, meta) + outbound_block(record, meta))
     text = read(path)
     if "<!--cat:blocks:start-->" in text:
         i = text.index("<!--cat:blocks:start-->") + len("<!--cat:blocks:start-->")

@@ -2,7 +2,7 @@
   "slug": "gamma",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-20",
+  "checked_on": "2026-12-17",
   "summary": "Gamma creates presentations and pages from an outline or prompt. On Free, you can use the starter credits to create and export a short deck, such as an overview for a project.",
   "finish": "Gamma leaves its branding on Free output.",
   "limits": [
@@ -11,7 +11,7 @@
     "Free lists export to PDF, PPTX, PNG and Google Slides."
   ],
   "free_plan": {
-    "read_date": "2026-12-20",
+    "read_date": "2026-12-17",
     "sources": [
       "https://gamma.app/pricing"
     ]
@@ -22,12 +22,12 @@
   "video": {
     "status": "published",
     "url": "https://www.youtube.com/shorts/_0COCsU0MZU",
-    "title": "Gamma Free Credits: 400, Never Refilled",
+    "title": "Gamma Gives You 400 Free Credits. They Never Refill.",
     "date": null
   },
   "outbound": {
-    "kind": "official",
-    "url": "https://gamma.app/",
-    "disclosure": ""
+    "kind": "affiliate",
+    "url": "https://try.gamma.app/ga5dsy9pzmfm",
+    "disclosure": "Affiliate link: FreePlan Lab may earn a commission if you sign up through it, at no extra cost to you."
   }
 }
