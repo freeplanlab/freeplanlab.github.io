@@ -438,3 +438,9 @@ body.v2 .sect-sub,body.v2 .stamp,body.v2 .foldnote,body.v2 .changelog .when,
 body.v2 .hint-mouse,body.v2 .hint-touch,body.v2 .vcard .vmeta{color:#A9B8D6}
 body.v2 .tcard p,body.v2 .box p,body.v2 .notes>p,body.v2 .article,body.v2 .post{color:#D3DDEF}
 body.v2 footer.site{background:rgba(23,32,54,.9);border-top-color:rgba(255,255,255,.10)}
+
+body.v2 .card .cband{
+  background:radial-gradient(460px 160px at 50% 120%, rgba(234,179,8,.14), rgba(234,179,8,0) 72%),
+             linear-gradient(180deg,#202C4C 0%,#19233C 58%,#151E33 100%);
+}
+body.v2 .vcard .vthumb,body.v2 .vidgrid .vcard{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05))}
