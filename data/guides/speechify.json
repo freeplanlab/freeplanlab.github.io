@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://speechify.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-speechify-home.jpg",
+      "alt": "Speechify's homepage on 22 December 2026: Listen to anything you read, with Try For Free",
+      "text": "What Speechify's homepage shows:",
+      "caption": "Speechify's own page says listen to anything you read, calls the app a text to speech reader for PDFs, books and web pages, and offers Try For Free, with a mock reading pane and a row of voices under it.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

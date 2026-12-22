@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://napkin.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-napkin-home.jpg",
+      "alt": "Napkin's homepage on 22 December 2026: Get visuals from your text, with Get Napkin Free",
+      "text": "What Napkin's homepage shows:",
+      "caption": "Napkin's own page says get visuals from your text, and shows a diagram built from a paragraph with a style picker beside it, with Get Napkin Free at the top.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
