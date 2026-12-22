@@ -28,5 +28,15 @@
     "kind": "official",
     "url": "https://firefly.adobe.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-firefly-home.jpg",
+      "alt": "Adobe Firefly's studio on 22 December 2026: Create anything, a prompt box set to Image, and Quick actions under it",
+      "text": "What Adobe Firefly's studio shows:",
+      "caption": "Firefly's own studio opens on Create anything, with a prompt box, Image and Video tabs, a model picker, and Quick actions such as upscaling video and text effects below it.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

@@ -29,5 +29,15 @@
     "kind": "official",
     "url": "https://invideo.io/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-invideo-home.jpg",
+      "alt": "invideo's homepage on 22 December 2026: the agentic video editor for serious creatives, with Start Creating",
+      "text": "What invideo's homepage shows:",
+      "caption": "invideo's own page calls it the agentic video editor for serious creatives, with Start Creating under the headline and a mock timeline of its agents working below it.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

@@ -25,5 +25,15 @@
     "kind": "official",
     "url": "https://www.midjourney.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-midjourney-home.jpg",
+      "alt": "Midjourney's homepage on 22 December 2026: ASCII art spelling the name over a wall of prompt text, with Sign up, Log in and Explore",
+      "text": "What Midjourney's homepage shows:",
+      "caption": "Midjourney's own homepage is a wall of ASCII art and prompt text spelling the name, with Sign up, Log in and Explore over it, and an About line underneath saying it is a community-funded research lab.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
