@@ -2,24 +2,21 @@
   "slug": "magnific",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "Magnific can generate a video from a description, an image or a set of visual references. It lets you select a model for a shot and review the result before downloading.",
-  "finish": "The public sample says no card is needed to try it, but we could not confirm a free video allotment or promise that you can finish a free export.",
-  "limits": [],
+  "checked_on": "2026-12-21",
+  "summary": "Magnific, now under Freepik, is a creative suite that makes images and video from a description or a set of references. It lets you pick a model for a shot and review the result before you download.",
+  "finish": "There is no free plan to finish anything on: Freepik's pricing page lists Plus, Pro and Business only, with no free tier and no trial.",
+  "limits": [
+    "No free tier and no trial on the pricing page.",
+    "The \"free generations on 30+ models\" line is Relax mode inside the paid plans, not a free plan."
+  ],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-21",
     "sources": [
-      "https://www.freepik.com/pricing",
-      "https://www.magnific.com/pricing",
-      "https://www.magnific.com/ai/video-generator",
-      "https://www.magnific.com/ai/docs/video-generator"
+      "https://www.freepik.com/pricing"
     ]
   },
   "sources": [
-    "https://www.freepik.com/pricing",
-    "https://www.magnific.com/pricing",
-    "https://www.magnific.com/ai/video-generator",
-    "https://www.magnific.com/ai/docs/video-generator"
+    "https://www.freepik.com/pricing"
   ],
   "video": {
     "status": "coming_soon",

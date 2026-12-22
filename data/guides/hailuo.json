@@ -2,24 +2,22 @@
   "slug": "hailuo",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-20",
   "summary": "Hailuo AI makes video clips from written prompts or images. You can use it to test motion in a single shot before editing a longer video.",
-  "finish": "Hailuo says new users receive free credits and its terms say free downloads carry a watermark. The subscription terms explicitly grant commercial rights to content generated and downloaded on a paid plan; do not assume that grant covers a free clip.",
-  "limits": [],
+  "finish": "Hailuo says new users receive free credits and can create video without paying, so you can get one clip out of it. The page publishes no number, so treat it as a trial rather than a quota you can plan around.",
+  "limits": [
+    "New users receive free credits and can create video without paying; the page publishes no credit number.",
+    "Above that, the page shows a monthly subscription as the paid route.",
+    "Commercial rights are not stated on the page that was read."
+  ],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-20",
     "sources": [
-      "https://hailuoai.video/",
-      "https://hailuoai.video/doc/payment-policy.html",
-      "https://hailuoai.video/create",
-      "https://hailuoai.video/create/image-to-video"
+      "https://hailuoai.video/"
     ]
   },
   "sources": [
-    "https://hailuoai.video/",
-    "https://hailuoai.video/doc/payment-policy.html",
-    "https://hailuoai.video/create",
-    "https://hailuoai.video/create/image-to-video"
+    "https://hailuoai.video/"
   ],
   "video": {
     "status": "coming_soon",

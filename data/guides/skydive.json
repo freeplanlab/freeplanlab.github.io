@@ -1,0 +1,33 @@
+{
+  "slug": "skydive",
+  "lang": "en",
+  "direction": "ltr",
+  "checked_on": "2026-12-21",
+  "summary": "Skydive is OpenAI's computer-use mode inside the ChatGPT desktop app. You describe a task and it clicks and types through your own apps on your machine.",
+  "finish": "There is no free plan. If you are on ChatGPT Plus outside the EEA, the UK and Switzerland, or you hold a Standard seat in ChatGPT Business, the holiday promo gives you up to one hour a week at Default speed until 2 January 2027.",
+  "limits": [
+    "No free plan: Skydive comes with the Pro plans, or a Premium seat in ChatGPT Business.",
+    "Holiday promo only: one hour a week at Default speed, until 2 January 2027 at 10 a.m. PT.",
+    "The free hour is separate from Codex usage and needs macOS 26 or later, or the ChatGPT desktop app on Windows."
+  ],
+  "free_plan": {
+    "read_date": "2026-12-21",
+    "sources": [
+      "https://help.openai.com/en/articles/20001753-skydive-holiday-promo",
+      "https://openai.com/index/meet-skydive/"
+    ]
+  },
+  "sources": [
+    "https://help.openai.com/en/articles/20001753-skydive-holiday-promo",
+    "https://openai.com/index/meet-skydive/"
+  ],
+  "video": {
+    "status": "coming_soon",
+    "url": null
+  },
+  "outbound": {
+    "kind": "official",
+    "url": "https://openai.com/index/meet-skydive/",
+    "disclosure": ""
+  }
+}

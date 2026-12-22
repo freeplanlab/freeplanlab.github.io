@@ -320,5 +320,9 @@
   "muse-video": {
     "file": "ic-muse.png",
     "kind": "sym"
+  },
+  "skydive": {
+    "file": "ic-skydive.svg",
+    "kind": "sym"
   }
 }

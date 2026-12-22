@@ -2,9 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://freeplanlab.github.io/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/videos.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/videos.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://freeplanlab.github.io/compare.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/trends.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/trends.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://freeplanlab.github.io/ask.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/whats-new.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/licence.html</loc><lastmod>2026-12-11</lastmod></url>
@@ -44,7 +44,7 @@
   <url><loc>https://freeplanlab.github.io/tools/grammarly.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/grok-build.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/grok-imagine.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/tools/hailuo.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/tools/hailuo.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/heygen.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/higgsfield.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/hugging-face-spaces.html</loc><lastmod>2026-12-17</lastmod></url>
@@ -63,7 +63,7 @@
   <url><loc>https://freeplanlab.github.io/tools/lovable.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/ltx-studio.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/luma.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/tools/magnific.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/tools/magnific.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/meshy.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/midjourney.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/mistral-le-chat.html</loc><lastmod>2026-12-17</lastmod></url>
@@ -86,16 +86,17 @@
   <url><loc>https://freeplanlab.github.io/tools/replit.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/runway.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/search.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/tools/skydive.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/sora.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/speechify.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/tools/suno.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/tools/suno.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/synthesia.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/transcription.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/tripo.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/udio.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/v0.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/veed.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://freeplanlab.github.io/tools/video.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeplanlab.github.io/tools/video.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/vids.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/vidu.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://freeplanlab.github.io/tools/vizard.html</loc><lastmod>2026-12-17</lastmod></url>
