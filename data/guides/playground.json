@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://playground.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-playground-home.jpg",
+      "alt": "Playground's homepage on 22 December 2026: Design anything like a pro, with Start Designing and Search Templates",
+      "text": "What Playground's homepage shows:",
+      "caption": "Playground's own page says design anything like a pro and calls itself the AI design studio for stickers, merch and posters, with Start Designing and Search Templates under it.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

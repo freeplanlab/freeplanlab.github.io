@@ -26,5 +26,15 @@
     "kind": "official",
     "url": "https://www.magnific.com/ai/video-generator",
     "disclosure": null
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-magnific-home.jpg",
+      "alt": "Magnific's homepage on 22 December 2026: the creative platform to direct your best work, with Start creating and a row of client logos",
+      "text": "What Magnific's homepage shows:",
+      "caption": "Magnific's own page leads with the creative platform to direct your best work, for video, image and audio models, with Start creating. A banner says Freepik is now Magnific, and the logo row under it names R/GA, Wonder, GUESS, Delivery Hero, Coca-Cola and Ogilvy.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

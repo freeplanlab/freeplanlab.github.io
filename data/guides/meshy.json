@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://www.meshy.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-meshy-home.jpg",
+      "alt": "Meshy's homepage on 22 December 2026: What will you create in 3D today?, with Quick Generate, Agent Mode and an upload box",
+      "text": "What Meshy's homepage shows:",
+      "caption": "Meshy's own page says it is a free AI 3D model generator that turns text or images into 3D models in under a minute, with Quick Generate, Agent Mode and an upload box for a photo or sketch.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

@@ -1,0 +1,13 @@
+{
+  "slug": "flux",
+  "shots": [
+    {
+      "src": "../assets/shot-flux-home.jpg",
+      "alt": "Black Forest Labs' homepage on 22 December 2026: Unified intelligence for the creative and physical world, over a film still of a horse",
+      "text": "What Black Forest Labs' homepage shows:",
+      "caption": "Black Forest Labs' own page, the company behind FLUX, leads with unified intelligence for the creative and physical world, over a generated film still, with links for Image, Video, Language and Action. A banner above it says Black Forest Labs is acquiring mimic robotics.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
+}

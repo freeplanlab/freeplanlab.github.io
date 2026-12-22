@@ -31,5 +31,15 @@
     "kind": "official",
     "url": "https://www.recraft.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-recraft-home.jpg",
+      "alt": "Recraft's homepage on 22 December 2026: Tastefully crafted AI image models, over a portrait with a blue ruffled collar, with Start creating and Get API",
+      "text": "What Recraft's homepage shows:",
+      "caption": "Recraft's own page leads with tastefully crafted AI image models over a generated portrait, with Start creating and Get API. A banner above it says Recraft V4.1 Flash V2 is the fastest model yet.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

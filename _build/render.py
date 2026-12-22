@@ -441,6 +441,10 @@ def short_video_page(src, sec, tool):
     fp = r["free_plan"]
     guide = load_guide(r)
     meta = load_guide_meta(r)
+    extra = sidecar_shots(r)
+    if extra:
+        guide = dict(guide or {})
+        guide["shots"] = (guide.get("shots") or []) + extra
     date = long_date(fp["read_date"])
     name = html.escape(r["name"])
     vendor = html.escape(r["vendor"])
@@ -653,7 +657,7 @@ def tool_page(src, sec, tool):
     <div class="lbl mono">The short answer</div>
     <p>%(answer)s</p>
   </div>
-%(stat)s  <div class="cols">
+%(fig_summary)s%(stat)s  <div class="cols">
     %(freebox)s
     <div class="box">
       <h3>Commercial use</h3>
@@ -676,6 +680,7 @@ def tool_page(src, sec, tool):
             "date": date,
             "summary": html.escape(r["summary"]),
             "answer": answer,
+            "fig_summary": shots_block(guide, "summary"),
             "stat": stat,
             "freebox": free_box,
             "commercial": html.escape(r["commercial_use"].get("note") or "")
@@ -773,6 +778,19 @@ def closed_tool_page(src, sec, tool):
 SECTION_PAGE_TITLE = {"arenas": "AI Websites"}
 
 GUIDES = os.path.join(ROOT, "data", "guides")
+SHOTS = os.path.join(ROOT, "data", "shots")
+
+
+def sidecar_shots(record):
+    """Captures for a page that carries no written guide: its own file under data/shots,
+    so a real picture of the tool can sit on the page without inventing a guide for it."""
+    path = os.path.join(SHOTS, record["slug"] + ".json")
+    if not os.path.exists(path):
+        return []
+    try:
+        return json.loads(read(path)).get("shots") or []
+    except ValueError:
+        return []
 
 # Design preview on one page until the shape is approved: one typeface, one heading treatment.
 PREVIEW_SLUGS = {"pixverse"}
@@ -937,6 +955,46 @@ def outbound_block(record, guide):
                 % (html.escape(url, quote=True), html.escape(record["name"]), html.escape(note)))
     return ""  # an official link is the page's own Open button; only an affiliate link is called out here
 
+
+
+def inject_shot_figures(path, tool):
+    """Put the page's captures into a page the build keeps as it is, because it is longer than
+    the record would generate. Only our own shot figures are touched: any earlier one is
+    replaced, so a re-run does not stack them."""
+    record = tool["record"]
+    guide = load_guide(record)
+    extra = sidecar_shots(record)
+    if extra:
+        guide = dict(guide or {})
+        guide["shots"] = (guide.get("shots") or []) + extra
+    block = shots_block(guide, "summary")
+    text = read(path)
+    stripped = re.sub(r'\n? *<figure class="shot[^"]*">.*?</figure>', "", text, flags=re.S)
+    if not block:
+        if stripped == text:
+            return False
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(stripped)
+        return True
+    text = stripped
+    at = -1
+    i = text.find('<div class="answer">')
+    if i >= 0:
+        j = text.find("</p>", i)
+        if j >= 0:
+            at = text.find("</div>", j) + len("</div>")
+    if at < 0:
+        i = text.find('<section class="notes guide"')
+        if i >= 0:
+            j = text.find("</p>", i)
+            if j >= 0:
+                at = j + len("</p>")
+    if at < 0:
+        return False
+    text = text[:at] + "\n" + block + text[at:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
 
 
 def inject_blocks(path, sec, tool):
@@ -1155,7 +1213,7 @@ def main():
     tools_page = render_tools(src)
     write_tools(tools_page)
 
-    written, generated, injected, kept_hand, kept_long, held_date = [], [], [], [], [], []
+    written, generated, injected, kept_hand, kept_long, held_date, shot_pages = [], [], [], [], [], [], []
     for sec in SECTIONS:
         out = os.path.join(TOOLDIR, sec["file"] + ".html")
         with open(out, "w", encoding="utf-8") as f:
@@ -1188,6 +1246,8 @@ def main():
                 old_len = len(read(path))
                 if old_len > len(text) * 1.10:
                     kept_long.append((t["slug"], old_len, len(text)))
+                    if inject_shot_figures(path, t):
+                        shot_pages.append(t["slug"])
                     continue
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
@@ -1226,6 +1286,7 @@ def main():
 
     print("sections:", len(SECTIONS), "tools:", total)
     print("section pages:", ", ".join(written))
+    print("captures placed on kept pages:", ", ".join(shot_pages) or "none")
     print("tool pages generated:", ", ".join(generated) or "none")
     print("blocks injected into existing pages:", ", ".join(injected) or "none")
     print("hand pages kept:", ", ".join(kept_hand) or "none")
