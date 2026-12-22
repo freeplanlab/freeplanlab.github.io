@@ -496,3 +496,20 @@ body.v2 .pband .toolhead::after{display:none}
 @media(max-width:719px){
   body.v2 .pband{padding-bottom:24px}
 }
+
+/* ------------------------------------------------- headings in a shape */
+/* every main and section heading sits in the same rounded outline as the
+   header button, empty inside, hugging the words. */
+body.v2 h1,body.v2 h2{
+  display:inline-block;width:auto;max-width:100%;
+  padding:.12em .70em;
+  border:1px solid rgba(176,192,255,.42);
+  border-radius:999px;
+  box-shadow:0 0 26px -12px rgba(124,92,255,.65);
+  background-color:transparent;
+}
+/* the block that follows the opening band needs air under the lit line */
+body.v2 .wrap.hero + .wrap{padding-top:26px}
+@media(max-width:760px){
+  body.v2 h1,body.v2 h2{padding:.10em .52em}
+}
