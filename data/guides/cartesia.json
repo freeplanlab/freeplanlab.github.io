@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://cartesia.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-cartesia-home.jpg",
+      "alt": "Cartesia's homepage on 22 December 2026: its real-time voice models and voice agents, with a Try Cartesia button and a voice demo",
+      "text": "What Cartesia's homepage shows:",
+      "caption": "Cartesia's homepage on 22 December 2026: its real-time voice models and voice agents, with Try Cartesia and a voice demo to talk to.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

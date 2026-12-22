@@ -29,5 +29,15 @@
     "kind": "official",
     "url": "https://fliki.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-fliki-home.jpg",
+      "alt": "Fliki's homepage on 22 December 2026: Turn text into videos with AI voices, with a prompt box and a Generate video button",
+      "text": "What Fliki's homepage shows:",
+      "caption": "Fliki's homepage on 22 December 2026: turn text into videos with AI voices, over a prompt box with character and voice settings and a Generate video button.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

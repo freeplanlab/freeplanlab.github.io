@@ -29,5 +29,15 @@
     "kind": "official",
     "url": "https://dreamina.capcut.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-dreamina-home.jpg",
+      "alt": "Dreamina's homepage on 22 December 2026: AI Images and Videos Powered by Imagination, with a Create Now button",
+      "text": "What Dreamina's homepage shows:",
+      "caption": "Dreamina's homepage on 22 December 2026: AI Images and Videos Powered by Imagination, with Create Now, a Canvas workspace and Dreamina Seedance 2.5 named on the page.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
