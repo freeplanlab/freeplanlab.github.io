@@ -23,5 +23,15 @@
     "kind": "official",
     "url": "https://www.notion.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-notion-ai-home.jpg",
+      "alt": "Notion's AI page on 22 December 2026: Meet your 24/7 AI team, with Try for free and agents, enterprise search, AI meeting notes and admin controls",
+      "text": "What Notion's AI page shows:",
+      "caption": "Notion's AI page on 22 December 2026: meet your 24/7 AI team, with Try for free and cards for agents, enterprise search, AI meeting notes and admin controls.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
