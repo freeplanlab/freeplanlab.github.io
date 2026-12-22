@@ -522,3 +522,10 @@ body.v2 header.hero .hmrow svg{opacity:.40}
   body.v2 header.hero .hmrow svg{width:19px;height:19px;max-width:19px;max-height:19px;opacity:.46}
   body.v2 header.hero .hmrow svg:nth-child(n+5){display:block}
 }
+
+/* small glyph chips on the two home cards that carry no vendor mark */
+.ic-chip{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border-radius:9px;background:rgba(124,92,255,.20);border:1px solid rgba(150,124,255,.55);
+  color:#D8CBFF;font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  margin-right:10px;vertical-align:middle;flex:none;letter-spacing:0}
+.ic-chip.play{font-size:12px;padding-left:2px;color:#EFE9FF}
