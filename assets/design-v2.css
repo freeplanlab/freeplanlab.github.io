@@ -502,6 +502,7 @@ body.v2 .pband .toolhead::after{display:none}
    header button, empty inside, hugging the words. */
 body.v2 h1,body.v2 h2{
   display:inline-block;width:auto;max-width:100%;
+  align-self:flex-start;justify-self:start;
   padding:.12em .70em;
   border:1px solid rgba(176,192,255,.42);
   border-radius:999px;
