@@ -1,30 +1,40 @@
 {
-  "slug": "claude",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "Claude is an AI assistant for questions, writing and analysis. Free can help you finish a short writing task, such as outlining a memo or editing a few paragraphs.",
-  "finish": "Longer sessions and the tools you use can make the allowance run out sooner.",
-  "limits": [
-    "Anthropic lists limited use over five-hour and weekly windows.",
-    "It does not publish a single guaranteed number of Free messages."
-  ],
-  "free_plan": {
-    "read_date": "2026-12-17",
-    "sources": [
-      "https://www.anthropic.com/pricing"
-    ]
-  },
+ "slug": "claude",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-17",
+ "summary": "Claude is an AI assistant for questions, writing and analysis. Free can help you finish a short writing task, such as outlining a memo or editing a few paragraphs.",
+ "finish": "Longer sessions and the tools you use can make the allowance run out sooner.",
+ "limits": [
+  "Anthropic lists limited use over five-hour and weekly windows.",
+  "It does not publish a single guaranteed number of Free messages."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-17",
   "sources": [
-    "https://www.anthropic.com/pricing"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://claude.ai/",
-    "disclosure": ""
+   "https://www.anthropic.com/pricing"
+  ]
+ },
+ "sources": [
+  "https://www.anthropic.com/pricing"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://claude.ai/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-claude-home.jpg",
+   "alt": "Claude's page on 22 December 2026: Question what's next, your thinking partner for big ambitions, with Continue with Google and Continue with email.",
+   "text": "What Claude's page shows:",
+   "caption": "Claude's page on 22 December 2026: Question what's next, your thinking partner for big ambitions, with Continue with Google and Continue with email.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }

@@ -1,27 +1,37 @@
 {
-  "slug": "deepseek",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "DeepSeek Chat is a browser-based AI assistant. You can give it a question, a passage to summarize or a draft to revise.",
-  "finish": "We did not verify a published free-plan quota for the web chat, so this page does not promise a number of messages or uploads.",
-  "limits": [],
-  "free_plan": {
-    "read_date": "2026-12-17",
-    "sources": [
-      "https://chat.deepseek.com/"
-    ]
-  },
+ "slug": "deepseek",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-17",
+ "summary": "DeepSeek Chat is a browser-based AI assistant. You can give it a question, a passage to summarize or a draft to revise.",
+ "finish": "We did not verify a published free-plan quota for the web chat, so this page does not promise a number of messages or uploads.",
+ "limits": [],
+ "free_plan": {
+  "read_date": "2026-12-17",
   "sources": [
-    "https://chat.deepseek.com/"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://chat.deepseek.com/",
-    "disclosure": ""
+   "https://chat.deepseek.com/"
+  ]
+ },
+ "sources": [
+  "https://chat.deepseek.com/"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://chat.deepseek.com/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-deepseek-home.jpg",
+   "alt": "DeepSeek's page on 22 December 2026: Into the Unknown, with an Ask anything, explore together box, DeepThink and Search, and Chat with DeepSeek, API Platform and Harness Desktop.",
+   "text": "What DeepSeek's page shows:",
+   "caption": "DeepSeek's page on 22 December 2026: Into the Unknown, with an Ask anything, explore together box, DeepThink and Search, and Chat with DeepSeek, API Platform and Harness Desktop.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }

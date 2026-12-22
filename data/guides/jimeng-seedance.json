@@ -1,29 +1,39 @@
 {
-  "slug": "jimeng-seedance",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "Jimeng AI lets you create images and video from descriptions, and offers Seedance video models. It can help turn a still scene into a moving clip or generate a shot from a written idea.",
-  "finish": "The vendor’s pricing page ties free generation counts to campaign rules, so it does not confirm a standing free allowance for that task.",
-  "limits": [],
-  "free_plan": {
-    "read_date": "2026-12-17",
-    "sources": [
-      "https://jimeng.jianying.com/tools/jimeng-seedance-price",
-      "https://jimeng.jianying.com/"
-    ]
-  },
+ "slug": "jimeng-seedance",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-17",
+ "summary": "Jimeng AI lets you create images and video from descriptions, and offers Seedance video models. It can help turn a still scene into a moving clip or generate a shot from a written idea.",
+ "finish": "The vendor’s pricing page ties free generation counts to campaign rules, so it does not confirm a standing free allowance for that task.",
+ "limits": [],
+ "free_plan": {
+  "read_date": "2026-12-17",
   "sources": [
-    "https://jimeng.jianying.com/tools/jimeng-seedance-price",
-    "https://jimeng.jianying.com/"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://jimeng.jianying.com/",
-    "disclosure": ""
+   "https://jimeng.jianying.com/tools/jimeng-seedance-price",
+   "https://jimeng.jianying.com/"
+  ]
+ },
+ "sources": [
+  "https://jimeng.jianying.com/tools/jimeng-seedance-price",
+  "https://jimeng.jianying.com/"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://jimeng.jianying.com/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-jimeng-seedance-home.jpg",
+   "alt": "Jimeng AI's page on 22 December 2026: the Jimeng AI mark with the Seedance series model platform line under it and a start-creating button.",
+   "text": "What Jimeng's page shows:",
+   "caption": "Jimeng AI's page on 22 December 2026: the Jimeng AI mark with the Seedance series model platform line under it and a start-creating button.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }

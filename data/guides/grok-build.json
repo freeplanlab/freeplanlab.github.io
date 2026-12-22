@@ -1,30 +1,40 @@
 {
-  "slug": "grok-build",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-17",
-  "summary": "Grok Build is xAI’s coding agent. You can give it a small development task, such as making a focused change and reviewing the result.",
-  "finish": "The current Free plan gives limited Grok Build requests without stating a number.",
-  "limits": [
-    "Free lists limited Grok Build agent requests.",
-    "The same plan lists limited requests for Grok Chat."
-  ],
-  "free_plan": {
-    "read_date": "2026-12-17",
-    "sources": [
-      "https://grok.com/pricing"
-    ]
-  },
+ "slug": "grok-build",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-17",
+ "summary": "Grok Build is xAI’s coding agent. You can give it a small development task, such as making a focused change and reviewing the result.",
+ "finish": "The current Free plan gives limited Grok Build requests without stating a number.",
+ "limits": [
+  "Free lists limited Grok Build agent requests.",
+  "The same plan lists limited requests for Grok Chat."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-17",
   "sources": [
-    "https://grok.com/pricing"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://grok.com/",
-    "disclosure": ""
+   "https://grok.com/pricing"
+  ]
+ },
+ "sources": [
+  "https://grok.com/pricing"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://grok.com/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-grok-build-home.jpg",
+   "alt": "Grok Build's page on 22 December 2026: Build your AI software factory, with Cursor is now Grok Build, Download for Windows and Get a demo.",
+   "text": "What Grok Build's own page shows:",
+   "caption": "Grok Build's page on 22 December 2026: Build your AI software factory, with Cursor is now Grok Build, Download for Windows and Get a demo.",
+   "date": "2026-12-22",
+   "after": "summary"
   }
+ ]
 }
