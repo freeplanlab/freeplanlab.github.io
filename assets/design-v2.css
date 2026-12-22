@@ -268,7 +268,7 @@ body.v2 .reveal.in{opacity:1;transform:none}
 @media (max-width:760px){
   /* header: two tidy rows instead of a wrapped jumble */
   body.v2 header.site .wrap{height:auto;padding:10px 0 0;flex-wrap:wrap;gap:8px 12px}
-  body.v2 header.site nav{order:3;width:100%;display:flex;gap:16px;overflow-x:auto;
+  body.v2 header.site nav{order:3;width:100%;display:flex;gap:11px;overflow-x:auto;
     white-space:nowrap;padding-bottom:10px;scrollbar-width:none}
   body.v2 header.site nav::-webkit-scrollbar{display:none}
   body.v2 header.site .hright{margin-left:auto}
