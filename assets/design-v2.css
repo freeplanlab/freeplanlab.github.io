@@ -503,7 +503,7 @@ body.v2 .pband .toolhead::after{display:none}
 body.v2 h1,body.v2 h2{
   display:inline-block;width:auto;max-width:100%;
   align-self:flex-start;justify-self:start;
-  padding:.12em .70em;
+  padding:.30em .86em;
   border:1px solid rgba(176,192,255,.42);
   border-radius:999px;
   box-shadow:0 0 26px -12px rgba(124,92,255,.65);
@@ -512,5 +512,11 @@ body.v2 h1,body.v2 h2{
 /* the block that follows the opening band needs air under the lit line */
 body.v2 .wrap.hero + .wrap{padding-top:26px}
 @media(max-width:760px){
-  body.v2 h1,body.v2 h2{padding:.10em .52em}
+  body.v2 h1,body.v2 h2{padding:.28em .74em}
+}
+
+/* the hero marks behind the home heading: present and readable, still behind the words */
+body.v2 header.hero .hmrow svg{opacity:.40}
+@media(max-width:760px){
+  body.v2 header.hero .hmrow svg{width:22px;height:22px;max-width:22px;max-height:22px;opacity:.46}
 }
