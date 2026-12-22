@@ -355,7 +355,7 @@ body.v2 .seelink:hover{border-bottom-color:#D6DEFF}
 body.v2 header.hero{color:#fff}
 body.v2 header.hero::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(20,29,50,.26),rgba(20,29,50,.76) 78%,#141D32 100%);
+  background:linear-gradient(180deg,rgba(41,56,94,.52),rgba(26,36,60,.82) 74%,#141D32 100%);
 }
 body.v2 header.hero .wrap{position:relative;z-index:1}
 body.v2 .hero h1{
