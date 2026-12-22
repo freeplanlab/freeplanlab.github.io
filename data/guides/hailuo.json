@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://hailuoai.video/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-hailuo-home.jpg",
+      "alt": "Hailuo AI's studio on 22 December 2026: H3 Live Now, Bring Inspiration to Creation, with a prompt box and a Create button",
+      "text": "What Hailuo AI's studio shows:",
+      "caption": "Hailuo opens on Create Video, headed H3 Live Now, with a prompt box, the MiniMax H3 model, a 2K 5s 21:9 setting and a Create button, over a row of example clips.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

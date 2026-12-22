@@ -35,5 +35,15 @@
     "kind": "official",
     "url": "https://www.vidu.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-vidu-home.jpg",
+      "alt": "Vidu's homepage on 22 December 2026: Vidu S, the world's first real-time interactive model, over a generated astronaut clip",
+      "text": "What Vidu's homepage shows:",
+      "caption": "Vidu's own page leads with Vidu S, described as the world's first real-time interactive model, over a generated clip of an astronaut on the moon.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

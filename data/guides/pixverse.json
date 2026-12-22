@@ -37,5 +37,15 @@
     "kind": "official",
     "url": "https://pixverse.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-pixverse-home.jpg",
+      "alt": "PixVerse's studio on 22 December 2026: What do you want to create today?, with an Image and Text prompt box set to PixVerse V7",
+      "text": "What PixVerse's studio shows:",
+      "caption": "PixVerse opens its own studio on what do you want to create today, with an Image and Text prompt box, the model set to PixVerse V7, and a row of examples made with it below.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
