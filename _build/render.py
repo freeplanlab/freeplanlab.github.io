@@ -367,9 +367,9 @@ def shots_block(guide):
     for sh in shots:
         cap = html.escape(sh.get("caption") or "")
         when = ('<span class="cap-date">Captured %s</span>' % html.escape(long_date(sh["date"]))) if sh.get("date") else ""
-        rows.append('    <figure><img src="%s" alt="%s" loading="lazy">'
+        rows.append('    <figure%s><img src="%s" alt="%s" loading="lazy">'
                     '<figcaption>%s%s</figcaption></figure>'
-                    % (html.escape(sh["src"], quote=True),
+                    % (' class="wide"' if sh.get("wide") else "", html.escape(sh["src"], quote=True),
                        html.escape(sh.get("alt") or sh.get("caption") or "", quote=True), cap, when))
     return '  <div class="shots">\n' + "\n".join(rows) + "\n  </div>\n"
 

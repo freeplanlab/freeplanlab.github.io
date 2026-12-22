@@ -108,13 +108,15 @@
       "src": "../assets/shot-free-ai-account.jpg",
       "alt": "free.ai account page showing the daily token counter",
       "caption": "The account page: 22,874 of the day's 30,000 tokens left, nothing purchased, and the day's generations listed below.",
-      "date": "2026-12-22"
+      "date": "2026-12-22",
+      "wide": true
     },
     {
       "src": "../assets/shot-free-ai-video.jpg",
       "alt": "free.ai video page on a free account, saying video generation is for paid accounts",
       "caption": "The video page on a free account: it says video generation is for paid accounts.",
-      "date": "2026-12-22"
+      "date": "2026-12-22",
+      "wide": true
     }
   ]
 }
