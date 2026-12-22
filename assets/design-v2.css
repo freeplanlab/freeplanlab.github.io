@@ -243,6 +243,19 @@ body.v2 .reveal.in{opacity:1;transform:none}
 
 /* ---------------------------------------------------------------- narrow */
 @media (max-width:760px){
+  /* header: two tidy rows instead of a wrapped jumble */
+  body.v2 header.site .wrap{height:auto;padding:10px 0 0;flex-wrap:wrap;gap:8px 12px}
+  body.v2 header.site nav{order:3;width:100%;display:flex;gap:16px;overflow-x:auto;
+    white-space:nowrap;padding-bottom:10px;scrollbar-width:none}
+  body.v2 header.site nav::-webkit-scrollbar{display:none}
+  body.v2 header.site .hright{margin-left:auto}
+  body.v2 .hsearch input{width:104px}
+  body.v2 .hcta{padding:9px 14px;font-size:13px}
+  /* a wide capture stays readable: the figure scrolls sideways rather than shrinking to a sliver */
+  body.v2 figure.shot{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;padding-bottom:4px}
+  body.v2 figure.shot img{width:720px;max-width:none}
+  body.v2 figure.shot>p,body.v2 figure.shot figcaption{max-width:none;width:min(100%,420px)}
   body.v2 .wrap{padding:0 18px}
   body.v2 .toolhead h1{letter-spacing:-.028em}
   body.v2 .toolhead::before{left:-60px;top:-80px;width:420px;height:300px}
