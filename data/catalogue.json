@@ -2819,7 +2819,7 @@
       "existing_page": false,
       "free_plan": {
         "status": "verified",
-        "read_date": "2026-12-19",
+        "read_date": "2026-12-22",
         "source_url": "https://higgsfield.ai/pricing.md",
         "facts": [
           "The free plan has no daily or monthly credit allowance; the vendor's own FAQ answers 'Does the free plan include daily credits?' with no.",
@@ -2827,9 +2827,10 @@
           "Only a limited set of models is open on the free plan, and it runs one generation at a time, so a batch of several images in one run is not available.",
           "Free-plan generations can carry a visible Higgsfield watermark; files made on the free plan keep it after an upgrade.",
           "Not on the free plan: Soul ID characters, fast-track generation, Start & End Frame control, Higgsfield Speak and the UGC builder.",
-          "Free generations and Unlimited models work only on higgsfield.ai, not through MCP, CLI, Canvas or Supercomputer."
+          "Free generations and Unlimited models work only on higgsfield.ai, not through MCP, CLI, Canvas or Supercomputer.",
+          "The models the vendor names as open on the free plan are image models (Nano Banana Pro, FLUX.2 Pro); its pricing page lists no video model among them."
         ],
-        "note": "Read from the vendor's own pricing page and its help centre on 2026-12-19. The free plan exists and costs nothing, but the vendor prints no credit number for it because there is no allowance.",
+        "note": "Read from the vendor's own pricing page (last updated 2026-12-22) and its help centre on 2026-12-22. The free plan exists and costs nothing, but the vendor prints no credit number for it because there is no allowance.",
         "card_line": "No daily or monthly credits"
       },
       "commercial_use": {
@@ -2837,7 +2838,10 @@
         "note": "The vendor's help centre says the Terms of Use do not restrict commercial use of outputs and that this applies to all users, with no separate licence to buy. It adds that publishing watermarked free-plan output in commercial work may not be appropriate."
       },
       "video": {
-        "status": "none"
+        "status": "published",
+        "url": "https://www.youtube.com/shorts/A-P5CGlfMRc",
+        "title": "Higgsfield Free Credits: 0, Images Only",
+        "date": "2026-12-22"
       },
       "outbound": {
         "kind": "affiliate",
