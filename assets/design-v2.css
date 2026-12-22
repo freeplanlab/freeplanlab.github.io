@@ -388,8 +388,9 @@ body.v2 .vidgrid .vcard{border-radius:18px}
 body.v2 .vt{color:#F1F5FF}
 body.v2 .vn{color:#A7B3CD}
 /* a dated correction under a card whose claim has since changed */
-body.v2 .vnote{margin:0;padding-left:10px;border-left:2px solid var(--accent);color:#93A0BB;
+body.v2 .vnote{margin:0;border-left:2px solid var(--accent);color:#93A0BB;
   font-size:12.5px;line-height:1.5}
+body.v2 .vcard .vbody .vnote{padding:0 0 0 16px !important}
 body.v2 .vnote a{color:#A9B8FF;text-decoration:none;border-bottom:1px solid rgba(169,184,255,.35)}
 
 body.v2 .vcard .play{background:linear-gradient(180deg,rgba(8,12,24,0) 45%,rgba(8,12,24,.62) 100%)}
