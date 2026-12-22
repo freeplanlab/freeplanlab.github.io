@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://murf.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-murf-home.jpg",
+      "alt": "Murf's text-to-speech page on 22 December 2026: Free AI Text to Speech with Realistic Voices, above a studio panel holding a sample script and a list of voices.",
+      "text": "What Murf's page shows:",
+      "caption": "Murf's text-to-speech page on 22 December 2026: Free AI Text to Speech with Realistic Voices, above a studio panel holding a sample script and a list of voices.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

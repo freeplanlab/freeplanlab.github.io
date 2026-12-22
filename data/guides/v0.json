@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://v0.app/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-v0-home.jpg",
+      "alt": "v0's page on 22 December 2026: What do you want to create?, above a prompt box with template chips for Contact Form, Image Editor, Mini Game and Finance Calculator.",
+      "text": "What v0's page shows:",
+      "caption": "v0's page on 22 December 2026: What do you want to create?, above a prompt box with template chips for Contact Form, Image Editor, Mini Game and Finance Calculator.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
