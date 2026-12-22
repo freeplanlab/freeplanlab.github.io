@@ -357,21 +357,24 @@ COMMERCIAL = {
 }
 
 
-def shots_block(guide):
-    """Real captures of the tool itself, each with the line that says what it shows and the day
-    it was taken. Only for a page with no video to play."""
-    shots = [x for x in ((guide or {}).get("shots") or []) if x.get("src")]
+def shots_block(guide, anchor="end"):
+    """Real captures of the tool itself, placed under the paragraph each one illustrates.
+    A shot names its anchor (summary, limits, allowance, table or end) and may carry the
+    sentence that introduces it."""
+    shots = [x for x in ((guide or {}).get("shots") or [])
+             if x.get("src") and (x.get("after") or "end") == anchor]
     if not shots:
         return ""
-    rows = []
+    out = []
     for sh in shots:
-        cap = html.escape(sh.get("caption") or "")
+        lead = ('  <p>%s</p>\n' % html.escape(sh["text"])) if sh.get("text") else ""
         when = ('<span class="cap-date">Captured %s</span>' % html.escape(long_date(sh["date"]))) if sh.get("date") else ""
-        rows.append('    <figure%s><img src="%s" alt="%s" loading="lazy">'
-                    '<figcaption>%s%s</figcaption></figure>'
-                    % (' class="wide"' if sh.get("wide") else "", html.escape(sh["src"], quote=True),
-                       html.escape(sh.get("alt") or sh.get("caption") or "", quote=True), cap, when))
-    return '  <div class="shots">\n' + "\n".join(rows) + "\n  </div>\n"
+        out.append('  <figure class="shot">%s<img src="%s" alt="%s" loading="lazy">'
+                   '<figcaption>%s%s</figcaption></figure>\n'
+                   % (lead, html.escape(sh["src"], quote=True),
+                      html.escape(sh.get("alt") or sh.get("caption") or "", quote=True),
+                      html.escape(sh.get("caption") or ""), when))
+    return "".join(out)
 
 
 def table_block(guide):
@@ -496,9 +499,9 @@ def short_video_page(src, sec, tool):
 %(sf)s  </div>
   <section class="notes guide" id="guide" lang="en" dir="ltr">
     <p>%(text)s</p>
-%(limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
-%(separate)s  </section>
-%(table)s%(shots)s%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+%(fig_summary)s%(limits)s%(fig_limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
+%(separate)s%(fig_allowance)s  </section>
+%(table)s%(fig_table)s%(fig_end)s%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
 """ % {
@@ -513,7 +516,11 @@ def short_video_page(src, sec, tool):
             "warn": warn,
             "separate": separate,
             "table": table_html,
-            "shots": shots_block(guide),
+            "fig_summary": shots_block(guide, "summary"),
+            "fig_limits": shots_block(guide, "limits"),
+            "fig_allowance": shots_block(guide, "allowance"),
+            "fig_table": shots_block(guide, "table"),
+            "fig_end": shots_block(guide, "end"),
             "src_url": html.escape(fp["source_url"], quote=True),
             "src_label": html.escape(fp["source_url"]),
             "video": video_block(r, meta),
@@ -796,11 +803,13 @@ def guide_block(guide, record):
         limits = []  # no quota on a page whose free plan is not verified
     parts = ['  <section class="notes guide" id="guide" lang="en" dir="ltr">',
              "    <p>%s</p>" % esc(text)]
+    parts.append(shots_block(guide, "summary"))
     if limits:
         parts.append('    <ul class="limits">')
         for item in limits:
             parts.append("      <li>%s</li>" % esc(item))
         parts.append("    </ul>")
+    parts.append(shots_block(guide, "limits"))
     parts.append("  </section>\n")
     return "\n".join(parts)
 
@@ -877,8 +886,8 @@ def inject_blocks(path, sec, tool):
     record = tool["record"]
     guide = load_guide(record)
     meta = load_guide_meta(record)
-    block = (guide_block(guide, record) + table_block(guide) + shots_block(guide)
-             + video_block(record, meta) + outbound_block(record, meta))
+    block = (guide_block(guide, record) + table_block(guide) + shots_block(guide, "table")
+             + shots_block(guide, "end") + video_block(record, meta) + outbound_block(record, meta))
     text = read(path)
     if "<!--cat:blocks:start-->" in text:
         i = text.index("<!--cat:blocks:start-->") + len("<!--cat:blocks:start-->")

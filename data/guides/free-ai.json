@@ -1,122 +1,128 @@
 {
-  "slug": "free-ai",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-22",
-  "summary": "free.ai is one site that runs open-source models on its own GPUs, Qwen4 35B for chat, Stable Diffusion XL and FLUX for images, CogVideoX for video, and resells GPT, Claude and Gemini beside them from a single token balance.",
-  "finish": "A free account really does give 30,000 tokens a day and images come out of that pool, but the pool is the cap: about 30 images or 300 chat replies, video needs purchased tokens, and every model with a recognisable name behind it is refused until you buy some.",
-  "limits": [
-    "6,000 tokens a day with no account and 30,000 with a free account, reset every 24 hours at midnight UTC. Our new account read 6,000/6,000 after signup and only reached 30,000/30,000 once the emailed code was entered.",
-    "The daily pool pays for the self-hosted models only. Pick GPT, Claude or Gemini in chat and the page answers: your free daily tokens only work with the free self-hosted model, Qwen4 35B.",
-    "The chat model picker lists a group of third-party models under “5 of 5 free messages left today”. On our free account, Claude Haiku 5.5 and gpt-oss-120b both refused with “requires purchased tokens to use”, so the five a day did not work for us.",
-    "Video is the one thing the pool never covers: the video page says “Video generation is for paid accounts” and the clip length selector stays locked on a free account.",
-    "The home page calls images, music and chat “uncapped”. The cap is the 30,000-token pool, which the same page works out as about 300 chat messages or 30 images a day.",
-    "The video page quotes about 30,000 tokens for a 3-second clip while the pricing page quotes about 30,000 for a minute of video. We could not test a clip, because video needs purchased tokens.",
-    "The terms call the daily allowance best-effort and allow it to change at any time without notice.",
-    "Image generation reported “Could not reach the image service” on every attempt we made, while the image itself was generated and saved each time. The files were fine; the error message was wrong."
+ "slug": "free-ai",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-22",
+ "summary": "free.ai is one site that runs open-source models on its own GPUs, Qwen4 35B for chat, Stable Diffusion XL and FLUX for images, CogVideoX for video, and resells GPT, Claude and Gemini beside them from a single token balance.",
+ "finish": "A free account really does give 30,000 tokens a day and images come out of that pool, but the pool is the cap: about 30 images or 300 chat replies, video needs purchased tokens, and every model with a recognisable name behind it is refused until you buy some.",
+ "limits": [
+  "6,000 tokens a day with no account and 30,000 with a free account, reset every 24 hours at midnight UTC. Our new account read 6,000/6,000 after signup and only reached 30,000/30,000 once the emailed code was entered.",
+  "The daily pool pays for the self-hosted models only. Pick GPT, Claude or Gemini in chat and the page answers: your free daily tokens only work with the free self-hosted model, Qwen4 35B.",
+  "The chat model picker lists a group of third-party models under “5 of 5 free messages left today”. On our free account, Claude Haiku 5.5 and gpt-oss-120b both refused with “requires purchased tokens to use”, so the five a day did not work for us.",
+  "Video is the one thing the pool never covers: the video page says “Video generation is for paid accounts” and the clip length selector stays locked on a free account.",
+  "The home page calls images, music and chat “uncapped”. The cap is the 30,000-token pool, which the same page works out as about 300 chat messages or 30 images a day.",
+  "The video page quotes about 30,000 tokens for a 3-second clip while the pricing page quotes about 30,000 for a minute of video. We could not test a clip, because video needs purchased tokens.",
+  "The terms call the daily allowance best-effort and allow it to change at any time without notice.",
+  "Image generation reported “Could not reach the image service” on every attempt we made, while the image itself was generated and saved each time. The files were fine; the error message was wrong."
+ ],
+ "table": {
+  "title": "What the daily tokens buy",
+  "caption": "Measured on a free account on 22 December 2026, against free.ai's own token prices.",
+  "head": [
+   "Item",
+   "Tokens"
   ],
-  "table": {
-    "title": "What the daily tokens buy",
-    "caption": "Measured on a free account on 22 December 2026, against free.ai's own token prices.",
-    "head": [
-      "Item",
-      "Tokens"
-    ],
-    "rows": [
-      [
-        "Free account, per day",
-        "30,000"
-      ],
-      [
-        "No account, per day",
-        "6,000"
-      ],
-      [
-        "Chat reply, Qwen4 35B",
-        "about 100 (our three-sentence reply: 60 in the account history)"
-      ],
-      [
-        "Image, Stable Diffusion XL",
-        "about 1,000 (measured: 1,000)"
-      ],
-      [
-        "Image, FLUX.2 Klein",
-        "about 5,000 (measured: 5,000)"
-      ],
-      [
-        "Song",
-        "about 2,000"
-      ],
-      [
-        "Video, 3 seconds of CogVideoX",
-        "about 30,000, purchased tokens only"
-      ],
-      [
-        "Any GPT, Claude or Gemini model",
-        "purchased tokens only in our test"
-      ]
-    ],
-    "source": "free.ai pricing, chat and video pages, and our account's generation history, read 22 December 2026."
-  },
-  "free_plan": {
-    "read_date": "2026-12-22",
-    "sources": [
-      "https://free.ai/pricing/",
-      "https://free.ai/models/",
-      "https://free.ai/chat/",
-      "https://free.ai/image/",
-      "https://free.ai/video/",
-      "https://free.ai/signup/",
-      "https://free.ai/terms/"
-    ]
-  },
+  "rows": [
+   [
+    "Free account, per day",
+    "30,000"
+   ],
+   [
+    "No account, per day",
+    "6,000"
+   ],
+   [
+    "Chat reply, Qwen4 35B",
+    "about 100 (our three-sentence reply: 60 in the account history)"
+   ],
+   [
+    "Image, Stable Diffusion XL",
+    "about 1,000 (measured: 1,000)"
+   ],
+   [
+    "Image, FLUX.2 Klein",
+    "about 5,000 (measured: 5,000)"
+   ],
+   [
+    "Song",
+    "about 2,000"
+   ],
+   [
+    "Video, 3 seconds of CogVideoX",
+    "about 30,000, purchased tokens only"
+   ],
+   [
+    "Any GPT, Claude or Gemini model",
+    "purchased tokens only in our test"
+   ]
+  ],
+  "source": "free.ai pricing, chat and video pages, and our account's generation history, read 22 December 2026."
+ },
+ "free_plan": {
+  "read_date": "2026-12-22",
   "sources": [
-    "https://free.ai/",
-    "https://free.ai/pricing/",
-    "https://free.ai/models/",
-    "https://free.ai/chat/",
-    "https://free.ai/image/",
-    "https://free.ai/video/",
-    "https://free.ai/tools/",
-    "https://free.ai/signup/",
-    "https://free.ai/about/",
-    "https://free.ai/terms/",
-    "https://free.ai/privacy/"
-  ],
-  "video": {
-    "status": "none"
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://free.ai/",
-    "disclosure": ""
-  },
-  "shots": [
-    {
-      "src": "../assets/shot-free-ai-chat.jpg",
-      "alt": "free.ai chat on a free account, showing the question asked and Qwen4 35B's reply",
-      "caption": "The chat on a free account: the question we typed, and Qwen4 35B answering it with what the plan includes.",
-      "date": "2026-12-22"
-    },
-    {
-      "src": "../assets/shot-free-ai-image.jpg",
-      "alt": "free.ai image generator on a free account, showing a generated lantern scene",
-      "caption": "The image generator on the same account: one Stable Diffusion XL render, and the error the page shows while the file is saved anyway.",
-      "date": "2026-12-22"
-    },
-    {
-      "src": "../assets/shot-free-ai-account.jpg",
-      "alt": "free.ai account page showing the daily token counter",
-      "caption": "The account page: 22,874 of the day's 30,000 tokens left, nothing purchased, and the day's generations listed below.",
-      "date": "2026-12-22",
-      "wide": true
-    },
-    {
-      "src": "../assets/shot-free-ai-video.jpg",
-      "alt": "free.ai video page on a free account, saying video generation is for paid accounts",
-      "caption": "The video page on a free account: it says video generation is for paid accounts.",
-      "date": "2026-12-22",
-      "wide": true
-    }
+   "https://free.ai/pricing/",
+   "https://free.ai/models/",
+   "https://free.ai/chat/",
+   "https://free.ai/image/",
+   "https://free.ai/video/",
+   "https://free.ai/signup/",
+   "https://free.ai/terms/"
   ]
+ },
+ "sources": [
+  "https://free.ai/",
+  "https://free.ai/pricing/",
+  "https://free.ai/models/",
+  "https://free.ai/chat/",
+  "https://free.ai/image/",
+  "https://free.ai/video/",
+  "https://free.ai/tools/",
+  "https://free.ai/signup/",
+  "https://free.ai/about/",
+  "https://free.ai/terms/",
+  "https://free.ai/privacy/"
+ ],
+ "video": {
+  "status": "none"
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://free.ai/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-free-ai-chat.jpg",
+   "alt": "free.ai chat on a free account, showing the question typed and Qwen4 35B's reply about the plan",
+   "text": "Asked plainly on a free account, the chat answers with what the plan includes and what needs bought tokens:",
+   "caption": "The question we typed, and Qwen4 35B answering it. The model picker in the corner is the free self-hosted one; the 6,000 and 30,000 figures it quotes are the daily pool.",
+   "date": "2026-12-22",
+   "after": "summary"
+  },
+  {
+   "src": "../assets/shot-free-ai-video.jpg",
+   "alt": "free.ai video page on a free account, saying video generation is for paid accounts",
+   "text": "The video page, on the same free account:",
+   "caption": "The video page on a free account says video generation is for paid accounts, and the clip length selector stays locked.",
+   "date": "2026-12-22",
+   "after": "limits"
+  },
+  {
+   "src": "../assets/shot-free-ai-account.jpg",
+   "alt": "free.ai account page showing the daily token counter and the number of generations",
+   "text": "The account page on the day of these tests:",
+   "caption": "22,874 of the day's 30,000 tokens left, nothing purchased, and five generations made. The counter is the whole free plan; nothing above it is a paid balance.",
+   "date": "2026-12-22",
+   "after": "allowance"
+  },
+  {
+   "src": "../assets/shot-free-ai-image.jpg",
+   "alt": "free.ai image generator on a free account, showing one generated lantern street scene",
+   "text": "One render from that pool, made while the page was showing its error:",
+   "caption": "Stable Diffusion XL on the free account: the file was generated and saved, and the download, share and upscale buttons all worked, while the page reported it could not reach the image service.",
+   "date": "2026-12-22",
+   "after": "table"
+  }
+ ]
 }
