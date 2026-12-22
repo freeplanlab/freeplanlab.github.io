@@ -331,6 +331,30 @@ def fill(html, name, block):
     return html
 
 
+
+def sync_home_video_stat():
+    """The home stat next to the tool count says exactly what it counts: the tool pages
+    that play an episode. Counted from the records and checked against the pages themselves,
+    so the number and the label cannot drift apart."""
+    import json
+    cat = json.load(open(os.path.join(ROOT, "data", "catalogue.json"), encoding="utf-8"))
+    playing = []
+    for t in cat["tools"]:
+        if ((t.get("video") or {}).get("status") or "").lower() != "published":
+            continue
+        page = os.path.join(ROOT, "tools", t["slug"] + ".html")
+        if os.path.exists(page) and "youtube-nocookie.com/embed" in open(page, encoding="utf-8").read():
+            playing.append(t["slug"])
+    n = len(playing)
+    idx_path = os.path.join(ROOT, "index.html")
+    idx = open(idx_path, encoding="utf-8").read()
+    new, k = re.subn(r'<a href="videos\.html"><b>\d+</b>[^<]*</a>',
+                     '<a href="videos.html"><b>%d</b> Pages with a Video</a>' % n, idx, count=1)
+    if k:
+        open(idx_path, "w", encoding="utf-8").write(new)
+    print("pages playing an episode:", n, "| home stat written:", bool(k))
+    return playing
+
 def main():
     html = open(page(), encoding="utf-8").read()
     problems = catalogue_check(tool_cards(html))
@@ -356,6 +380,7 @@ def main():
     print("cards tagged:", len(re.findall(r'data-tags="', html)))
     print("featured:", [s for s, _ in sorted(coverage(titles).items(), key=lambda kv: -kv[1][0])[:4]])
     print("videos counted:", len(titles))
+    sync_home_video_stat()
 
 
 if __name__ == "__main__":
