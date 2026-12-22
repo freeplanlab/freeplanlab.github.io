@@ -369,6 +369,31 @@ def says_the_same(lede, text, need=0.55):
     return sum(1 for w in stems if w in head) / len(stems) >= need
 
 
+def _img_size(path):
+    """Width and height read from a JPEG/PNG header, so a capture that is already square can be
+    laid out to fit a phone instead of scrolling sideways like a wide one."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read(262144)
+    except OSError:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+    i, n = 2, len(data)
+    while i + 9 < n:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        m = data[i + 1]
+        if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            return (int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big"))
+        if m == 0xD8 or m == 0xD9 or 0xD0 <= m <= 0xD7:
+            i += 2
+            continue
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    return None
+
+
 def shots_block(guide, anchor="end"):
     """Real captures of the tool itself, placed under the paragraph each one illustrates.
     A shot names its anchor (summary, limits, allowance, table or end) and may carry the
@@ -381,9 +406,11 @@ def shots_block(guide, anchor="end"):
     for sh in shots:
         lead = ('  <p>%s</p>\n' % html.escape(sh["text"])) if sh.get("text") else ""
         when = ('<span class="cap-date">Captured %s</span>' % html.escape(long_date(sh["date"]))) if sh.get("date") else ""
-        out.append('  <figure class="shot">%s<img src="%s" alt="%s" loading="lazy">'
+        size = _img_size(os.path.join(ROOT, sh["src"].replace("../", "", 1)))
+        sq = " sq" if size and abs(size[0] - size[1]) <= max(size) * 0.02 else ""
+        out.append('  <figure class="shot%s">%s<img src="%s" alt="%s" loading="lazy">'
                    '<figcaption>%s%s</figcaption></figure>\n'
-                   % (lead, html.escape(sh["src"], quote=True),
+                   % (sq, lead, html.escape(sh["src"], quote=True),
                       html.escape(sh.get("alt") or sh.get("caption") or "", quote=True),
                       html.escape(sh.get("caption") or ""), when))
     return "".join(out)
@@ -1020,7 +1047,7 @@ def write_tools(text):
 # ---------------------------------------------------------------- design system
 # One stylesheet and one body class on every page, generated or hand-written, applied
 # after the build has written its files so nothing can miss it.
-V2_VER = 19
+V2_VER = 20
 V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
 V2_JS = """<script>
 (function(){

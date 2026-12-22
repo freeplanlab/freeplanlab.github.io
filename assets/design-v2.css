@@ -278,6 +278,9 @@ body.v2 .reveal.in{opacity:1;transform:none}
   body.v2 figure.shot{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
     -webkit-overflow-scrolling:touch;padding-bottom:4px}
   body.v2 figure.shot img{width:720px;max-width:none}
+  /* a square capture fits the phone column instead of scrolling sideways */
+  body.v2 figure.shot.sq{overflow-x:visible}
+  body.v2 figure.shot.sq img{width:100%;max-width:100%;aspect-ratio:1/1}
   body.v2 figure.shot>p,body.v2 figure.shot figcaption{max-width:none;width:min(100%,420px)}
   body.v2 .wrap{padding:0 18px}
   body.v2 .toolhead h1{letter-spacing:-.028em}
