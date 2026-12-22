@@ -483,13 +483,15 @@ def short_video_page(src, sec, tool):
         out = button
 
     table_html = table_block(guide)
+    v2 = r["slug"] in REDESIGN_SLUGS
 
     desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
                       if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
     return (
         head(src, r["slug"], "Is %s free?" % r["name"], desc)
         + (PREVIEW_HEAD if r["slug"] in PREVIEW_SLUGS else "")
-        + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
+        + (REDESIGN_HEAD if v2 else "")
+        + "\n<body%s>\n" % (' class="v2"' if v2 else "") + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
   <div class="crumbs mono"><a href="../index.html">FreePlan Lab</a> / <a href="../tools.html">Tools</a> / <a href="%(secfile)s.html">%(sectitle)s</a> / %(name)s</div>
@@ -527,6 +529,7 @@ def short_video_page(src, sec, tool):
             "out": out,
             "alllink": all_link(sec),
         }
+        + (REDESIGN_JS if v2 else "")
         + footer + "\n</body>\n</html>\n"
     )
 
@@ -737,6 +740,24 @@ GUIDES = os.path.join(ROOT, "data", "guides")
 
 # Design preview on one page until the shape is approved: one typeface, one heading treatment.
 PREVIEW_SLUGS = {"pixverse"}
+
+# Design v2 preview: a lit, dark surface on one page until the shape is approved.
+REDESIGN_SLUGS = {"free-ai"}
+REDESIGN_HEAD = ('\n<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
+                 '\n<link rel="stylesheet" href="../assets/design-v2.css?v=1">')
+REDESIGN_JS = """
+<script>
+(function(){
+  var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
+  if(!('IntersectionObserver' in window)||!els.length){return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
+    {rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  els.forEach(function(e,i){e.classList.add('reveal');
+    e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
+})();
+</script>
+"""
 PREVIEW_HEAD = ('\n<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
                 '\n<link rel="stylesheet" href="../assets/design-preview.css?v=10">')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9 ._/+&#39;-]{2,}")
