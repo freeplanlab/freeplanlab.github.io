@@ -1019,7 +1019,7 @@ def write_tools(text):
 # ---------------------------------------------------------------- design system
 # One stylesheet and one body class on every page, generated or hand-written, applied
 # after the build has written its files so nothing can miss it.
-V2_VER = 10
+V2_VER = 11
 V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
 V2_JS = """<script>
 (function(){
@@ -1068,6 +1068,46 @@ def v2ify(path):
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return True
+
+
+def pband_all():
+    """Wrap the crumbs + toolhead block that opens a tool page in <div class="pband">,
+    so every page opens with the same band-and-line structure as the home page."""
+    import glob
+    changed = 0
+    for path in glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(TOOLDIR, "*.html")):
+        try:
+            s = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        if 'class="pband"' in s:
+            continue
+        i = s.find('<div class="crumbs')
+        if i < 0:
+            continue
+        j = s.find('<div class="toolhead">', i)
+        if j < 0:
+            continue
+        k = j + len('<div class="toolhead">')
+        depth = 1
+        while depth > 0:
+            nd = s.find('<div', k)
+            nc = s.find('</div>', k)
+            if nc < 0:
+                break
+            if 0 <= nd < nc:
+                depth += 1
+                k = nd + 4
+            else:
+                depth -= 1
+                k = nc + 6
+        if depth != 0:
+            continue
+        s = s[:i] + '<div class="pband">' + s[i:k] + '</div>' + s[k:]
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(s)
+        changed += 1
+    return changed
 
 
 def v2ify_all():
@@ -1162,6 +1202,7 @@ def main():
     print("held for a date conflict (page vs catalogue):",
           ", ".join("%s (page %s, catalogue %s)" % k for k in held_date) or "none")
     print("removed:", ", ".join(removed) or "none")
+    print("page bands applied to %d page(s)" % pband_all())
     print("design system applied to %d page(s)" % v2ify_all())
 
 
