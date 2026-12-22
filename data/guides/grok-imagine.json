@@ -26,5 +26,15 @@
     "kind": "official",
     "url": "https://grok.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-grok-imagine-home.jpg",
+      "alt": "Grok's page on 22 December 2026: What's on the agenda today?, with a prompt box and a Create an image option",
+      "text": "What Grok's page shows:",
+      "caption": "Grok's page on 22 December 2026: What's on the agenda today?, with a prompt box reading ask, create images, or build anything, and Create an image as one of the starting options.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

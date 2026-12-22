@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://replit.com/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-replit-home.jpg",
+      "alt": "Replit's homepage on 22 December 2026: What will you build?, with a prompt box and Website, Mobile, Design, Slides and Animation",
+      "text": "What Replit's homepage shows:",
+      "caption": "Replit's homepage on 22 December 2026: What will you build?, turn ideas into apps in minutes, with a prompt box and Website, Mobile, Design, Slides and Animation.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://bolt.new/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-bolt-home.jpg",
+      "alt": "bolt.new's homepage on 22 December 2026: What will you build today?, with a prompt box and a Build now button",
+      "text": "What bolt.new's homepage shows:",
+      "caption": "bolt.new's homepage on 22 December 2026: What will you build today?, over a prompt box with a Build now button and Website, App, Prototype and Slides choices.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }

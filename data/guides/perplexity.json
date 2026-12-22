@@ -27,5 +27,15 @@
     "kind": "official",
     "url": "https://www.perplexity.ai/",
     "disclosure": ""
-  }
+  },
+  "shots": [
+    {
+      "src": "../assets/shot-perplexity-home.jpg",
+      "alt": "Perplexity's homepage on 22 December 2026: What do you want to know?, with a prompt box set to Search",
+      "text": "What Perplexity's homepage shows:",
+      "caption": "Perplexity's homepage on 22 December 2026: What do you want to know?, over an ask anything box with Search, Computer and a model picker.",
+      "date": "2026-12-22",
+      "after": "summary"
+    }
+  ]
 }
