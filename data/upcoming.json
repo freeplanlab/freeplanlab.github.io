@@ -2,14 +2,6 @@
  "note": "Scheduled uploads as read from Studio on 23 December 2026, 05:24 EET. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
-   "date": "2026-12-23",
-   "time": "05:30",
-   "kind": "short",
-   "id": "Q22iccZTUAs",
-   "title": "Gemini Notebook Free: The Limit Isn't Notebooks",
-   "tool": "Gemini Notebook"
-  },
-  {
    "date": "2026-12-24",
    "time": "05:30",
    "kind": "short",
