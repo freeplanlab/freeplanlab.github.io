@@ -143,7 +143,9 @@ def main():
         if new != text:
             print("videos.html: Coming up block is out of date", file=sys.stderr)
             return 1
-        print("Coming up block is current: %d scheduled line(s)" % len(doc["items"]))
+        print("Coming up block is current: %d scheduled line(s), %d without a date"
+              % (sum(1 for i in doc["items"] if i.get("date")),
+                 sum(1 for i in doc["items"] if not i.get("date"))))
         return 0
     if new != text:
         with open(PAGE, "w", encoding="utf-8") as f:
