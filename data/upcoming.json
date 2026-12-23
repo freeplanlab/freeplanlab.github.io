@@ -99,6 +99,14 @@
   },
   {
    "date": "2027-01-01",
+   "time": "05:30",
+   "kind": "short",
+   "id": null,
+   "title": "AI Tools Throw a New Year Party - FreePlan Lab 2027",
+   "tool": "FreePlan Lab"
+  },
+  {
+   "date": "2027-01-01",
    "time": "17:00",
    "kind": "episode",
    "id": "WIx_z2dMQE8",
