@@ -50,7 +50,7 @@ TEMPLATE = """<!doctype html>
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
-<link rel="stylesheet" href="../assets/style.css?v=11">
+<link rel="stylesheet" href="../assets/style.css?v=31">
 {jsonld}
 </head>
 <body>

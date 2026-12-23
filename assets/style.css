@@ -1195,3 +1195,4 @@ a.card .nm{display:block;line-height:1.15}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 .shot figcaption{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--ink)}
 .shot figcaption .cap-date{display:block;margin-top:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8C8477}
+@media(max-width:600px){#toTop{position:static;display:flex;margin:20px auto 0;box-shadow:none}}

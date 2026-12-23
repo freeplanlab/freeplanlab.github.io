@@ -16,6 +16,7 @@ import html
 import json
 import os
 import sys
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "upcoming.json")
@@ -41,6 +42,23 @@ def when(iso, time):
     d = datetime.date.fromisoformat(iso)
     return "%s %d %s %d &middot; %s" % (
         d.strftime("%a"), d.day, d.strftime("%B"), d.year, html.escape(time))
+
+
+def today():
+    return datetime.datetime.now(ZoneInfo("Africa/Cairo")).date()
+
+
+def prune_overdue(doc):
+    """A scheduled line stays up for the whole of its own day, then comes off the next
+    morning: a past date under "Coming up" reads as broken, and hiding it silently would
+    hide a real miss. main() prints what came off so the sweep can report it."""
+    now = today()
+    keep, gone = [], []
+    for it in doc.get("items") or []:
+        d = datetime.date.fromisoformat(it["date"])
+        (gone if d < now else keep).append(it)
+    doc["items"] = keep
+    return gone
 
 
 def render(doc):
@@ -86,6 +104,12 @@ def main():
             save(doc)
         print("dropped %d scheduled line(s) now public: %s"
               % (dropped, ", ".join(live)))
+    gone = prune_overdue(doc)
+    if gone:
+        save(doc)
+        for it in gone:
+            print("overdue, off the block: %s %s, %s (%s), never went public"
+                  % (it["date"], it["time"], it["title"], it["id"]))
     block = render(doc)
     text = open(PAGE, encoding="utf-8").read()
     if START in text and END in text:
