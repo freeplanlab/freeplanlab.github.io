@@ -1,0 +1,285 @@
+{
+ "note": "Scheduled uploads as read from Studio on 23 December 2026, 05:24 EET. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
+ "items": [
+  {
+   "date": "2026-12-23",
+   "time": "05:30",
+   "kind": "short",
+   "id": "Q22iccZTUAs",
+   "title": "Gemini Notebook Free: The Limit Isn't Notebooks",
+   "tool": "Gemini Notebook"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "05:30",
+   "kind": "short",
+   "id": "DeowvB9Wo9c",
+   "title": "Grok Free Plan: No Number, By Design",
+   "tool": "Grok"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "3HHsi9BS28o",
+   "title": "Muse vs Kling, Flow and Runway: Free Limits",
+   "tool": "Muse Video 2"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "05:30",
+   "kind": "short",
+   "id": "n1JVRcdJe0A",
+   "title": "Leonardo Free: 150 Fast Tokens a Day",
+   "tool": "Leonardo"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "05:30",
+   "kind": "short",
+   "id": "JCI2vO2A510",
+   "title": "Perplexity Free Plan: 3 Searches a Day",
+   "tool": "Perplexity"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "jbPBYdG99-0",
+   "title": "Kling AI Free Plan: 66 Credits, No Commercial Use",
+   "tool": "Kling"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "05:30",
+   "kind": "short",
+   "id": "eiedt8SLzgw",
+   "title": "Kling Free Plan: 66 Credits, Then It Stops",
+   "tool": "Kling"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "05:30",
+   "kind": "short",
+   "id": "9IhEqfObDyw",
+   "title": "Udio Free: 10 Credits a Day, 100 a Month",
+   "tool": "Udio"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "bn5q_Fn4GP4",
+   "title": "Kling vs Runway vs Dreamina vs Flow: Free Plans",
+   "tool": "Kling"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "05:30",
+   "kind": "short",
+   "id": "fezKVsfzDkc",
+   "title": "Synthesia Free: 500 Credits a Month, Watermarked",
+   "tool": "Synthesia"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "05:30",
+   "kind": "short",
+   "id": "MGE6WtsYdso",
+   "title": "GitHub Copilot Free: 2,000 Completions a Month",
+   "tool": "GitHub Copilot"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "j73V-1wD23A",
+   "title": "Google Flow Free Plan: 50 Credits a Day",
+   "tool": "Google Flow"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "05:30",
+   "kind": "short",
+   "id": "DI3upkq3ArA",
+   "title": "Google Flow Free Plan: 50 Credits a Day, Then Nothing",
+   "tool": "Google Flow"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "WIx_z2dMQE8",
+   "title": "Runway Free Plan: 125 Credits Promised, 0 Given",
+   "tool": "Runway"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "05:30",
+   "kind": "short",
+   "id": "nteSPcAL1QU",
+   "title": "Runway Free Plan: 125 Credits Promised, 0 Given",
+   "tool": "Runway"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "05:30",
+   "kind": "short",
+   "id": "zKQYkAGe-IQ",
+   "title": "HeyGen Free: 3 Videos a Month, Watermarked",
+   "tool": "HeyGen"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "mMcUraT-LC0",
+   "title": "Kling vs Runway Free Plans: Which One Lets You Sell",
+   "tool": "Kling"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "05:30",
+   "kind": "short",
+   "id": "QvGL5fsa60w",
+   "title": "Kling vs Runway Free Plans: Only 2 of 4 Refill Tomorrow",
+   "tool": "Kling"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "05:30",
+   "kind": "short",
+   "id": "qZXs8fnQ9oU",
+   "title": "Otter Free: 300 Minutes a Month, 3 File Imports",
+   "tool": "Otter"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "cDOMgVMhy3k",
+   "title": "HydraLabs Free: 7 Days, but the Terms Say $1",
+   "tool": "HydraLabs"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "05:30",
+   "kind": "short",
+   "id": "jwE-NDJuTUU",
+   "title": "HydraLabs Free: $1 Buys 168 Hours, Not a Free Plan",
+   "tool": "HydraLabs"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "05:30",
+   "kind": "short",
+   "id": "r_UaaTYvgFY",
+   "title": "Krea Free: 100 Units a Day",
+   "tool": "Krea"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "jsPONlR35Fo",
+   "title": "Seedance 2.6 vs Kling 4.5 vs Muse Video 2 vs HappyWan",
+   "tool": "Seedance"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "05:30",
+   "kind": "short",
+   "id": "DQlPvUgM_z0",
+   "title": "4 Free AI Video Plans: One Clip Costs 148 Credits",
+   "tool": "Roundup"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "05:30",
+   "kind": "short",
+   "id": "9WfwTL_aztY",
+   "title": "Adobe Firefly Free: Daily Generations, No Number",
+   "tool": "Adobe Firefly"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "BSze9DhlgfE",
+   "title": "Seedance 2.6 Free: What the Free Plans Actually Give",
+   "tool": "Seedance"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "05:30",
+   "kind": "short",
+   "id": "4Odh50131BM",
+   "title": "Seedance 2.6 Is Free on Dreamina. One Clip Costs 148",
+   "tool": "Seedance"
+  },
+  {
+   "date": "2027-01-11",
+   "time": "05:30",
+   "kind": "short",
+   "id": "1rxmrggBJh0",
+   "title": "4 Free AI Video Tools: Only 1 Gives You Credits Again",
+   "tool": "Roundup"
+  },
+  {
+   "date": "2027-01-11",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "ufSZV4aRGmE",
+   "title": "Higgsfield Free Credits: What the Free Plan Actually Buys",
+   "tool": "Higgsfield"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "05:30",
+   "kind": "short",
+   "id": "E_1qTkjZv_g",
+   "title": "Higgsfield Free: No Monthly Credits, 10 Once",
+   "tool": "Higgsfield"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "05:30",
+   "kind": "short",
+   "id": "d5AjHTlkB7Y",
+   "title": "4 Free AI Video Plans: Only 2 Refill Tomorrow",
+   "tool": "Roundup"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "LcbHf5Y5Qy8",
+   "title": "Claude Free Plan: The 5-Hour Limit, No Usage Meter",
+   "tool": "Claude"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "05:30",
+   "kind": "short",
+   "id": "5z01x6hpjOY",
+   "title": "Claude Free: A Limit Nobody Publishes",
+   "tool": "Claude"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "mAjyGZyddtE",
+   "title": "ElevenLabs Free Plan: 10,000 Credits a Month",
+   "tool": "ElevenLabs"
+  },
+  {
+   "date": "2027-01-16",
+   "time": "05:30",
+   "kind": "short",
+   "id": "IpF09fdqAuM",
+   "title": "ElevenLabs Free: 10,000 Credits Is About 10 Minutes",
+   "tool": "ElevenLabs"
+  }
+ ]
+}
