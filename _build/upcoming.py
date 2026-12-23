@@ -55,6 +55,9 @@ def prune_overdue(doc):
     now = today()
     keep, gone = [], []
     for it in doc.get("items") or []:
+        if not it.get("date"):
+            keep.append(it)          # no date yet, so it cannot be overdue
+            continue
         d = datetime.date.fromisoformat(it["date"])
         (gone if d < now else keep).append(it)
     doc["items"] = keep
@@ -62,8 +65,9 @@ def prune_overdue(doc):
 
 
 def render(doc):
-    items = doc.get("items") or []
-    if not items:
+    items = [i for i in (doc.get("items") or []) if i.get("date")]
+    undated = [i for i in (doc.get("items") or []) if not i.get("date")]
+    if not items and not undated:
         return START + "\n" + END
     out = [START]
     out.append('  <div class="sec-h" style="margin-top:44px"><h2>Coming up</h2>'
@@ -86,6 +90,20 @@ def render(doc):
                    % html.escape(it.get("tool") or ""))
         out.append('    </li>')
     out.append('  </ol>')
+    if undated:
+        out.append('  <p class="sect-sub" style="margin-top:18px">Planned, with no date set yet, '
+                   'so it is not counted above:</p>')
+        out.append('  <ul style="list-style:none;margin:8px 0 0;padding:0">')
+        for it in undated:
+            out.append('    <li style="padding:10px 0;border-bottom:1px solid rgba(28,22,12,.10)">')
+            out.append('      <div class="mono" style="font-size:12px;letter-spacing:.06em;'
+                       'color:#8C8477;text-transform:uppercase">Date to be set &middot; %s</div>'
+                       % ("Episode" if it.get("kind") == "episode" else "Short"))
+            out.append('      <div style="font-weight:600;margin-top:4px">%s</div>' % html.escape(it["title"]))
+            out.append('      <div style="font-size:13px;color:#6F675B;margin-top:3px">%s</div>'
+                       % html.escape(it.get("tool") or ""))
+            out.append('    </li>')
+        out.append('  </ul>')
     out.append(END)
     return "\n".join(out)
 
@@ -130,10 +148,13 @@ def main():
     if new != text:
         with open(PAGE, "w", encoding="utf-8") as f:
             f.write(new)
-    print("Coming up: %d scheduled line(s), %d episode(s), %d short(s)"
-          % (len(doc["items"]),
-             sum(1 for i in doc["items"] if i.get("kind") == "episode"),
-             sum(1 for i in doc["items"] if i.get("kind") == "short")))
+    dated = [i for i in doc["items"] if i.get("date")]
+    undated = [i for i in doc["items"] if not i.get("date")]
+    print("Coming up: %d scheduled line(s), %d episode(s), %d short(s); %d without a date"
+          % (len(dated),
+             sum(1 for i in dated if i.get("kind") == "episode"),
+             sum(1 for i in dated if i.get("kind") == "short"),
+             len(undated)))
     return 0
 
 
