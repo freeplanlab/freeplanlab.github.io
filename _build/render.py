@@ -1002,7 +1002,9 @@ def inject_shot_figures(path, tool):
                 at = j + len("</p>")
     if at < 0:
         return False
-    text = text[:at] + "\n" + block + text[at:]
+    # a fixed seam on both sides: the block ends with its own newline and the page keeps
+    # its blank line, so a second run replaces the same bytes instead of growing the gap
+    text = text[:at] + "\n" + block.rstrip("\n") + "\n\n" + re.sub(r"\A\n+", "", text[at:])
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return True
@@ -1163,7 +1165,10 @@ def v2ify(path):
         attrs = attrs + ' class="v2"'
     text = text[:m.start()] + "<body%s>" % attrs + text[m.end():]
     prefix = "" if os.path.dirname(os.path.abspath(path)) == ROOT else "../"
-    text = text.replace("</head>", (V2_LINK % prefix) + "\n</head>", 1)
+    # a page generated from tools.html already carries the link: adding a second one
+    # made every build a 94-file diff of duplicate stylesheet lines
+    if "design-v2.css" not in text:
+        text = text.replace("</head>", (V2_LINK % prefix) + "\n</head>", 1)
     text = text.replace("</body>", V2_JS + "\n</body>", 1)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
