@@ -477,15 +477,26 @@ def short_video_page(src, sec, tool):
     cu = r.get("commercial_use") or {}
     covered = ("commercial", "personal use", "paid work", "business use")
     already = any(any(k in str(x).lower() for k in covered) for x in limits)
+    # a rights sentence only makes sense where a free plan exists: on a tool with no free plan
+    # the rights belong to subscribers, and the record's own note says so
+    no_free_plan = fp["status"] == "none_listed" and not verified
     if (cu.get("status") or "") == "not_allowed" and not already:
         note = (cu.get("note") or "").strip()
         if note:
             line = "Commercial use: " + note[0].lower() + note[1:]
+        elif no_free_plan:
+            line = ""
         else:
             line = "Commercial use is not included on the free plan."
-        limits = limits + [line]
+        if line:
+            limits = limits + [line]
     elif (cu.get("status") or "") == "allowed" and not already:
-        limits = limits + ["Commercial use is allowed on the free plan, as the vendor states it."]
+        note = (cu.get("note") or "").strip()
+        if no_free_plan:
+            if note:
+                limits = limits + ["Commercial use: " + note[0].lower() + note[1:]]
+        else:
+            limits = limits + ["Commercial use is allowed on the free plan, as the vendor states it."]
 
     warn = ""
     for wr in (r.get("output_restrictions") or []):
