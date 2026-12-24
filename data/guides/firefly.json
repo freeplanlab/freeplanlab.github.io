@@ -2,12 +2,11 @@
   "slug": "firefly",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-24",
   "summary": "Adobe Firefly generates and edits images from prompts. A free account can use the included generations to make an image or test a variation.",
   "finish": "Adobe does not publish a single daily generation count that applies to every free account.",
   "limits": [
-    "Free generation access is limited; check the balance in your account.",
-    "Adobe generally allows commercial use of Firefly output; follow any restriction shown for a specific beta feature."
+    "Free generation access is limited; check the balance in your account."
   ],
   "free_plan": {
     "read_date": "2026-12-17",
