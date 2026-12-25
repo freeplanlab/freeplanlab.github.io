@@ -537,6 +537,14 @@ def short_video_page(src, sec, tool):
     if not out:
         out = button
 
+    extras = ""
+    ex = (guide or {}).get("extra_sources") or []
+    if ex:
+        links = ", ".join('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                          % (html.escape(u, quote=True), html.escape(u)) for u in ex)
+        extras = ('    <p class="src mono">Also read on the vendor&rsquo;s own pages on %s: %s.</p>\n'
+                  % (date, links))
+
     table_html = table_block(guide)
 
     desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
@@ -554,7 +562,7 @@ def short_video_page(src, sec, tool):
   <section class="notes guide" id="guide" lang="en" dir="ltr">
     <p>%(text)s</p>
 %(fig_summary)s%(limits)s%(fig_limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
-%(separate)s%(fig_allowance)s  </section>
+%(extras)s%(separate)s%(fig_allowance)s  </section>
 %(table)s%(fig_table)s%(fig_end)s%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
@@ -570,6 +578,7 @@ def short_video_page(src, sec, tool):
             "warn": warn,
             "separate": separate,
             "table": table_html,
+            "extras": extras,
             "fig_summary": shots_block(guide, "summary"),
             "fig_limits": shots_block(guide, "limits"),
             "fig_allowance": shots_block(guide, "allowance"),

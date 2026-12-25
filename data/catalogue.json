@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "updated": "2026-12-19",
+ "updated": "2026-12-25",
  "rules": [
   "A tool is listed only if it has an official site or official store listing. No dark web, piracy mirrors, repacks or licence dumps.",
   "free_plan.status 'verified' means the vendor's own page (source_url) said so on read_date. Anything else is 'unverified' or 'none_listed' and facts must be empty for 'unverified'.",
@@ -269,6 +269,46 @@
     "disclosure": ""
    },
    "guide_path": "data/guides/midjourney.json"
+  },
+  {
+   "slug": "nano-banana-3",
+   "name": "Nano Banana 3",
+   "vendor": "Google",
+   "origin": "",
+   "official_url": "https://flow.google.com/",
+   "section": "image",
+   "also_in": [],
+   "summary": "Google's image model for precise edits, in the Google Flow studio, the Gemini app and the API.",
+   "existing_page": false,
+   "free_plan": {
+    "status": "verified",
+    "read_date": "2026-12-25",
+    "source_url": "https://support.google.com/flow/answer/16729550",
+    "facts": [
+     "All image generations and upscales in Google Flow cost 0 credits; what limits you is a daily image count per model.",
+     "Without a Google AI plan, Nano Banana 3 native 1K generation is up to 20 images a day in Flow.",
+     "2K upscale is up to 200 a day on every plan, the free one included.",
+     "Native 2K generation, 4K upscale, 8K upscale, Image Extract and SVG Editor are not available without a Google AI plan.",
+     "The daily count resets 24 hours after your first generation with that model; a generation that fails or is blocked by a safety filter does not count.",
+     "In the Gemini app Google publishes no image count: usage is compute based and refreshes every five hours until you reach a weekly limit."
+    ],
+    "note": "Google Flow's help pages read 2026-12-25 on their desktop version, which carries the Nano Banana 3 rows; the same article's mobile version does not.",
+    "card_line": "any Google account with no paid plan gets 20 native 1K images a day in Google Flow; native 2K and above need a Google AI plan."
+   },
+   "commercial_use": {
+    "status": "unverified",
+    "note": "Not stated on the pages read."
+   },
+   "video": {
+    "status": "coming_soon",
+    "url": null
+   },
+   "outbound": {
+    "kind": "official",
+    "url": "https://flow.google.com/",
+    "disclosure": ""
+   },
+   "guide_path": "data/guides/nano-banana-3.json"
   },
   {
    "slug": "recraft",

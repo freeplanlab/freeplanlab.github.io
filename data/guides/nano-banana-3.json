@@ -1,0 +1,60 @@
+{
+ "slug": "nano-banana-3",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-25",
+ "summary": "Nano Banana 3 is Google's image model for editing: it picks one object out of a picture and changes it while the rest of the scene stays, splits an image into layers, and keeps a character consistent across turns.",
+ "finish": "On a Google account with no paid plan the useful part is 20 native 1K images a day in Google Flow, at no credit cost; the layer tools and anything above 1K need a Google AI plan.",
+ "limits": [
+  "Free, meaning a Google account with no Google AI plan: up to 20 native 1K images a day in Google Flow.",
+  "Image generation and upscales in Flow cost 0 credits, so the monthly credit allowance is not what stops you; the daily image count is.",
+  "2K upscale: up to 200 a day on every plan.",
+  "Native 2K generation, 4K upscale, 8K upscale, Image Extract and SVG Editor: not available without a Google AI plan.",
+  "The daily count resets 24 hours after your first generation with that model, and a generation that fails or is safety-blocked does not count."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-25",
+  "sources": [
+   "https://support.google.com/flow/answer/16729550",
+   "https://support.google.com/flow/answer/16352836",
+   "https://support.google.com/gemini/answer/16275805"
+  ]
+ },
+ "sources": [
+  "https://support.google.com/flow/answer/16729550",
+  "https://support.google.com/flow/answer/16352836",
+  "https://support.google.com/gemini/answer/16275805",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+ ],
+ "video": {
+  "status": "coming_soon",
+  "url": null
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://flow.google.com/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-nano-banana-3-launch.jpg",
+   "alt": "Google's launch post for Nano Banana 3 on 25 December 2026: the headline Nano Banana 3 brings precise creative control to your images, a byline, and an illustration of a patterned carpet",
+   "text": "What Google's launch post shows:",
+   "caption": "Google's own announcement leads with precise creative control over your images and a sample render. The post says the model is in the Gemini app, Google Flow and the API, and that it splits an image into layers, makes transparent backgrounds and upscales to 8K.",
+   "date": "2026-12-25",
+   "after": "summary"
+  },
+  {
+   "src": "../assets/shot-nano-banana-3-models.jpg",
+   "alt": "Google Flow Help page on 25 December 2026: Learn about Google Flow models & supported features, saying image features are powered by various Nano Banana models and that plans support different features",
+   "text": "What Flow's help page says about models:",
+   "caption": "Flow's help is where the model list lives, and it states plainly that different models and Google AI plans support different features, with a link to the credit costs. The daily image counts behind this page's limits come from the same help centre, on the image limits page.",
+   "date": "2026-12-25",
+   "after": "limits"
+  }
+ ],
+ "extra_sources": [
+  "https://support.google.com/flow/answer/16352836",
+  "https://support.google.com/gemini/answer/16275805"
+ ]
+}
