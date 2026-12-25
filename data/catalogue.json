@@ -1508,20 +1508,24 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-25",
     "source_url": "https://leonardo.ai/pricing",
     "facts": [
-     "Free users get a daily token allowance that resets every day; the pricing page prints no number for it.",
-     "Token top-up packs can be bought on any plan, including Free, and do not expire while the account is open."
+     "Free is 150 fast tokens a day; the pricing page prints that figure on the Free row.",
+     "The Free row limits model access to Auto, with basic quality settings and one personal collection.",
+     "Free generations belong to Leonardo.Ai; the licence grants you use, including commercial use, but not ownership."
     ],
-    "note": "Re-read 2026-12-19. The page states a daily allowance without a number, so no number is claimed here."
+    "note": "Re-read 2026-12-25. The Free row prints 150 fast tokens a day; the earlier note that the page prints no number was wrong."
    },
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/n1JVRcdJe0A",
+    "title": "Leonardo Free: 150 Fast Tokens a Day",
+    "date": "2026-12-25"
    },
    "outbound": {
     "kind": "official",

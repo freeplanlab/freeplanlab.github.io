@@ -2,14 +2,6 @@
  "note": "Scheduled uploads as read from Studio on 23 December 2026, 05:24 EET. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
-   "date": "2026-12-25",
-   "time": "05:30",
-   "kind": "short",
-   "id": "n1JVRcdJe0A",
-   "title": "Leonardo Free: 150 Fast Tokens a Day",
-   "tool": "Leonardo"
-  },
-  {
    "date": "2026-12-26",
    "time": "05:30",
    "kind": "short",
