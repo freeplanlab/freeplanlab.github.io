@@ -1,41 +1,44 @@
 {
-  "slug": "perplexity",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-20",
-  "summary": "Perplexity searches the web and writes answers with citations. On Standard, you can research a straightforward question and open the sources to check the claims yourself.",
-  "finish": "More involved Pro or Research searches use separate allowances.",
-  "limits": [
-    "Basic search is available on Standard.",
-    "Up to 3 Pro searches per day.",
-    "One Research query per month."
-  ],
-  "free_plan": {
-    "read_date": "2026-12-20",
-    "sources": [
-      "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html"
-    ]
-  },
+ "slug": "perplexity",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-26",
+ "summary": "Perplexity searches the web and writes answers with citations. On Standard, you can research a straightforward question and open the sources to check the claims yourself.",
+ "finish": "More involved Pro or Research searches use separate allowances.",
+ "limits": [
+  "Basic searches are practically unlimited on Standard, the free tier.",
+  "Up to 3 Pro searches per day.",
+  "One Research query per month.",
+  "No advanced models, no image generation and no premium support on Standard."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-26",
   "sources": [
-    "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html"
-  ],
-  "video": {
-    "status": "coming_soon",
-    "url": null
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://www.perplexity.ai/",
-    "disclosure": ""
-  },
-  "shots": [
-    {
-      "src": "../assets/shot-perplexity-home.jpg",
-      "alt": "Perplexity's homepage on 22 December 2026: What do you want to know?, with a prompt box set to Search",
-      "text": "What Perplexity's homepage shows:",
-      "caption": "Perplexity's homepage on 22 December 2026: What do you want to know?, over an ask anything box with Search, Computer and a model picker.",
-      "date": "2026-12-22",
-      "after": "summary"
-    }
+   "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html"
   ]
+ },
+ "sources": [
+  "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html"
+ ],
+ "video": {
+  "status": "published",
+  "url": "https://www.youtube.com/shorts/JCI2vO2A510",
+  "title": "Perplexity Free Plan: 3 Searches a Day",
+  "date": "2026-12-26"
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://www.perplexity.ai/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-perplexity-home.jpg",
+   "alt": "Perplexity's homepage on 22 December 2026: What do you want to know?, with a prompt box set to Search",
+   "text": "What Perplexity's homepage shows:",
+   "caption": "Perplexity's homepage on 22 December 2026: What do you want to know?, over an ask anything box with Search, Computer and a model picker.",
+   "date": "2026-12-22",
+   "after": "summary"
+  }
+ ]
 }

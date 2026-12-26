@@ -1249,20 +1249,24 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-20",
+    "read_date": "2026-12-26",
     "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.html",
     "facts": [
-     "3 Pro searches a day",
-     "And 1 Research query a month. Basic searches are practically unlimited."
+     "3 Pro searches a day on the free Standard tier.",
+     "And 1 Research query a month. Basic searches are practically unlimited.",
+     "No advanced models, no image generation and no premium support on Standard."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Read on Perplexity's own plan comparison on 2026-12-26; its free column lists 3 Pro searches a day, 1 Research query a month and no advanced models, image generation or premium support."
    },
    "commercial_use": {
     "status": "unverified",
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/JCI2vO2A510",
+    "title": "Perplexity Free Plan: 3 Searches a Day",
+    "date": "2026-12-26"
    },
    "outbound": {
     "kind": "official",
