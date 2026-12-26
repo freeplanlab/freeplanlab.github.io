@@ -2,14 +2,6 @@
  "note": "Scheduled uploads as read from Studio on 23 December 2026, 05:24 EET. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
-   "date": "2026-12-26",
-   "time": "17:00",
-   "kind": "episode",
-   "id": "jbPBYdG99-0",
-   "title": "Kling AI Free Plan: 66 Credits, No Commercial Use",
-   "tool": "Kling"
-  },
-  {
    "date": "2026-12-27",
    "time": "05:30",
    "kind": "short",
