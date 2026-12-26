@@ -9,6 +9,7 @@
   "Basic searches are practically unlimited on Standard, the free tier.",
   "Up to 3 Pro searches per day.",
   "One Research query per month.",
+  "No browser agent (Comet Assistant) queries on Standard.",
   "No advanced models, no image generation and no premium support on Standard."
  ],
  "free_plan": {

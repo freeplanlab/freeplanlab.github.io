@@ -1254,7 +1254,7 @@
     "facts": [
      "3 Pro searches a day on the free Standard tier.",
      "And 1 Research query a month. Basic searches are practically unlimited.",
-     "No advanced models, no image generation and no premium support on Standard."
+     "No browser agent queries, no advanced models, no image generation and no premium support on Standard."
     ],
     "note": "Read on Perplexity's own plan comparison on 2026-12-26; its free column lists 3 Pro searches a day, 1 Research query a month and no advanced models, image generation or premium support."
    },
