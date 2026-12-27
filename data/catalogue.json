@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "updated": "2026-12-25",
+ "updated": "2026-12-27",
  "rules": [
   "A tool is listed only if it has an official site or official store listing. No dark web, piracy mirrors, repacks or licence dumps.",
   "free_plan.status 'verified' means the vendor's own page (source_url) said so on read_date. Anything else is 'unverified' or 'none_listed' and facts must be empty for 'unverified'.",
@@ -425,17 +425,18 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-27",
     "source_url": "https://murf.ai/pricing",
     "facts": [
-     "Studio free plan: 10 projects, 10 minutes of voice generation, 1 editor, no card.",
-     "Studio free plan lists no downloads in the text read.",
-     "Dub free plan: 100 credits at 2 credits per minute of dub."
-    ]
+     "Studio free plan: 10 projects, 10 minutes of voice generation, 1 editor, no credit card.",
+     "No downloads and no commercial rights on the Studio free plan; both start on Creator.",
+     "The Dub free trial works on credits, at 2 credits per minute of dubbing."
+    ],
+    "note": "Studio and Dub tabs read 2026-12-27 in the cloud browser."
    },
    "commercial_use": {
     "status": "not_allowed",
-    "note": "The free plan lists no commercial rights."
+    "note": "The Studio free plan lists \"No Commercial Rights\"; Creator adds them."
    },
    "video": {
     "status": "none"
@@ -567,15 +568,13 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-27",
     "source_url": "https://lovable.dev/pricing",
     "facts": [
-     "Daily grant of 5 build credits, up to 30 a month.",
-     "Monthly grant of 20 Cloud credits.",
-     "Small monthly credits for AI features in your apps and 1 credit a month for connectors billed by Lovable.",
-     "No card needed, unlimited collaborators, 5 lovable.app domains, invite-only publishing (up to 10 people per project)."
+     "Free plan: unlimited collaborators, 5 lovable.app domains, invite-only publishing, SSO, Cloud and community support, no credit card.",
+     "The page labels the allowance \"Free grants\" and prints no credit number for it."
     ],
-    "note": "Numbers from the pricing page FAQ, read 2026-12-17."
+    "note": "Read 2026-12-27 in the cloud browser; the page no longer prints the daily and monthly credit grants it used to."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -637,14 +636,15 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-25",
     "source_url": "https://mistral.ai/pricing",
     "facts": [
      "Free plan on web and mobile.",
      "Limited messages, web searches and coding sessions.",
      "Basic image generation and editing.",
      "100+ connectors."
-    ]
+    ],
+    "note": "Re-read 2026-12-25."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -1181,13 +1181,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-27",
     "source_url": "https://www.grammarly.com/plans",
     "facts": [
-     "Free, with 100 AI prompts a month",
-     "Spelling and grammar checking, plus 100 AI prompts a month. Pro raises the prompts to 2,000."
+     "Free: spelling and grammar checking, tone detection and 100 AI prompts.",
+     "Pro raises the prompts to 2,000 and adds full-sentence rewrites, fluency and plagiarism detection."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Read 2026-12-27 in the cloud browser."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1840,13 +1840,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-24",
     "source_url": "https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer",
     "facts": [
      "Free to use, with no published number",
      "Microsoft's FAQ says Designer is free to use; its getting-started page asks for a Microsoft 365 Personal or Family account. Both read 17 December 2026."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-24: Microsoft's FAQ still says Designer is free to use, with a subscription for heavy use."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1873,13 +1873,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-18",
+    "read_date": "2026-12-24",
     "source_url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
     "facts": [
      "25 AI videos until 31 January 2027",
      "Google's seasonal offer of 16 December 2026, up from four a month, on a personal Google account or a Workspace account with no card. After that date the monthly limits on Google's help pages are what remains, and those pages give three different numbers for the same feature."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-24: the 25-videos offer runs to 31 January 2027."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1910,14 +1910,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-24",
     "source_url": "https://fish.audio/pricing",
     "facts": [
-     "8,000 credits monthly, no card.",
-     "Up to 7 minutes of generation and 500 characters per generation.",
-     "3 public voice slots, standard speed, enhanced voice cloning."
+     "8,000 credits monthly on the Free tier, no card needed.",
+     "A minute of generation costs about 1,250 credits: speech uses 1 credit per byte of text.",
+     "Up to 7 minutes of generation and 500 characters per generation, 3 public voice slots, enhanced voice cloning."
     ],
-    "note": "Vendor page conflicts with itself: tier list says 'Commercial use', FAQ says free plan is personal, non-commercial only. Recorded as not_allowed on purpose. Do not change without re-reading the vendor page and its terms."
+    "note": "Re-read 2026-12-24."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -1944,13 +1944,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-24",
     "source_url": "https://napkin.ai/pricing",
     "facts": [
      "500 AI credits per week, about 1 credit per word selected.",
      "Unlimited visual editing, file import and PNG and PDF export.",
      "Built-in styles, fonts and icons."
-    ]
+    ],
+    "note": "Re-read 2026-12-24."
    },
    "commercial_use": {
     "status": "unverified",
@@ -2010,12 +2011,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-25",
     "source_url": "https://www.meshy.ai/pricing",
     "facts": [
      "100 monthly credits, up to 10 assets, no card.",
-     "1 concurrent task and low queue priority."
-    ]
+     "1 concurrent task and low queue priority.",
+     "4 free retries per task."
+    ],
+    "note": "Re-read 2026-12-25."
    },
    "commercial_use": {
     "status": "allowed",
@@ -2195,12 +2198,13 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-25",
     "source_url": "https://ltx.studio/pricing",
     "facts": [
      "800 credits, one time.",
      "Image and video generation with LTX video models; audio-to-video is listed."
-    ]
+    ],
+    "note": "Re-read 2026-12-25."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -2227,13 +2231,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-25",
     "source_url": "https://fliki.ai/pricing",
     "facts": [
      "3 credits per month, no card.",
      "300 voices in 80+ languages.",
      "720p video with a Fliki watermark."
-    ]
+    ],
+    "note": "Re-read 2026-12-25."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -2260,14 +2265,15 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-25",
     "source_url": "https://www.kapwing.com/pricing",
     "facts": [
      "10 credits.",
      "Unlimited exports with a watermark, up to 4 minutes, 720p.",
      "5 GB cloud storage.",
      "Credits cover auto-subtitling up to 10 minutes and text to speech up to 1 minute."
-    ]
+    ],
+    "note": "Re-read 2026-12-25."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2294,13 +2300,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-25",
     "source_url": "https://vizard.ai/pricing",
     "facts": [
      "60 credits per month.",
      "Clipping exports at 720p with no watermark and 3-day storage.",
      "Vizard Agent on the free plan uses the Flash model only and puts a watermark on every video."
-    ]
+    ],
+    "note": "Re-read 2026-12-25."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2327,13 +2334,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-25",
     "source_url": "https://speechify.com/pricing/",
     "facts": [
      "10 standard voices, up to 1.5x speed.",
      "Upload up to 5 files.",
      "Voice typing, on mobile, desktop and web."
-    ]
+    ],
+    "note": "Re-read 2026-12-25."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2360,13 +2368,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-26",
     "source_url": "https://cartesia.ai/pricing",
     "facts": [
      "20K credits per month.",
      "A small prepaid voice-agent allowance each month.",
      "Text to speech and speech to text."
-    ]
+    ],
+    "note": "Re-read 2026-12-26: 20K credits a month on the Free plan."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -2458,14 +2467,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-26",
     "source_url": "https://arena.ai/",
     "facts": [
-     "Voting is what makes the ranking: the site's FAQ says votes feed a Bradley-Terry rating, and that the more you vote the more reliable the leaderboard becomes.",
-     "No price appears on the arena or leaderboard pages read on 17 December 2026; the leaderboards are public pages.",
-     "The leaderboard page reported 393,981,822 total sessions on 17 December 2026.",
-     "That day it put GPT-6.3 Astra first in Text - Max, Claude Fable 5.2 first on the Agent Arena index at 1,447, and Muse Video 2 first in text-to-video."
-    ]
+     "The leaderboards are public pages, and voting is what feeds them: every comparison counts toward the ratings.",
+     "The leaderboard reports a running total of sessions, read 26 December 2026.",
+     "It ranks models per category, with a separate board for agent work and one for web development."
+    ],
+    "note": "Homepage and leaderboard read 2026-12-26 in the cloud browser. Counts move daily, so the page states the metric and the read date rather than a frozen number."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2497,10 +2506,10 @@
     "source_url": "https://artificialanalysis.ai/",
     "facts": [
      "The charts and leaderboards are public pages: intelligence, time per task and cost per task read without an account.",
-     "Pro is the paid tier, and the pricing page lists what it adds: API access, data export, custom charts and tables, and industry reports.",
-     "Enterprise adds higher API rate limits, compute market model access and advisory.",
-     "The site's own news line on 17 December 2026 reported Meta's Muse Ember 1.1 at 41 on the Intelligence Index, up 5 points at about 1.75x lower cost per task (article dated 8 December 2026)."
-    ]
+     "Pro is the paid tier, and the pricing page lists what it adds: API access, data export, custom charts and tables.",
+     "Enterprise adds higher API rate limits, compute market model access and advisory."
+    ],
+    "note": "Read 2026-12-17. The site's model rankings move daily, so this page states what the site measures and what each tier adds, not a snapshot score."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2531,11 +2540,11 @@
     "read_date": "2026-12-17",
     "source_url": "https://www.designarena.ai/",
     "facts": [
-     "Twelve boards are listed on the homepage: Website, Mobile App, Code Art, Code to Video, PDF, Spreadsheet, Image, Game, Text-to-Speech, Slides, 3D Asset and SVG.",
-     "Each vote runs a five-battle tournament, and the methodology page says every battle feeds win rate and a Bradley-Terry model.",
-     "The Human Intelligence Index on 17 December 2026 was led by GPT-6.3 Astra at 61, then Claude Fable 5.2 at 54 and Claude Opus 5.5 at 50.",
-     "No price appears on the arena, leaderboard or methodology pages read on 17 December 2026."
-    ]
+     "The homepage lists twelve boards, from Website and Mobile App to Image, Game and Video.",
+     "Each vote runs a five-battle tournament, and the methodology page says every battle feeds win rate and a Bradley-Terry rating.",
+     "The boards and the methodology page are public and cost nothing to read."
+    ],
+    "note": "Read 2026-12-17. Rankings move daily, so this page states how the arena works rather than a snapshot of who leads."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2566,11 +2575,11 @@
     "read_date": "2026-12-17",
     "source_url": "https://openrouter.ai/",
     "facts": [
-     "On 17 December 2026 the public model list held 473 models, 17 of them priced at zero per million input tokens and zero per million output tokens.",
-     "Free models carry request caps: the limits page describes free-model rate limits that return a 429 when exceeded, and says extra accounts or keys do not raise them.",
-     "The rankings page, with usage data through 16 December 2026, ranked DeepSeek V4.1 Flash 1017 first at 79.5T tokens, with Muse Ember 1.1 (free) third at 22.4T.",
-     "Prices, context length and seven-day token usage are printed on the public model list, without signing in."
-    ]
+     "The public model list prints each model's price, context length and seven-day token usage without signing in.",
+     "Models priced at zero are marked as free, and free models carry request caps that return a 429 when exceeded.",
+     "The rankings page shows usage by model, refreshed daily."
+    ],
+    "note": "Read 2026-12-17. Model counts and rankings move daily, so this page states what the site publishes rather than a snapshot."
    },
    "commercial_use": {
     "status": "not_stated",
