@@ -2532,7 +2532,7 @@
    "name": "Design Arena",
    "vendor": "Intelligence",
    "origin": "",
-   "official_url": "https://www.designarena.ai/",
+   "official_url": "https://intelligence.ai/",
    "section": "arenas",
    "also_in": [],
    "summary": "Model comparisons by kind of work: you pick the better of two outputs across websites, slides, spreadsheets, images, video, code and more.",
@@ -2540,13 +2540,13 @@
    "free_plan": {
     "status": "verified",
     "read_date": "2026-12-27",
-    "source_url": "https://www.designarena.ai/",
+    "source_url": "https://intelligence.ai/",
     "facts": [
      "The homepage lists twelve boards: Website, Mobile App, Code Art, Code to Video, PDF, Spreadsheet, Image, Game, Text-to-Speech, Slides, 3D Asset and SVG.",
      "Each vote runs a five-battle tournament, and the methodology page says every battle feeds win rate and a Bradley-Terry rating.",
      "The boards and the methodology page are public and cost nothing to read."
     ],
-    "note": "Read 2026-12-27. The site now serves from intelligence.ai and designarena.ai redirects there; the boards are still DesignArena's. Rankings move daily, so this page states how the arena works rather than a snapshot of who leads."
+    "note": "Read 2026-12-27. The site serves from intelligence.ai; designarena.ai redirects there, and the boards are still DesignArena's. Rankings move daily, so this page states how the arena works rather than a snapshot of who leads."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2557,7 +2557,7 @@
    },
    "outbound": {
     "kind": "official",
-    "url": "https://www.designarena.ai/",
+    "url": "https://intelligence.ai/",
     "disclosure": ""
    },
    "guide_path": null
