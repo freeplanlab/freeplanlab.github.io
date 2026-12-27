@@ -1,49 +1,54 @@
 {
-  "slug": "vids",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-18",
-  "summary": "Google Vids is Google’s video editor for assembling clips and adding AI-generated shots. On a computer, you can make a short video, add it to a project and export an MP4 to Drive.",
-  "finish": "Anyone with a personal Google account or a Workspace account can still generate up to 25 AI videos at no cost until January 31, 2027; once that date passes the offer closes and only the monthly limits on Google’s help pages are left.",
-  "limits": [
-    "The offer is up to 25 AI videos at no cost through January 31, 2027, up from four generations a month, on the Omni 2.1 Flash and Lyria 3.5 models (blog, published 16 December 2026, read 18 December 2026).",
-    "Google’s own pages give three different limits for the same feature: one help page lists a default of up to 500 AI video clip seconds a month, the personal-account table on that page gives 60 seconds a month and 6 AI avatars a month, and the how-to page says most users can generate up to 50 videos a month (read 18 December 2026).",
-    "Nothing in the product counts what you have used: on a free account there is no counter anywhere in Vids that says how many generations are left (our own screen test, 18 December 2026)."
-  ],
-  "free_plan": {
-    "read_date": "2026-12-18",
-    "sources": [
-      "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
-      "https://support.google.com/docs/answer/15082958?hl=en",
-      "https://support.google.com/docs/answer/15609411?hl=en",
-      "https://support.google.com/docs/answer/16143507?hl=en"
-    ]
-  },
+ "slug": "vids",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-27",
+ "summary": "Google Vids is Google’s video editor for assembling clips and adding AI-generated shots. On a computer, you can make a short video, add it to a project and export an MP4 to Drive.",
+ "finish": "Anyone with a personal Google account or a Workspace account can still generate up to 25 AI videos at no cost until January 31, 2027; once that date passes the offer closes and only the monthly limits on Google’s help pages are left.",
+ "limits": [
+  "The offer is up to 25 AI videos at no cost through January 31, 2027, up from four generations a month, on the Omni 2.1 Flash and Lyria 3.5 models (Google’s blog post, published 16 December 2026).",
+  "Google’s own pages give three different limits for the same feature: the availability page lists up to 500 AI video clip seconds a month, its personal-account table gives 60 seconds a month and 6 AI avatars a month, and the how-to page says most users can generate up to 50 videos a month.",
+  "A personal Google account also carries 50 credits a month, and the AI features spend them: 5 credits for Help me create, 1 for a voice-over and 1 for an image action.",
+  "Nothing in the product counts what you have used: on a free account there is no counter anywhere in Vids that says how many generations are left (our own screen test, 18 December 2026)."
+ ],
+ "free_plan": {
+  "read_date": "2026-12-27",
   "sources": [
-    "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
-    "https://support.google.com/docs/answer/15082958?hl=en",
-    "https://support.google.com/docs/answer/15609411?hl=en",
-    "https://support.google.com/docs/answer/16143507?hl=en"
-  ],
-  "video": {
-    "status": "published",
-    "url": "https://www.youtube.com/watch?v=9w6R7BghJlM",
-    "title": "Google Vids: 25 Free AI Videos",
-    "date": "2026-12-18"
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://vids.new/",
-    "disclosure": ""
-  },
-  "shots": [
-    {
-      "src": "../assets/shot-vids-home.jpg",
-      "alt": "Google Vids' page on 22 December 2026: AI video creation for work, with Sign in to Vids and Try Vids for work.",
-      "text": "What Google Vids' page shows:",
-      "caption": "Google Vids' page on 22 December 2026: AI video creation for work, with Sign in to Vids and Try Vids for work.",
-      "date": "2026-12-22",
-      "after": "summary"
-    }
+   "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+   "https://support.google.com/docs/answer/15082958?hl=en",
+   "https://support.google.com/docs/answer/15609411?hl=en",
+   "https://support.google.com/docs/answer/16143507?hl=en"
   ]
+ },
+ "sources": [
+  "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+  "https://support.google.com/docs/answer/15082958?hl=en",
+  "https://support.google.com/docs/answer/15609411?hl=en",
+  "https://support.google.com/docs/answer/16143507?hl=en"
+ ],
+ "video": {
+  "status": "published",
+  "url": "https://www.youtube.com/watch?v=9w6R7BghJlM",
+  "title": "Google Vids: 25 Free AI Videos",
+  "date": "2026-12-18"
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://vids.new/",
+  "disclosure": ""
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-vids-home.jpg",
+   "alt": "Google Vids' page on 22 December 2026: AI video creation for work, with Sign in to Vids and Try Vids for work.",
+   "text": "What Google Vids' page shows:",
+   "caption": "Google Vids' page on 22 December 2026: AI video creation for work, with Sign in to Vids and Try Vids for work.",
+   "date": "2026-12-22",
+   "after": "summary"
+  }
+ ],
+ "extra_sources": [
+  "https://support.google.com/docs/answer/15609411?hl=en",
+  "https://support.google.com/docs/answer/16143507?hl=en"
+ ]
 }

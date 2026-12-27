@@ -1873,13 +1873,15 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-24",
+    "read_date": "2026-12-27",
     "source_url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
     "facts": [
-     "25 AI videos until 31 January 2027",
-     "Google's seasonal offer of 16 December 2026, up from four a month, on a personal Google account or a Workspace account with no card. After that date the monthly limits on Google's help pages are what remains, and those pages give three different numbers for the same feature."
+     "25 AI videos at no cost through 31 January 2027, up from four a month.",
+     "Google's own pages give three different limits for the same feature: the availability page lists up to 500 AI video clip seconds a month, its personal-account table gives 60 seconds a month and 6 AI avatars a month, and the how-to page says most users can generate up to 50 videos a month.",
+     "A personal Google account also carries 50 credits a month, and the AI features spend them: 5 credits for Help me create, 1 for a voice-over and 1 for an image action.",
+     "Nothing in the product counts what you have used: on a free account there is no counter in Vids that says how many generations are left (our own screen test, 18 December 2026)."
     ],
-    "note": "Re-read 2026-12-24: the 25-videos offer runs to 31 January 2027."
+    "note": "Re-read 2026-12-27 on Google's blog post, the Gemini-features availability page and the AI clip how-to page."
    },
    "commercial_use": {
     "status": "unverified",
