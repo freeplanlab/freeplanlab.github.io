@@ -1,14 +1,6 @@
 {
- "note": "Scheduled uploads as read from Studio on 27 December 2026, 06:00 EET. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
+ "note": "Scheduled uploads as read from Studio on 28 December 2026, 05:41 EET. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
-  {
-   "date": "2026-12-28",
-   "time": "17:00",
-   "kind": "episode",
-   "id": "JUH4P3z4wg4",
-   "title": "Kling vs Runway vs Dreamina vs Flow: Free Plans",
-   "tool": "Kling"
-  },
   {
    "date": "2026-12-29",
    "time": "05:30",
@@ -26,14 +18,6 @@
    "tool": "GitHub Copilot"
   },
   {
-   "date": "2026-12-30",
-   "time": "17:00",
-   "kind": "episode",
-   "id": "j73V-1wD23A",
-   "title": "Google Flow Free Plan: 50 Credits a Day",
-   "tool": "Google Flow"
-  },
-  {
    "date": "2026-12-31",
    "time": "05:30",
    "kind": "short",
@@ -48,14 +32,6 @@
    "id": "DmX4PFHSdH8",
    "title": "Happy New Year 2027 🎉 Every Free AI Tool Throws The Party",
    "tool": "FreePlan Lab"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "17:00",
-   "kind": "episode",
-   "id": "WIx_z2dMQE8",
-   "title": "Runway Free Plan: 125 Credits Promised, 0 Given",
-   "tool": "Runway"
   },
   {
    "date": "2027-01-02",
