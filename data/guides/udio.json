@@ -7,7 +7,7 @@
   "finish": "Udio Help says audio, video and stem downloads are disabled, so do not count on getting a local file.",
   "limits": [],
   "free_plan": {
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-28",
     "sources": [
       "https://www.udio.com/",
       "https://www.udio.com/pricing",
@@ -22,8 +22,10 @@
     "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"
   ],
   "video": {
-    "status": "coming_soon",
-    "url": null
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/9IhEqfObDyw",
+    "title": "Udio Free: 10 Credits a Day, 100 a Month",
+    "date": "2026-12-28"
   },
   "outbound": {
     "kind": "official",

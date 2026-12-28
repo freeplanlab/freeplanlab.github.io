@@ -459,20 +459,24 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-24",
+    "read_date": "2026-12-28",
     "source_url": "https://www.udio.com/pricing",
     "facts": [
      "10 credits a day and 100 a month, with no rollovers.",
-     "No credit card required for the free plan."
+     "No credit card required for the free plan.",
+     "Free accounts can generate up to 4 songs at once and are capped at 3 full-length (2:10) song generations a day."
     ],
-    "note": "Re-read 2026-12-24."
+    "note": "Re-read 2026-12-28."
    },
    "commercial_use": {
     "status": "not_stated",
     "note": "Not stated on the pricing page."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/9IhEqfObDyw",
+    "title": "Udio Free: 10 Credits a Day, 100 a Month",
+    "date": "2026-12-28"
    },
    "outbound": {
     "kind": "official",
