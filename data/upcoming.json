@@ -1,11 +1,11 @@
 {
- "note": "Scheduled uploads as read from Studio on 28 December 2026, 20:51 EET, after every slot was rebuilt and re-uploaded. Date, time, title and video id read per upload. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
+ "note": "Scheduled uploads as read from Studio on 28 December 2026, 22:06 EET. Every slot was rebuilt tonight and re-uploaded with the new ending, so ids change one at a time; the date, time and title of a line stay put when its id is swapped. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
    "date": "2026-12-29",
    "time": "05:30",
    "kind": "short",
-   "id": "05CSsbG8mwM",
+   "id": "mrjU0DmxOhA",
    "title": "Muse vs Kling, Flow and Runway: Only Flow Refills Tomorrow",
    "tool": "Muse"
   },
@@ -21,7 +21,7 @@
    "date": "2026-12-30",
    "time": "17:00",
    "kind": "episode",
-   "id": "pnLIRFXY2bw",
+   "id": "-lpmW_B5sUA",
    "title": "Nano Banana Free: 25 Images a Day in Search, 20 in Flow",
    "tool": "Nano Banana 3"
   },
