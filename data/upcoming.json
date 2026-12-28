@@ -1,5 +1,5 @@
 {
- "note": "Scheduled uploads as read from Studio on 28 December 2026, 22:06 EET. Every slot was rebuilt tonight and re-uploaded with the new ending, so ids change one at a time; the date, time and title of a line stay put when its id is swapped. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
+ "note": "Scheduled uploads as read from Studio on 28 December 2026, 22:49 EET. Every slot is being rebuilt and re-uploaded tonight with the new ending, so ids change one at a time; a line keeps its date, time and title when its id is swapped. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
    "date": "2026-12-29",
@@ -13,7 +13,7 @@
    "date": "2026-12-30",
    "time": "05:30",
    "kind": "short",
-   "id": "pUKXRer1HAg",
+   "id": "wkxGrOZIjAA",
    "title": "GitHub Copilot Free: 2,000 Completions a Month",
    "tool": "GitHub Copilot"
   },
@@ -29,7 +29,7 @@
    "date": "2026-12-31",
    "time": "05:30",
    "kind": "short",
-   "id": "PDg1Fv6M4TY",
+   "id": "rj6LsSdZjE4",
    "title": "Google Flow Free Plan: 50 Credits a Day, Then Nothing",
    "tool": "Google Flow"
   },
@@ -37,7 +37,7 @@
    "date": "2027-01-01",
    "time": "00:00",
    "kind": "short",
-   "id": "rVeSx_kNB7U",
+   "id": "_P52aLnE6eA",
    "title": "Happy New Year 2027 🎉 Every Free AI Tool Throws The Party",
    "tool": "FreePlan Lab"
   },
@@ -45,7 +45,7 @@
    "date": "2027-01-02",
    "time": "05:30",
    "kind": "short",
-   "id": "paa_XCwaCsM",
+   "id": "ot65hU8eBnI",
    "title": "Runway Free Plan: 125 Credits, Once, Then Nothing",
    "tool": "Runway"
   },
@@ -53,7 +53,7 @@
    "date": "2027-01-02",
    "time": "17:00",
    "kind": "episode",
-   "id": "cmo4jVEOaMA",
+   "id": "ueIteM3CrM0",
    "title": "Veo 3 Free: 50 Credits a Day, and Where It Stops",
    "tool": "Veo 3"
   },
@@ -61,7 +61,7 @@
    "date": "2027-01-03",
    "time": "05:30",
    "kind": "short",
-   "id": "pwx-r9-1RAk",
+   "id": "A4wz7nyxhDw",
    "title": "HeyGen Free: 3 Videos a Month, Watermarked",
    "tool": "HeyGen"
   },
@@ -69,7 +69,7 @@
    "date": "2027-01-03",
    "time": "17:00",
    "kind": "episode",
-   "id": "_rMMVCsdyOU",
+   "id": "PkLMM_KRUQg",
    "title": "Kling vs Runway Free Plans: Which One Lets You Sell",
    "tool": "Kling"
   },
