@@ -562,8 +562,8 @@
     "note": "Re-read 2026-12-19: the Free column lists Free Mode with these two caps."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "The page read showed the paid Core plan (up to 30 hours of chat and 60 projects on Free Mode); a free plan was not shown there."
+    "status": "allowed",
+    "note": "Replit's Terms of Service, read 2026-12-29: “You affirm you own the rights to the content you post to Replit”, and the section headed Your Content and Ownership leaves it with you. No commercial restriction appears in the terms."
    },
    "video": {
     "status": "none"
@@ -1317,8 +1317,8 @@
     "note": "Re-read 2026-12-19 in the cloud browser; the page renders its plans in JavaScript."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "not_allowed",
+    "note": "StackBlitz's Terms of Service, read 2026-12-29: “Use in a production or commercial setting, or beyond the stated limits, requires an active plan or separate written license that includes it.” That is the free plan's limit."
    },
    "video": {
     "status": "none"
@@ -1350,8 +1350,8 @@
     "note": "Re-read 2026-12-19. The page also offers a year free for students with a .edu address, which is an exception, not a free plan."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "not_allowed",
+    "note": "Beautiful.ai's Terms of Service, read 2026-12-29: the licence is to create presentations “solely for Customer's internal business or personal, non-commercial purposes”. Internal business use is covered; external commercial work is not."
    },
    "video": {
     "status": "none"
@@ -1516,8 +1516,8 @@
     "note": "Re-read 2026-12-19 in the cloud browser."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "InVideo's Terms of Service and its own docs page, read 2026-12-29: the terms grant a “perpetual, irrevocable, worldwide, royalty-free, non-exclusive licence to use, reproduce, modify, distribute, perform, display and commercialise Outputs”, and the docs page says plainly you can use the videos for commercial work."
    },
    "video": {
     "status": "none"
@@ -1549,8 +1549,8 @@
     "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Jasper's Terms, read 2026-12-29: the Output is defined as Customer Property and “Jasper Property shall not be deemed to include the Output”, so the output belongs to the customer. No commercial restriction appears in the terms."
    },
    "video": {
     "status": "none"
@@ -1736,8 +1736,8 @@
     "note": "Re-read 2026-12-19: the help centre confirms a free plan; the pricing page gives no numbers for it."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "not_stated",
+    "note": "VEED's Terms of Use, read 2026-12-29: they set no commercial position for the videos you make. Nothing in them bans or grants commercial use, so neither is claimed here."
    },
    "video": {
     "status": "none"
@@ -2166,7 +2166,7 @@
     "read_date": "2026-12-29",
     "source_url": "https://rule.tencent.com/rule/202504280005",
     "facts": [
-     "Free to use: the user agreement says the service is currently provided free of charge (section 1.4).",
+     "The user agreement says the service is currently provided free of charge (section 1.4).",
      "The free use is limited to a maximum number of trial requests, and you may have to queue when resources are tight; no number is published.",
      "Publishing generated content requires a visible note that it is AI-generated (section 4.6)."
     ],
@@ -2799,8 +2799,8 @@
     "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not stated on the page read."
+    "status": "allowed",
+    "note": "xAI's Terms of Service, read 2026-12-29: the terms speak of your rights to the Output and only limit them to your own rights, not others'. Two conditions ride along: you must attribute generation to the service when using its brand elements, and AI-generated disclosures may be applied."
    },
    "video": {
     "status": "none"
@@ -2834,8 +2834,8 @@
     "note": "Re-read 2026-12-19. No free tier on the vendor's own page."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not stated on the page read."
+    "status": "not_stated",
+    "note": "Black Forest Labs' Terms of Service, read 2026-12-29: they bar exploiting the Services for a commercial purpose, but set no position on commercial use of your Output. Output is left as your content without a commercial grant or ban."
    },
    "video": {
     "status": "none"
