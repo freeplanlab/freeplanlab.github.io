@@ -2,14 +2,6 @@
  "note": "Scheduled uploads as read from Studio on 28 December 2026, 22:49 EET. Every slot is being rebuilt and re-uploaded tonight with the new ending, so ids change one at a time; a line keeps its date, time and title when its id is swapped. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
-   "date": "2026-12-29",
-   "time": "05:30",
-   "kind": "short",
-   "id": "mrjU0DmxOhA",
-   "title": "Muse vs Kling, Flow and Runway: Only Flow Refills Tomorrow",
-   "tool": "Muse"
-  },
-  {
    "date": "2026-12-30",
    "time": "05:30",
    "kind": "short",
