@@ -1074,8 +1074,8 @@
     "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Anthropic's Consumer Terms of Service, read 2026-12-29: “we assign to you all of our right, title, and interest—if any—in Outputs”. One exception in the same terms: use of the services for evaluation purposes is “for your personal, non-commercial use only”."
    },
    "video": {
     "status": "none"
@@ -1178,8 +1178,8 @@
     "note": "Re-read 2026-12-19."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Notion's AI and Credit Supplementary Terms, read 2026-12-29: “When you use Notion AI, Input and Output are your Customer Data.” The same terms forbid using Output to develop competing foundation models."
    },
    "video": {
     "status": "none"
@@ -1246,8 +1246,8 @@
     "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "GitHub's Copilot Product Specific Terms, read 2026-12-29: “GitHub does not own Suggestions” and “You retain ownership of Your Code”. No commercial restriction appears in those terms."
    },
    "video": {
     "status": "none"
@@ -1450,8 +1450,8 @@
     "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "not_allowed",
+    "note": "HeyGen's Terms, read 2026-12-29: output made under a Free plan is licensed “solely for personal, non-commercial, and internal evaluation purposes”. A paid plan removes that restriction."
    },
    "video": {
     "status": "none"
@@ -1703,8 +1703,8 @@
     "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Synthesia's Video Licensing article, read 2026-12-29: stock and synthetic avatars may be used in training, FAQ and product videos, and on YouTube, TikTok and social channels, but not in paid promotion: paid TV, Facebook, Instagram, YouTube, TikTok, Snapchat and programmatic ads are all listed as not allowed. A Custom avatar follows your own agreement with the person whose likeness it uses."
    },
    "video": {
     "status": "none"
