@@ -30,6 +30,7 @@ TOP = [
     ("licence.html", "licence.html"),
     ("resets.html", "resets.html"),
     ("export.html", "export.html"),
+    ("how-we-check.html", "how-we-check.html"),
 ]
 
 
@@ -91,6 +92,12 @@ def main():
             raw = git_date(filename)
             date = datetime.date.fromisoformat(raw) if raw else None
         entries.append((BASE + url, date))
+
+    for path in sorted(glob.glob(os.path.join(ROOT, "compare", "*.html"))):
+        name = os.path.basename(path)
+        raw = git_date(os.path.join("compare", name))
+        date = datetime.date.fromisoformat(raw) if raw else None
+        entries.append((BASE + "compare/" + name, date))
 
     for name, date in sorted(tools.items()):
         if date is None:

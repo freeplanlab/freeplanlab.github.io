@@ -1231,3 +1231,10 @@ a.card .nm{display:block;line-height:1.15}
   .chips{flex-wrap:wrap;overflow:visible}
   .chip{flex:0 0 auto;padding:10px 12px}
 }
+
+/* ---------- a comparison card opens its own page on a tap anywhere ---------- */
+.card.ccard{position:relative}
+.ccover{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card.ccard a:not(.ccover){position:relative;z-index:2}
+.card.ccard:hover{border-color:rgba(243,166,76,.45)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}

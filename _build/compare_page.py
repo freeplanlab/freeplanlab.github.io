@@ -153,7 +153,8 @@ def card(entry, records):
         tail = '<span class="u-more">Both records read, no episode yet</span>'
         pill = "Head to head"
 
-    return ('<div class="card" id="%s">\n'
+    return ('<div class="card ccard" id="%s">\n'
+            '  <a class="ccover" href="compare/%s.html" aria-label="%s: both free plans side by side"></a>\n'
             '  %s\n'
             '  <div class="u-line">%s</div>\n'
             '  <div class="nm">%s</div>\n'
@@ -161,7 +162,10 @@ def card(entry, records):
             '  <div class="tl"><b>Better for what:</b> %s</div>\n'
             '  <span class="u-pill">%s</span>\n'
             '  %s\n'
-            '</div>') % (html.escape(entry["slug"], quote=True), band(slugs, names), when,
+            '</div>') % (html.escape(entry["slug"], quote=True),
+                         html.escape("-vs-".join(slugs), quote=True),
+                         html.escape(" vs ".join(names), quote=True),
+                         band(slugs, names), when,
                          html.escape(" vs ".join(names)), limits, html.escape(verdict(recs)), pill, tail)
 
 

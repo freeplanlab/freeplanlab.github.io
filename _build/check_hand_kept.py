@@ -75,7 +75,7 @@ def main():
                     bad.append(("data/comparisons.json", "%s names a slug the catalogue does not have: %s"
                                 % (entry.get("slug"), slug)))
         want = [e for e in entries if all(t in known for t in e.get("tools") or [])]
-        cards = len(re.findall(r'<div class="card" id="[\w-]+">', cmp_text))
+        cards = len(re.findall(r'<div class="card[^"]*" id="[\w-]+">', cmp_text))
         if cards != len(want):
             bad.append(("compare.html", "%d comparison cards against %d pairings in data/comparisons.json"
                         % (cards, len(want))))
