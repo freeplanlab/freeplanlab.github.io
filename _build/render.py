@@ -483,7 +483,7 @@ def short_video_page(src, sec, tool):
     if (cu.get("status") or "") == "not_allowed" and not already:
         note = (cu.get("note") or "").strip()
         if note:
-            line = "Commercial use: " + note[0].lower() + note[1:]
+            line = "Commercial use: " + note
         elif no_free_plan:
             line = ""
         else:
@@ -491,11 +491,12 @@ def short_video_page(src, sec, tool):
         if line:
             limits = limits + [line]
     elif (cu.get("status") or "") == "allowed" and not already:
+        # the record's note carries the clause the vendor actually wrote: print it, and keep its
+        # capital letters, rather than a fixed sentence that would throw the quotation away
         note = (cu.get("note") or "").strip()
-        if no_free_plan:
-            if note:
-                limits = limits + ["Commercial use: " + note[0].lower() + note[1:]]
-        else:
+        if note:
+            limits = limits + ["Commercial use: " + note]
+        elif not no_free_plan:
             limits = limits + ["Commercial use is allowed on the free plan, as the vendor states it."]
 
     warn = ""
