@@ -1,9 +1,48 @@
 {
-  "note": "The head-to-head pairs the site leads with. Each pair is two catalogue slugs; the cards are built from the records, so the limits, the dates and the marks always match the tool pages. The home page's AI Compare section mirrors these four, and _build/check_hand_kept.py fails if the two drift.",
-  "pairs": [
-    {"a": "claude", "b": "gemini"},
-    {"a": "chatgpt", "b": "gemini"},
-    {"a": "antigravity", "b": "grok-build"},
-    {"a": "runway", "b": "kling"}
+  "note": "The head-to-heads this channel has made, not one card per tool. The record of them is the Compared Tools playlist (PLYL1gOG70lv0 on the channel); each entry names the catalogue slugs the video put against each other, so every limit, date and mark on the compare page comes from the tool's own record. The full list of every free plan stays on tools.html. 'comparisons' are the videos that are public now; 'to_come' are made and scheduled, and get a card without a link until they publish; 'no_video' are pairs the site compares from the two records alone. A comparison whose records are not verified stays out of the page: that is why the Seedance vs Kling vs Muse vs HappyWan episode (7 January) is listed here but not rendered yet.",
+  "playlist": {
+    "id": "PLYL1gOG70lv0",
+    "url": "https://www.youtube.com/playlist?list=PLYL1gOG70lv0",
+    "read": "2026-12-29"
+  },
+  "comparisons": [
+    {
+      "slug": "muse-kling-flow-runway",
+      "tools": ["muse-video", "kling", "flow", "runway"],
+      "video": {"id": "3HHsi9BS28o", "title": "Muse vs Kling, Flow and Runway: Free Limits", "date": "2026-12-24"}
+    },
+    {
+      "slug": "chatgpt-gemini",
+      "tools": ["chatgpt", "gemini"],
+      "video": {"id": "9CzbgWC9Y90", "title": "ChatGPT vs Gemini Free: What You Get", "date": "2026-12-11"}
+    },
+    {
+      "slug": "antigravity-grok-build",
+      "tools": ["antigravity", "grok-build"],
+      "video": {"id": "rgxavflCzDY", "title": "Antigravity vs Cursor Free: What You Get", "date": "2026-12-10"}
+    }
+  ],
+  "no_video": [
+    {
+      "slug": "claude-gemini",
+      "tools": ["claude", "gemini"],
+      "note": "No episode yet: the pair the home page leads with, read from the two records."
+    }
+  ],
+  "to_come": [
+    {
+      "slug": "runway-kling",
+      "tools": ["runway", "kling"],
+      "video": {"id": "PkLMM_KRUQg", "title": "Kling vs Runway Free Plans: Which One Lets You Sell", "date": "2027-01-03"},
+      "note": "Scheduled on the channel for 3 January 2027; both records are verified, so the card stands now and takes its link when the video is public."
+    }
+  ],
+  "held": [
+    {
+      "slug": "seedance-kling-muse-happywan",
+      "tools": ["jimeng-seedance", "kling", "muse-video", "wan"],
+      "video": {"id": "W0l1YOdGsCU", "title": "Seedance 2.6 vs Kling 4.5 vs Muse Video 2 vs HappyWan: Free Plans", "date": "2027-01-07"},
+      "note": "Scheduled for 7 January 2027. Not rendered: the Seedance and Wan records are unverified, so two of the four sides have no free limit to put beside the others."
+    }
   ]
 }

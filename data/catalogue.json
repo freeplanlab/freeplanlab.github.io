@@ -787,6 +787,7 @@
      "Free includes web search, file and image uploads, data analysis, image creation and a 512 MB Library.",
      "Ads may appear in the Free tier in certain countries."
     ],
+    "card_line": "No fixed message count published; the tools inside it carry their own limits.",
     "note": "Read on OpenAI's own free-tier FAQ on 22 December 2026."
    },
    "commercial_use": {
@@ -1038,6 +1039,7 @@
      "Cloud agents, automations and Grok API access are not included on Free.",
      "Image generation is listed as limited on Free; video generation is not included."
     ],
+    "card_line": "Limited chat and agent requests, no number published.",
     "note": "Re-read 2026-12-24: x.ai/pricing and grok.com/pricing show the same Free column, three \"limited\" lines and no number."
    },
    "commercial_use": {
@@ -1071,6 +1073,7 @@
      "Free is limited every 5 hours and every week; Anthropic publishes the shape of the limit, not a number.",
      "Usage credits, API credits and the Fable model are not included on Free."
     ],
+    "card_line": "A limit every 5 hours and a weekly one on top, no number published.",
     "note": "Re-read 2026-12-29."
    },
    "commercial_use": {

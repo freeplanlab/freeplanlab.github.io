@@ -56,30 +56,35 @@ def main():
             want = long_date(iso_note)
             if want not in text:
                 warned.append((slug, "commercial note is read %s, the page does not carry that date" % want))
-    # compare.html is generated from the records now: its card count and its stamp have to agree with
-    # the catalogue, or it has gone stale the way it did when it was hand-written
+    # compare.html is one card per comparison the channel has made, generated from
+    # data/comparisons.json plus the records. It fails if a comparison loses its card, if the
+    # grid of per-tool plan cards creeps back onto the page (it belongs on tools.html), or if a
+    # link from the home page lands nowhere.
     cmp_path = os.path.join(ROOT, "compare.html")
     if os.path.exists(cmp_path):
         cmp_text = open(cmp_path, encoding="utf-8").read()
-        cards = len(re.findall(r'<a id="[\w-]+" class="card', cmp_text))
-        verified = [t for t in cat["tools"] if (t.get("free_plan") or {}).get("status") == "verified"]
-        if cards != len(verified):
-            bad.append(("compare.html", "%d cards against %d verified records" % (cards, len(verified))))
-        dates = sorted((t.get("free_plan") or {}).get("read_date") for t in verified
-                       if (t.get("free_plan") or {}).get("read_date"))
-        if dates:
-            stamp = long_date(dates[-1])
-            if stamp not in cmp_text:
-                bad.append(("compare.html", "stamp does not carry the newest read date %s" % stamp))
-        # the head-to-head cards are the comparisons the site leads with: each pair needs its card,
-        # and the home page's links must land on one of them
-        pairs_path = os.path.join(ROOT, "data", "comparisons.json")
-        if os.path.exists(pairs_path):
-            pairs = json.load(open(pairs_path, encoding="utf-8")).get("pairs") or []
-            for pair in pairs:
-                if 'id="%s"' % pair.get("a") not in cmp_text:
-                    bad.append(("compare.html", "no head-to-head card for %s vs %s"
-                                % (pair.get("a"), pair.get("b"))))
+        if 'id="plan-' in cmp_text:
+            bad.append(("compare.html", "carries per-tool plan cards again; that grid belongs on tools.html"))
+        data_path = os.path.join(ROOT, "data", "comparisons.json")
+        if os.path.exists(data_path):
+            data = json.load(open(data_path, encoding="utf-8"))
+            known = {t.get("slug") for t in cat["tools"]}
+            want = [c for c in (data.get("comparisons") or [])
+                    if all(t in known for t in c.get("tools") or [])]
+            want += [c for c in (data.get("no_video") or []) + (data.get("to_come") or [])
+                     if all(t in known for t in c.get("tools") or [])]
+            cards = len(re.findall(r'<div class="card" id="[\w-]+">', cmp_text))
+            if cards != len(want):
+                bad.append(("compare.html", "%d comparison cards against %d in data/comparisons.json"
+                            % (cards, len(want))))
+            for entry in want:
+                if 'id="%s"' % entry.get("slug") not in cmp_text:
+                    bad.append(("compare.html", "no card for the comparison %s" % entry.get("slug")))
+            used = sorted({t for entry in want for t in entry.get("tools") or []})
+            dates = sorted((r.get("free_plan") or {}).get("read_date") for r in cat["tools"]
+                           if r.get("slug") in used and (r.get("free_plan") or {}).get("read_date"))
+            if dates and long_date(dates[-1]) not in cmp_text:
+                bad.append(("compare.html", "stamp does not carry the newest read date %s" % long_date(dates[-1])))
         home_path = os.path.join(ROOT, "index.html")
         if os.path.exists(home_path):
             home = open(home_path, encoding="utf-8").read()
