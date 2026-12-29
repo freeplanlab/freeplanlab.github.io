@@ -67,6 +67,7 @@ def chrome(src, marker, end):
     j = src.index(end, i) + len(end)
     return (src[i:j].replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
             .replace('href="index.html#how"', 'href="../index.html#how"')
+            .replace('href="how-we-check.html"', 'href="../how-we-check.html"')
             .replace('href="index.html"', 'href="../index.html"')
             .replace('href="tools.html"', 'href="../tools.html"')
             .replace('href="videos.html"', 'href="../videos.html"')
@@ -148,6 +149,21 @@ def status_label(record):
                  said, re.I):
         return ("Verified free, no published limit", "nopub")
     return ("Verified free", "free")
+
+
+def freshness(iso):
+    """How old the read is, in words. The build runs daily, so the words stay true."""
+    import datetime as _dt
+    try:
+        d = _dt.date.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return ""
+    days = (_dt.date.today() - d).days
+    if days <= 14:
+        return "Recently checked"
+    if days <= 30:
+        return "Due for review"
+    return "May be outdated"
 
 
 def _data(name, default):
@@ -287,7 +303,7 @@ def card_html(tool, section, relative=False, band=False):
     key = " ".join(dict.fromkeys(
         (r["name"] + " " + r["summary"] + " " + section["title"] + " " + r["slug"]).lower().replace("&", " ").split()))
     return (
-        '  <a class="card%s" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
+        '  <a class="card%s" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-status="%s" data-tags="" href="%s">\n'
         '%s'
         '    <div class="u-line">%s</div>\n'
         '    <div class="stl mono st-%s">%s</div>\n'
@@ -299,7 +315,7 @@ def card_html(tool, section, relative=False, band=False):
         '    <span class="u-more">Read the page <span aria-hidden="true">\u2192</span></span>\n'
         '  </a>\n'
         % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
-           html.escape(key, quote=True), section["id"], href,
+           html.escape(key, quote=True), section["id"], sl[1], href,
            band_html(r["slug"], r["name"], "../" if relative else "") if band else "",
            html.escape(read_day(r)), sl[1], html.escape(sl[0]),
            (name_line_band(r["slug"], r["name"], "../" if relative else "") if band
@@ -369,6 +385,25 @@ def ld_itemlist():
     return '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(data, indent=1, ensure_ascii=False)
 
 
+def status_chips_block():
+    """The four situations, as filters, with counts from the records."""
+    counts = {}
+    for sec in SECTIONS:
+        for t in sec["tools"]:
+            if t["record"]:
+                key = status_label(t["record"])[1]
+                counts[key] = counts.get(key, 0) + 1
+    rows = [("all", "All", sum(counts.values())), ("free", "Verified free", counts.get("free", 0)),
+            ("nopub", "No published limit", counts.get("nopub", 0)),
+            ("paid", "No free plan", counts.get("paid", 0)), ("unv", "Not verified", counts.get("unv", 0))]
+    out = ['<div class="chips status" id="stChips" role="group" aria-label="Filter by plan status">']
+    for key, label, n in rows:
+        out.append('<button class="chip" type="button" data-status="%s" aria-pressed="%s">%s <span class="cnum">%d</span></button>'
+                   % (key, "true" if key == "all" else "false", html.escape(label), n))
+    out.append("</div>")
+    return "\n  ".join(out)
+
+
 def render_tools(src):
     text = src
     if "<!--ksecs:start-->" not in text:
@@ -379,6 +414,10 @@ def render_tools(src):
     text = between(text, "<!--ksecs:start-->", "<!--ksecs:end-->", ksecs_block())
     if "<!--chips:start-->" in text:
         text = between(text, "<!--chips:start-->", "<!--chips:end-->", chips_block())
+    if "<!--status:start-->" not in text:
+        i = text.index("<!--chips:end-->") + len("<!--chips:end-->")
+        text = text[:i] + "\n<!--status:start--><!--status:end-->" + text[i:]
+    text = between(text, "<!--status:start-->", "<!--status:end-->", status_chips_block())
     text = re.sub(r"<!--ldjson:start-->.*?<!--ldjson:end-->", "", text, flags=re.S)
     text = text.replace("</head>", "<!--ldjson:start-->\n" + ld_itemlist() + "<!--ldjson:end-->\n</head>", 1)
     text = fix_counts(text)
@@ -413,6 +452,15 @@ def section_page(src, sec):
     title = html.escape(sec["title"])
     desc = ("%d %s, each with what its vendor's own page says about the free plan."
             % (n, sec["title"]))
+    nv = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "verified")
+    nn = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "none_listed")
+    nu = n - nv - nn
+    parts = ["%d tools" % n, "%d with a verified free plan" % nv]
+    if nn:
+        parts.append("%d with no free plan" % nn)
+    if nu:
+        parts.append("%d not verified" % nu)
+    counts_line = "Showing " + " &middot; ".join(parts) + "."
     page = (
         head(src, sec["file"], SECTION_PAGE_TITLE.get(sec["id"], "%s tools" % sec["title"]), desc).replace(
             "</head>",
@@ -432,12 +480,13 @@ def section_page(src, sec):
   %s
   <div class="grid" style="margin-top:18px">
 %s  </div>
+  <p class="sect-sub mono" style="margin:14px 0 0"><!--counts--></p>
   <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
 """ % (n, title, title, html.escape(sec["blurb"]), chips_block(relative=True, current=sec["id"]), cards)
         + footer + "\n</body>\n</html>\n"
-    )
+    ).replace("<!--counts-->", counts_line)
     if closed_line:
         page = page.replace('  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', closed_line + '  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', 1)
     return page
@@ -664,6 +713,8 @@ def short_video_page(src, sec, tool):
     if line:
         stops = ('  <div class="box stops">\n      <h2>What stops you first</h2>\n      <p>%s</p>\n    </div>\n'
                  % html.escape(line))
+    fw = freshness(fp["read_date"])
+    fresh = (" &middot; " + fw) if fw else ""
     gl = ("What the free plan gives you" if verified else
           "No free plan on the vendor's own page" if fp["status"] == "none_listed" else
           "No free-plan claim")
@@ -680,7 +731,7 @@ def short_video_page(src, sec, tool):
   <section class="notes guide" id="guide" lang="en" dir="ltr">
     <h2 class="gl">%(gl)s</h2>
     <p>%(text)s</p>
-%(fig_summary)s%(limits)s%(fig_limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
+%(fig_summary)s%(limits)s%(fig_limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s%(fresh)s.</p>
 %(extras)s%(separate)s%(fig_allowance)s  </section>
 %(stops)s
 %(table)s%(fig_table)s%(fig_end)s%(video)s%(alts)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
@@ -706,6 +757,7 @@ def short_video_page(src, sec, tool):
             "fig_end": shots_block(guide, "end"),
             "src_url": html.escape(fp["source_url"], quote=True),
             "src_label": html.escape(fp["source_url"]),
+            "fresh": fresh,
             "video": video_block(r, meta),
             "out": out,
             "alllink": all_link(sec),
@@ -737,8 +789,8 @@ def tool_page(src, sec, tool):
         facts = "".join("      <li>%s</li>\n" % html.escape(f) for f in fp["facts"])
         free_box = (
             '<div class="box">\n      <h2>What the free plan gives you</h2>\n      <ul>\n%s      </ul>\n'
-            '      <p class="src mono">Read on the vendor\'s own page: <a href="%s" target="_blank" rel="noopener">%s</a>, %s.</p>\n    </div>'
-            % (facts, src_url, src_label, date)
+            '      <p class="src mono">Read on the vendor\'s own page: <a href="%s" target="_blank" rel="noopener">%s</a>, %s%s.</p>\n    </div>'
+            % (facts, src_url, src_label, date, fresh)
         )
         fig = (guide or {}).get("stat_fig") or short(fp["facts"][0], 70)
         sub = ((guide or {}).get("stat_sub") or "").strip()
@@ -804,6 +856,8 @@ def tool_page(src, sec, tool):
     if line:
         stops = ('  <div class="box stops">\n      <h2>What stops you first</h2>\n      <p>%s</p>\n    </div>\n'
                  % html.escape(line))
+    fw = freshness(fp["read_date"])
+    fresh = (" &middot; " + fw) if fw else ""
     page = (
         head(src, r["slug"], "Is %s free?" % r["name"], desc).replace("</head>", ld + "</head>")
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
