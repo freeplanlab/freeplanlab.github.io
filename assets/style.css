@@ -1201,10 +1201,12 @@ a.card .nm{display:block;line-height:1.15}
 .box.no h2{color:#94A3B8}
 .box.stops{border-color:rgba(243,166,76,.45)}
 /* the three ways into the site, under the hero */
-.routes{display:flex;flex-direction:column;gap:10px;width:100%;max-width:780px;margin:24px auto 0;text-align:left;box-sizing:border-box}
-.routes a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;
+.routes{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:780px;margin:24px auto 0;text-align:left;box-sizing:border-box}
+.routes a{display:block;width:100%;max-width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;
   background:rgba(255,255,255,.03);text-decoration:none;box-sizing:border-box;min-width:0}
 .routes a:hover{border-color:rgba(243,166,76,.5)}
 .routes b{display:block;color:#F3ECDD;font-size:14.5px;font-weight:600;margin-bottom:4px}
 .routes span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.routes b,.routes span{max-width:100%;overflow-wrap:break-word}
 @media(min-width:761px){.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}}
+@media(max-width:600px){.hstats a{min-width:0}.hstats{box-sizing:border-box}}
