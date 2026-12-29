@@ -366,8 +366,8 @@
     "note": "Pricing page read 2026-12-21. It carries no free tier and no trial line."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not stated on the page read."
+    "status": "not_allowed",
+    "note": "Magnific's AI Products Terms, read 2026-12-29: a free account gets “a personal, non-exclusive, non-transferable, and revocable license to use the Outputs exclusively for personal and non-commercial purposes”, while a subscriber is the exclusive owner of the Output."
    },
    "video": {
     "status": "none"
@@ -826,8 +826,8 @@
     "note": "Carried from the site's own tool page, with that page's read date."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Google's Terms of Service, read 2026-12-29: “Some of our services allow you to generate original content. Google won’t claim ownership over that content.” The same terms forbid using AI-generated content from its services to develop machine learning models."
    },
    "video": {
     "status": "published",
@@ -935,8 +935,8 @@
     "note": "Carried from the site's own tool page, with that page's read date."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Zapier's Terms of Service, read 2026-12-29: “You retain ownership of your Customer Content”, including content from connected apps that passes through Zapier. The terms restrict commercial exploitation of the Service itself, not of your own content."
    },
    "video": {
     "status": "published",
@@ -971,8 +971,8 @@
     "note": "Carried from the site's own tool page, with that page's read date."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Gamma's Terms of Service, read 2026-12-29: “Gamma does not claim ownership of Your Content”, and the restrictions on commercial exploitation in the same terms apply to the Service, not to what you make with it."
    },
    "video": {
     "status": "published",
@@ -1007,8 +1007,8 @@
     "note": "Carried from the site's own tool page, with that page's read date."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Google's Terms of Service, read 2026-12-29: “Some of our services allow you to generate original content. Google won’t claim ownership over that content.” The same terms forbid using AI-generated content from its services to develop machine learning models."
    },
    "video": {
     "status": "none"
@@ -1483,8 +1483,8 @@
     "note": "Carried from the site's own tool page, with that page's read date."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "See the tool page on the site."
+    "status": "allowed",
+    "note": "Ideogram's Terms of Service, read 2026-12-29: “We do not claim any ownership rights in your User Input or User Output, and we do not restrict your ability to use User Output for your own purposes (including for commercial purposes)”."
    },
    "video": {
     "status": "none"
@@ -2079,8 +2079,8 @@
     "note": "Read in the cloud browser on 2026-12-20; the page needs JavaScript."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not stated on the page read."
+    "status": "not_allowed",
+    "note": "Hailuo's Terms of Use, read 2026-12-29: “These Terms of Use permit you to use the Services for your personal, non-commercial use only”, and you must not use any part of the Services for commercial purposes. The terms add that any commercial use of generated content is at your own risk."
    },
    "video": {
     "status": "none"
@@ -2686,8 +2686,8 @@
     "note": "Help page re-read 2026-12-19; the credit cost, output size and watermark facts were measured on a free account the same day."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not stated on the page read."
+    "status": "allowed",
+    "note": "Google's Terms of Service, read 2026-12-29: “Some of our services allow you to generate original content. Google won’t claim ownership over that content.” The same terms forbid using AI-generated content from its services to develop machine learning models."
    },
    "video": {
     "status": "none"
@@ -2724,8 +2724,8 @@
     "card_line": "Usage limit only, no number published"
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not stated on the pages read."
+    "status": "allowed",
+    "note": "Muse's Terms of Service, read 2026-12-29: “You retain ownership of any intellectual property rights you have in content that you create or share with Muse”. No commercial restriction appears in the terms."
    },
    "video": {
     "status": "published",
@@ -2914,8 +2914,8 @@
     "note": "Launch page and both help-centre articles read 2026-12-21."
    },
    "commercial_use": {
-    "status": "unverified",
-    "note": "Not stated on the pages read."
+    "status": "allowed",
+    "note": "OpenAI's Terms of Use, read 2026-12-29: “you (a) retain your ownership rights in Input and (b) own the Output”. No commercial restriction appears in the terms."
    },
    "video": {
     "status": "none"
