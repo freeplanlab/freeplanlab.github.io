@@ -1636,7 +1636,7 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-29",
     "source_url": "https://runwayml.com/pricing",
     "facts": [
      "125 credits, one time. They do not expire, and they do not refresh or renew once spent.",
@@ -1646,7 +1646,7 @@
      "Which models a free plan can reach is not published; Runway says to log in with a free account to see current availability.",
      "Runway's credit prices, read 19 December 2026: Gen-4.5 5 seconds 60, Kling 4.5 Preview 1080p 5 seconds 123, Seedance 2.6 720p 4 seconds 128, Aleph 2.0 5 seconds 140."
     ],
-    "note": "Pricing page and free-plan help page read 2026-12-19; the zero-credit finding was measured on a new free account the same day.",
+    "note": "Pricing page and free-plan help page read 2026-12-29; the zero-credit finding was measured on a new free account on 19 December 2026.",
     "card_line": "125 credits once, none granted on a new account"
    },
    "commercial_use": {
