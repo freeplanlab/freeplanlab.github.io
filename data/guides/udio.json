@@ -2,24 +2,24 @@
   "slug": "udio",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-28",
   "summary": "Udio generates and develops songs from prompts. The Free plan lets you make and listen to a short track in Udio, and the pricing page lists 10 credits per day and 100 per month with no rollover.",
   "finish": "Udio Help says audio, video and stem downloads are disabled, so do not count on getting a local file.",
-  "limits": [],
+  "limits": [
+    "10 credits a day and 100 a month, with no rollovers, and no credit card required (pricing page, read 28 December 2026).",
+    "Up to 4 songs at once and 3 full-length (2:10) songs a day on Free (pricing page, read 28 December 2026).",
+    "Not for commercial use: section 6.3 allows output “solely for your personal and non-commercial purposes”, and copies may not be downloaded from the app for any purpose; section 6.4 adds an attribution condition for public use (terms, read 28 December 2026)."
+  ],
   "free_plan": {
     "read_date": "2026-12-28",
     "sources": [
-      "https://www.udio.com/",
       "https://www.udio.com/pricing",
-      "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
-      "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"
+      "https://www.udio.com/terms-of-service"
     ]
   },
   "sources": [
-    "https://www.udio.com/",
     "https://www.udio.com/pricing",
-    "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
-    "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"
+    "https://www.udio.com/terms-of-service"
   ],
   "video": {
     "status": "published",

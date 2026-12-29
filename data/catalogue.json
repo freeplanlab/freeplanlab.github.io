@@ -205,7 +205,7 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-29",
     "source_url": "https://kling.ai/feature/ai-video-generator",
     "facts": [
      "Kling's plan page lists no monthly credits for the Basic plan, and its credit guide's Basic row says \"No monthly Credits\".",
@@ -215,7 +215,7 @@
      "Free accounts share the standard queue: our test waited about 70 seconds, with a \"Subscribe for faster generation\" prompt on the waiting screen.",
      "Output is watermarked \"KlingAI 4.5 Preview\", and the HD download is locked behind a subscription."
     ],
-    "note": "Plan page, credit guide, terms and FAQ read 2026-12-19; the credit and queue figures were measured on a new Basic account the same day.",
+    "note": "Vendor page re-read 2026-12-29: 480p Draft in 4.5 Preview still needs no paid subscription. The credit and queue figures were measured on a Basic account on 19 December.",
     "card_line": "66 credits at sign-in, no monthly credits"
    },
    "commercial_use": {
@@ -460,17 +460,31 @@
    "free_plan": {
     "status": "verified",
     "read_date": "2026-12-28",
-    "source_url": "https://www.udio.com/pricing",
-    "facts": [
-     "10 credits a day and 100 a month, with no rollovers.",
-     "No credit card required for the free plan.",
-     "Free accounts can generate up to 4 songs at once and are capped at 3 full-length (2:10) song generations a day."
+    "source_url": "https://www.udio.com/terms-of-service",
+    "sources": [
+     {
+      "url": "https://www.udio.com/terms-of-service",
+      "date": "2026-12-28",
+      "what": "Commercial use: sections 6.3 and 6.4"
+     },
+     {
+      "url": "https://www.udio.com/pricing",
+      "date": "2026-12-28",
+      "what": "Credits and limits"
+     }
     ],
-    "note": "Re-read 2026-12-28."
+    "facts": [
+     "10 credits a day and 100 a month, with no rollovers, and no credit card required (pricing page, read 28 December 2026).",
+     "Up to 4 songs at once, and 3 full-length (2:10) song generations a day on Free (pricing page, read 28 December 2026).",
+     "Section 6.3 of the Terms of Service: Output may be used \"solely for your personal and non-commercial purposes\" (terms, read 28 December 2026).",
+     "Section 6.3: you may not download copies of your Output from the App for any purpose (terms, read 28 December 2026).",
+     "Section 6.4: any public use of Output carries an attribution condition (terms, read 28 December 2026)."
+    ],
+    "note": "Two sources, both read 2026-12-28: the Terms of Service (last revised 12 November 2025) for the commercial line in sections 6.3 and 6.4, and the pricing page for the credits."
    },
    "commercial_use": {
-    "status": "not_stated",
-    "note": "Not stated on the pricing page."
+    "status": "not_allowed",
+    "note": "Terms of Service, section 6.3: Output may be used solely for personal and non-commercial purposes, and copies may not be downloaded from the App. Section 6.4 adds an attribution condition for public use."
    },
    "video": {
     "status": "published",
@@ -671,13 +685,14 @@
    "official_url": "https://chat.deepseek.com/",
    "section": "assistants",
    "also_in": [],
-   "summary": "Chat assistant.",
+   "summary": "Free to use in the browser; DeepSeek publishes no usage limit for the web chat.",
    "existing_page": false,
    "free_plan": {
     "status": "unverified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-28",
     "source_url": "https://chat.deepseek.com/",
-    "facts": []
+    "facts": [],
+    "note": "Read 2026-12-28: the app opens to a chat box, with no plan page and no published usage limit. No free-plan figure is published, so none is claimed here."
    },
    "commercial_use": {
     "status": "unverified",
@@ -700,13 +715,14 @@
    "official_url": "https://chat.qwen.ai/",
    "section": "assistants",
    "also_in": [],
-   "summary": "Alibaba's chat assistant.",
+   "summary": "Free to use in the browser; Alibaba publishes no usage limit for the web chat.",
    "existing_page": false,
    "free_plan": {
     "status": "unverified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-28",
     "source_url": "https://chat.qwen.ai/",
-    "facts": []
+    "facts": [],
+    "note": "Read 2026-12-28: the app opens to a chat box, with no plan page and no published usage limit. No free-plan figure is published, so none is claimed here."
    },
    "commercial_use": {
     "status": "unverified",
@@ -729,13 +745,14 @@
    "official_url": "https://www.kimi.com/",
    "section": "assistants",
    "also_in": [],
-   "summary": "Chat and agent assistant.",
+   "summary": "Free to use in the browser; Moonshot publishes no usage limit for the web chat.",
    "existing_page": false,
    "free_plan": {
     "status": "unverified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-28",
     "source_url": "https://www.kimi.com/",
-    "facts": []
+    "facts": [],
+    "note": "Read 2026-12-28: the app opens to a chat box, with no plan page and no published usage limit. No free-plan figure is published, so none is claimed here."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1048,13 +1065,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-29",
     "source_url": "https://www.anthropic.com/pricing",
     "facts": [
      "Free is limited every 5 hours and every week; Anthropic publishes the shape of the limit, not a number.",
      "Usage credits, API credits and the Fable model are not included on Free."
     ],
-    "note": "Re-read 2026-12-19."
+    "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1218,7 +1235,7 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-29",
     "source_url": "https://github.com/features/copilot/plans",
     "facts": [
      "2,000 completions a month, no credit card required.",
@@ -1226,7 +1243,7 @@
      "Inline completions, agent mode in the editors and the CLI are included; extra AI credits cannot be bought on Free.",
      "Code review and Copilot in the cloud are not included on Free."
     ],
-    "note": "Re-read 2026-12-19."
+    "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1423,14 +1440,14 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-29",
     "source_url": "https://www.heygen.com/pricing",
     "facts": [
      "3 videos a month, watermarked.",
      "Videos up to 1 minute each.",
      "Avatar 6, Video Agent, one custom video avatar and the ready-made avatar library are included on Free."
     ],
-    "note": "Re-read 2026-12-19."
+    "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
     "status": "unverified",
@@ -1677,13 +1694,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-29",
     "source_url": "https://www.synthesia.io/pricing",
     "facts": [
      "500 credits a month on the Free allowance.",
      "That allowance includes 10 minutes of Studio video a month."
     ],
-    "note": "Re-read 2026-12-19."
+    "note": "Re-read 2026-12-29."
    },
    "commercial_use": {
     "status": "unverified",
@@ -2082,14 +2099,14 @@
    "official_url": "https://jimeng.jianying.com/",
    "section": "video",
    "also_in": [],
-   "summary": "ByteDance's own video and image generator, home of Seedance.",
+   "summary": "Free generations are offered; ByteDance publishes no fixed free allowance for them.",
    "existing_page": false,
    "free_plan": {
     "status": "unverified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-28",
     "source_url": "https://jimeng.jianying.com/tools/jimeng-seedance-price",
     "facts": [],
-    "note": "Official pricing page lists paid memberships and says free generation counts depend on the final campaign rules; no free allowance number is shown. Page is in Chinese."
+    "note": "Read 2026-12-28: the pricing page lists paid memberships and says free generation counts follow the final campaign rules; no fixed free allowance is published. Page is in Chinese."
    },
    "commercial_use": {
     "status": "unverified",
@@ -2172,14 +2189,14 @@
    "official_url": "https://chat.z.ai/",
    "section": "assistants",
    "also_in": [],
-   "summary": "Chat assistant on GLM models, with slides and site generation.",
+   "summary": "Free to use in the browser, including as a guest; Z.ai publishes no usage limit for the chat.",
    "existing_page": false,
    "free_plan": {
     "status": "unverified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-28",
     "source_url": "https://chat.z.ai/",
     "facts": [],
-    "note": "Guest page shows no plan or limit text."
+    "note": "Read 2026-12-28: the app opens to a chat box, with no plan page and no published usage limit. No free-plan figure is published, so none is claimed here."
    },
    "commercial_use": {
     "status": "unverified",
