@@ -153,6 +153,10 @@ def main():
     for name in sorted(os.listdir(OUT)):
         if name.endswith(".html") and name[:-5] not in keep:
             os.remove(os.path.join(OUT, name))
+    # the design system, exactly as the tool pages get it from render.py
+    for name in sorted(os.listdir(OUT)):
+        if name.endswith(".html"):
+            render.v2ify(os.path.join(OUT, name))
     print("comparison pages:", len(written))
 
 
