@@ -1,5 +1,5 @@
 {
- "note": "Scheduled uploads as read from Studio on 28 December 2026, 22:49 EET. Every slot is being rebuilt and re-uploaded tonight with the new ending, so ids change one at a time; a line keeps its date, time and title when its id is swapped. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
+ "note": "Scheduled uploads as read from Studio on 29 December 2026, 18:43 EET. Every slot was rebuilt and re-uploaded on 28 December, so ids change one at a time; a line keeps its date, time and title when its id is swapped. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
    "date": "2026-12-30",
@@ -32,6 +32,14 @@
    "id": "_P52aLnE6eA",
    "title": "Happy New Year 2027 🎉 Every Free AI Tool Throws The Party",
    "tool": "FreePlan Lab"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "yqz78McbcaM",
+   "title": "Perplexity Free: 3 Pro Searches a Day, and No Number on the Page",
+   "tool": "Perplexity"
   },
   {
    "date": "2027-01-02",
