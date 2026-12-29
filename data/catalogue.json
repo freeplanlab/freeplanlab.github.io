@@ -1655,7 +1655,9 @@
    },
    "video": {
     "status": "scheduled",
-    "note": "Explainer scheduled 1 January 2027."
+    "scheduled_for": "Sunday 3 January 2027",
+    "title": "Kling vs Runway Free Plans: Which One Lets You Sell",
+    "note": "Comparison episode scheduled 3 January 2027 at 17:00. Runway's own short, Runway Free Plan: 125 Credits, Once, Then Nothing, is scheduled for 2 January 2027 at 05:30. The dedicated Runway long was pulled and not re-cut."
    },
    "outbound": {
     "kind": "official",
