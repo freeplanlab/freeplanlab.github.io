@@ -48,6 +48,19 @@ def desc_of(recs, names):
     return ("Is %s better than %s for free? " % (names[0], names[1]) if len(names) == 2 else "") + text
 
 
+def mark_html(r):
+    """The tool's own mark, as the compare cards already carry it, in a plate so it reads on dark."""
+    m = render.MARKS.get(r["slug"]) or {}
+    f = m.get("file") or ""
+    if not f:
+        return ""
+    if m.get("kind") == "word":
+        return ('<img class="comp-word" src="../assets/%s" alt="%s">'
+                % (html.escape(f, quote=True), html.escape(r["name"], quote=True)))
+    return ('<span class="comp-plate"><img src="../assets/%s" alt="%s"></span>'
+            % (html.escape(f, quote=True), html.escape(r["name"], quote=True)))
+
+
 def row(r):
     fp = r.get("free_plan") or {}
     iso = fp.get("read_date")
@@ -58,15 +71,18 @@ def row(r):
                "unverified": "Commercial use not checked yet."}.get(cu, "")
     fresh = render.freshness(iso) if iso else ""
     return (
-        '  <div class="box">\n'
-        '    <h2><a href="../tools/%s.html">%s</a></h2>\n'
+        '  <div class="box comp-box">\n'
+        '    <div class="comp-h">\n'
+        '      <h2><a href="../tools/%s.html">%s</a></h2>\n'
+        '      %s\n'
+        '    </div>\n'
         '    <p><b>%s</b></p>\n'
         '    <p>%s</p>\n'
         '    <p class="src mono">Read on the vendor&rsquo;s own page%s%s.</p>\n'
         '    <p>%s</p>\n'
         '    <p class="sect-sub"><a href="../tools/%s.html">Is %s free? The whole record &rarr;</a></p>\n'
         '  </div>\n'
-        % (r["slug"], html.escape(r["name"]), html.escape(render.free_line(r)), html.escape(cu_text),
+        % (r["slug"], html.escape(r["name"]), mark_html(r), html.escape(render.free_line(r)), html.escape(cu_text),
            (": " + html.escape(fp.get("source_url") or "")) if fp.get("source_url") else "",
            (", " + cp.long_date(iso)) if iso else "",
            (" &middot; " + fresh) if fresh else "",
@@ -74,16 +90,21 @@ def row(r):
 
 
 def video_block(entry):
+    """The comparison episode, played on the page under the blocks. No redirect link."""
     v = entry.get("video") or {}
     if not v:
         return ""
     if v.get("live"):
-        return ('  <div class="box">\n    <h2>The episode</h2>\n'
-                '    <p><a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">'
-                'Watch the comparison on YouTube</a>, %s.</p>\n  </div>\n'
-                % (html.escape(v["id"], quote=True), cp.long_date(v["date"])))
-    return ('  <div class="box">\n    <h2>The episode</h2>\n'
-            '    <p>Going live on %s. Nothing is played here until it is out.</p>\n  </div>\n'
+        title = html.escape(v.get("title") or "The comparison")
+        return ('  <div class="box video-block">\n'
+                '    <h2>%s</h2>\n'
+                '    <p class="src mono">The episode, %s</p>\n'
+                '    <div class="vidframe"><iframe src="https://www.youtube-nocookie.com/embed/%s" loading="lazy"\n'
+                '      title="%s" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"\n'
+                '      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>\n'
+                '  </div>\n'
+                % (title, cp.long_date(v["date"]), html.escape(v["id"], quote=True), title))
+    return ('  <p class="sect-sub">The episode for this comparison goes live on %s.</p>\n'
             % cp.long_date(v["date"]))
 
 
