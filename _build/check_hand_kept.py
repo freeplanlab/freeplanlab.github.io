@@ -56,11 +56,27 @@ def main():
             want = long_date(iso_note)
             if want not in text:
                 warned.append((slug, "commercial note is read %s, the page does not carry that date" % want))
+    # compare.html is generated from the records now: its card count and its stamp have to agree with
+    # the catalogue, or it has gone stale the way it did when it was hand-written
+    cmp_path = os.path.join(ROOT, "compare.html")
+    if os.path.exists(cmp_path):
+        cmp_text = open(cmp_path, encoding="utf-8").read()
+        cards = len(re.findall(r'<a id="[\w-]+" class="card', cmp_text))
+        verified = [t for t in cat["tools"] if (t.get("free_plan") or {}).get("status") == "verified"]
+        if cards != len(verified):
+            bad.append(("compare.html", "%d cards against %d verified records" % (cards, len(verified))))
+        dates = sorted((t.get("free_plan") or {}).get("read_date") for t in verified
+                       if (t.get("free_plan") or {}).get("read_date"))
+        if dates:
+            stamp = long_date(dates[-1])
+            if stamp not in cmp_text:
+                bad.append(("compare.html", "stamp does not carry the newest read date %s" % stamp))
+
     for slug, why in bad:
         print("FAIL %s: %s" % (slug, why))
     for slug, why in warned:
         print("warn %s: %s" % (slug, why))
-    print("%d hand-kept pages checked, %d date failures, %d commercial warnings"
+    print("%d hand-kept tool pages and compare.html checked, %d failures, %d commercial warnings"
           % (len(PAGES), len(bad), len(warned)))
     return 1 if bad else 0
 
