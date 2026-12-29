@@ -54,9 +54,16 @@ states, and whether a free-plan figure exists at all - so it can say "they match
 can never invent a verdict. When a record's commercial-use field is `unverified`, the line says the
 pages do not settle it rather than reading anything into the gap.
 
-`_build/check_hand_kept.py` fails if a comparison loses its card, if a tool has no comparison and is
-not listed as having no counterpart, if a pairing names a slug the catalogue does not have, if
-per-tool plan cards reappear on `compare.html`, or if a home-page link lands nowhere.
+Each comparison also has its own page, `compare/<a>-vs-<b>.html`, written by
+`_build/compare_pages.py` - which reads `compare.html` for its chrome, so it runs after
+`_build/compare_page.py`. Every tool page links its comparison page in the "Looking for an
+alternative?" box ("compared with Gemini"). The seven hand-kept tool pages below are not regenerated,
+so when a pairing changes, that box on those pages has to be edited by hand in the same pass.
+
+`_build/check_hand_kept.py` fails if a comparison loses its card, if a comparison page was never
+written, if a tool page does not link its comparison page, if a tool has no comparison and is not
+listed as having no counterpart, if a pairing names a slug the catalogue does not have, if per-tool
+plan cards reappear on `compare.html`, or if a home-page link lands nowhere.
 
 Generated from the records, for contrast: `tools.html`, every `tools/<slug>.html`, the fifteen section
 pages, `compare.html` (since 29 December), `sitemap.xml`, and the Coming up block inside `videos.html`.
