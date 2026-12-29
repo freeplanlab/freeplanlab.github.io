@@ -2133,10 +2133,10 @@
    "existing_page": false,
    "free_plan": {
     "status": "unverified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-29",
     "source_url": "https://tongyi.aliyun.com/wan/",
     "facts": [],
-    "note": "Official site is read, but its pricing is behind a JavaScript link that did not open. Page is in Chinese."
+    "note": "Read again 2026-12-29 in a browser: the Wan page carries no pricing or free-plan text, and the footer's pricing link opens an empty tab. No free-plan figure is published, so none is claimed."
    },
    "commercial_use": {
     "status": "unverified",
@@ -2163,10 +2163,10 @@
    "existing_page": false,
    "free_plan": {
     "status": "unverified",
-    "read_date": "2026-12-17",
+    "read_date": "2026-12-29",
     "source_url": "https://hunyuan.tencent.com/",
     "facts": [],
-    "note": "Official home page has no pricing or free-plan text. Page is in Chinese."
+    "note": "Read again 2026-12-29 in a browser: the homepage has no pricing or free-plan text, only product links and a 'try Hy' button. No free allowance is published, so none is claimed."
    },
    "commercial_use": {
     "status": "unverified",
