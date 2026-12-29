@@ -71,6 +71,21 @@ def main():
             stamp = long_date(dates[-1])
             if stamp not in cmp_text:
                 bad.append(("compare.html", "stamp does not carry the newest read date %s" % stamp))
+        # the head-to-head cards are the comparisons the site leads with: each pair needs its card,
+        # and the home page's links must land on one of them
+        pairs_path = os.path.join(ROOT, "data", "comparisons.json")
+        if os.path.exists(pairs_path):
+            pairs = json.load(open(pairs_path, encoding="utf-8")).get("pairs") or []
+            for pair in pairs:
+                if 'id="%s"' % pair.get("a") not in cmp_text:
+                    bad.append(("compare.html", "no head-to-head card for %s vs %s"
+                                % (pair.get("a"), pair.get("b"))))
+        home_path = os.path.join(ROOT, "index.html")
+        if os.path.exists(home_path):
+            home = open(home_path, encoding="utf-8").read()
+            for anchor in sorted(set(re.findall(r'compare\.html#([\w-]+)', home))):
+                if 'id="%s"' % anchor not in cmp_text:
+                    bad.append(("compare.html", "the home page links to #%s, which lands nowhere" % anchor))
 
     for slug, why in bad:
         print("FAIL %s: %s" % (slug, why))

@@ -1,0 +1,9 @@
+{
+  "note": "The head-to-head pairs the site leads with. Each pair is two catalogue slugs; the cards are built from the records, so the limits, the dates and the marks always match the tool pages. The home page's AI Compare section mirrors these four, and _build/check_hand_kept.py fails if the two drift.",
+  "pairs": [
+    {"a": "claude", "b": "gemini"},
+    {"a": "chatgpt", "b": "gemini"},
+    {"a": "antigravity", "b": "grok-build"},
+    {"a": "runway", "b": "kling"}
+  ]
+}
