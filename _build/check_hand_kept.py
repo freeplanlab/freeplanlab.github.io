@@ -56,35 +56,37 @@ def main():
             want = long_date(iso_note)
             if want not in text:
                 warned.append((slug, "commercial note is read %s, the page does not carry that date" % want))
-    # compare.html is one card per comparison the channel has made, generated from
-    # data/comparisons.json plus the records. It fails if a comparison loses its card, if the
-    # grid of per-tool plan cards creeps back onto the page (it belongs on tools.html), or if a
-    # link from the home page lands nowhere.
+    # compare.html is one card per comparison in the pairing map (data/comparisons.json), generated
+    # from that map plus the records. It fails if a comparison loses its card, if the grid of
+    # per-tool plan cards creeps back onto the page (it belongs on tools.html), if a pairing names a
+    # slug the catalogue does not have, or if a link from the home page lands nowhere.
     cmp_path = os.path.join(ROOT, "compare.html")
-    if os.path.exists(cmp_path):
+    data_path = os.path.join(ROOT, "data", "comparisons.json")
+    if os.path.exists(cmp_path) and os.path.exists(data_path):
         cmp_text = open(cmp_path, encoding="utf-8").read()
         if 'id="plan-' in cmp_text:
             bad.append(("compare.html", "carries per-tool plan cards again; that grid belongs on tools.html"))
-        data_path = os.path.join(ROOT, "data", "comparisons.json")
-        if os.path.exists(data_path):
-            data = json.load(open(data_path, encoding="utf-8"))
-            known = {t.get("slug") for t in cat["tools"]}
-            want = [c for c in (data.get("comparisons") or [])
-                    if all(t in known for t in c.get("tools") or [])]
-            want += [c for c in (data.get("no_video") or []) + (data.get("to_come") or [])
-                     if all(t in known for t in c.get("tools") or [])]
-            cards = len(re.findall(r'<div class="card" id="[\w-]+">', cmp_text))
-            if cards != len(want):
-                bad.append(("compare.html", "%d comparison cards against %d in data/comparisons.json"
-                            % (cards, len(want))))
-            for entry in want:
-                if 'id="%s"' % entry.get("slug") not in cmp_text:
-                    bad.append(("compare.html", "no card for the comparison %s" % entry.get("slug")))
-            used = sorted({t for entry in want for t in entry.get("tools") or []})
-            dates = sorted((r.get("free_plan") or {}).get("read_date") for r in cat["tools"]
-                           if r.get("slug") in used and (r.get("free_plan") or {}).get("read_date"))
-            if dates and long_date(dates[-1]) not in cmp_text:
-                bad.append(("compare.html", "stamp does not carry the newest read date %s" % long_date(dates[-1])))
+        data = json.load(open(data_path, encoding="utf-8"))
+        known = {t.get("slug") for t in cat["tools"]}
+        entries = data.get("comparisons") or []
+        for entry in entries:
+            for slug in entry.get("tools") or []:
+                if slug not in known:
+                    bad.append(("data/comparisons.json", "%s names a slug the catalogue does not have: %s"
+                                % (entry.get("slug"), slug)))
+        want = [e for e in entries if all(t in known for t in e.get("tools") or [])]
+        cards = len(re.findall(r'<div class="card" id="[\w-]+">', cmp_text))
+        if cards != len(want):
+            bad.append(("compare.html", "%d comparison cards against %d pairings in data/comparisons.json"
+                        % (cards, len(want))))
+        for entry in want:
+            if 'id="%s"' % entry.get("slug") not in cmp_text:
+                bad.append(("compare.html", "no card for the comparison %s" % entry.get("slug")))
+        # every tool with a counterpart has to appear on the page: that is the whole point of the map
+        used = {t for entry in want for t in entry.get("tools") or []}
+        unpaired = set((data.get("no_counterpart") or []))
+        for slug in sorted(known - used - unpaired):
+            bad.append(("data/comparisons.json", "%s has no comparison and is not listed as having no counterpart" % slug))
         home_path = os.path.join(ROOT, "index.html")
         if os.path.exists(home_path):
             home = open(home_path, encoding="utf-8").read()

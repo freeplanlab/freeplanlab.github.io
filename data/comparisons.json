@@ -1,5 +1,5 @@
 {
-  "note": "The head-to-heads this channel has made, not one card per tool. The record of them is the Compared Tools playlist (PLYL1gOG70lv0 on the channel); each entry names the catalogue slugs the video put against each other, so every limit, date and mark on the compare page comes from the tool's own record. The full list of every free plan stays on tools.html. 'comparisons' are the videos that are public now; 'to_come' are made and scheduled, and get a card without a link until they publish; 'no_video' are pairs the site compares from the two records alone. A comparison whose records are not verified stays out of the page: that is why the Seedance vs Kling vs Muse vs HappyWan episode (7 January) is listed here but not rendered yet.",
+  "note": "Every comparison on compare.html, in the order the page shows them: each tool against its natural competitor inside its own section. This is the pairing map, not a list of videos: an entry with a video is marked on the page and links to it, and an entry without one is still a comparison the site stands behind because both records are read. Nothing is paired across sections, and the six tools with no counterpart are absent rather than forced into a pair (Skydive, Zapier, Otter.ai, Notion AI, Vizard, Napkin AI - see _build/HAND_KEPT.md). Every limit, date and mark on a card comes from the tool's own record. The 'better for what' line is built by compare_page.py from the records' own commercial-use field and free-plan status, never written by hand; where the records do not separate the two, the card says they match on the record.",
   "playlist": {
     "id": "PLYL1gOG70lv0",
     "url": "https://www.youtube.com/playlist?list=PLYL1gOG70lv0",
@@ -7,42 +7,336 @@
   },
   "comparisons": [
     {
-      "slug": "muse-kling-flow-runway",
-      "tools": ["muse-video", "kling", "flow", "runway"],
-      "video": {"id": "3HHsi9BS28o", "title": "Muse vs Kling, Flow and Runway: Free Limits", "date": "2026-12-24"}
+      "slug": "pixverse-pika",
+      "section": "video",
+      "tools": [
+        "pixverse",
+        "pika"
+      ]
     },
     {
-      "slug": "chatgpt-gemini",
-      "tools": ["chatgpt", "gemini"],
-      "video": {"id": "9CzbgWC9Y90", "title": "ChatGPT vs Gemini Free: What You Get", "date": "2026-12-11"}
+      "slug": "vidu-hailuo",
+      "section": "video",
+      "tools": [
+        "vidu",
+        "hailuo"
+      ]
+    },
+    {
+      "slug": "runway-kling",
+      "section": "video",
+      "tools": [
+        "runway",
+        "kling"
+      ],
+      "video": {
+        "id": "PkLMM_KRUQg",
+        "title": "Kling vs Runway Free Plans: Which One Lets You Sell",
+        "date": "2027-01-03",
+        "live": false
+      }
+    },
+    {
+      "slug": "flow-muse-video",
+      "section": "video",
+      "tools": [
+        "flow",
+        "muse-video"
+      ],
+      "video": {
+        "id": "3HHsi9BS28o",
+        "title": "Muse vs Kling, Flow and Runway: Free Limits",
+        "date": "2026-12-24",
+        "live": true
+      }
+    },
+    {
+      "slug": "dreamina-higgsfield",
+      "section": "video",
+      "tools": [
+        "dreamina",
+        "higgsfield"
+      ]
+    },
+    {
+      "slug": "jimeng-seedance-wan",
+      "section": "video",
+      "tools": [
+        "jimeng-seedance",
+        "wan"
+      ]
+    },
+    {
+      "slug": "heygen-synthesia",
+      "section": "video",
+      "tools": [
+        "heygen",
+        "synthesia"
+      ]
+    },
+    {
+      "slug": "invideo-fliki-vids",
+      "section": "video",
+      "tools": [
+        "invideo",
+        "fliki",
+        "vids"
+      ]
+    },
+    {
+      "slug": "ltx-studio-luma",
+      "section": "video",
+      "tools": [
+        "ltx-studio",
+        "luma"
+      ]
+    },
+    {
+      "slug": "midjourney-leonardo",
+      "section": "image",
+      "tools": [
+        "midjourney",
+        "leonardo"
+      ]
+    },
+    {
+      "slug": "recraft-ideogram",
+      "section": "image",
+      "tools": [
+        "recraft",
+        "ideogram"
+      ]
+    },
+    {
+      "slug": "playground-krea",
+      "section": "image",
+      "tools": [
+        "playground",
+        "krea"
+      ]
+    },
+    {
+      "slug": "magnific-flux",
+      "section": "image",
+      "tools": [
+        "magnific",
+        "flux"
+      ]
+    },
+    {
+      "slug": "nano-banana-3-firefly-grok-imagine",
+      "section": "image",
+      "tools": [
+        "nano-banana-3",
+        "firefly",
+        "grok-imagine"
+      ]
+    },
+    {
+      "slug": "elevenlabs-cartesia-fish-audio",
+      "section": "voice",
+      "tools": [
+        "elevenlabs",
+        "cartesia",
+        "fish-audio"
+      ]
+    },
+    {
+      "slug": "murf-speechify",
+      "section": "voice",
+      "tools": [
+        "murf",
+        "speechify"
+      ]
+    },
+    {
+      "slug": "suno-udio",
+      "section": "music",
+      "tools": [
+        "suno",
+        "udio"
+      ]
     },
     {
       "slug": "antigravity-grok-build",
-      "tools": ["antigravity", "grok-build"],
-      "video": {"id": "rgxavflCzDY", "title": "Antigravity vs Cursor Free: What You Get", "date": "2026-12-10"}
-    }
-  ],
-  "no_video": [
+      "section": "coding",
+      "tools": [
+        "antigravity",
+        "grok-build"
+      ],
+      "video": {
+        "id": "rgxavflCzDY",
+        "title": "Antigravity vs Cursor Free: What You Get",
+        "date": "2026-12-10",
+        "live": true
+      }
+    },
+    {
+      "slug": "windsurf-github-copilot",
+      "section": "coding",
+      "tools": [
+        "windsurf",
+        "github-copilot"
+      ]
+    },
+    {
+      "slug": "replit-bolt",
+      "section": "coding",
+      "tools": [
+        "replit",
+        "bolt"
+      ]
+    },
+    {
+      "slug": "lovable-v0",
+      "section": "coding",
+      "tools": [
+        "lovable",
+        "v0"
+      ]
+    },
+    {
+      "slug": "chatgpt-gemini",
+      "section": "assistants",
+      "tools": [
+        "chatgpt",
+        "gemini"
+      ],
+      "video": {
+        "id": "9CzbgWC9Y90",
+        "title": "ChatGPT vs Gemini Free: What You Get",
+        "date": "2026-12-11",
+        "live": true
+      }
+    },
     {
       "slug": "claude-gemini",
-      "tools": ["claude", "gemini"],
-      "note": "No episode yet: the pair the home page leads with, read from the two records."
+      "section": "assistants",
+      "tools": [
+        "claude",
+        "gemini"
+      ]
+    },
+    {
+      "slug": "deepseek-qwen",
+      "section": "assistants",
+      "tools": [
+        "deepseek",
+        "qwen"
+      ]
+    },
+    {
+      "slug": "kimi-z-ai-glm",
+      "section": "assistants",
+      "tools": [
+        "kimi",
+        "z-ai-glm"
+      ]
+    },
+    {
+      "slug": "mistral-hunyuan",
+      "section": "assistants",
+      "tools": [
+        "mistral-le-chat",
+        "hunyuan"
+      ]
+    },
+    {
+      "slug": "perplexity-gemini-notebook",
+      "section": "search",
+      "tools": [
+        "perplexity",
+        "gemini-notebook"
+      ]
+    },
+    {
+      "slug": "veed-kapwing",
+      "section": "editing",
+      "tools": [
+        "veed",
+        "kapwing"
+      ]
+    },
+    {
+      "slug": "descript-capcut",
+      "section": "editing",
+      "tools": [
+        "descript",
+        "capcut"
+      ]
+    },
+    {
+      "slug": "canva-designer",
+      "section": "design",
+      "tools": [
+        "canva",
+        "designer"
+      ]
+    },
+    {
+      "slug": "gamma-beautiful-ai",
+      "section": "presentations",
+      "tools": [
+        "gamma",
+        "beautiful-ai"
+      ]
+    },
+    {
+      "slug": "grammarly-jasper",
+      "section": "writing",
+      "tools": [
+        "grammarly",
+        "jasper"
+      ]
+    },
+    {
+      "slug": "quillbot-wordtune",
+      "section": "writing",
+      "tools": [
+        "quillbot",
+        "wordtune"
+      ]
+    },
+    {
+      "slug": "tripo-meshy",
+      "section": "3d",
+      "tools": [
+        "tripo",
+        "meshy"
+      ]
+    },
+    {
+      "slug": "lmarena-designarena",
+      "section": "arenas",
+      "tools": [
+        "lmarena",
+        "designarena"
+      ]
+    },
+    {
+      "slug": "artificialanalysis-openrouter",
+      "section": "arenas",
+      "tools": [
+        "artificialanalysis",
+        "openrouter"
+      ]
+    },
+    {
+      "slug": "hugging-face-spaces-free-ai",
+      "section": "arenas",
+      "tools": [
+        "hugging-face-spaces",
+        "free-ai"
+      ]
     }
   ],
-  "to_come": [
-    {
-      "slug": "runway-kling",
-      "tools": ["runway", "kling"],
-      "video": {"id": "PkLMM_KRUQg", "title": "Kling vs Runway Free Plans: Which One Lets You Sell", "date": "2027-01-03"},
-      "note": "Scheduled on the channel for 3 January 2027; both records are verified, so the card stands now and takes its link when the video is public."
-    }
+  "no_counterpart": [
+    "skydive",
+    "zapier",
+    "otter",
+    "notion-ai",
+    "vizard",
+    "napkin"
   ],
-  "held": [
-    {
-      "slug": "seedance-kling-muse-happywan",
-      "tools": ["jimeng-seedance", "kling", "muse-video", "wan"],
-      "video": {"id": "W0l1YOdGsCU", "title": "Seedance 2.6 vs Kling 4.5 vs Muse Video 2 vs HappyWan: Free Plans", "date": "2027-01-07"},
-      "note": "Scheduled for 7 January 2027. Not rendered: the Seedance and Wan records are unverified, so two of the four sides have no free limit to put beside the others."
-    }
-  ]
+  "no_counterpart_note": "Tools with nothing on the site that does the same job, so they get no comparison rather than a forced one: Skydive is computer-use inside the ChatGPT desktop app, Zapier is the only automation tool, Otter.ai the only meeting-notes tool, Notion AI is AI inside a workspace and no rival workspace is carried, Vizard only repurposes long video into clips, Napkin AI only turns text into diagrams."
 }
