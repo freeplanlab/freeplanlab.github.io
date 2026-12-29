@@ -192,26 +192,43 @@ def stops_line(record):
     return line
 
 
+def comparison_pages(slug):
+    """The comparison pages this tool is on, from data/comparisons.json, in map order."""
+    return [c for c in _ALTS if slug in (c.get("tools") or [])]
+
+
 def alternatives(record):
-    """The tool this site pairs it with, from data/comparisons.json. Nothing invented."""
+    """The tool this site pairs it with, and a link straight to that comparison's own page."""
     slug = record["slug"]
     names = {}
     for sec in SECTIONS:
         for t in sec["tools"]:
             if t["record"]:
                 names[t["slug"]] = t["record"]["name"]
+    entries = comparison_pages(slug)
+    if not entries:
+        return ""
     others = []
-    for c in _ALTS:
-        if slug in c.get("tools", []):
-            for s in c["tools"]:
-                if s != slug and s not in others:
-                    others.append(s)
+    for c in entries:
+        for s in c["tools"]:
+            if s != slug and s not in others:
+                others.append(s)
     links = ", ".join('<a href="%s.html">%s</a>' % (s, html.escape(names.get(s, s))) for s in others if s in names)
     if not links:
         return ""
+    pages = []
+    for c in entries:
+        page = "-vs-".join(c["tools"])
+        pair = " vs ".join(names.get(s, s) for s in c["tools"])
+        other = [names.get(s, s) for s in c["tools"] if s != slug]
+        label = "compared with %s" % " and ".join(other)
+        pages.append('<a href="../compare/%s.html" title="%s">%s</a>'
+                     % (page, html.escape(pair, quote=True), html.escape(label)))
     return ('<div class="box alt">\n      <h2>Looking for an alternative?</h2>\n'
-            '      <p>This site reads it against %s. Both free plans are on one card on the '
-            '<a href="../compare.html">comparison page</a>.</p>\n    </div>\n' % links)
+            '      <p>This site reads it against %s. %s</p>\n    </div>\n'
+            % (links, ("Both free plans are on one page: " if len(pages) == 1
+                       else "Each pair has its own page: ")
+               + ", ".join(pages) + "."))
 
 
 def ld_breadcrumbs(items):

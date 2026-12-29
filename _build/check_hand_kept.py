@@ -93,6 +93,19 @@ def main():
             for anchor in sorted(set(re.findall(r'compare\.html#([\w-]+)', home))):
                 if 'id="%s"' % anchor not in cmp_text:
                     bad.append(("compare.html", "the home page links to #%s, which lands nowhere" % anchor))
+        # every comparison has its own page, and the tool pages link straight to it
+        for entry in want:
+            page = "-vs-".join(entry["tools"])
+            page_path = os.path.join(ROOT, "compare", page + ".html")
+            if not os.path.exists(page_path):
+                bad.append(("compare/%s.html" % page, "the comparison page was never written"))
+                continue
+            for slug in entry.get("tools") or []:
+                tool_path = os.path.join(ROOT, "tools", slug + ".html")
+                if os.path.exists(tool_path):
+                    if "compare/%s.html" % page not in open(tool_path, encoding="utf-8").read():
+                        bad.append(("tools/%s.html" % slug,
+                                    "does not link its comparison page compare/%s.html" % page))
 
     for slug, why in bad:
         print("FAIL %s: %s" % (slug, why))
