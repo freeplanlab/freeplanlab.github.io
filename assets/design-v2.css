@@ -544,3 +544,18 @@ body.v2 header.hero .hmrow svg{opacity:.40}
 /* the AI Websites row carries four cards: two by two on a laptop, four across on a wide screen */
 @media(min-width:1000px){ .home-news.home-tools .grid,.home-news.home-videos .grid,.home-news.home-compare .grid,.home-news.home-arenas .grid{grid-template-columns:repeat(2,1fr)} }
 @media(min-width:1280px){ .home-news.home-tools .grid,.home-news.home-videos .grid,.home-news.home-compare .grid,.home-news.home-arenas .grid{grid-template-columns:repeat(4,1fr)} }
+
+/* ---- card status label: the four situations, one vocabulary ------------------------------ */
+body.v2 .card .stl{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#8FA0C0;margin:0 0 8px}
+body.v2 .card .stl.st-free{color:#7FE0B0}
+body.v2 .card .stl.st-nopub{color:#F3A64C}
+body.v2 .card .stl.st-paid{color:#93A1BE}
+body.v2 .card .stl.st-unv{color:#8FA0C0}
+/* ---- the tool page's boxes are h2 now, so the page has a real heading outline ------------ */
+body.v2 .box h2{font-size:21px;font-weight:700;letter-spacing:-.018em;color:#F3F6FF;margin:0 0 16px}
+body.v2 .box h2::before{content:"";display:block;width:34px;height:3px;border-radius:3px;margin:0 0 14px;
+  background:var(--accent);box-shadow:0 0 16px rgba(124,92,255,.7)}
+@media(max-width:600px){body.v2 .box h2{font-size:19px}}
+body.v2 .box.stops{border-color:rgba(243,166,76,.42)}
+body.v2 .box.stops h2::before{background:#F3A64C;box-shadow:0 0 16px rgba(243,166,76,.55)}
+body.v2 .box.alt h2::before{background:#7FE0B0;box-shadow:0 0 16px rgba(127,224,176,.45)}

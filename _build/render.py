@@ -132,6 +132,80 @@ def read_day(r):
     return "%d %s %s" % (int(dd), months[int(m) - 1], y)
 
 
+def status_label(record):
+    """One label on every card, so the four situations a visitor meets read the same everywhere.
+
+    It states only what the record states: verified with a figure, verified with the vendor
+    publishing no number, no free plan listed, or not verified yet. Nothing is inferred.
+    """
+    fp = record["free_plan"]
+    if fp["status"] == "none_listed":
+        return ("No free plan", "paid")
+    if fp["status"] != "verified" or not fp.get("facts"):
+        return ("Not verified", "unv")
+    said = " ".join([fp.get("card_line") or ""] + list(fp["facts"]))
+    if re.search(r"no (fixed|published) (message|prompt|number|count)|publishes no|not published|does not publish",
+                 said, re.I):
+        return ("Verified free, no published limit", "nopub")
+    return ("Verified free", "free")
+
+
+def _data(name, default):
+    path = os.path.join(ROOT, "data", name)
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+# The "what stops you first" line: the tool's own limit sentence, copied from its record.
+STOPS = _data("stops_first.json", {})
+# The pairing map: which tool this site puts each tool against, for the alternatives box.
+_ALTS = _data("comparisons.json", {}).get("comparisons", [])
+
+
+def stops_line(record):
+    """The record's own limit sentence, or nothing. Never a generalisation about the tool."""
+    line = (STOPS.get(record["slug"]) or "").strip()
+    if not line:
+        return ""
+    facts = [f.strip() for f in (record["free_plan"].get("facts") or [])]
+    if line not in facts:
+        print("stops line skipped for %s: the record no longer carries that sentence" % record["slug"])
+        return ""
+    return line
+
+
+def alternatives(record):
+    """The tool this site pairs it with, from data/comparisons.json. Nothing invented."""
+    slug = record["slug"]
+    names = {}
+    for sec in SECTIONS:
+        for t in sec["tools"]:
+            if t["record"]:
+                names[t["slug"]] = t["record"]["name"]
+    others = []
+    for c in _ALTS:
+        if slug in c.get("tools", []):
+            for s in c["tools"]:
+                if s != slug and s not in others:
+                    others.append(s)
+    links = ", ".join('<a href="%s.html">%s</a>' % (s, html.escape(names.get(s, s))) for s in others if s in names)
+    if not links:
+        return ""
+    return ('<div class="box alt">\n      <h2>Looking for an alternative?</h2>\n'
+            '      <p>This site reads it against %s. Both free plans are on one card on the '
+            '<a href="../compare.html">comparison page</a>.</p>\n    </div>\n' % links)
+
+
+def ld_breadcrumbs(items):
+    """BreadcrumbList for the crumbs a page already shows. Nothing that is not on the page."""
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+    return ('<script type="application/ld+json">\n%s\n</script>\n'
+            % json.dumps(data, indent=1, ensure_ascii=False))
+
+
 # The vendor's own mark, only where the repo already holds the file. Nothing is drawn or
 # fetched for a tool we have no mark for: that card carries the tool's name on the plate.
 MARKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
@@ -208,6 +282,7 @@ def card_html(tool, section, relative=False, band=False):
     """A card written from the catalogue record, so it carries nothing the catalogue does not."""
     r = tool["record"]
     paid = ' paid' if r["free_plan"]["status"] == "none_listed" else ""
+    sl = status_label(r)
     href = ("%s.html" if relative else "tools/%s.html") % tool["slug"]
     key = " ".join(dict.fromkeys(
         (r["name"] + " " + r["summary"] + " " + section["title"] + " " + r["slug"]).lower().replace("&", " ").split()))
@@ -215,6 +290,7 @@ def card_html(tool, section, relative=False, band=False):
         '  <a class="card%s" data-src="cat" data-name="%s" data-cat="%s" data-key="%s" data-kind="%s" data-tags="" href="%s">\n'
         '%s'
         '    <div class="u-line">%s</div>\n'
+        '    <div class="stl mono st-%s">%s</div>\n'
         '%s'
         '    <div class="tl">%s</div>\n'
         '    <div class="lim mono">%s</div>\n'
@@ -225,7 +301,7 @@ def card_html(tool, section, relative=False, band=False):
         % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
            html.escape(key, quote=True), section["id"], href,
            band_html(r["slug"], r["name"], "../" if relative else "") if band else "",
-           html.escape(read_day(r)),
+           html.escape(read_day(r)), sl[1], html.escape(sl[0]),
            (name_line_band(r["slug"], r["name"], "../" if relative else "") if band
             else name_line(r["slug"], r["name"], "../" if relative else "", mark=True)),
            html.escape(r["summary"]),
@@ -280,6 +356,19 @@ def between(text, start, end, new):
     return text[:i] + "\n  " + new + "\n  " + text[j:]
 
 
+def ld_itemlist():
+    """ItemList for the directory: every tool page the page links to, in the order it shows them."""
+    items = []
+    for sec in SECTIONS:
+        for t in sec["tools"]:
+            items.append({"@type": "ListItem", "position": len(items) + 1,
+                          "name": (t["record"]["name"] if t["record"] else t["slug"]),
+                          "url": "https://freeplanlab.github.io/tools/%s.html" % t["slug"]})
+    data = {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(items),
+            "itemListElement": items}
+    return '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(data, indent=1, ensure_ascii=False)
+
+
 def render_tools(src):
     text = src
     if "<!--ksecs:start-->" not in text:
@@ -290,6 +379,8 @@ def render_tools(src):
     text = between(text, "<!--ksecs:start-->", "<!--ksecs:end-->", ksecs_block())
     if "<!--chips:start-->" in text:
         text = between(text, "<!--chips:start-->", "<!--chips:end-->", chips_block())
+    text = re.sub(r"<!--ldjson:start-->.*?<!--ldjson:end-->", "", text, flags=re.S)
+    text = text.replace("</head>", "<!--ldjson:start-->\n" + ld_itemlist() + "<!--ldjson:end-->\n</head>", 1)
     text = fix_counts(text)
     return text
 
@@ -323,7 +414,11 @@ def section_page(src, sec):
     desc = ("%d %s, each with what its vendor's own page says about the free plan."
             % (n, sec["title"]))
     page = (
-        head(src, sec["file"], SECTION_PAGE_TITLE.get(sec["id"], "%s tools" % sec["title"]), desc)
+        head(src, sec["file"], SECTION_PAGE_TITLE.get(sec["id"], "%s tools" % sec["title"]), desc).replace(
+            "</head>",
+            ld_breadcrumbs([("FreePlan Lab", "https://freeplanlab.github.io/"),
+                            ("Tools", "https://freeplanlab.github.io/tools.html"),
+                            (sec["title"], "https://freeplanlab.github.io/tools/%s.html" % sec["file"])]) + "</head>")
         + (PREVIEW_HEAD if sec["id"] == "video" else "")
         + "\n<body>\n" + MARK_SECTION % sec["id"] + "\n" + header + """
 <main>
@@ -427,7 +522,7 @@ def table_block(guide):
                         for row in tb["rows"])
     cap = ('    <p>%s</p>\n' % html.escape(tb["caption"])) if tb.get("caption") else ""
     src_line = ('    <p class="src mono">%s</p>\n' % html.escape(tb["source"])) if tb.get("source") else ""
-    return ('  <div class="box">\n    <h3>%s</h3>\n%s    <table class="cmp">\n      <thead><tr>%s</tr></thead>\n'
+    return ('  <div class="box">\n    <h2>%s</h2>\n%s    <table class="cmp">\n      <thead><tr>%s</tr></thead>\n'
             '      <tbody>%s</tbody>\n    </table>\n%s  </div>\n'
             % (html.escape(tb.get("title") or "The numbers"), cap, head_cells, body_rows, src_line))
 
@@ -548,10 +643,32 @@ def short_video_page(src, sec, tool):
 
     table_html = table_block(guide)
 
-    desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
-                      if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
+    limit_said = (fp.get("card_line") or "").strip().rstrip(".")
+    if not limit_said and fp.get("facts"):
+        limit_said = short(fp["facts"][0], 130).rstrip(".")
+    if verified:
+        said = (limit_said[:1].upper() + limit_said[1:] + ". ") if limit_said else "Yes, on the vendor's own page. "
+        desc = "Is %s free? %sRead on %s's own page, %s." % (r["name"], said, r["vendor"], date)
+    elif fp["status"] == "none_listed":
+        desc = "Is %s free? No: %s's own page lists no free plan, read on %s." % (r["name"], r["vendor"], date)
+    else:
+        desc = "Is %s free? Not verified: the page we read on %s did not confirm a free plan." % (r["name"], date)
+    ld = ld_breadcrumbs([
+        ("FreePlan Lab", "https://freeplanlab.github.io/"),
+        ("Tools", "https://freeplanlab.github.io/tools.html"),
+        (sec["title"], "https://freeplanlab.github.io/tools/%s.html" % sec["file"]),
+        (r["name"], "https://freeplanlab.github.io/tools/%s.html" % r["slug"]),
+    ])
+    stops = ""
+    line = stops_line(r)
+    if line:
+        stops = ('  <div class="box stops">\n      <h2>What stops you first</h2>\n      <p>%s</p>\n    </div>\n'
+                 % html.escape(line))
+    gl = ("What the free plan gives you" if verified else
+          "No free plan on the vendor's own page" if fp["status"] == "none_listed" else
+          "No free-plan claim")
     return (
-        head(src, r["slug"], "Is %s free?" % r["name"], desc)
+        head(src, r["slug"], "Is %s free?" % r["name"], desc).replace("</head>", ld + "</head>")
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
@@ -561,10 +678,12 @@ def short_video_page(src, sec, tool):
     <h1>Is %(name)s free?</h1>
 %(sf)s  </div>
   <section class="notes guide" id="guide" lang="en" dir="ltr">
+    <h2 class="gl">%(gl)s</h2>
     <p>%(text)s</p>
 %(fig_summary)s%(limits)s%(fig_limits)s%(warn)s    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="%(src_url)s" target="_blank" rel="noopener">%(src_label)s</a>, %(date)s.</p>
 %(extras)s%(separate)s%(fig_allowance)s  </section>
-%(table)s%(fig_table)s%(fig_end)s%(video)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
+%(stops)s
+%(table)s%(fig_table)s%(fig_end)s%(video)s%(alts)s%(out)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
 """ % {
@@ -590,6 +709,9 @@ def short_video_page(src, sec, tool):
             "video": video_block(r, meta),
             "out": out,
             "alllink": all_link(sec),
+            "gl": html.escape(gl),
+            "stops": stops,
+            "alts": alternatives(r),
         }
         + footer + "\n</body>\n</html>\n"
     )
@@ -614,7 +736,7 @@ def tool_page(src, sec, tool):
                   "below, in our words, and nothing else is claimed about it." % (vendor, date))
         facts = "".join("      <li>%s</li>\n" % html.escape(f) for f in fp["facts"])
         free_box = (
-            '<div class="box">\n      <h3>What the free plan gives you</h3>\n      <ul>\n%s      </ul>\n'
+            '<div class="box">\n      <h2>What the free plan gives you</h2>\n      <ul>\n%s      </ul>\n'
             '      <p class="src mono">Read on the vendor\'s own page: <a href="%s" target="_blank" rel="noopener">%s</a>, %s.</p>\n    </div>'
             % (facts, src_url, src_label, date)
         )
@@ -629,14 +751,14 @@ def tool_page(src, sec, tool):
         listed = fp.get("facts") or []
         if listed:
             free_box = (
-                '<div class="box no">\n      <h3>No free plan listed</h3>\n'
+                '<div class="box no">\n      <h2>No free plan listed</h2>\n'
                 '      <p>%s\'s own page was read on %s and lists no free plan. What it does list:</p>\n'
                 '      <ul>\n%s      </ul>\n    </div>'
                 % (vendor, date, "".join("        <li>%s</li>\n" % html.escape(f) for f in listed))
             )
         else:
             free_box = (
-                '<div class="box no">\n      <h3>No free plan listed</h3>\n'
+                '<div class="box no">\n      <h2>No free plan listed</h2>\n'
                 '      <p>%s\'s own page was read on %s and lists no free plan, so nothing on this page '
                 'assumes a free route. The tool stays listed because the tool itself is real.</p>\n    </div>'
                 % (vendor, date)
@@ -647,7 +769,7 @@ def tool_page(src, sec, tool):
                   "shows no free-plan facts and makes no claim about one." % (src_label, date))
         stat = ""
         free_box = (
-            '<div class="box no">\n      <h3>No free-plan claim</h3>\n'
+            '<div class="box no">\n      <h2>No free-plan claim</h2>\n'
             '      <p>Nothing here says the free plan is free or that it is not. The page we read was '
             '<a href="%s" target="_blank" rel="noopener">%s</a>, on %s, and it did not settle the question. '
             'The tool stays listed because the tool itself is real; the free-plan line waits for a page that states it.</p>\n    </div>'
@@ -658,13 +780,32 @@ def tool_page(src, sec, tool):
     also = ""
     if r.get("also_in"):
         names = [html.escape(next((s["title"] for s in SECTIONS if s["id"] == x), x)) for x in r["also_in"]]
-        also = ('<div class="box">\n      <h3>Also does</h3>\n      <p>%s work as well: %s.</p>\n    </div>\n    '
+        also = ('<div class="box">\n      <h2>Also does</h2>\n      <p>%s work as well: %s.</p>\n    </div>\n    '
                 % (name, ", ".join(names)))
 
-    desc = "%s %s" % (r["summary"], ("The free plan as %s's own page lists it, read on %s." % (r["vendor"], date))
-                      if verified else "No free-plan claim: the page we read on %s did not confirm one." % date)
+    limit_said = (fp.get("card_line") or "").strip().rstrip(".")
+    if not limit_said and fp.get("facts"):
+        limit_said = short(fp["facts"][0], 130).rstrip(".")
+    if verified:
+        said = (limit_said[:1].upper() + limit_said[1:] + ". ") if limit_said else "Yes, on the vendor's own page. "
+        desc = "Is %s free? %sRead on %s's own page, %s." % (r["name"], said, r["vendor"], date)
+    elif fp["status"] == "none_listed":
+        desc = "Is %s free? No: %s's own page lists no free plan, read on %s." % (r["name"], r["vendor"], date)
+    else:
+        desc = "Is %s free? Not verified: the page we read on %s did not confirm a free plan." % (r["name"], date)
+    ld = ld_breadcrumbs([
+        ("FreePlan Lab", "https://freeplanlab.github.io/"),
+        ("Tools", "https://freeplanlab.github.io/tools.html"),
+        (sec["title"], "https://freeplanlab.github.io/tools/%s.html" % sec["file"]),
+        (r["name"], "https://freeplanlab.github.io/tools/%s.html" % r["slug"]),
+    ])
+    stops = ""
+    line = stops_line(r)
+    if line:
+        stops = ('  <div class="box stops">\n      <h2>What stops you first</h2>\n      <p>%s</p>\n    </div>\n'
+                 % html.escape(line))
     page = (
-        head(src, r["slug"], "Is %s free?" % r["name"], desc)
+        head(src, r["slug"], "Is %s free?" % r["name"], desc).replace("</head>", ld + "</head>")
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
 <main>
 <div class="wrap">
@@ -678,19 +819,19 @@ def tool_page(src, sec, tool):
     <div class="lbl mono">The short answer</div>
     <p>%(answer)s</p>
   </div>
-%(fig_summary)s%(stat)s  <div class="cols">
+%(stops)s%(fig_summary)s%(stat)s  <div class="cols">
     %(freebox)s
     <div class="box">
-      <h3>Commercial use</h3>
+      <h2>Commercial use</h2>
       <p>%(commercial)s%(commercialnote)s</p>
     </div>
   </div>
 %(guide)s%(video)s%(outbound)s  <div class="cols">
     <div class="box">
-      <h3>The tool</h3>
+      <h2>The tool</h2>
       <p>%(name)s by %(vendor)s.%(origin)s</p>
     </div>
-    %(also)s</div>
+    %(also)s%(alts)s</div>
 %(visit)s  <p class="sect-sub" style="margin:26px 0 0"><a href="%(secfile)s.html">%(alllink)s</a> &nbsp;&middot;&nbsp; <a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
@@ -710,6 +851,8 @@ def tool_page(src, sec, tool):
             "vendor": vendor,
             "origin": "",
             "also": also,
+            "alts": alternatives(r),
+            "stops": stops,
             "official": html.escape(r["official_url"], quote=True),
             # an affiliate record sends the Open button through the affiliate link, and marks it sponsored
             "visit_url": html.escape((r.get("outbound") or {}).get("url") or r["official_url"], quote=True)
@@ -1128,7 +1271,7 @@ def write_tools(text):
 # ---------------------------------------------------------------- design system
 # One stylesheet and one body class on every page, generated or hand-written, applied
 # after the build has written its files so nothing can miss it.
-V2_VER = 23
+V2_VER = 24
 V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
 V2_JS = """<script>
 (function(){

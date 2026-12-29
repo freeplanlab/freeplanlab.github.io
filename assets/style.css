@@ -1196,3 +1196,15 @@ a.card .nm{display:block;line-height:1.15}
 .shot figcaption{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--ink)}
 .shot figcaption .cap-date{display:block;margin-top:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8C8477}
 @media(max-width:600px){#toTop{position:static;display:flex;margin:20px auto 0;box-shadow:none}}
+.box h2{margin:0 0 12px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);
+  font-family:ui-monospace,monospace;font-weight:600}
+.box.no h2{color:#94A3B8}
+.box.stops{border-color:rgba(243,166,76,.45)}
+/* the three ways into the site, under the hero */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:780px;margin:24px auto 0;text-align:left}
+.routes a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(255,255,255,.03);text-decoration:none}
+.routes a:hover{border-color:rgba(243,166,76,.5)}
+.routes b{display:block;color:#F3ECDD;font-size:14.5px;font-weight:600;margin-bottom:4px}
+.routes span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:760px){.routes{grid-template-columns:1fr;gap:10px;margin-top:18px}}
