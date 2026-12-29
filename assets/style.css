@@ -1207,6 +1207,6 @@ a.card .nm{display:block;line-height:1.15}
 .routes a:hover{border-color:rgba(243,166,76,.5)}
 .routes b{display:block;color:#F3ECDD;font-size:14.5px;font-weight:600;margin-bottom:4px}
 .routes span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
-.routes b,.routes span{max-width:100%;overflow-wrap:break-word}
+.routes b,.routes span{max-width:100%;white-space:normal;overflow-wrap:break-word}
 @media(min-width:761px){.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}}
-@media(max-width:600px){.hstats a{min-width:0}.hstats{box-sizing:border-box}}
+@media(max-width:600px){.hstats a{min-width:0;white-space:normal}.hstats{box-sizing:border-box}}
