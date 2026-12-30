@@ -1,36 +1,58 @@
 #!/usr/bin/env python3
-"""Stamp the hand-written pages that print no date of their own.
+"""Stamp lastmod for the hand-written pages that print no date of their own.
 
 `_build/sitemap.py` dates a page by what the page itself says: a tool page prints the day its source
 was read, a section page inherits the newest read date among the tools it lists, a comparison page
-the newest of the two it compares. A few pages are written by hand and print no such date, so until
-now they fell back to the date of the last commit that touched the file. A commit date is not
-content truth: commit c115840 changed the file mode of `videos.html` with zero lines added or
-removed and moved its lastmod by a day, and any unrelated commit that happens to touch the file
-does the same.
+the newest of the two it compares. A few pages are written by hand and print no such date, so they
+used to fall back to `git log -1 --format=%cs -- <page>`: the day of the last commit that touched
+the file. That answers "when was this file last committed", not "when did its content last change",
+and the two only coincide by luck.
 
-This script keeps the honest answer instead. For each of those pages it stores a sha256 of the
-file's bytes next to the day that content last changed, in `data/lastmod.json`. The consequences are
-the point:
+The clearest case is commit c115840, "File modes: nothing in this repo is executable": it changed
+`videos.html` from mode 100755 to 100644 and left the blob at 8e46b97 on both sides, so it changed
+no content at all - and it still became the newest commit touching the file, which is the commit
+whose date the sitemap would use. In that instance nothing visibly moved, because the previous
+content change to the page was the same day; the point is that nothing stopped it moving, and the
+same holds for any commit that touches a file without changing it.
 
-- a rebuild cannot move a date, because rebuilding does not change the bytes;
-- a file-mode change cannot move a date, because the hash covers the bytes and not the mode;
-- an unrelated commit cannot move a date, because no git date is consulted at all;
-- a real edit to a page moves a date only when the stamp is moved with it.
+This script keeps the honest answer instead: for each of those pages it stores a sha256 of the
+page's *content* next to the day that content last changed, in `data/lastmod.json`.
 
-    python3 _build/stamp_lastmod.py            # stamp every page whose bytes changed, dated today
+The hash is taken over a normalized copy of the page, so that technical changes the build makes
+cannot pass for content:
+
+  * CRLF and CR are folded to LF, so a Windows and a Linux checkout stamp the same page alike;
+  * the `?v=` cache-buster on local `assets/` URLs is blanked, because `render.py` rewrites
+    `design-v2.css?v=<V2_VER>` on every build and a design version is not page content;
+  * the design system's `<script>` block, which `render.py` injects into every page, is dropped,
+    so upgrading it, or the build writing a newer one, is not a content change either.
+
+Nothing else is normalized: a changed word, a new card, a different date, a removed section - any
+edit a reader would see - changes the hash, and that is the point.
+
+    python3 _build/stamp_lastmod.py            # stamp every page whose content changed, dated today
     python3 _build/stamp_lastmod.py --check    # fail if a page changed without its stamp moving
-    python3 _build/stamp_lastmod.py --date 2026-12-30 --only videos.html   # seed a first stamp
+    python3 _build/stamp_lastmod.py --date 2026-12-30 --seed --only videos.html   # first stamp
+    python3 _build/stamp_lastmod.py --date 2026-12-20 --force --only ask.html     # deliberate override
+
+Rules the tool enforces rather than trusts:
+  * a date in the future is always refused;
+  * a date earlier than the one on record is refused unless `--force` is given, so a page cannot
+    drift backwards by accident;
+  * `--date` on a page with no record needs `--seed`, so history is written on purpose;
+  * a page that is missing, or a record with no usable sha256 or date, fails the check with a
+    sentence rather than a traceback.
 
 Commit `data/lastmod.json` in the same commit as the page it describes. If a page changes and the
-stamp does not, the sitemap keeps the older recorded date (it never claims a change that did not
-happen) and prints a warning, and `--check` fails, so the omission is loud rather than silent.
+stamp does not, the sitemap keeps the older recorded date (it never claims a change it cannot date)
+and says so, and `--check` fails, so the omission is loud rather than silent.
 """
 import argparse
 import datetime
 import hashlib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,33 +69,74 @@ PAGES = (
     "how-we-check.html",
 )
 
+# Pages the sitemap dates from something other than their own text, and so need no stamp here.
+DERIVED = {
+    "index.html": "the end of the range it states under the folder grid",
+    "tools.html": "the newest read date among the tools it lists",
+    "compare.html": "the newest read date among the tools it lists",
+}
+
+# A local asset URL's cache-buster. render.py rewrites design-v2.css?v=<V2_VER> on every build, and
+# every other ?v= here is the same kind of technical stamp, so none of them is page content.
+ASSET_VER = re.compile(r'((?:href|src)="(?:\.\./)?assets/[^"]*?)\?v=\d+')
+
+SCRIPT = re.compile(r"<script\b[^>]*>.*?</script>", re.S)
+
+# What makes a <script> block one the build injected rather than one the page carries by hand.
+INJECTED_MARKS = (
+    "querySelectorAll('.fresh[data-checked]')",
+    "querySelectorAll('.tnew[data-added]')",
+    "IntersectionObserver",
+)
+
 README = (
-    "Lastmod stamps for the hand-written pages that print no date of their own. "
-    "sha256 is of the page's bytes; date is the day that content last changed. "
+    "Lastmod stamps for the hand-written pages that print no date of their own. sha256 is of the "
+    "page's normalized content (LF line endings, asset ?v= cache-busters blanked, the build's "
+    "injected script dropped); date is the day that content last changed. "
     "Maintained by _build/stamp_lastmod.py - do not edit by hand."
 )
+
+SHA = re.compile(r"^[0-9a-f]{64}$")
 
 
 def path_of(page):
     return os.path.join(ROOT, page)
 
 
+def _drop_injected(match):
+    """Blank a script block the build injected, whether it is the version in the tree, a newer one
+    the build just wrote, or gone altogether: none of those is a change to the page's content."""
+    block = match.group(0)
+    if any(mark in block for mark in INJECTED_MARKS):
+        return ""
+    return block
+
+
+def normalize(text):
+    """The page as a reader sees it, with the build's technical stamps taken out."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = ASSET_VER.sub(r"\1?v=0", text)
+    return SCRIPT.sub(_drop_injected, text)
+
+
 def digest(path):
-    """sha256 of the file's bytes. Mode, timestamps and commit history are deliberately not part
-    of it: only what a reader would see."""
-    h = hashlib.sha256()
+    """sha256 of the page's normalized content. File mode, timestamps and commit history are
+    deliberately not part of it: only what a reader would see."""
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        raw = f.read()
+    return hashlib.sha256(normalize(raw.decode("utf-8", "replace")).encode("utf-8")).hexdigest()
 
 
 def load():
     if not os.path.exists(STORE):
         return {}
-    with open(STORE, encoding="utf-8") as f:
-        data = json.load(f)
-    return data.get("pages", {})
+    try:
+        with open(STORE, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    pages = data.get("pages")
+    return pages if isinstance(pages, dict) else {}
 
 
 def save(pages):
@@ -83,34 +146,100 @@ def save(pages):
         f.write("\n")
 
 
-def recorded_date(page):
-    """The day this page's content last changed, or None when it carries no stamp yet."""
-    record = load().get(page)
-    if not record:
+def today():
+    return datetime.date.today()
+
+
+def _parse_date(value):
+    """A date from the record, or None when it is missing or not a date."""
+    if not isinstance(value, str):
         return None
     try:
-        return datetime.date.fromisoformat(record["date"])
-    except (KeyError, ValueError):
+        return datetime.date.fromisoformat(value)
+    except ValueError:
         return None
+
+
+def recorded_date(page):
+    """The day this page's content last changed, or None when it carries no usable stamp."""
+    record = load().get(page)
+    if not isinstance(record, dict):
+        return None
+    return _parse_date(record.get("date"))
+
+
+def problems(page):
+    """Every reason this page's stamp cannot be trusted, as sentences. Empty when it is fine."""
+    record = load().get(page)
+    path = path_of(page)
+    if not os.path.exists(path):
+        return ["%s is missing (renamed or deleted?) but still has a lastmod stamp%s; restore the "
+                "page, or drop it from stamp_lastmod.PAGES and data/lastmod.json"
+                % (page, " dated " + str(record.get("date")) if isinstance(record, dict) else "")]
+    if not isinstance(record, dict):
+        return ["%s has no lastmod stamp; run python3 _build/stamp_lastmod.py --date <day> --seed "
+                "--only %s and commit data/lastmod.json with the page" % (page, page)]
+
+    out = []
+    sha = record.get("sha256")
+    if not isinstance(sha, str) or not SHA.match(sha):
+        out.append("%s has a missing or malformed sha256 in data/lastmod.json; re-stamp it with "
+                   "python3 _build/stamp_lastmod.py --only %s" % (page, page))
+    day = _parse_date(record.get("date"))
+    if day is None:
+        out.append("%s has a missing or malformed date in data/lastmod.json (%r); a date must read "
+                   "yyyy-mm-dd" % (page, record.get("date")))
+    elif day > today():
+        out.append("%s carries the future date %s in data/lastmod.json; a lastmod cannot be in the "
+                   "future" % (page, day.isoformat()))
+    if out:
+        return out
+
+    if sha != digest(path):
+        out.append("%s changed since its lastmod stamp (%s); run python3 _build/stamp_lastmod.py "
+                   "and commit data/lastmod.json with the page" % (page, day.isoformat()))
+    return out
 
 
 def drift(page):
-    """None when the page is stamped and unchanged, else a sentence saying what is wrong."""
-    record = load().get(page)
-    if not record:
-        return "%s has no lastmod stamp; run python3 _build/stamp_lastmod.py" % page
-    if record.get("sha256") != digest(path_of(page)):
-        return (
-            "%s changed since its lastmod stamp (%s); run python3 _build/stamp_lastmod.py and "
-            "commit data/lastmod.json with the page" % (page, record.get("date"))
-        )
-    return None
+    """None when the page is stamped and unchanged, else the first problem, as a sentence."""
+    found = problems(page)
+    return found[0] if found else None
+
+
+def uncovered(pages=None, printed=None):
+    """Pages the sitemap lists that neither print a date of their own nor carry a stamp.
+
+    A page added to the sitemap without either would quietly go back to being dated by its last
+    commit, which is the defect this store exists to remove, so the check names it instead.
+    """
+    if pages is None or printed is None:
+        import sitemap  # imported here: sitemap imports this module
+        if pages is None:
+            pages = [name for name, _ in sitemap.TOP]
+        if printed is None:
+            printed = sitemap.page_date
+    found = []
+    for name in pages:
+        if name in PAGES or name in DERIVED:
+            continue
+        path = os.path.join(ROOT, name)
+        if not os.path.exists(path):
+            found.append("%s is listed in the sitemap but does not exist" % name)
+            continue
+        if not printed(path):
+            found.append("%s prints no date of its own and has no lastmod stamp; add it to "
+                         "stamp_lastmod.PAGES and run python3 _build/stamp_lastmod.py --date <day> "
+                         "--seed --only %s" % (name, name))
+    return found
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Stamp lastmod for the hand-written pages.")
     ap.add_argument("--check", action="store_true", help="fail when a page changed without its stamp")
-    ap.add_argument("--date", help="stamp the pages being written with this day (yyyy-mm-dd), for seeding")
+    ap.add_argument("--date", help="stamp the pages being written with this day (yyyy-mm-dd)")
+    ap.add_argument("--seed", action="store_true", help="write a first stamp for a page with no record")
+    ap.add_argument("--force", action="store_true", help="allow a date earlier than the one on record")
     ap.add_argument("--only", action="append", default=[], help="limit to this page (repeatable)")
     args = ap.parse_args(argv)
 
@@ -123,36 +252,70 @@ def main(argv=None):
     pages = [p for p in PAGES if not args.only or p in args.only]
 
     if args.check:
-        problems = [d for d in (drift(p) for p in pages) if d]
-        if problems:
+        found = []
+        for page in pages:
+            found += problems(page)
+        found += uncovered()
+        if found:
             print("FAIL")
-            for p in problems:
-                print("  " + p)
+            for line in found:
+                print("  " + line)
             return 1
-        print("OK: %d hand-written pages match their lastmod stamps" % len(pages))
+        print("OK: %d hand-written pages match their lastmod stamps, and no sitemap page is "
+              "left uncovered" % len(pages))
         return 0
 
     if args.date:
-        try:
-            day = datetime.date.fromisoformat(args.date).isoformat()
-        except ValueError:
+        day = _parse_date(args.date)
+        if day is None:
             print("FAIL: --date wants yyyy-mm-dd", file=sys.stderr)
             return 2
     else:
-        day = datetime.date.today().isoformat()
+        day = today()
+    if day > today():
+        print("FAIL: %s is in the future; a lastmod records a day that has happened"
+              % day.isoformat(), file=sys.stderr)
+        return 2
 
     records = load()
+    refused = []
+    for page in pages:
+        record = records.get(page)
+        if not isinstance(record, dict):
+            if args.date and not args.seed:
+                refused.append("%s has no stamp yet; pass --seed to write its first one" % page)
+                continue
+        else:
+            on_record = _parse_date(record.get("date"))
+            if args.date and on_record and day < on_record and not args.force:
+                refused.append("%s is stamped %s; %s is earlier, so this would move it backwards "
+                               "(pass --force if that is really intended)"
+                               % (page, on_record.isoformat(), day.isoformat()))
+                continue
+            if not args.date and on_record and day < on_record:
+                refused.append("%s is stamped %s, which is ahead of today (%s); refusing to move it "
+                               "backwards" % (page, on_record.isoformat(), day.isoformat()))
+                continue
+    if refused:
+        print("FAIL")
+        for line in refused:
+            print("  " + line)
+        return 2
+
     moved = []
     for page in pages:
-        d = digest(path_of(page))
         record = records.get(page) or {}
+        if not os.path.exists(path_of(page)):
+            print("FAIL: %s does not exist; nothing to stamp" % page, file=sys.stderr)
+            return 2
+        d = digest(path_of(page))
         if args.date:
-            if record.get("sha256") == d and record.get("date") == day:
+            if record.get("sha256") == d and record.get("date") == day.isoformat():
                 continue
         elif record.get("sha256") == d:
             continue
-        records[page] = {"sha256": d, "date": day}
-        moved.append((page, record.get("date") or "(none)", day))
+        records[page] = {"sha256": d, "date": day.isoformat()}
+        moved.append((page, record.get("date") or "(none)", day.isoformat()))
 
     if not moved:
         print("no page changed; every stamp still matches")

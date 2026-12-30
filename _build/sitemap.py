@@ -146,7 +146,12 @@ def main():
                 date = stamp_lastmod.recorded_date(filename)
                 problem = stamp_lastmod.drift(filename)
                 if problem:
-                    print("sitemap: " + problem + "; keeping the recorded date", file=sys.stderr)
+                    if date is None:
+                        print("sitemap: " + problem + "; dating it from its last commit as a "
+                              "fallback", file=sys.stderr)
+                    else:
+                        print("sitemap: " + problem + "; keeping the recorded date "
+                              + date.isoformat(), file=sys.stderr)
         if date is None:
             raw = git_date(filename)
             date = datetime.date.fromisoformat(raw) if raw else None

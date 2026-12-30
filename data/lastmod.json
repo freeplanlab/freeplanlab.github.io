@@ -1,24 +1,24 @@
 {
-  "_readme": "Lastmod stamps for the hand-written pages that print no date of their own. sha256 is of the page's bytes; date is the day that content last changed. Maintained by _build/stamp_lastmod.py - do not edit by hand.",
+  "_readme": "Lastmod stamps for the hand-written pages that print no date of their own. sha256 is of the page's normalized content (LF line endings, asset ?v= cache-busters blanked, the build's injected script dropped); date is the day that content last changed. Maintained by _build/stamp_lastmod.py - do not edit by hand.",
   "pages": {
     "ask.html": {
-      "sha256": "51508f4a6e59ca01a0124aab885b70b36f18ee406345a3bb89cf3d2d2b836712",
+      "sha256": "e9aa1410adf78eb2316c4c88157cea42ffc1a9e432bebbe438d72b4a0ec80b42",
       "date": "2026-12-30"
     },
     "how-we-check.html": {
-      "sha256": "e40a4d159ed719fb199192c0cc57620142f817e1e5028c4241e1f3b4736acbe1",
+      "sha256": "16ccb496b3cd90d3c912a04e4c679d9d003c301b128b89052a08bd2cd22d8582",
       "date": "2026-12-30"
     },
     "trends.html": {
-      "sha256": "8cec3117a8dd03aa745c07f2a19b6b00f35599aa4f5e526f26b6e6f7af96ceda",
+      "sha256": "822af2c33f9d6c61a33ca8375b85d6df23d35c32f9943082ed112106603ff082",
       "date": "2026-12-30"
     },
     "videos.html": {
-      "sha256": "cbeb1998392b4daa639d8dcbb910384f7a6318794d45b892d862de55b5f71c38",
+      "sha256": "ca521e064f24531062699ad1c51c84d1f160b7746ec3602ba246dcf6a82fb1ec",
       "date": "2026-12-31"
     },
     "whats-new.html": {
-      "sha256": "daa607518b25d0fc88b74b2cdb95c67c478592ce9f0d39cefd297554dcfd3615",
+      "sha256": "0ebbf7f34d71318be819713d01b6257ba91c60c96d6d9d73c41adea2ccfdc25e",
       "date": "2026-12-30"
     }
   }
