@@ -28,24 +28,114 @@ def page_slug(entry):
     return "-vs-".join(entry["tools"])
 
 
+# What a search result shows before it cuts the line: a title past this loses its last words, and a
+# description past it loses its last sentence. Both are written to fit, not truncated afterwards.
+TITLE_BUDGET = 65
+DESC_BUDGET = 158
+BRAND = len(" | FreePlan Lab")
+
+
 def title_of(names):
+    """The page's title. The question is the better title while it fits; when the tool names are too
+    long for it, the pair and what the page holds carry it instead, and the brand suffix gives way."""
     if len(names) == 2:
-        return "Is %s better than %s for free?" % (names[0], names[1])
-    return "%s free plans, side by side" % " vs ".join(names)
+        question = "Is %s better than %s for free?" % (names[0], names[1])
+        if len(question) + BRAND <= TITLE_BUDGET:
+            return question
+    return "%s: free plans" % " vs ".join(names)
+
+
+# Words that must not end a cut phrase: a sentence that stops on one of these reads as broken, and a
+# search result that reads as broken is worse than one that says less.
+DANGLING = {"a", "an", "the", "for", "on", "with", "to", "of", "and", "or", "at", "in", "as", "by",
+            "from", "that", "this", "is", "are", "was", "were", "it", "its", "no", "not", "up", "per",
+            "but", "than", "into", "over", "under", "about", "which", "while", "when", "if", "so"}
+
+
+def clean_prefix(text, limit):
+    """A claim cut to a whole phrase: at a comma when there is one, otherwise at a word, never leaving
+    a word that cannot end a phrase. Returns "" when no clean cut exists inside the limit."""
+    text = text.strip().rstrip(".,;:")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    phrase = ""
+    for sep in (", ", "; "):
+        i = cut.rfind(sep)
+        if i >= 18:
+            phrase = cut[:i]
+            break
+    if not phrase:
+        phrase = cut.rsplit(" ", 1)[0]
+    words = phrase.split()
+    while words and (words[-1].lower().strip(".,;:") in DANGLING or words[-1].endswith("'s")):
+        words.pop()
+    phrase = " ".join(words).rstrip(".,;:")
+    return phrase if len(phrase) >= 18 else ""
+
+
+def claim_of(r):
+    """The claim the snippet carries for this tool, and whether it may be shortened.
+
+    A page with no verified free plan says so in the site's own words: repeating a status label into a
+    sentence reads as machine output, and shortening that phrase would break it."""
+    fp = r.get("free_plan") or {}
+    status = fp.get("status")
+    if status == "unverified":
+        return "no free-plan claim we could verify", True
+    if status == "none_listed":
+        return "no free plan listed", True
+    if status == "closed":
+        return "the tool has closed", True
+    line = re.sub(r"^Free: ", "", render.free_line(r)).strip().rstrip(".")
+    return re.split(r"; |\. ", line)[0].strip().rstrip("."), False
 
 
 def desc_of(recs, names):
-    bits = []
-    for r in recs:
-        fp = r.get("free_plan") or {}
-        line = render.free_line(r)
-        line = re.sub(r"^Free: ", "", line).strip().rstrip(".")
-        iso = fp.get("read_date")
-        when = (" (read %s)" % cp.long_date(iso)) if iso else ""
-        bits.append("%s free: %s%s" % (r["name"], line, when))
-    text = "; ".join(bits) + "."
-    text = text[:300]
-    return ("Is %s better than %s for free? " % (names[0], names[1]) if len(names) == 2 else "") + text
+    """The snippet: what each vendor publishes and the day we read it, in a sentence that fits.
+
+    The old description pasted both records' whole free lines and stopped dead at 300 characters, so
+    the result showed a sentence cut mid-word. This keeps one claim per tool and the read date that
+    makes the claim checkable, shortens a claim only at a phrase boundary, and gives way to a plain
+    summary rather than mangle it."""
+    days = sorted(d for d in ((r.get("free_plan") or {}).get("read_date") for r in recs) if d)
+    joined = " vs ".join(names)
+    if len(recs) > 2:
+        span = (cp.long_date(days[0]) if len(set(days)) == 1 else
+                ("%s to %s" % (cp.long_date(days[0]), cp.long_date(days[-1]))) if len(days) > 1 else "")
+        return ("%s free plans compared on the limits each vendor publishes%s."
+                % (joined, (", read " + span) if span else ""))
+    claims = [claim_of(r) for r in recs]
+    head = "%s on free: " % joined
+    for cap in (72, 58, 44):
+        parts = []
+        for (claim, fixed), r in zip(claims, recs):
+            text = claim if fixed else (clean_prefix(claim, cap) or "")
+            if not text:
+                break
+            d = (r.get("free_plan") or {}).get("read_date")
+            parts.append("%s (read %s)" % (text, cp.long_date(d)) if d else text)
+        if len(parts) == len(recs):
+            sentence = head + " against ".join(parts) + "."
+            if len(sentence) <= DESC_BUDGET:
+                return sentence
+    when = ("%s and %s" % (cp.long_date(days[0]), cp.long_date(days[-1]))) if len(days) > 1 else (
+        cp.long_date(days[0]) if days else "")
+    # both claims, one date phrase: shorter than a date after each claim, so the numbers survive
+    for cap in (72, 58, 44):
+        parts = []
+        for claim, fixed in claims:
+            text = claim if fixed else (clean_prefix(claim, cap) or "")
+            if not text:
+                break
+            parts.append(text)
+        if len(parts) == len(claims):
+            sentence = head + " against ".join(parts) + ((", read " + when) if when else "") + "."
+            if len(sentence) <= DESC_BUDGET:
+                return sentence
+    # no clean way to carry both claims: say what the page holds and when it was read
+    return ("%s free plans compared: what each vendor publishes%s."
+            % (joined, (", read " + when) if when else ""))
 
 
 def mark_html(r):
@@ -120,6 +210,8 @@ def page(src, entry, records):
     footer = render.chrome(src, '<footer class="site">', "</footer>")
     title = title_of(names)
     desc = desc_of(recs, names)
+    # the brand goes on the title while the title still fits with it
+    brand = len(title) + BRAND <= TITLE_BUDGET
     ld = render.ld_breadcrumbs([
         ("FreePlan Lab", BASE),
         ("Compare", BASE + "compare.html"),
@@ -127,7 +219,7 @@ def page(src, entry, records):
     ])
     h1 = ("Is %s better than %s for free?" % (names[0], names[1]) if len(names) == 2
           else "%s: which free plan goes further?" % " vs ".join(names))
-    h = render.head(src, "../../x", title, desc)
+    h = render.head(src, "../../x", title, desc, brand=brand)
     # head() assumes a tool page: this page's own URL is the comparison's, not compare.html's
     h = h.replace('<link rel="canonical" href="https://freeplanlab.github.io/compare.html">',
                   '<link rel="canonical" href="%scompare/%s.html">' % (BASE, slug))
