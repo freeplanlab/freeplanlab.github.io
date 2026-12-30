@@ -22,6 +22,23 @@ mismatch.
 When a record for one of these moves, read the record, open the page, and change the page by hand in
 the same pass. Then run the check again.
 
+## When a generated script changes
+
+`_build/render.py` injects one `<script>` block into every page it writes, from the bodies in
+`REVEAL_JS` and `V2_JS`. The lastmod stamp in `_build/stamp_lastmod.py` treats a block it recognises
+as build furniture rather than page content, and it recognises one only when the block is exactly
+one of the bodies in `render.py` or in `RETIRED`. So the order matters:
+
+1. copy the body you are about to change out of `render.py`, exactly as it is today;
+2. put that copy in `RETIRED` in `_build/stamp_lastmod.py`;
+3. change `REVEAL_JS` or `V2_JS`;
+4. run `python3 _build/check_all.py`.
+
+Skip step 2 and every hand-written page with a stamp will look changed at once, because the block it
+still carries is no longer a body the check knows. When that happens the check says so - it tells
+you the likely cause is the generated script and that restamping would record content changes that
+never happened. It is telling you step 2 was missed, not that five pages were edited.
+
 ## Pages written by hand, not generated from the records
 
 These pages are not produced from `data/catalogue.json` at all, so nothing in the build keeps them

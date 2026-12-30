@@ -259,7 +259,8 @@ def freshness(iso):
 def _data(name, default):
     path = os.path.join(ROOT, "data", name)
     try:
-        return json.load(open(path, encoding="utf-8"))
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
     except FileNotFoundError:
         return default
 
@@ -331,14 +332,21 @@ def ld_breadcrumbs(items):
 
 # The vendor's own mark, only where the repo already holds the file. Nothing is drawn or
 # fetched for a tool we have no mark for: that card carries the tool's name on the plate.
-MARKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
+# These three module-level reads used to leave their file handles open. Nothing here noticed,
+# because the build exits before the garbage collector complains - but a tool that imports this
+# module and keeps running (the lastmod stamp check does) sees a ResourceWarning for each one. They
+# are closed now; keep it that way.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json'),
+          encoding="utf-8") as _f:
+    MARKS = json.load(_f)
 
 # A page another agent has written by hand and committed is not ours to overwrite. The list lives in
 # data/hand_pages.json because it has to survive a catalogue refresh: the catalogue is replaced wholesale
 # when another agent ships a new copy, and a flag kept only there would be lost with it.
 HAND_PAGES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'hand_pages.json')
 try:
-    HAND_PAGES = set(json.load(open(HAND_PAGES_PATH)))
+    with open(HAND_PAGES_PATH, encoding="utf-8") as f:
+        HAND_PAGES = set(json.load(f))
 except (OSError, ValueError):
     HAND_PAGES = set()
 
@@ -1686,7 +1694,8 @@ def pband_all():
     changed = 0
     for path in glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(TOOLDIR, "*.html")):
         try:
-            s = open(path, encoding="utf-8").read()
+            with open(path, encoding="utf-8") as f:
+                s = f.read()
         except OSError:
             continue
         if 'class="pband"' in s:

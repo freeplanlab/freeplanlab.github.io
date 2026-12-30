@@ -429,6 +429,45 @@ class StampTest(unittest.TestCase):
         self.assertIn("dating it from its last commit as a fallback", note)
         self.assertNotIn("Traceback", note)
 
+    # -- when every stamped page fails at once ----------------------------------------------
+    def test_all_pages_changing_at_once_points_at_the_generated_script(self):
+        import json
+        self.write("trends.html", page_text())
+        S.PAGES = (PAGE, "trends.html")
+        code, out = self.run_stamp(["--date", SEED, "--seed", "--only", "trends.html"])
+        self.assertEqual(code, 0, out)
+        # both pages change at once, the way a change to render.py's script would make them look
+        self.write(PAGE, page_text().replace("31 shorts", "32 shorts"))
+        self.write("trends.html", page_text().replace("17 episodes", "18 episodes"))
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("Every stamped page changed at once", out)
+        self.assertIn("RETIRED", out)
+        self.assertIn("Do not restamp the pages", out)
+
+    def test_one_page_changing_does_not_point_at_the_generated_script(self):
+        self.write("trends.html", page_text())
+        S.PAGES = (PAGE, "trends.html")
+        code, out = self.run_stamp(["--date", SEED, "--seed", "--only", "trends.html"])
+        self.assertEqual(code, 0, out)
+        self.write(PAGE, page_text().replace("31 shorts", "32 shorts"))
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("Every stamped page changed at once", out)
+
+    # -- no file handle is left open anywhere in the import chain -----------------------------
+    def test_the_suite_runs_without_resource_warnings(self):
+        if os.environ.get("STAMP_TEST_INNER") == "1":
+            self.skipTest("already the inner run")
+        env = dict(os.environ, STAMP_TEST_INNER="1")
+        result = subprocess.run([sys.executable, "-W", "error::ResourceWarning",
+                                 os.path.abspath(__file__)],
+                                capture_output=True, text=True, env=env, cwd=HERE)
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, output[-2000:])
+        self.assertNotIn("ResourceWarning", output)
+        self.assertIn("OK", result.stderr)
+
     # -- the coverage check ------------------------------------------------------------------
     def test_uncovered_page_is_named(self):
         self.write("plain.html", page_text())  # a page with no date of its own and no stamp

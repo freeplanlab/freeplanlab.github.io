@@ -21,7 +21,11 @@ from tools_pages import KIND
 from catalogue import KINDLABEL as LABEL, KINDORDER as ORDER, check as catalogue_check
 from catalogue import SECTIONS as _SECTIONS
 import json as _json
-MARKS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json')))
+# closed on the way out: render.py imports this module, and anything that keeps running after that
+# import (the lastmod stamp check) would otherwise see this read reported as a ResourceWarning
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json'),
+          encoding="utf-8") as _f:
+    MARKS = _json.load(_f)
 
 
 def band(slug, name):

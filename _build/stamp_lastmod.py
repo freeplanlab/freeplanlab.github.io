@@ -313,13 +313,26 @@ def main(argv=None):
             print("FAIL: " + str(exc), file=sys.stderr)
             return 2
         found = []
+        changed = []
         for page in pages:
-            found += problems(page)
+            here = problems(page)
+            found += here
+            if any(line.startswith(page + " changed since its lastmod stamp") for line in here):
+                changed.append(page)
         found += uncovered()
         if found:
             print("FAIL")
             for line in found:
                 print("  " + line)
+            if len(pages) > 1 and len(changed) == len(pages):
+                print()
+                print("Every stamped page changed at once, which is almost never five content edits.")
+                print("The likely cause is the design system script: if REVEAL_JS or V2_JS in")
+                print("_build/render.py changed, the body these pages still carry is no longer one the")
+                print("check recognises. Put the body the build used to inject into RETIRED in")
+                print("_build/stamp_lastmod.py and run this check again. Do not restamp the pages: that")
+                print("would record five content changes that never happened. The steps are in")
+                print("_build/HAND_KEPT.md under \"When a generated script changes\".")
             return 1
         print("OK: %d hand-written pages match their lastmod stamps, and no sitemap page is "
               "left uncovered" % len(pages))
