@@ -217,7 +217,8 @@ def main():
             lines.append("  <url><loc>%s</loc></url>" % loc)
     lines.append("</urlset>")
     out = os.path.join(ROOT, "sitemap.xml")
-    open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
     print("pages in sitemap:", len(entries))
     for loc, date in entries[:9]:
         print(" ", loc, date)

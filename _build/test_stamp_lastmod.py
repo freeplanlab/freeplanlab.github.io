@@ -14,6 +14,7 @@ import io
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -350,6 +351,83 @@ class StampTest(unittest.TestCase):
         self.assertIn("cannot import _build/render.py", out)
         self.assertIn("catalogue.json is malformed", out)
         self.assertNotIn("Traceback", out)
+
+    # -- sitemap.main() end to end: what it prints and what it writes ------------------------
+    TOP_PAGES = ("index.html", "tools.html", "videos.html", "compare.html", "trends.html",
+                 "ask.html", "whats-new.html", "licence.html", "resets.html", "export.html",
+                 "how-we-check.html")
+
+    def make_site(self):
+        """The pages sitemap.main() walks, in the throwaway root. videos.html is left exactly as
+        setUp stamped it; every other hand-written page has no stamp, which is the other case."""
+        for name in self.TOP_PAGES:
+            self.write(name, page_text())
+        self.write("index.html",
+                   '<p class="foldnote">Checked between 19 December 2026 and 30 December 2026.</p>')
+        for name in ("licence.html", "resets.html", "export.html"):
+            self.write(name, page_text().replace(
+                "31 shorts", "31 shorts, last checked 11 December 2026"))
+
+    def init_git(self, day):
+        """A real repository in the throwaway root, so the commit fallback has something to read."""
+        env = dict(os.environ,
+                   GIT_AUTHOR_DATE=day + "T12:00:00", GIT_COMMITTER_DATE=day + "T12:00:00",
+                   GIT_AUTHOR_NAME="test", GIT_AUTHOR_EMAIL="test@example.com",
+                   GIT_COMMITTER_NAME="test", GIT_COMMITTER_EMAIL="test@example.com")
+        for argv in (["git", "init", "-q"], ["git", "add", "-A"],
+                     ["git", "commit", "-q", "-m", "seed"]):
+            subprocess.run(argv, cwd=self.tmp, check=True, env=env)
+
+    def run_sitemap(self):
+        """(stdout, stderr, the sitemap.xml main() wrote)."""
+        import sitemap
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            sitemap.main()
+        with open(os.path.join(self.tmp, "sitemap.xml"), encoding="utf-8") as f:
+            return out.getvalue(), err.getvalue(), f.read()
+
+    def test_sitemap_main_keeps_the_recorded_date_and_warns(self):
+        self.make_site()
+        self.write(PAGE, page_text().replace("31 shorts", "32 shorts"))  # the stamped page changed
+        out, err, xml = self.run_sitemap()
+        self.assertIn("keeping the recorded date " + SEED, err)
+        self.assertIn("<loc>https://freeplanlab.github.io/videos.html</loc><lastmod>%s</lastmod>"
+                      % SEED, xml)
+
+    def test_sitemap_main_uses_the_git_fallback_when_there_is_no_record(self):
+        import json
+        self.make_site()
+        with open(S.STORE, encoding="utf-8") as f:  # the page has no stamp at all
+            store = json.load(f)
+        store["pages"].pop(PAGE)
+        with open(S.STORE, "w", encoding="utf-8") as f:
+            json.dump(store, f)
+        self.init_git("2026-12-20")
+        out, err, xml = self.run_sitemap()
+        self.assertIn("%s has no lastmod stamp" % PAGE, err)
+        self.assertIn("dating it from its last commit as a fallback", err)
+        self.assertIn("<loc>https://freeplanlab.github.io/videos.html</loc><lastmod>2026-12-20</lastmod>",
+                      xml)
+
+    def test_sitemap_falls_back_without_a_traceback_when_the_build_will_not_load(self):
+        import sitemap
+        broken = os.path.join(self.tmp, "brokenimport2")
+        os.makedirs(broken)
+        with open(os.path.join(broken, "render.py"), "w", encoding="utf-8") as f:
+            f.write("raise RuntimeError('catalogue.json is malformed')\n")
+        saved = sys.modules.pop("render", None)
+        sys.path.insert(0, broken)
+        try:
+            date, note = sitemap.hand_written_date(PAGE)
+        finally:
+            sys.path.remove(broken)
+            if saved is not None:
+                sys.modules["render"] = saved
+        self.assertIsNone(date)
+        self.assertIn("cannot import _build/render.py", note)
+        self.assertIn("dating it from its last commit as a fallback", note)
+        self.assertNotIn("Traceback", note)
 
     # -- the coverage check ------------------------------------------------------------------
     def test_uncovered_page_is_named(self):
