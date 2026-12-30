@@ -32,7 +32,7 @@
     "kind": "sym"
   },
   "murf": {
-    "file": "ic-murf.png",
+    "file": "ic-murf.webp",
     "kind": "sym"
   },
   "udio": {
@@ -68,7 +68,7 @@
     "kind": "sym"
   },
   "kimi": {
-    "file": "ic-kimi.png",
+    "file": "ic-kimi.webp",
     "kind": "sym"
   },
   "chatgpt": {
@@ -76,7 +76,7 @@
     "kind": "sym"
   },
   "gemini": {
-    "file": "ic-gemini.png",
+    "file": "ic-gemini.webp",
     "kind": "sym"
   },
   "elevenlabs": {
@@ -104,7 +104,7 @@
     "kind": "word"
   },
   "claude": {
-    "file": "ic-claude.png",
+    "file": "ic-claude.webp",
     "kind": "sym"
   },
   "suno": {
@@ -164,7 +164,7 @@
     "kind": "word"
   },
   "leonardo": {
-    "file": "ic-leonardo.png",
+    "file": "ic-leonardo.webp",
     "kind": "sym"
   },
   "luma": {
@@ -200,7 +200,7 @@
     "kind": "sym"
   },
   "vids": {
-    "file": "ic-vids.png",
+    "file": "ic-vids.webp",
     "kind": "sym"
   },
   "fish-audio": {
@@ -208,7 +208,7 @@
     "kind": "sym"
   },
   "napkin": {
-    "file": "ic-napkin.png",
+    "file": "ic-napkin.webp",
     "kind": "sym"
   },
   "tripo": {
@@ -216,7 +216,7 @@
     "kind": "sym"
   },
   "meshy": {
-    "file": "ic-meshy.png",
+    "file": "ic-meshy.webp",
     "kind": "sym"
   },
   "hailuo": {
@@ -248,7 +248,7 @@
     "kind": "sym"
   },
   "kapwing": {
-    "file": "ic-kapwing.svg",
+    "file": "ic-kapwing.webp",
     "kind": "sym"
   },
   "vizard": {
@@ -296,12 +296,12 @@
     "kind": "sym"
   },
   "flow": {
-    "file": "ic-flow.png",
+    "file": "ic-flow.webp",
     "kind": "sym",
     "tile": "dark"
   },
   "dreamina": {
-    "file": "ic-dreamina.png",
+    "file": "ic-dreamina.webp",
     "kind": "sym"
   },
   "grok-imagine": {
@@ -314,7 +314,7 @@
     "kind": "sym"
   },
   "muse-video": {
-    "file": "ic-muse.png",
+    "file": "ic-muse.webp",
     "kind": "sym"
   },
   "skydive": {

@@ -32,7 +32,7 @@
  },
  "shots": [
   {
-   "src": "../assets/shot-designarena-home.jpg",
+   "src": "../assets/shot-designarena-home.webp",
    "alt": "designarena.ai on 22 December 2026, now served as intelligence.ai, showing twelve board chips above the prompt box",
    "text": "The homepage today:",
    "caption": "designarena.ai opens intelligence.ai now. The chips above the prompt box are the boards: Website, Mobile App, Code Art, Code to Video, PDF, Spreadsheet, Image, Game, Text-to-Speech, Slides, 3D Asset and SVG, twelve of them, with Leaderboards and Methodology in the top bar.",

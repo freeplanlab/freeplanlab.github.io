@@ -34,7 +34,7 @@
  },
  "shots": [
   {
-   "src": "../assets/shot-hugging-face-spaces.jpg",
+   "src": "../assets/shot-hugging-face-spaces.webp",
    "alt": "Hugging Face Spaces directory on 22 December 2026 showing Spaces of the week and running apps",
    "text": "The Spaces directory on 22 December:",
    "caption": "Spaces of the week and the running apps, each card naming the hardware it runs on, from RTX PRO 6000 down to ZeroGPU, with the total count on the page.",

@@ -454,6 +454,8 @@ def render_tools(src):
     text = re.sub(r"<!--ldjson:start-->.*?<!--ldjson:end-->\n?", "", text, flags=re.S)
     text = text.replace("</head>", "<!--ldjson:start-->\n" + ld_itemlist() + "<!--ldjson:end-->\n</head>", 1)
     text = fix_counts(text)
+    # 151 card marks on this page: the six the reader sees first stay eager, the rest wait
+    text = lazy_after_first(add_img_dims(text), eager=6)
     return text
 
 
@@ -520,6 +522,7 @@ def section_page(src, sec):
 """ % (n, title, title, html.escape(sec["blurb"]), chips_block(relative=True, current=sec["id"]), cards)
         + footer + "\n</body>\n</html>\n"
     ).replace("<!--counts-->", counts_line)
+    page = lazy_after_first(add_img_dims(page), eager=6)
     if closed_line:
         page = page.replace('  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', closed_line + '  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', 1)
     return page
@@ -556,6 +559,32 @@ def _img_size(path):
         return None
     if data[:8] == b"\x89PNG\r\n\x1a\n":
         return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+    if data[:5] == b"<svg " or b"<svg" in data[:200]:
+        head = data[:2000].decode("utf-8", "replace")
+        m = re.search(r'<svg[^>]*\bwidth="([\d.]+)(?:px)?"[^>]*\bheight="([\d.]+)(?:px)?"', head)
+        if m:
+            return (int(float(m.group(1))), int(float(m.group(2))))
+        m = re.search(r'viewBox="([\d.\- ]+)"', head)
+        if m:
+            parts = m.group(1).split()
+            if len(parts) == 4:
+                return (int(float(parts[2])), int(float(parts[3])))
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X":  # canvas size, 24-bit little endian, minus one
+            return (int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1)
+        if chunk == b"VP8 ":  # lossy frame header
+            i = data.find(b"\x9d\x01\x2a", 12)
+            if i > 0:
+                w = int.from_bytes(data[i + 3:i + 5], "little") & 0x3FFF
+                h = int.from_bytes(data[i + 5:i + 7], "little") & 0x3FFF
+                return (w, h)
+            return None
+        if chunk == b"VP8L":  # lossless: 14 bits width-1 then 14 bits height-1
+            bits = int.from_bytes(data[21:25], "little")
+            return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+        return None
     i, n = 2, len(data)
     while i + 9 < n:
         if data[i] != 0xFF:
@@ -569,6 +598,47 @@ def _img_size(path):
             continue
         i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
     return None
+
+
+def add_img_dims(text, prefix=""):
+    """Put width and height on every image whose file is in the repo.
+
+    A browser that knows the box before the bytes arrive reserves the space, so the grid does not
+    jump as the marks land (the layout shift the phone saw on the tools page)."""
+    def fix(m):
+        tag = m.group(0)
+        if " width=" in tag and " height=" in tag:
+            return tag
+        src = re.search(r'src="([^"]+)"', tag)
+        if not src:
+            return tag
+        rel = src.group(1)
+        if rel.startswith(("http", "data:")):
+            return tag
+        path = os.path.normpath(os.path.join(ROOT, rel.replace("../", "")))
+        size = _img_size(path) if os.path.exists(path) else None
+        if not size:
+            return tag
+        return tag.replace("<img", '<img width="%d" height="%d"' % size, 1)
+    return re.sub(r"<img\b[^>]*>", fix, text)
+
+
+def lazy_after_first(text, eager=6):
+    """Let everything below the first screens load when it is reached.
+
+    The first images stay eager: they are what the reader is looking at, and a lazy hero makes the
+    page feel slower, not faster."""
+    seen = [0]
+
+    def fix(m):
+        tag = m.group(0)
+        if "loading=" in tag:
+            return tag
+        seen[0] += 1
+        if seen[0] <= eager:
+            return tag
+        return tag[:-1].rstrip("/") + ' loading="lazy" decoding="async">'
+    return re.sub(r"<img\b[^>]*>", fix, text)
 
 
 def shots_block(guide, anchor="end"):
@@ -1404,7 +1474,7 @@ def write_tools(text):
 # ---------------------------------------------------------------- design system
 # One stylesheet and one body class on every page, generated or hand-written, applied
 # after the build has written its files so nothing can miss it.
-V2_VER = 24
+V2_VER = 25
 V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
 V2_JS = """<script>
 (function(){
