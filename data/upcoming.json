@@ -1,5 +1,5 @@
 {
- "note": "Scheduled uploads as read from Studio on 29 December 2026, 18:43 EET. Every slot was rebuilt and re-uploaded on 28 December, so ids change one at a time; a line keeps its date, time and title when its id is swapped. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
+ "note": "Scheduled uploads as read from Studio on 30 December 2026, 06:44 EET. Ids change one at a time and Studio re-slots dates as it goes, so a line follows the date its row carries. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
    "date": "2026-12-30",
@@ -8,14 +8,6 @@
    "id": "-lpmW_B5sUA",
    "title": "Nano Banana Free: 25 Images a Day in Search, 20 in Flow",
    "tool": "Nano Banana 3"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "05:30",
-   "kind": "short",
-   "id": "rj6LsSdZjE4",
-   "title": "Google Flow Free Plan: 50 Credits a Day, Then Nothing",
-   "tool": "Google Flow"
   },
   {
    "date": "2027-01-01",
@@ -27,27 +19,27 @@
   },
   {
    "date": "2027-01-01",
-   "time": "17:00",
-   "kind": "episode",
-   "id": "yqz78McbcaM",
-   "title": "Perplexity Free: 3 Pro Searches a Day, and No Number on the Page",
-   "tool": "Perplexity"
-  },
-  {
-   "date": "2027-01-02",
    "time": "05:30",
    "kind": "short",
-   "id": "ot65hU8eBnI",
-   "title": "Runway Free Plan: 125 Credits, Once, Then Nothing",
-   "tool": "Runway"
+   "id": "zfpaW32208k",
+   "title": "HydraLabs Free: 168 Hours, and Not a Free Plan",
+   "tool": "HydraLabs"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "uv6XoD97pyk",
+   "title": "HydraLabs Free: 168 Hours, and Not a Plan",
+   "tool": "HydraLabs"
   },
   {
    "date": "2027-01-02",
    "time": "17:00",
    "kind": "episode",
-   "id": "ueIteM3CrM0",
-   "title": "Veo 3 Free: 50 Credits a Day, and Where It Stops",
-   "tool": "Veo 3"
+   "id": "44ZnNUERjM4",
+   "title": "Free ChatGPT: Ads, or Fewer Messages",
+   "tool": "ChatGPT"
   },
   {
    "date": "2027-01-03",
@@ -61,9 +53,9 @@
    "date": "2027-01-03",
    "time": "17:00",
    "kind": "episode",
-   "id": "PkLMM_KRUQg",
-   "title": "Kling vs Runway Free Plans: Which One Lets You Sell",
-   "tool": "Kling"
+   "id": "yqz78McbcaM",
+   "title": "Perplexity Free: 3 Pro Searches a Day, and No Number on the Page",
+   "tool": "Perplexity"
   },
   {
    "date": "2027-01-04",
@@ -85,17 +77,9 @@
    "date": "2027-01-05",
    "time": "17:00",
    "kind": "episode",
-   "id": "uv6XoD97pyk",
-   "title": "HydraLabs Free: 168 Hours, and Not a Plan",
-   "tool": "HydraLabs"
-  },
-  {
-   "date": "2027-01-06",
-   "time": "05:30",
-   "kind": "short",
-   "id": "zfpaW32208k",
-   "title": "HydraLabs Free: 168 Hours, and Not a Free Plan",
-   "tool": "HydraLabs"
+   "id": "ueIteM3CrM0",
+   "title": "Veo 3 Free: 50 Credits a Day, and Where It Stops",
+   "tool": "Veo 3"
   },
   {
    "date": "2027-01-07",
@@ -109,9 +93,9 @@
    "date": "2027-01-07",
    "time": "17:00",
    "kind": "episode",
-   "id": "W0l1YOdGsCU",
-   "title": "Seedance 2.6 vs Kling 4.5 vs Muse Video 2 vs HappyWan: Free Plans",
-   "tool": "Seedance"
+   "id": "PkLMM_KRUQg",
+   "title": "Kling vs Runway Free Plans: Which One Lets You Sell",
+   "tool": "Kling"
   },
   {
    "date": "2027-01-08",
@@ -133,8 +117,8 @@
    "date": "2027-01-09",
    "time": "17:00",
    "kind": "episode",
-   "id": "eE_DzkWSWe4",
-   "title": "Seedance 2.6 Free: What the Free Plans Actually Give",
+   "id": "W0l1YOdGsCU",
+   "title": "Seedance 2.6 vs Kling 4.5 vs Muse Video 2 vs HappyWan: Free Plans",
    "tool": "Seedance"
   },
   {
@@ -157,9 +141,9 @@
    "date": "2027-01-11",
    "time": "17:00",
    "kind": "episode",
-   "id": "Z6A3SqNEhqo",
-   "title": "Higgsfield Free Credits: What the Free Plan Actually Buys",
-   "tool": "Higgsfield"
+   "id": "eE_DzkWSWe4",
+   "title": "Seedance 2.6 Free: What the Free Plans Actually Give",
+   "tool": "Seedance"
   },
   {
    "date": "2027-01-12",
@@ -181,9 +165,9 @@
    "date": "2027-01-13",
    "time": "17:00",
    "kind": "episode",
-   "id": "dwS4fJIo8Lw",
-   "title": "Claude Free Plan: The 5-Hour Limit, No Usage Meter",
-   "tool": "Claude"
+   "id": "Z6A3SqNEhqo",
+   "title": "Higgsfield Free Credits: What the Free Plan Actually Buys",
+   "tool": "Higgsfield"
   },
   {
    "date": "2027-01-14",
@@ -205,9 +189,9 @@
    "date": "2027-01-15",
    "time": "17:00",
    "kind": "episode",
-   "id": "OQqW_tHV_s0",
-   "title": "ElevenLabs Free Plan: 10,000 Credits a Month",
-   "tool": "ElevenLabs"
+   "id": "dwS4fJIo8Lw",
+   "title": "Claude Free Plan: The 5-Hour Limit, No Usage Meter",
+   "tool": "Claude"
   },
   {
    "date": "2027-01-16",
@@ -224,6 +208,30 @@
    "id": "3MgBpdu4jNs",
    "title": "Synthesia Free: 500 Credits a Month, Watermarked",
    "tool": "Synthesia"
+  },
+  {
+   "date": "2027-01-17",
+   "time": "17:00",
+   "kind": "episode",
+   "id": "OQqW_tHV_s0",
+   "title": "ElevenLabs Free Plan: 10,000 Credits a Month",
+   "tool": "ElevenLabs"
+  },
+  {
+   "date": "2027-01-18",
+   "time": "05:30",
+   "kind": "short",
+   "id": "rj6LsSdZjE4",
+   "title": "Google Flow Free Plan: 50 Credits a Day, Then Nothing",
+   "tool": "Google Flow"
+  },
+  {
+   "date": "2027-01-19",
+   "time": "05:30",
+   "kind": "short",
+   "id": "ot65hU8eBnI",
+   "title": "Runway Free Plan: 125 Credits, Once, Then Nothing",
+   "tool": "Runway"
   }
  ]
 }
