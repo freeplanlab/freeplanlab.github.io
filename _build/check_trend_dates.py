@@ -80,6 +80,12 @@ def main():
     problems = []
     for name in ("trends.html", "index.html"):
         problems += check(os.path.join(ROOT, name), today)
+    # the home row must be the top cards of trends.html, badges and all: a copy that drifts
+    # leaves the two pages showing different "new" chips for the same story
+    import sync_home_row
+    drift = sync_home_row.drift()
+    if drift:
+        problems.append(drift)
     if problems:
         print("FAIL")
         for p in problems:
