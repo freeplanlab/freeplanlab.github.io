@@ -483,9 +483,7 @@ def section_page(src, sec):
                        % ", ".join('<a href="%s.html">%s</a>' % (r["slug"], html.escape(r["name"]))
                                    for r in closed_here))
     title = html.escape(sec["title"])
-    page_title = "AI Websites" if sec["id"] == "arenas" else "%s tools" % sec["title"]
-    desc = ("%d %s, each with what its vendor's own page says about the free plan."
-            % (n, sec["title"]))
+    page_title, desc = section_meta(sec, n)
     nv = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "verified")
     nn = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "none_listed")
     nu = n - nv - nn
