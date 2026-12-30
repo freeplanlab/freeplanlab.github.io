@@ -2689,7 +2689,7 @@
      "The account's \"Visible watermarking\" switch was off, and the clip came out with no visible watermark; Google's help page says the setting is not shown to free users in India, South Korea and Vietnam.",
      "Subscribers get extra credits on top: Plus adds 200 a month, Pro 1,000, and Ultra 10,000 or 25,000."
     ],
-    "note": "Credit page re-read 2026-12-30: 50 Google Flow credits a day with or without a subscription, and peak hours, roughly 2 PM to 5 PM UTC, can stop a non-subscriber making video."
+    "note": "Credit page re-read 2026-12-30: 50 Google Flow credits a day with or without a subscription, and peak hours, roughly 2 PM to 5 PM UTC, can stop a non-subscriber making video. Its own episode published on 30 December and was taken down the same evening, so the page plays the 24 December comparison, which measures Flow's free plan."
    },
    "commercial_use": {
     "status": "allowed",
@@ -2697,9 +2697,9 @@
    },
    "video": {
     "status": "published",
-    "url": "https://www.youtube.com/watch?v=j73V-1wD23A",
-    "title": "Google Flow Free Plan: 50 Credits a Day",
-    "date": "2026-12-30"
+    "url": "https://www.youtube.com/watch?v=3HHsi9BS28o",
+    "title": "Muse vs Kling, Flow and Runway: Free Limits",
+    "date": "2026-12-24"
    },
    "outbound": {
     "kind": "official",
