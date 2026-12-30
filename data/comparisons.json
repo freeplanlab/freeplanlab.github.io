@@ -37,6 +37,22 @@
       }
     },
     {
+      "slug": "kling-runway-dreamina-flow",
+      "section": "video",
+      "tools": [
+        "kling",
+        "runway",
+        "dreamina",
+        "flow"
+      ],
+      "video": {
+        "id": "JUH4P3z4wg4",
+        "title": "Kling vs Runway vs Dreamina vs Flow: Free Plans",
+        "date": "2026-12-30",
+        "live": true
+      }
+    },
+    {
       "slug": "flow-muse-video",
       "section": "video",
       "tools": [

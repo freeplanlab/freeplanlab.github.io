@@ -1669,7 +1669,7 @@
      "Which models a free plan can reach is not published; Runway says to log in with a free account to see current availability.",
      "Runway's credit prices, read 19 December 2026: Gen-4.5 5 seconds 60, Kling 4.5 Preview 1080p 5 seconds 123, Seedance 2.6 720p 4 seconds 128, Aleph 2.0 5 seconds 140."
     ],
-    "note": "Pricing page and free-plan help page re-read 2026-12-30: the free plan is still 125 one-time credits; the zero-credit finding was measured on a new free account on 19 December 2026.",
+    "note": "Pricing page and free-plan help page re-read 2026-12-30: the free plan is still 125 one-time credits; the zero-credit finding was measured on a new free account on 19 December 2026. Its own long published on 30 December and was taken down the same evening, so the page plays the 24 December comparison, which measures Runway's free plan.",
     "card_line": "125 credits once, none granted on a new account"
    },
    "commercial_use": {
@@ -1678,9 +1678,9 @@
    },
    "video": {
     "status": "published",
-    "url": "https://www.youtube.com/watch?v=WIx_z2dMQE8",
-    "title": "Runway Free Plan: 125 Credits Promised, 0 Given",
-    "date": "2026-12-30"
+    "url": "https://www.youtube.com/watch?v=3HHsi9BS28o",
+    "title": "Muse vs Kling, Flow and Runway: Free Limits",
+    "date": "2026-12-24"
    },
    "outbound": {
     "kind": "official",
