@@ -19,10 +19,14 @@ import glob
 import os
 import re
 import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BASE = "https://freeplanlab.github.io/"
+
+sys.path.insert(0, HERE)
+import stamp_lastmod  # noqa: E402  the content stamps for the hand-written pages
 
 TOP = [
     ("index.html", ""),
@@ -71,8 +75,6 @@ def section_dates():
 
     A section page prints no date of its own: its subject is the limits its cards carry, so the
     newest of those is the day that page's content was last true."""
-    import sys
-    sys.path.insert(0, HERE)
     import catalogue
     out = {}
     for sec in catalogue.SECTIONS:
@@ -138,6 +140,13 @@ def main():
             date = newest_tool
         else:
             date = page_date(path)
+            if date is None and filename in stamp_lastmod.PAGES:
+                # a hand-written page prints no date of its own: take the day its content last
+                # changed, from the stamp, never the day a commit happened to touch the file
+                date = stamp_lastmod.recorded_date(filename)
+                problem = stamp_lastmod.drift(filename)
+                if problem:
+                    print("sitemap: " + problem + "; keeping the recorded date", file=sys.stderr)
         if date is None:
             raw = git_date(filename)
             date = datetime.date.fromisoformat(raw) if raw else None

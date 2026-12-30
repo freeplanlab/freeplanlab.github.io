@@ -1,0 +1,25 @@
+{
+  "_readme": "Lastmod stamps for the hand-written pages that print no date of their own. sha256 is of the page's bytes; date is the day that content last changed. Maintained by _build/stamp_lastmod.py - do not edit by hand.",
+  "pages": {
+    "ask.html": {
+      "sha256": "51508f4a6e59ca01a0124aab885b70b36f18ee406345a3bb89cf3d2d2b836712",
+      "date": "2026-12-30"
+    },
+    "how-we-check.html": {
+      "sha256": "e40a4d159ed719fb199192c0cc57620142f817e1e5028c4241e1f3b4736acbe1",
+      "date": "2026-12-30"
+    },
+    "trends.html": {
+      "sha256": "8cec3117a8dd03aa745c07f2a19b6b00f35599aa4f5e526f26b6e6f7af96ceda",
+      "date": "2026-12-30"
+    },
+    "videos.html": {
+      "sha256": "cbeb1998392b4daa639d8dcbb910384f7a6318794d45b892d862de55b5f71c38",
+      "date": "2026-12-31"
+    },
+    "whats-new.html": {
+      "sha256": "daa607518b25d0fc88b74b2cdb95c67c478592ce9f0d39cefd297554dcfd3615",
+      "date": "2026-12-30"
+    }
+  }
+}
