@@ -6,7 +6,7 @@
  "summary": "Kling AI makes video from a description or an image, and it is built for testing a single shot before you commit to a full edit.",
  "finish": "A new Basic account starts with 66 credits, which Kling's own price list turns into about three 720p takes.",
  "limits": [
-  "66 credits a month, granted at sign-in: the account labels them “Free monthly credits”, granted 19 December 2026 and expiring 19 January 2027. Kling's plan page and credit guide both say the Basic plan has no monthly credits, so the label and the plan page do not agree.",
+  "66 credits, granted at sign-in: the account labels them “Free monthly credits”, granted 19 December 2026 and expiring 19 January 2027. Kling's plan page and credit guide both say the Basic plan has no monthly credits, so the label and the plan page do not agree.",
   "66 credits is about three 720p takes: Kling's guide prices a 720p clip at about 20 credits, and 480p Draft in 4.5 Preview quoted 16 credits for 4 seconds.",
   "Free output is watermarked \"KlingAI 4.5 Preview\" and the HD download needs a subscription. Kling's plan page lists commercial use as a paid benefit, and its terms say: \"Without our written permission, you may not use, reproduce, distribute, and create derivative works of, and make modifications to, the Output for any commercial purposes.\""
  ],

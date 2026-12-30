@@ -188,6 +188,17 @@ def read_day(r):
     return "%d %s %s" % (int(dd), months[int(m) - 1], y)
 
 
+def long_date(iso):
+    """A date the way the pages print it: 30 December 2026."""
+    months = ["January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December"]
+    try:
+        y, m, dd = str(iso).split("-")
+        return "%d %s %s" % (int(dd), months[int(m) - 1], y)
+    except (ValueError, IndexError):
+        return str(iso)
+
+
 def status_label(record):
     """One label on every card, so the five situations a visitor meets read the same everywhere.
 
@@ -199,9 +210,15 @@ def status_label(record):
     """
     fp = record["free_plan"]
     if fp.get("label"):
-        key = "nofreeai" if fp["status"] == "free_no_ai" else ("paid" if fp["status"] == "none_listed" else
-                                                               "unv" if fp["status"] != "verified" else "free")
-        return (fp["label"], key, "nopub" if key == "nofreeai" else key)
+        # a record whose vendor needs more precise words than the default also gets its own filter
+        # bucket when the default words would file it under a claim it does not support: Ideogram
+        # gives new accounts no free plan, but older accounts keep a weekly allowance, so it is not
+        # one of the tools that have no free plan at all. The badge keeps the paid styling.
+        key = ("nofreeai" if fp["status"] == "free_no_ai" else
+               "paidnew" if fp["status"] == "none_listed" else
+               "unv" if fp["status"] != "verified" else "free")
+        badge = {"nofreeai": "nopub", "paidnew": "paid"}.get(key, key)
+        return (fp["label"], key, badge)
     if fp["status"] == "free_no_ai":
         return ("Free plan, no free AI", "nofreeai", "nopub")
     if fp["status"] == "none_listed":
@@ -490,7 +507,9 @@ def status_chips_block():
     rows = [("all", "All", sum(counts.values())), ("free", "Verified free", counts.get("free", 0)),
             ("nopub", "No published limit", counts.get("nopub", 0)),
             ("nofreeai", "Free plan, no free AI", counts.get("nofreeai", 0)),
-            ("paid", "No free plan", counts.get("paid", 0)), ("unv", "Not verified", counts.get("unv", 0))]
+            ("paid", "No free plan", counts.get("paid", 0)),
+            ("paidnew", "No free plan for new accounts", counts.get("paidnew", 0)),
+            ("unv", "Not verified", counts.get("unv", 0))]
     out = ['<div class="chips status" id="stChips" role="group" aria-label="Filter by plan status">']
     for key, label, n in rows:
         out.append('<button class="chip" type="button" data-status="%s" aria-pressed="%s">%s <span class="cnum">%d</span></button>'
@@ -809,7 +828,16 @@ def short_video_page(src, sec, tool):
             limits = limits + [line]
     elif (cu.get("status") or "") == "not_stated" and cu.get("show_note") and (cu.get("note") or "").strip() and not already:
         # a record that states what the page does say (and does not claim a permission) prints it
-        limits = limits + ["Commercial use: " + cu["note"].strip()]
+        # with the document, the day it was read and the address, like every other claim here
+        line = "Commercial use: " + cu["note"].strip()
+        tail = [x for x in ((cu.get("doc") or "").strip(),
+                            ("read on " + long_date(cu["read_date"])) if (cu.get("read_date") or "").strip() else "")
+                if x]
+        if tail:
+            line += " " + ", ".join(tail)
+        if (cu.get("source_url") or "").strip():
+            line += ": " + cu["source_url"].strip()
+        limits = limits + [line]
     elif (cu.get("status") or "") == "allowed" and not already:
         # the record's note carries the clause the vendor actually wrote: print it, and keep its
         # capital letters, rather than a fixed sentence that would throw the quotation away

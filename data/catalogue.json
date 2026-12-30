@@ -201,14 +201,14 @@
    "official_url": "https://kling.ai/",
    "section": "video",
    "also_in": [],
-   "summary": "AI video and image generator; the free plan grants 66 credits a month, though the plan page says 'No monthly Credits'.",
+   "summary": "AI video and image generator; the free plan grants 66 credits at sign-in, and Kling's own pages disagree on whether they renew monthly.",
    "existing_page": false,
    "free_plan": {
     "status": "verified",
     "read_date": "2026-12-29",
     "source_url": "https://kling.ai/feature/ai-video-generator",
     "facts": [
-     "66 credits at sign-in, labelled “Free monthly credits”, granted 19 December 2026 and expiring 19 January 2027.",
+     "66 credits, granted at sign-in: the account labels them “Free monthly credits”, granted 19 December 2026 and expiring 19 January 2027. Kling's plan page and credit guide both say the Basic plan has no monthly credits, so the label and the plan page do not agree.",
      "Kling's plan page and its credit guide's Basic row both say the Basic plan has no monthly credits, so the account label and the plan page do not agree.",
      "Kling's credit guide prices a 720p clip at about 20 credits, so 66 is roughly three takes; 480p Draft in 4.5 Preview quoted 16 credits for 4 seconds and 60 for 15 seconds.",
      "480p Draft in Kling 4.5 Preview does not require a paid subscription.",
@@ -216,8 +216,8 @@
      "Output is watermarked “KlingAI 4.5 Preview”, and the HD download is locked behind a subscription."
     ],
     "note": "Vendor page re-read 2026-12-29. The 66 credits are a monthly grant by the account's own label and by their one-month expiry; the plan page's “No monthly Credits” line is recorded beside it rather than dropped.",
-    "card_line": "66 credits a month, granted at sign-in",
-    "refresh": "monthly"
+    "card_line": "66 credits at sign-in; Kling's own pages disagree on whether they renew monthly",
+    "refresh": "disputed"
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -833,7 +833,8 @@
     "note": "Google does not claim ownership of what you create.",
     "source_url": "https://policies.google.com/terms",
     "read_date": "2026-12-30",
-    "show_note": true
+    "show_note": true,
+    "doc": "Google's Terms of Service"
    },
    "video": {
     "status": "published",
@@ -1017,7 +1018,8 @@
     "note": "Google does not claim ownership of what you create.",
     "source_url": "https://policies.google.com/terms",
     "read_date": "2026-12-30",
-    "show_note": true
+    "show_note": true,
+    "doc": "Google's Terms of Service"
    },
    "video": {
     "status": "none"
@@ -2710,7 +2712,8 @@
     "note": "Google does not claim ownership of what you create.",
     "source_url": "https://policies.google.com/terms",
     "read_date": "2026-12-30",
-    "show_note": true
+    "show_note": true,
+    "doc": "Google's Terms of Service"
    },
    "video": {
     "status": "published",
