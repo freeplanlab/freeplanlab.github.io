@@ -107,6 +107,9 @@ def cadence(rec):
     route or about what the free card does not print, and neither is a reset. Empty when the
     record says nothing this can read.
     """
+    stated = ((rec.get("free_plan") or {}).get("refresh") or "").strip().lower()
+    if stated in dict(CADENCE):
+        return stated
     for name, pat in CADENCE:
         for said in said_of(rec):
             for m in re.finditer(pat, said, re.I):
@@ -142,7 +145,7 @@ def plan_phrase(rec):
     return {"verified": "has a published free plan",
             "free_no_ai": "gives a free plan for the product but no free AI allowance",
             "none_listed": "lists no free plan",
-            "closed": "has closed"}.get(free_status(rec), "publishes no free-plan figure")
+            "closed": "has closed"}.get(free_status(rec), "has no verified free plan here yet")
 
 
 def first_said(rec):
@@ -157,6 +160,38 @@ def section_title(section):
         if s["id"] == section:
             return s.get("title") or s["id"]
     return "Tools"
+
+
+WORDS = {2: "Both", 3: "All three", 4: "All four"}
+
+
+def all_word(n):
+    return WORDS.get(n, "All %d" % n)
+
+
+def has_free_plan(rec):
+    """Whether the record carries a free plan at all. A tool without one cannot allow anything on free."""
+    return free_status(rec) in ("verified", "free_no_ai")
+
+
+def doc_of(rec):
+    return ((rec.get("commercial_use") or {}).get("doc") or "").strip()
+
+
+def whose_bar(rec):
+    """The clause after "not X", with the agreement's own date when the record names one."""
+    d = doc_of(rec)
+    if d:
+        return "whose %s bars commercial use without written permission" % d
+    return "whose terms bar commercial use without written permission"
+
+
+def its_bar(rec):
+    """The same bar, as a clause that can stand on its own after a semicolon."""
+    d = doc_of(rec)
+    if d:
+        return "%s's %s bars commercial use without written permission" % (rec["name"], d)
+    return "the terms of %s bar it without written permission" % rec["name"]
 
 
 def unset_clause(recs):
@@ -174,40 +209,52 @@ def unset_clause(recs):
 
 
 def commercial_sentence(recs):
-    """What the terms pages say, in one sentence, including when only one side says anything.
+    """What the terms pages say, in the reader's terms, scoped to the plan the tool actually has.
 
-    A position on either side is reported on its own: the old line claimed nothing was settled
-    whenever neither tool barred selling, which was wrong on every page where one tool allowed it.
+    A tool with no free plan cannot "allow selling what you make on free": its terms are about the
+    paid product, so it is reported that way. A tool whose agreement carries its own date is quoted
+    with that date, so a 2024 document is not read as today's position.
     """
-    allowed = [r["name"] for r in recs if commercial(r) == "allowed"]
-    barred = [r["name"] for r in recs if commercial(r) == "not_allowed"]
-    unset = [r["name"] for r in recs if commercial(r) in ("not_stated", "unverified")]
-    if allowed and barred:
-        return ("For anything you plan to sell: %s. %s commercial use of what you make; the terms of "
-                "%s bar it without written permission."
-                % (_and(allowed), "Its terms allow" if len(allowed) == 1 else "Their terms allow",
-                   _and(barred)))
-    if barred:
-        if not unset:
-            return ("None of them lets you sell what you make on free: every terms page here bars "
-                    "commercial use without written permission.")
+    allowed = [r for r in recs if commercial(r) == "allowed"]
+    barred = [r for r in recs if commercial(r) == "not_allowed"]
+    unset = [r for r in recs if commercial(r) in ("not_stated", "unverified")]
+    free_ok = [r for r in allowed if has_free_plan(r)]
+    free_no = [r for r in barred if has_free_plan(r)]
+    paid_ok = [r for r in allowed if not has_free_plan(r)]
+    paid_no = [r for r in barred if not has_free_plan(r)]
+
+    if free_no and not free_ok and not unset and not paid_ok and not paid_no:
+        return ("None of them lets you sell what you make on free: every terms page here bars "
+                "commercial use without written permission.")
+    if free_ok and not free_no and not unset and not paid_ok and not paid_no:
+        return ("All of them allow commercial use of what you make on free, so the difference is "
+                "the limit on each line above.")
+
+    bits = []
+    if free_ok and free_no:
+        bits.append("For anything you plan to sell: %s. %s commercial use of what you make; %s."
+                    % (_and([r["name"] for r in free_ok]),
+                       "Its terms allow" if len(free_ok) == 1 else "Their terms allow",
+                       "; ".join(its_bar(r) for r in free_no)))
+    elif free_no:
+        bits.append("For anything you plan to sell: not %s, %s."
+                    % (_and([r["name"] for r in free_no]), whose_bar(free_no[0])))
+    elif free_ok:
+        bits.append("For anything you plan to sell: %s. %s commercial use of what you make on free."
+                    % (_and([r["name"] for r in free_ok]),
+                       "Its terms allow" if len(free_ok) == 1 else "Their terms allow"))
+    for r in paid_ok:
+        bits.append("%s's terms allow commercial use." % r["name"])
+    for r in paid_no:
+        d = doc_of(r)
+        if d:
+            bits.append("%s's %s, bars commercial use without written permission." % (r["name"], d))
+        else:
+            bits.append("%s's terms bar commercial use without written permission." % r["name"])
+    if (free_ok or free_no) and unset:
         clause = unset_clause(recs)
-        return ("For anything you plan to sell: not %s, whose terms bar commercial use. %s."
-                % (_and(barred), clause[:1].upper() + clause[1:]))
-    if allowed:
-        if not unset:
-            return ("All of them allow commercial use of what you make on free, so the difference is "
-                    "the limit on each line above.")
-        return ("On commercial use the pages part: %s %s selling what you make on free, and %s."
-                % (_and(allowed), "allows" if len(allowed) == 1 else "allow", unset_clause(recs)))
-    return ""
-
-
-WORDS = {2: "Both", 3: "All three", 4: "All four"}
-
-
-def all_word(n):
-    return WORDS.get(n, "All %d" % n)
+        bits.append(clause[:1].upper() + clause[1:] + ".")
+    return " ".join(bits)
 
 
 def allowance_sentence(plans):
@@ -233,7 +280,8 @@ def allowance_sentence(plans):
         for c in dict.fromkeys(cads):
             names = [r["name"] for r, cc in zip(plans, cads) if cc == c]
             groups.append("%s on %s" % (CADENCE_NOUN[c], _and(names)))
-        bits.append("The allowance is shaped differently: %s." % ", and ".join(groups))
+        bits.append("The allowance is shaped differently: %s."
+                    % (", ".join(groups[:-1]) + " and " + groups[-1] if len(groups) > 1 else groups[0]))
     elif all(cads):
         bits.append("%s allowances %s." % (all_word(len(plans)), CADENCE_TEXT[cads[0]][1]))
     elif any(cads):
@@ -275,9 +323,9 @@ def verdict(recs, section=None):
             bits.append("Neither is free on the vendor's own page. %s"
                         % " ".join("%s: %s." % (r["name"], first_said(r)) for r in nolisted))
         if unverified:
-            bits.append("%s %s no free-plan figure on the pages we read, so there is no allowance to weigh."
+            bits.append("%s %s no verified free plan here yet, so there is no allowance to weigh."
                         % (_and([r["name"] for r in unverified]),
-                           "publishes" if len(unverified) == 1 else "publish"))
+                           "has" if len(unverified) == 1 else "have"))
             cu = commercial_sentence(recs)
             if cu:
                 bits.append(cu)

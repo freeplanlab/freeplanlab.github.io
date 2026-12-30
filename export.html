@@ -46,7 +46,7 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="pband"><div class="crumbs mono"><a href="index.html">FreePlan Lab</a> / <a href="tools.html"><span class="em">🛠️</span>Tools</a> / Export</div>
   <div class="toolhead">
     <div class="mono amber">Export</div>
-    <div class="mono" style="margin-top:6px"><span class="chk">checked 11 December 2026</span></div>
+    <div class="mono" style="margin-top:6px"><span class="chk">checked 11 December 2026</span> &middot; <span class="fresh" data-checked="2026-12-11">Due for review</span></div>
     <h1>Can you get the file out of a free plan?</h1>
     <p class="sf">A licence decides whether you may sell the work. Four other walls decide whether there is a file to sell at all, and they are not on the pricing page either.</p>
   </div></div>
@@ -140,6 +140,20 @@ window.addEventListener('scroll',t,{passive:true});t();})();
     {rootMargin:'0px 0px -6% 0px',threshold:0.06});
   els.forEach(function(e,i){e.classList.add('reveal');
     e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
 })();
 </script>
 </body>

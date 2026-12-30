@@ -123,6 +123,11 @@ def free_line(record):
             said = str(fp["facts"][0]).strip().rstrip(".")
         return "Free: " + said if said else "Free plan, no free AI"
     if fp["status"] == "none_listed":
+        # the card's own line carries the fact; the label above it already names the situation,
+        # so repeating the label here printed the same sentence twice on one card
+        said = (fp.get("card_line") or "").strip().rstrip(".")
+        if said:
+            return said[:1].upper() + said[1:]
         return fp.get("label") or "No free plan listed"
     if fp["status"] != "verified" or not fp["facts"]:
         return "Free plan: not verified"
@@ -802,6 +807,9 @@ def short_video_page(src, sec, tool):
             line = "Commercial use is not included on the free plan."
         if line:
             limits = limits + [line]
+    elif (cu.get("status") or "") == "not_stated" and cu.get("show_note") and (cu.get("note") or "").strip() and not already:
+        # a record that states what the page does say (and does not claim a permission) prints it
+        limits = limits + ["Commercial use: " + cu["note"].strip()]
     elif (cu.get("status") or "") == "allowed" and not already:
         # the record's note carries the clause the vendor actually wrote: print it, and keep its
         # capital letters, rather than a fixed sentence that would throw the quotation away

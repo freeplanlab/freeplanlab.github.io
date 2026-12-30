@@ -164,8 +164,10 @@ def row(r):
     fp = r.get("free_plan") or {}
     iso = fp.get("read_date")
     cu = (r.get("commercial_use") or {}).get("status") or "unverified"
-    cu_text = {"allowed": "Commercial use allowed on free, as the vendor states it.",
-               "not_allowed": "Commercial use not allowed on free, as the vendor states it.",
+    # a tool with no free plan cannot allow anything "on free": the claim is scoped to what exists
+    onfree = " on free" if cp.has_free_plan(r) else ""
+    cu_text = {"allowed": "Commercial use allowed%s, as the vendor states it." % onfree,
+               "not_allowed": "Commercial use not allowed%s, as the vendor states it." % onfree,
                "not_stated": "The page we read does not say whether you may sell the output.",
                "unverified": "Commercial use not checked yet."}.get(cu, "")
     fresh = render.freshness(iso) if iso else ""

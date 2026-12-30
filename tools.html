@@ -678,13 +678,13 @@ gtag('config', 'G-01NQ46GLC5');
     <span class="u-pill">Video</span>
     <span class="u-more">Read the page <span aria-hidden="true">→</span></span>
   </a>
-    <a class="card" data-src="cat" data-name="kling" data-cat="Video" data-key="kling ai video and image generator; the free plan gives a one-off credit grant, not monthly allowance." data-kind="video" data-status="free" data-tags="video" href="tools/kling.html">
+    <a class="card" data-src="cat" data-name="kling" data-cat="Video" data-key="kling ai video and image generator; the free plan grants 66 credits a month, though page says &#x27;no monthly credits&#x27;." data-kind="video" data-status="free" data-tags="video" href="tools/kling.html">
     <div class="cband"><span class="plate"><img width="180" height="180" src="assets/ic-kling.png" alt="Kling AI" loading="lazy" decoding="async"></span></div>
     <div class="u-line">29 December 2026</div>
     <div class="stl mono st-free">Verified free</div>
     <div class="nm"><img width="180" height="180" class="ic" src="assets/ic-kling.png" alt="" loading="lazy" decoding="async">Kling AI</div>
-    <div class="tl">AI video and image generator; the free plan gives a one-off credit grant, not a monthly allowance.</div>
-    <div class="lim mono">Free: 66 credits at sign-in, no monthly credits</div>
+    <div class="tl">AI video and image generator; the free plan grants 66 credits a month, though the plan page says &#x27;No monthly Credits&#x27;.</div>
+    <div class="lim mono">Free: 66 credits a month, granted at sign-in</div>
     <span class="u-pill">Video</span>
     <span class="u-more">Read the page <span aria-hidden="true">→</span></span>
   </a>
@@ -875,7 +875,7 @@ gtag('config', 'G-01NQ46GLC5');
   </a>
     <a class="card paid" data-src="cat" data-name="magnific" data-cat="Images" data-key="magnific (formerly freepik) creative suite with many image and video models. images" data-kind="image" data-status="paid" data-tags="image video" href="tools/magnific.html">
     <div class="cband"><span class="plate"><img width="216" height="44" src="assets/logo-magnific.svg" alt="Magnific (formerly Freepik)" loading="lazy" decoding="async"></span></div>
-    <div class="u-line">21 December 2026</div>
+    <div class="u-line">30 December 2026</div>
     <div class="stl mono st-paid">No free plan</div>
     <div class="nm">Magnific (formerly Freepik)</div>
     <div class="tl">Creative suite with many image and video models.</div>
@@ -896,10 +896,10 @@ gtag('config', 'G-01NQ46GLC5');
     <a class="card paid" data-src="cat" data-name="ideogram" data-cat="Images" data-key="ideogram ai image images" data-kind="image" data-status="paid" data-tags="image" href="tools/ideogram.html">
     <div class="cband"><span class="plate"><img width="48" height="48" src="assets/ic-ideogram.svg" alt="Ideogram" loading="lazy" decoding="async"></span></div>
     <div class="u-line">20 December 2026</div>
-    <div class="stl mono st-paid">No free credits for new accounts</div>
+    <div class="stl mono st-paid">No free plan for new accounts</div>
     <div class="nm"><img width="48" height="48" class="ic" src="assets/ic-ideogram.svg" alt="" loading="lazy" decoding="async">Ideogram</div>
     <div class="tl">AI image</div>
-    <div class="lim mono">No free credits for new accounts</div>
+    <div class="lim mono">No credits for new accounts since 26 November 2026</div>
     <span class="u-pill">Images</span>
     <span class="u-more">Read the page <span aria-hidden="true">→</span></span>
   </a>
@@ -1602,7 +1602,7 @@ gtag('config', 'G-01NQ46GLC5');
       c.style.display=ok?'':'none';
       if(ok){hits++; if(c.classList.contains('paid')) paidHits++;}
     });
-    var filtering=q||tag!=='all';
+    var filtering=q||tag!=='all'||st!=='all';
     if(soon) soon.style.display=filtering?'none':'';
     if(none) none.style.display=(filtering&&!hits)?'block':'none';
     // the featured row and the question row are not search results: while a search runs they push
