@@ -34,7 +34,7 @@
  },
  "shots": [
   {
-   "src": "../assets/shot-artificialanalysis-home.jpg",
+   "src": "../assets/shot-artificialanalysis-home.webp",
    "alt": "Artificial Analysis homepage on 22 December 2026 with the Intelligence, Time per Task and Cost per Task charts",
    "text": "The homepage on 22 December:",
    "caption": "The three charts the site leads with, Intelligence, Time per Task and Cost per Task, readable without an account, with the model filter set to Highest effort and API default.",

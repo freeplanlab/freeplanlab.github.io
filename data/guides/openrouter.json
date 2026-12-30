@@ -32,7 +32,7 @@
  },
  "shots": [
   {
-   "src": "../assets/shot-openrouter-models.jpg",
+   "src": "../assets/shot-openrouter-models.webp",
    "alt": "OpenRouter public model list on 22 December 2026 with the filter rail and per-model prices",
    "text": "The public model list on 22 December:",
    "caption": "The list needs no account: filters for input modality, context length, prompt and output pricing on the left, and each model with its own price, newest first.",

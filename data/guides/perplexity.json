@@ -34,7 +34,7 @@
  },
  "shots": [
   {
-   "src": "../assets/shot-perplexity-home.jpg",
+   "src": "../assets/shot-perplexity-home.webp",
    "alt": "Perplexity's homepage on 22 December 2026: What do you want to know?, with a prompt box set to Search",
    "text": "What Perplexity's homepage shows:",
    "caption": "Perplexity's homepage on 22 December 2026: What do you want to know?, over an ask anything box with Search, Computer and a model picker.",

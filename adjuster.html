@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#EFEDE8">
-<title>Theme panel</title>
+<title>Theme panel | FreePlan Lab</title>
+<meta name="description" content="A working panel for trying FreePlan Lab&#x27;s type, colour and layout settings, with every choice saved as one code. Not one of the site&#x27;s pages.">
 <style>
 @font-face{font-family:InterX;src:url(assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:OutfitX;src:url(assets/fonts/outfit-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -167,7 +168,7 @@ details[open] summary{border-bottom:1px solid #EDE9E1}
 #reset{background:#2A2621;color:#fff;flex:0 0 40%}
 .note{margin:12px 0 0;font-size:13px;line-height:1.5;color:#4A443A}
 </style>
-<link rel="stylesheet" href="assets/design-v2.css?v=24">
+<link rel="stylesheet" href="assets/design-v2.css?v=25">
 </head>
 <body class="v2">
 <main>
@@ -471,8 +472,8 @@ details[open] summary{border-bottom:1px solid #EDE9E1}
     band.style.setProperty('--shade',shade());
     band.style.setProperty('--bgc','#'+S.bgc);
     var art=(S.bg==='art');
-    band.style.setProperty('--art',art?'url(assets/hero-art.jpg)':'none');
-    band.style.setProperty('--artp',art?'url(assets/hero-art-phone.jpg)':'none');
+    band.style.setProperty('--art',art?'url(assets/hero-art.webp)':'none');
+    band.style.setProperty('--artp',art?'url(assets/hero-art-phone.webp)':'none');
     band.style.setProperty('--balign',S.align==='center'?'center':'flex-start');
     plate.className='plate'+(S.plate==='1'?'':' bare')+(S.stack==='under'?' under':'');
     plate.style.setProperty('--platec',S.plate==='1'?('#'+S.platec):'transparent');

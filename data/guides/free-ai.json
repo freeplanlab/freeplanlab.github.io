@@ -93,7 +93,7 @@
   },
   "shots": [
     {
-      "src": "../assets/shot-free-ai-chat.jpg",
+      "src": "../assets/shot-free-ai-chat.webp",
       "alt": "free.ai chat on a free account: the question 'What can I do on the free plan?' typed, and Qwen4 35B's reply listing the daily token allowance and the tools",
       "text": "Asked plainly on a free account, the chat answers with the day's allowance and what the tools cover:",
       "caption": "Asked on a free account, free.ai's chat answers that anonymous users get 6,000 tokens a day and free accounts with a confirmed email get 30,000, then lists chat, image generation, video, text to speech, music, AI search, code, writing, translation, OCR and PDF tools. The model answering is the free self-hosted Qwen4 35B.",
@@ -101,7 +101,7 @@
       "after": "summary"
     },
     {
-      "src": "../assets/shot-free-ai-video.jpg",
+      "src": "../assets/shot-free-ai-video.webp",
       "alt": "free.ai video page on a free account, saying video generation is for paid accounts",
       "text": "The video page, on the same free account:",
       "caption": "The video page on a free account says video generation is for paid accounts, and the clip length selector stays locked at three seconds until tokens are bought.",
@@ -109,7 +109,7 @@
       "after": "limits"
     },
     {
-      "src": "../assets/shot-free-ai-account.jpg",
+      "src": "../assets/shot-free-ai-account.webp",
       "alt": "free.ai account page on a free account, showing 21,808 of the day's 30,000 tokens left and seven generations",
       "text": "The account page on the day of these tests:",
       "caption": "The account page on 22 December 2026: 21,808 of the day's 30,000 tokens left, nothing purchased, seven generations made. The counter is the whole free plan; nothing above it is a paid balance.",
@@ -117,7 +117,7 @@
       "after": "allowance"
     },
     {
-      "src": "../assets/shot-free-ai-image.jpg",
+      "src": "../assets/shot-free-ai-image.webp",
       "alt": "free.ai chat on a free account: the prompt 'make me an image of a paper lantern glowing on a rainy night street' and the lantern street image Qwen4 35B made from it",
       "text": "The same free account asked in chat for an image, which comes back with the picture:",
       "caption": "Asked in chat on 22 December 2026, the free self-hosted Qwen4 35B made this lantern street picture from the prompt \"make me an image of a paper lantern glowing on a rainy night street\". On the separate image page the same prompt produced a file that was saved to the account while the page itself reported it could not reach the image service, so chat is the way that showed the result.",

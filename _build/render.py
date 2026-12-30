@@ -42,19 +42,31 @@ MARK_GENERATED = "<!--generated:%s-->"
 
 # ---------------------------------------------------------------- page chrome
 
-def head(src, slug, name, desc):
+def no_ldjson(text):
+    """The page without its JSON-LD blocks: what the reader gets, for comparing one page to another."""
+    return re.sub(r"<!--ldjson:start-->.*?<!--ldjson:end-->\n?", "", text, flags=re.S)
+
+
+def head(src, slug, name, desc, brand=True):
     h = src[: src.index("</head>") + len("</head>")]
+    # tools.html carries the directory's ItemList. A page built from its head is not the directory:
+    # the list belongs to the page that shows it, so it is dropped here and each page adds its own
+    # (section_page for a section, nothing for a tool page, which has BreadcrumbList only).
+    h = no_ldjson(h)
+    # one newline before </head>, so a page that appends its own JSON-LD does not open with a run of blanks
+    h = h[: -len("</head>")].rstrip("\n") + "\n</head>"
     h = h.replace('<link rel="canonical" href="https://freeplanlab.github.io/tools.html">',
                   '<link rel="canonical" href="https://freeplanlab.github.io/tools/%s.html">' % slug)
-    h = re.sub(r"<title>.*?</title>", "<title>%s | FreePlan Lab</title>" % html.escape(name), h, count=1, flags=re.S)
+    full = name + " | FreePlan Lab" if brand else name
+    h = re.sub(r"<title>.*?</title>", "<title>%s</title>" % html.escape(full), h, count=1, flags=re.S)
     h = re.sub(r'(<meta name="description" content=")[^"]*(")',
                lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), h, count=1)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
-               lambda m: m.group(1) + html.escape(name + " | FreePlan Lab", quote=True) + m.group(2), h, count=1)
+               lambda m: m.group(1) + html.escape(full, quote=True) + m.group(2), h, count=1)
     h = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
                lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), h, count=1)
     h = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")',
-               lambda m: m.group(1) + html.escape(name + " | FreePlan Lab", quote=True) + m.group(2), h, count=1)
+               lambda m: m.group(1) + html.escape(full, quote=True) + m.group(2), h, count=1)
     h = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
                lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), h, count=1)
     h = h.replace("https://freeplanlab.github.io/tools.html", "https://freeplanlab.github.io/tools/%s.html" % slug)
@@ -389,10 +401,14 @@ def between(text, start, end, new):
     return text[:i] + "\n  " + new + "\n  " + text[j:]
 
 
-def ld_itemlist():
-    """ItemList for the directory: every tool page the page links to, in the order it shows them."""
+def ld_itemlist(section=None):
+    """ItemList for the page's own list, in the order the page shows it.
+
+    tools.html carries the whole directory; a section page carries that section's tools only. A tool
+    page carries none: its subject is one tool, and a directory list there describes a list the page
+    does not show."""
     items = []
-    for sec in SECTIONS:
+    for sec in ([section] if section else SECTIONS):
         for t in sec["tools"]:
             items.append({"@type": "ListItem", "position": len(items) + 1,
                           "name": (t["record"]["name"] if t["record"] else t["slug"]),
@@ -435,9 +451,11 @@ def render_tools(src):
         i = text.index("<!--chips:end-->") + len("<!--chips:end-->")
         text = text[:i] + "\n<!--status:start--><!--status:end-->" + text[i:]
     text = between(text, "<!--status:start-->", "<!--status:end-->", status_chips_block())
-    text = re.sub(r"<!--ldjson:start-->.*?<!--ldjson:end-->", "", text, flags=re.S)
+    text = re.sub(r"<!--ldjson:start-->.*?<!--ldjson:end-->\n?", "", text, flags=re.S)
     text = text.replace("</head>", "<!--ldjson:start-->\n" + ld_itemlist() + "<!--ldjson:end-->\n</head>", 1)
     text = fix_counts(text)
+    # 151 card marks on this page: the six the reader sees first stay eager, the rest wait
+    text = lazy_after_first(add_img_dims(text), eager=6)
     return text
 
 
@@ -467,8 +485,7 @@ def section_page(src, sec):
                        % ", ".join('<a href="%s.html">%s</a>' % (r["slug"], html.escape(r["name"]))
                                    for r in closed_here))
     title = html.escape(sec["title"])
-    desc = ("%d %s, each with what its vendor's own page says about the free plan."
-            % (n, sec["title"]))
+    page_title, desc = section_meta(sec, n)
     nv = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "verified")
     nn = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "none_listed")
     nu = n - nv - nn
@@ -479,11 +496,12 @@ def section_page(src, sec):
         parts.append("%d not verified" % nu)
     counts_line = "Showing " + " &middot; ".join(parts) + "."
     page = (
-        head(src, sec["file"], SECTION_PAGE_TITLE.get(sec["id"], "%s tools" % sec["title"]), desc).replace(
+        head(src, sec["file"], page_title, desc).replace(
             "</head>",
             ld_breadcrumbs([("FreePlan Lab", "https://freeplanlab.github.io/"),
                             ("Tools", "https://freeplanlab.github.io/tools.html"),
-                            (sec["title"], "https://freeplanlab.github.io/tools/%s.html" % sec["file"])]) + "</head>")
+                            (sec["title"], "https://freeplanlab.github.io/tools/%s.html" % sec["file"])])
+            + ld_itemlist(sec) + "</head>")
         + (PREVIEW_HEAD if sec["id"] == "video" else "")
         + "\n<body>\n" + MARK_SECTION % sec["id"] + "\n" + header + """
 <main>
@@ -504,6 +522,7 @@ def section_page(src, sec):
 """ % (n, title, title, html.escape(sec["blurb"]), chips_block(relative=True, current=sec["id"]), cards)
         + footer + "\n</body>\n</html>\n"
     ).replace("<!--counts-->", counts_line)
+    page = lazy_after_first(add_img_dims(page), eager=6)
     if closed_line:
         page = page.replace('  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', closed_line + '  <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>', 1)
     return page
@@ -540,6 +559,32 @@ def _img_size(path):
         return None
     if data[:8] == b"\x89PNG\r\n\x1a\n":
         return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+    if data[:5] == b"<svg " or b"<svg" in data[:200]:
+        head = data[:2000].decode("utf-8", "replace")
+        m = re.search(r'<svg[^>]*\bwidth="([\d.]+)(?:px)?"[^>]*\bheight="([\d.]+)(?:px)?"', head)
+        if m:
+            return (int(float(m.group(1))), int(float(m.group(2))))
+        m = re.search(r'viewBox="([\d.\- ]+)"', head)
+        if m:
+            parts = m.group(1).split()
+            if len(parts) == 4:
+                return (int(float(parts[2])), int(float(parts[3])))
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X":  # canvas size, 24-bit little endian, minus one
+            return (int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1)
+        if chunk == b"VP8 ":  # lossy frame header
+            i = data.find(b"\x9d\x01\x2a", 12)
+            if i > 0:
+                w = int.from_bytes(data[i + 3:i + 5], "little") & 0x3FFF
+                h = int.from_bytes(data[i + 5:i + 7], "little") & 0x3FFF
+                return (w, h)
+            return None
+        if chunk == b"VP8L":  # lossless: 14 bits width-1 then 14 bits height-1
+            bits = int.from_bytes(data[21:25], "little")
+            return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+        return None
     i, n = 2, len(data)
     while i + 9 < n:
         if data[i] != 0xFF:
@@ -553,6 +598,47 @@ def _img_size(path):
             continue
         i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
     return None
+
+
+def add_img_dims(text, prefix=""):
+    """Put width and height on every image whose file is in the repo.
+
+    A browser that knows the box before the bytes arrive reserves the space, so the grid does not
+    jump as the marks land (the layout shift the phone saw on the tools page)."""
+    def fix(m):
+        tag = m.group(0)
+        if " width=" in tag and " height=" in tag:
+            return tag
+        src = re.search(r'src="([^"]+)"', tag)
+        if not src:
+            return tag
+        rel = src.group(1)
+        if rel.startswith(("http", "data:")):
+            return tag
+        path = os.path.normpath(os.path.join(ROOT, rel.replace("../", "")))
+        size = _img_size(path) if os.path.exists(path) else None
+        if not size:
+            return tag
+        return tag.replace("<img", '<img width="%d" height="%d"' % size, 1)
+    return re.sub(r"<img\b[^>]*>", fix, text)
+
+
+def lazy_after_first(text, eager=6):
+    """Let everything below the first screens load when it is reached.
+
+    The first images stay eager: they are what the reader is looking at, and a lazy hero makes the
+    page feel slower, not faster."""
+    seen = [0]
+
+    def fix(m):
+        tag = m.group(0)
+        if "loading=" in tag:
+            return tag
+        seen[0] += 1
+        if seen[0] <= eager:
+            return tag
+        return tag[:-1].rstrip("/") + ' loading="lazy" decoding="async">'
+    return re.sub(r"<img\b[^>]*>", fix, text)
 
 
 def shots_block(guide, anchor="end"):
@@ -1010,7 +1096,53 @@ def closed_tool_page(src, sec, tool):
     )
 
 # A section whose name does not read well with "tools" after it keeps its own page title.
-SECTION_PAGE_TITLE = {"arenas": "AI Websites"}
+# A section page's title and description. The description used to be built from the section title
+# alone ("19 Video, each with what its vendor's own page says about the free plan"), which read as a
+# broken sentence in every search result. Both are now written per section, in the same shape:
+# what the page holds, how many, and the promise that every limit is dated.
+SECTION_META = {
+    "video": ("Free AI video tools",
+              "Every free video AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "image": ("Free AI image tools",
+              "Every free image AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "voice": ("Free AI voice and audio tools",
+              "Every free voice and audio AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "music": ("Free AI music tools",
+              "Every free music AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "coding": ("Free AI coding tools",
+               "Every free coding and app-building AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "assistants": ("Free AI assistants and chatbots",
+                   "Every free assistant and chatbot plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "search": ("Free AI search and research tools",
+               "Every free search and research AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "editing": ("Free AI video and audio editors",
+                "Every free video and audio editing plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "design": ("Free AI design tools",
+               "Every free design AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "transcription": ("Free AI transcription tools",
+                      "Every free transcription plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "writing": ("Free AI writing tools",
+                "Every free writing AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "presentations": ("Free AI presentation tools",
+                      "Every free presentation AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "automation": ("Free AI automation tools",
+                   "Every free automation plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "3d": ("Free 3D AI tools",
+           "Every free 3D AI plan on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+    "arenas": ("Free AI websites and arenas",
+               "Every free AI model site and arena on one page: {n}, what each vendor's own page says about the free plan, and the day it was read."),
+}
+
+
+def section_meta(sec, n):
+    """The section page's title and description, with its own tool count."""
+    count = "%d tool" % n if n == 1 else "%d tools" % n
+    title, template = SECTION_META.get(
+        sec["id"],
+        ("Free %s tools" % sec["title"],
+         "Every free %s plan on one page: {n}, what each vendor's own page says about the free plan, "
+         "and the day it was read." % sec["title"].lower()))
+    return title, template.format(n=count)
 
 GUIDES = os.path.join(ROOT, "data", "guides")
 SHOTS = os.path.join(ROOT, "data", "shots")
@@ -1342,7 +1474,7 @@ def write_tools(text):
 # ---------------------------------------------------------------- design system
 # One stylesheet and one body class on every page, generated or hand-written, applied
 # after the build has written its files so nothing can miss it.
-V2_VER = 24
+V2_VER = 25
 V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
 V2_JS = """<script>
 (function(){
@@ -1483,8 +1615,11 @@ def main():
             # a page longer than the one this record would produce is somebody else's work: keep it and
             # say so, rather than quietly replacing it with a thinner page
             if os.path.exists(path):
-                old_len = len(read(path))
-                if old_len > len(text) * 1.10:
+                # the length that matters is the page's own, not a schema block riding in its head:
+                # the directory ItemList used to sit on every tool page and made each one look 11 KB
+                # longer than the page it holds, so it is measured out of both sides here
+                old_len = len(no_ldjson(read(path)))
+                if old_len > len(no_ldjson(text)) * 1.10:
                     kept_long.append((t["slug"], old_len, len(text)))
                     if inject_shot_figures(path, t):
                         shot_pages.append(t["slug"])

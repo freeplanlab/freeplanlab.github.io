@@ -39,7 +39,7 @@
  },
  "shots": [
   {
-   "src": "../assets/shot-nano-banana-3-launch.jpg",
+   "src": "../assets/shot-nano-banana-3-launch.webp",
    "alt": "Google's launch post for Nano Banana 3 on 25 December 2026: the headline Nano Banana 3 brings precise creative control to your images, a byline, and an illustration of a patterned carpet",
    "text": "What Google's launch post shows:",
    "caption": "Google's own announcement leads with precise creative control over your images and a sample render. The post says the model is in the Gemini app, Google Flow and the API, and that it splits an image into layers, makes transparent backgrounds and upscales to 8K.",
@@ -47,7 +47,7 @@
    "after": "summary"
   },
   {
-   "src": "../assets/shot-nano-banana-3-models.jpg",
+   "src": "../assets/shot-nano-banana-3-models.webp",
    "alt": "Google Flow Help page on 25 December 2026: Learn about Google Flow models & supported features, saying image features are powered by various Nano Banana models and that plans support different features",
    "text": "What Flow's help page says about models:",
    "caption": "Flow's help is where the model list lives, and it states plainly that different models and Google AI plans support different features, with a link to the credit costs. The daily image counts behind this page's limits come from the same help centre, on the image limits page.",
