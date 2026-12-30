@@ -2,14 +2,6 @@
  "note": "Scheduled uploads as read from Studio on 30 December 2026, 12:44 EET. Ids change one at a time and Studio re-slots dates as it goes, so a line follows the date its row carries. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
-   "date": "2026-12-30",
-   "time": "17:00",
-   "kind": "episode",
-   "id": "-lpmW_B5sUA",
-   "title": "Nano Banana Free: 25 Images a Day in Search, 20 in Flow",
-   "tool": "Nano Banana 3"
-  },
-  {
    "date": "2027-01-01",
    "time": "00:00",
    "kind": "short",

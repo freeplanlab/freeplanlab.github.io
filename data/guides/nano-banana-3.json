@@ -27,9 +27,11 @@
   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
  ],
  "video": {
-  "status": "coming_soon",
-  "url": null
- },
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=-lpmW_B5sUA",
+    "title": "Nano Banana Free: 25 Images a Day in Search, 20 in Flow",
+    "date": "2026-12-30"
+  },
  "outbound": {
   "kind": "official",
   "url": "https://flow.google.com/",
