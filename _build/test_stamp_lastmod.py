@@ -42,6 +42,24 @@ def retired_body(index=0):
     return S.RETIRED[index]
 
 
+def two_distinct_retired_bodies():
+    """Two different bodies from RETIRED, or a failure that says why the test cannot run.
+
+    Nothing here assumes the tuple's order or its length: it looks for two bodies that actually
+    differ, and refuses to run a comparison that would compare a body with itself.
+    """
+    distinct = []
+    for body in S.RETIRED:
+        if body not in distinct:
+            distinct.append(body)
+    if len(distinct) < 2:
+        raise AssertionError(
+            "RETIRED holds %d distinct script body/bodies, so the upgrade test has nothing to "
+            "compare; it needs two different bodies to model the build rewriting its script"
+            % len(distinct))
+    return distinct[0], distinct[1]
+
+
 def page_text(design_ver=25, injected=None):
     """A page shaped like the real ones: an asset link with a version, some copy, and a script
     block the build injected."""
@@ -152,8 +170,8 @@ class StampTest(unittest.TestCase):
         body. Both are recognised, so nothing moves - and the two bodies are asserted different, so
         the test cannot pass by comparing a body with itself.
         """
-        before, after = retired_body(0), retired_body(1)
-        self.assertNotEqual(before, after, "RETIRED holds one body twice, so this test proves nothing")
+        before, after = two_distinct_retired_bodies()
+        self.assertNotEqual(before, after)
         self.write(PAGE, page_text(injected=before))
         code, out = self.run_check()
         self.assertEqual(code, 0, out)

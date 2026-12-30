@@ -30,16 +30,21 @@ as build furniture rather than page content, and it recognises one only when the
 one of the bodies in `render.py` or in `RETIRED`. So the order matters:
 
 1. copy the body you are about to change out of `render.py`, exactly as it is today;
-2. put that copy in `RETIRED` in `_build/stamp_lastmod.py`;
+2. put that copy in `RETIRED` in `_build/stamp_lastmod.py` - once, and only if it is not already
+   there. If the body is already in `RETIRED`, add nothing; a second copy is noise. Where a body
+   sits in `RETIRED` does not matter: the check compares the whole block against every entry, in
+   any order;
 3. change `REVEAL_JS` or `V2_JS`;
 4. run `python3 _build/check_all.py`.
 
 `RETIRED` already holds the bodies the pages carry today, so nothing is broken as you read this.
-The order matters for the change you are making: once you have changed `REVEAL_JS` or `V2_JS`
-without first retiring the body the pages carry, that body is in neither place, and every
-hand-written page with a stamp looks changed at once. When that happens the check says so - it tells
-you the likely cause is the generated script and that restamping would record content changes that
-never happened. It is telling you step 2 was missed, not that five pages were edited.
+What breaks a stamp is narrower than "you changed the script": it is a page carrying a body that is
+neither one `render.py` writes now nor one in `RETIRED`. That is what happens when you change
+`REVEAL_JS` or `V2_JS` and the body the page still carries was never retired - and only the pages
+carrying that body are affected, which may be two of them or all five. When it is all of them the
+check says so, tells you the likely cause is the generated script, and warns that restamping would
+record content changes that never happened. It is telling you step 2 was missed, not that five pages
+were edited.
 
 ## Pages written by hand, not generated from the records
 
