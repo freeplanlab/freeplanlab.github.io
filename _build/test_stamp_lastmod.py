@@ -4,13 +4,15 @@
 Run: python3 _build/test_stamp_lastmod.py
 
 Each test builds a throwaway site root in a temporary directory with one page that carries the same
-technical furniture as the real ones (an asset cache-buster and the design system's injected script),
-seeds a stamp, then changes exactly one thing and checks what the stamp does about it.
+technical furniture as the real ones (an asset cache-buster and the design system's injected script,
+taken from the module that injects it), seeds a stamp, then changes exactly one thing and checks
+what the stamp does about it.
 """
 import contextlib
 import datetime
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -18,15 +20,18 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import render  # noqa: E402  the build, for the exact script bodies it injects
 import stamp_lastmod as S  # noqa: E402
 
 PAGE = "videos.html"
 SEED = "2026-12-30"
 
 
-def page_text(design_ver=25, script_body="var els=document.querySelectorAll('.fresh[data-checked]');"):
+def page_text(design_ver=25, injected=None):
     """A page shaped like the real ones: an asset link with a version, some copy, and the script
-    block render.py injects."""
+    block render.py injects, exactly as render.py writes it."""
+    if injected is None:
+        injected = render.REVEAL_JS
     return (
         "<!doctype html>\n"
         '<html lang="en">\n'
@@ -37,14 +42,9 @@ def page_text(design_ver=25, script_body="var els=document.querySelectorAll('.fr
         '<body class="v2">\n'
         "<h1>Every video</h1>\n"
         "<p>48 cards: 17 episodes and 31 shorts, newest first.</p>\n"
-        "<script>\n"
-        "(function(){\n"
-        "  %s\n"
-        "  if(!els.length){return}\n"
-        "})();\n"
-        "</script>\n"
+        "%s\n"
         "</body>\n"
-        "</html>\n" % (design_ver, script_body)
+        "</html>\n" % (design_ver, injected)
     )
 
 
@@ -56,8 +56,9 @@ class StampTest(unittest.TestCase):
         S.ROOT = self.tmp
         S.STORE = os.path.join(self.tmp, "data", "lastmod.json")
         S.PAGES = (PAGE,)
-        S.uncovered = lambda *a, **k: []  # the coverage check has its own test
+        S.uncovered = lambda *a, **k: []  # the coverage check has its own tests
         self.write(PAGE, page_text())
+        self.write("index.html", page_text())  # an exempt page, for the coverage tests
         code, out = self.run_stamp(["--date", SEED, "--seed", "--only", PAGE])
         self.assertEqual(code, 0, out)
 
@@ -89,8 +90,7 @@ class StampTest(unittest.TestCase):
 
     def edit_store(self, **fields):
         import json
-        path = S.STORE
-        with open(path, encoding="utf-8") as f:
+        with open(S.STORE, encoding="utf-8") as f:
             data = json.load(f)
         record = data["pages"][PAGE]
         for key, value in fields.items():
@@ -98,7 +98,7 @@ class StampTest(unittest.TestCase):
                 record.pop(key, None)
             else:
                 record[key] = value
-        with open(path, "w", encoding="utf-8") as f:
+        with open(S.STORE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
 
     # -- 1. a real content edit --------------------------------------------------------------
@@ -125,14 +125,14 @@ class StampTest(unittest.TestCase):
         self.assertEqual(S.recorded_date(PAGE).isoformat(), SEED)
 
     # -- 3. the injected script only ---------------------------------------------------------
-    def test_injected_script_only_is_ignored(self):
-        self.write(PAGE, page_text(script_body=(
-            "var els=document.querySelectorAll('.tnew[data-added]');\n  var io=IntersectionObserver;")))
+    def test_injected_script_upgraded_is_ignored(self):
+        """The build writing a newer version of its own script is not a content change: the marker
+        line identifies it, so the whole block is dropped either way."""
+        self.write(PAGE, page_text(injected=render.V2_JS))
         code, out = self.run_check()
         self.assertEqual(code, 0, out)
 
     def test_injected_script_removed_is_ignored(self):
-        import re
         text = re.sub(r"<script\b[^>]*>.*?</script>", "", self.read(), flags=re.S)
         self.write(PAGE, text)
         code, out = self.run_check()
@@ -217,18 +217,70 @@ class StampTest(unittest.TestCase):
         code, out = self.run_check()
         self.assertEqual(code, 0, out)
 
+    # -- a hand-written script is page content, whatever selectors it uses -------------------
+    def test_hand_written_script_with_the_design_selectors_is_page_content(self):
+        script = (
+            "<script>\n(function(){\n"
+            "  var els=document.querySelectorAll('.fresh[data-checked]');\n"
+            "  if(!('IntersectionObserver' in window)){return}\n"
+            "  var t=document.querySelectorAll('.tnew[data-added]');\n"
+            "})();\n</script>\n")
+        self.write(PAGE, page_text().replace("</body>", script + "</body>"))
+        code, out = self.run_stamp([])
+        self.assertEqual(code, 0, out)
+        code, out = self.run_check()
+        self.assertEqual(code, 0, out)
+        # one word changed inside that hand-written block is a content edit, and the stamp must move
+        self.write(PAGE, self.read().replace("var t=document", "var t2=document", 1))
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("changed since its lastmod stamp", out)
+
+    # -- what the sitemap says about a page it cannot date -----------------------------------
+    def test_sitemap_keeps_the_recorded_date_when_the_page_changed(self):
+        import sitemap
+        self.write(PAGE, page_text().replace("31 shorts", "32 shorts"))
+        date, note = sitemap.hand_written_date(PAGE)
+        self.assertEqual(date.isoformat(), SEED)
+        self.assertIn("keeping the recorded date " + SEED, note)
+
+    def test_sitemap_falls_back_and_says_so_when_there_is_no_record(self):
+        import json
+        import sitemap
+        with open(S.STORE, encoding="utf-8") as f:
+            data = json.load(f)
+        data["pages"].pop(PAGE)
+        with open(S.STORE, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        date, note = sitemap.hand_written_date(PAGE)
+        self.assertIsNone(date)
+        self.assertIn("dating it from its last commit as a fallback", note)
+
     # -- the coverage check ------------------------------------------------------------------
     def test_uncovered_page_is_named(self):
         self.write("plain.html", page_text())  # a page with no date of its own and no stamp
         found = self._uncovered(pages=["plain.html", "index.html", PAGE],
-                                printed=lambda path: None)
+                                printed=lambda path: None,
+                                derived=lambda name: datetime.date(2026, 12, 30))
         self.assertEqual(len(found), 1, found)
         self.assertIn("plain.html prints no date of its own", found[0])
+
+    def test_exempt_page_whose_source_yields_no_date_is_named(self):
+        found = self._uncovered(pages=["index.html"], printed=lambda path: None,
+                                derived=lambda name: None)
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("exempt from a stamp", found[0])
+
+    def test_exempt_page_with_its_source_date_is_fine(self):
+        found = self._uncovered(pages=["index.html"], printed=lambda path: None,
+                                derived=lambda name: datetime.date(2026, 12, 30))
+        self.assertEqual(found, [])
 
     def test_covered_pages_are_not_named(self):
         self.write("licence.html", page_text())  # prints its own date, so it needs no stamp
         found = self._uncovered(pages=["index.html", "licence.html", PAGE],
-                            printed=lambda path: "2026-12-11" if path.endswith("licence.html") else None)
+                                printed=lambda path: "2026-12-11" if path.endswith("licence.html") else None,
+                                derived=lambda name: datetime.date(2026, 12, 30))
         self.assertEqual(found, [])
 
 

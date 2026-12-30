@@ -119,6 +119,56 @@ def tool_dates():
     return dates
 
 
+def index_date(path):
+    """The home page states a range under the folder grid ("between 19 December 2026 and
+    30 December 2026"): the end of that range is the last day anything on it was checked."""
+    html = open(path, encoding="utf-8").read()
+    found = re.search(r'<p class="foldnote">([^<]*)</p>', html)
+    if not found:
+        return None
+    stated = [parse(d) for d in re.findall(r"(\d{1,2} [A-Z][a-z]+ \d{4})", found.group(1))]
+    return max(stated) if stated else None
+
+
+def derived_date(filename):
+    """The date a page earns from its own subject rather than from a stamp: the end of the home
+    page's stated range, or the newest read date among the tools a section page lists. None when
+    that source yields nothing, which is what the stamp check reports rather than letting the page
+    fall back to its last commit."""
+    if filename == "index.html":
+        return index_date(os.path.join(ROOT, filename))
+    if filename in ("tools.html", "compare.html"):
+        stamped = [d for d in tool_dates().values() if d]
+        return max(stamped) if stamped else None
+    return None
+
+
+def hand_written_date(filename):
+    """(date, note) for a stamped page: the day its content last changed, and a warning when that
+    stamp cannot be trusted. date is None when the page carries no stamp at all."""
+    date = stamp_lastmod.recorded_date(filename)
+    problem = stamp_lastmod.drift(filename)
+    if not problem:
+        return date, None
+    if date is None:
+        return None, "sitemap: " + problem + "; dating it from its last commit as a fallback"
+    return date, "sitemap: " + problem + "; keeping the recorded date " + date.isoformat()
+
+
+def top_date(filename, newest_tool):
+    """(date, note) for one of the pages the sitemap lists at the top level."""
+    if filename == "index.html":
+        return derived_date(filename), None
+    if filename in ("tools.html", "compare.html"):
+        return newest_tool, None
+    date = page_date(os.path.join(ROOT, filename))
+    if date is not None:
+        return date, None
+    if filename in stamp_lastmod.PAGES:
+        return hand_written_date(filename)
+    return None, None
+
+
 def main():
     tools = tool_dates()
     stamped = [d for d in tools.values() if d]
@@ -126,32 +176,11 @@ def main():
 
     entries = []
     for filename, url in TOP:
-        path = os.path.join(ROOT, filename)
-        date = None
-        if filename == "index.html":
-            # the home page states a range ("between 19 December 2026 and 30 December 2026"): the end
-            # of that range is the last day anything on it was checked
-            html = open(path, encoding="utf-8").read()
-            found = re.search(r'<p class="foldnote">([^<]*)</p>', html)
-            if found:
-                stated = [parse(d) for d in re.findall(r"(\d{1,2} [A-Z][a-z]+ \d{4})", found.group(1))]
-                date = max(stated) if stated else None
-        elif filename in ("tools.html", "compare.html"):
-            date = newest_tool
-        else:
-            date = page_date(path)
-            if date is None and filename in stamp_lastmod.PAGES:
-                # a hand-written page prints no date of its own: take the day its content last
-                # changed, from the stamp, never the day a commit happened to touch the file
-                date = stamp_lastmod.recorded_date(filename)
-                problem = stamp_lastmod.drift(filename)
-                if problem:
-                    if date is None:
-                        print("sitemap: " + problem + "; dating it from its last commit as a "
-                              "fallback", file=sys.stderr)
-                    else:
-                        print("sitemap: " + problem + "; keeping the recorded date "
-                              + date.isoformat(), file=sys.stderr)
+        # a hand-written page prints no date of its own: it takes the day its content last changed,
+        # from its stamp, never the day a commit happened to touch the file
+        date, note = top_date(filename, newest_tool)
+        if note:
+            print(note, file=sys.stderr)
         if date is None:
             raw = git_date(filename)
             date = datetime.date.fromisoformat(raw) if raw else None

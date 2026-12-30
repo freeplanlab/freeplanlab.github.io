@@ -2,12 +2,13 @@
 """Run the site's validation checks, in the order they should run.
 
 There was no single command for this: each check was invoked on its own, which is how one of them
-gets forgotten. This runs all four the same way each one runs alone, and fails if any of them fails:
+gets forgotten. This runs all five the same way each one runs alone, and fails if any of them fails:
 
   1. data/validate.py                 the catalogue records
   2. _build/check_trend_dates.py      the trend chips, and the home row against trends.html
   3. _build/check_hand_kept.py        the pages the build does not regenerate
   4. _build/stamp_lastmod.py --check  the lastmod stamps on the hand-written pages
+  5. _build/test_stamp_lastmod.py     the regression tests for that store
 
 Run: python3 _build/check_all.py
 
@@ -27,6 +28,7 @@ CHECKS = (
     ("trend dates and the home row", (os.path.join(HERE, "check_trend_dates.py"),)),
     ("hand-kept pages", (os.path.join(HERE, "check_hand_kept.py"),)),
     ("lastmod stamps", (os.path.join(HERE, "stamp_lastmod.py"), "--check")),
+    ("lastmod regression tests", (os.path.join(HERE, "test_stamp_lastmod.py"),)),
 )
 
 

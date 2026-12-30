@@ -24,8 +24,10 @@ cannot pass for content:
   * CRLF and CR are folded to LF, so a Windows and a Linux checkout stamp the same page alike;
   * the `?v=` cache-buster on local `assets/` URLs is blanked, because `render.py` rewrites
     `design-v2.css?v=<V2_VER>` on every build and a design version is not page content;
-  * the design system's `<script>` block, which `render.py` injects into every page, is dropped,
-    so upgrading it, or the build writing a newer one, is not a content change either.
+  * the design system's `<script>` block is dropped. It is recognised by being exactly one of the
+    bodies `render.py` injects, compared whole rather than by any substring, so a hand-written
+    script is never mistaken for a generated one whatever selectors it uses, and a build that
+    upgrades its own script (REVEAL_JS to V2_JS, or whatever comes next) is not a content change.
 
 Nothing else is normalized: a changed word, a new card, a different date, a removed section - any
 edit a reader would see - changes the hash, and that is the point.
@@ -82,13 +84,6 @@ ASSET_VER = re.compile(r'((?:href|src)="(?:\.\./)?assets/[^"]*?)\?v=\d+')
 
 SCRIPT = re.compile(r"<script\b[^>]*>.*?</script>", re.S)
 
-# What makes a <script> block one the build injected rather than one the page carries by hand.
-INJECTED_MARKS = (
-    "querySelectorAll('.fresh[data-checked]')",
-    "querySelectorAll('.tnew[data-added]')",
-    "IntersectionObserver",
-)
-
 README = (
     "Lastmod stamps for the hand-written pages that print no date of their own. sha256 is of the "
     "page's normalized content (LF line endings, asset ?v= cache-busters blanked, the build's "
@@ -103,11 +98,27 @@ def path_of(page):
     return os.path.join(ROOT, page)
 
 
+def _known_bodies():
+    """The exact <script> bodies the build injects, taken from the module that injects them.
+
+    Matching is on the whole block, never on a substring, so a hand-written script that happens to
+    use the same selectors is still page content and still counts when it changes. A block the build
+    wrote is one of these bodies verbatim, so upgrading the build's script (REVEAL_JS to V2_JS, or
+    whatever comes next) stays invisible to the stamp.
+    """
+    import render  # imported here: render is the build, and this is only needed for a check
+    return {normalize_body(text) for text in (render.REVEAL_JS, render.V2_JS)}
+
+
+def normalize_body(text):
+    return text.replace("\r\n", "\n").strip()
+
+
 def _drop_injected(match):
     """Blank a script block the build injected, whether it is the version in the tree, a newer one
     the build just wrote, or gone altogether: none of those is a change to the page's content."""
     block = match.group(0)
-    if any(mark in block for mark in INJECTED_MARKS):
+    if normalize_body(block) in _known_bodies():
         return ""
     return block
 
@@ -207,25 +218,34 @@ def drift(page):
     return found[0] if found else None
 
 
-def uncovered(pages=None, printed=None):
-    """Pages the sitemap lists that neither print a date of their own nor carry a stamp.
+def uncovered(pages=None, printed=None, derived=None):
+    """Pages the sitemap lists that would be dated from a commit instead of from their content.
 
-    A page added to the sitemap without either would quietly go back to being dated by its last
-    commit, which is the defect this store exists to remove, so the check names it instead.
+    That is a page with no date of its own and no stamp, and also an exempt page whose legitimate
+    source has stopped yielding a date: both would quietly go back to the commit fallback, which is
+    the defect this store exists to remove, so the check names them.
     """
-    if pages is None or printed is None:
+    if pages is None or printed is None or derived is None:
         import sitemap  # imported here: sitemap imports this module
         if pages is None:
             pages = [name for name, _ in sitemap.TOP]
         if printed is None:
             printed = sitemap.page_date
+        if derived is None:
+            derived = sitemap.derived_date
     found = []
     for name in pages:
-        if name in PAGES or name in DERIVED:
-            continue
         path = os.path.join(ROOT, name)
+        if name in PAGES:
+            continue
         if not os.path.exists(path):
             found.append("%s is listed in the sitemap but does not exist" % name)
+            continue
+        if name in DERIVED:
+            if derived(name) is None:
+                found.append("%s is exempt from a stamp because it should carry %s, but that "
+                             "source yields no date; the sitemap would fall back to its last commit"
+                             % (name, DERIVED[name]))
             continue
         if not printed(path):
             found.append("%s prints no date of its own and has no lastmod stamp; add it to "
