@@ -3,7 +3,7 @@
 import json, sys, re, os
 d = json.load(open(os.path.join(os.path.dirname(__file__), "catalogue.json")))
 secs = {s["id"] for s in d["sections"]}
-FP = {"verified", "none_listed", "unverified", "closed"}
+FP = {"verified", "free_no_ai", "none_listed", "unverified", "closed"}
 CU = {"allowed", "not_allowed", "not_stated", "unverified"}
 seen, err = set(), []
 for t in d["tools"]:
@@ -25,7 +25,7 @@ for t in d["tools"]:
     else:
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", f.get("read_date","")): err.append(f"{s}: read_date")
         if not f.get("source_url","").startswith("https://"): err.append(f"{s}: source_url")
-        if f["status"] in ("verified","none_listed") and not facts: err.append(f"{s}: no facts")
+        if f["status"] in ("verified","none_listed","free_no_ai") and not facts: err.append(f"{s}: no facts")
         if f["status"] == "unverified" and facts: err.append(f"{s}: unverified with facts")
         if re.search(r"[$€£]\s?\d", " ".join(facts)): err.append(f"{s}: price in facts")
     if t["commercial_use"]["status"] not in CU: err.append(f"{s}: bad commercial status")

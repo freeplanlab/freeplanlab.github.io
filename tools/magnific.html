@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is Magnific (formerly Freepik) free? | FreePlan Lab</title>
-<meta name="description" content="Is Magnific (formerly Freepik) free? No: Magnific&#x27;s own page lists no free plan, read on 21 December 2026.">
+<meta name="description" content="Is Magnific (formerly Freepik) free? No: Magnific&#x27;s own page lists no free plan, read on 30 December 2026.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://freeplanlab.github.io/tools/magnific.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FreePlan Lab">
 <meta property="og:title" content="Is Magnific (formerly Freepik) free? | FreePlan Lab">
-<meta property="og:description" content="Is Magnific (formerly Freepik) free? No: Magnific&#x27;s own page lists no free plan, read on 21 December 2026.">
+<meta property="og:description" content="Is Magnific (formerly Freepik) free? No: Magnific&#x27;s own page lists no free plan, read on 30 December 2026.">
 <meta property="og:url" content="https://freeplanlab.github.io/tools/magnific.html">
 <meta property="og:image" content="https://freeplanlab.github.io/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="FreePlan Lab: the real limit on every free AI plan, checked at the source.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is Magnific (formerly Freepik) free? | FreePlan Lab">
-<meta name="twitter:description" content="Is Magnific (formerly Freepik) free? No: Magnific&#x27;s own page lists no free plan, read on 21 December 2026.">
+<meta name="twitter:description" content="Is Magnific (formerly Freepik) free? No: Magnific&#x27;s own page lists no free plan, read on 30 December 2026.">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
 <link rel="stylesheet" href="../assets/style.css?v=39">
 <!-- Google tag (gtag.js) -->
@@ -85,15 +85,15 @@ gtag('config', 'G-01NQ46GLC5');
   </div></div>
   <section class="notes guide" id="guide" lang="en" dir="ltr">
     <h2 class="gl">No free plan on the vendor&#x27;s own page</h2>
-    <p>Magnific, now under Freepik, is a creative suite that makes images and video from a description or a set of references. It lets you pick a model for a shot and review the result before you download. There is no free plan to finish anything on: Freepik&#x27;s pricing page lists Plus, Pro and Business only, with no free tier and no trial.</p>
+    <p>Magnific, now under Freepik, is a creative suite that makes images and video from a description or a set of references. It lets you pick a model for a shot and review the result before you download. There is no free plan to finish anything on: Freepik&#x27;s pricing page lists Premium, Plus and Pro, with no free tier and no trial.</p>
   <figure class="shot sq">  <p>What Magnific&#x27;s homepage shows:</p>
 <img src="../assets/shot-magnific-home.webp" alt="Magnific&#x27;s homepage on 22 December 2026: the creative platform to direct your best work, with Start creating and a row of client logos" loading="lazy"><figcaption>Magnific&#x27;s own page leads with the creative platform to direct your best work, for video, image and audio models, with Start creating. A banner says Freepik is now Magnific, and the logo row under it names R/GA, Wonder, GUESS, Delivery Hero, Coca-Cola and Ogilvy.<span class="cap-date">Captured 22 December 2026</span></figcaption></figure>
   <ul class="limits">
-    <li>No free tier and no trial on the pricing page.</li>
+    <li>No free tier and no trial: the pricing page lists Premium, Plus and Pro, and nothing below them.</li>
     <li>The &quot;free generations on 30+ models&quot; line is Relax mode inside the paid plans, not a free plan.</li>
     <li>Commercial use: Magnific&#x27;s AI Products Terms, read 2026-12-29: a free account gets “a personal, non-exclusive, non-transferable, and revocable license to use the Outputs exclusively for personal and non-commercial purposes”, while a subscriber is the exclusive owner of the Output.</li>
   </ul>
-    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://www.freepik.com/pricing" target="_blank" rel="noopener">https://www.freepik.com/pricing</a>, 21 December 2026 &middot; Recently checked.</p>
+    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://www.freepik.com/pricing" target="_blank" rel="noopener">https://www.freepik.com/pricing</a>, 30 December 2026 &middot; <span class="fresh" data-checked="2026-12-30">Recently checked</span>.</p>
   </section>
 
   <div class="visit" style="display:block"><p class="sect-sub" style="margin:0"><span class="mono amber en" dir="ltr" lang="en" style="display:block;margin:0">The video</span> <b>The episode for Magnific (formerly Freepik) is coming.</b> Nothing is played here until it is out.</p></div>
@@ -112,6 +112,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

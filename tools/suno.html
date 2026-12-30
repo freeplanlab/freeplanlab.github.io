@@ -95,7 +95,7 @@ gtag('config', 'G-01NQ46GLC5');
     <li>Commercial rights are not included on Free; every paid plan includes them.</li>
     <li>Up to 7 lifetime trial downloads on a free account, per Suno&#x27;s help centre.</li>
   </ul>
-    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://suno.com/pricing" target="_blank" rel="noopener">https://suno.com/pricing</a>, 21 December 2026 &middot; Recently checked.</p>
+    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://suno.com/pricing" target="_blank" rel="noopener">https://suno.com/pricing</a>, 21 December 2026 &middot; <span class="fresh" data-checked="2026-12-21">Recently checked</span>.</p>
     <p><b>Spin:</b> Free includes about 30 minutes of Spin per month, separate from song credits. Spin lets you shape upcoming songs as you listen. The allowance resets at the start of each month, and Spin is only available in the Suno app for iOS and Android (version 1.101 or later).</p>
     <p class="src mono"><a href="https://help.suno.com/en/articles/15345601" target="_blank" rel="noopener">Spin source</a>, read 17 December 2026.</p>
   </section>
@@ -120,6 +120,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

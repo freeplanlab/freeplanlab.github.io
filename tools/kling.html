@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is Kling AI free? | FreePlan Lab</title>
-<meta name="description" content="Is Kling AI free? 66 credits at sign-in, no monthly credits. Read on Kuaishou&#x27;s own page, 29 December 2026.">
+<meta name="description" content="Is Kling AI free? 66 credits at sign-in; Kling&#x27;s own pages disagree on whether they renew monthly. Read on Kuaishou&#x27;s own page, 29 December 2026.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://freeplanlab.github.io/tools/kling.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FreePlan Lab">
 <meta property="og:title" content="Is Kling AI free? | FreePlan Lab">
-<meta property="og:description" content="Is Kling AI free? 66 credits at sign-in, no monthly credits. Read on Kuaishou&#x27;s own page, 29 December 2026.">
+<meta property="og:description" content="Is Kling AI free? 66 credits at sign-in; Kling&#x27;s own pages disagree on whether they renew monthly. Read on Kuaishou&#x27;s own page, 29 December 2026.">
 <meta property="og:url" content="https://freeplanlab.github.io/tools/kling.html">
 <meta property="og:image" content="https://freeplanlab.github.io/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="FreePlan Lab: the real limit on every free AI plan, checked at the source.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is Kling AI free? | FreePlan Lab">
-<meta name="twitter:description" content="Is Kling AI free? 66 credits at sign-in, no monthly credits. Read on Kuaishou&#x27;s own page, 29 December 2026.">
+<meta name="twitter:description" content="Is Kling AI free? 66 credits at sign-in; Kling&#x27;s own pages disagree on whether they renew monthly. Read on Kuaishou&#x27;s own page, 29 December 2026.">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
 <link rel="stylesheet" href="../assets/style.css?v=39">
 <!-- Google tag (gtag.js) -->
@@ -82,7 +82,7 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="toolhead">
     <div class="mono amber">Video</div>
     <h1>Is Kling AI free?</h1>
-    <p class="sf">AI video and image generator; the free plan gives a one-off credit grant, not a monthly allowance.</p>
+    <p class="sf">AI video and image generator; the free plan grants 66 credits at sign-in, and Kling&#x27;s own pages disagree on whether they renew monthly.</p>
   </div></div>
   <section class="notes guide" id="guide" lang="en" dir="ltr">
     <h2 class="gl">What the free plan gives you</h2>
@@ -90,16 +90,12 @@ gtag('config', 'G-01NQ46GLC5');
   <figure class="shot sq">  <p>What Kling&#x27;s page shows:</p>
 <img src="../assets/shot-kling-home.webp" alt="Kling&#x27;s page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button." loading="lazy"><figcaption>Kling&#x27;s page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button.<span class="cap-date">Captured 22 December 2026</span></figcaption></figure>
   <ul class="limits">
-    <li>Kling&#x27;s plan page lists no monthly credits for Basic; a new account showed 66 at sign-in, labelled &quot;Free monthly credits&quot; and expiring 19 January 2027.</li>
+    <li>66 credits, granted at sign-in: the account labels them “Free monthly credits”, granted 19 December 2026 and expiring 19 January 2027. Kling&#x27;s plan page and credit guide both say the Basic plan has no monthly credits, so the label and the plan page do not agree.</li>
     <li>66 credits is about three 720p takes: Kling&#x27;s guide prices a 720p clip at about 20 credits, and 480p Draft in 4.5 Preview quoted 16 credits for 4 seconds.</li>
     <li>Free output is watermarked &quot;KlingAI 4.5 Preview&quot; and the HD download needs a subscription. Kling&#x27;s plan page lists commercial use as a paid benefit, and its terms say: &quot;Without our written permission, you may not use, reproduce, distribute, and create derivative works of, and make modifications to, the Output for any commercial purposes.&quot;</li>
   </ul>
-    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://kling.ai/feature/ai-video-generator" target="_blank" rel="noopener">https://kling.ai/feature/ai-video-generator</a>, 29 December 2026 &middot; Recently checked.</p>
+    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://kling.ai/feature/ai-video-generator" target="_blank" rel="noopener">https://kling.ai/feature/ai-video-generator</a>, 29 December 2026 &middot; <span class="fresh" data-checked="2026-12-29">Recently checked</span>.</p>
   </section>
-  <div class="box stops">
-      <h2>What stops you first</h2>
-      <p>Kling&#x27;s plan page lists no monthly credits for the Basic plan, and its credit guide&#x27;s Basic row says &quot;No monthly Credits&quot;.</p>
-    </div>
 
   <div class="box">
     <h2>What the credits buy</h2>
@@ -130,6 +126,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

@@ -95,7 +95,7 @@ gtag('config', 'G-01NQ46GLC5');
     <li>Not for commercial use: section 6.3 allows output “solely for your personal and non-commercial purposes”, and copies may not be downloaded from the app for any purpose; section 6.4 adds an attribution condition for public use (terms, read 28 December 2026).</li>
   </ul>
   <p class="warnbox"><b>The vendor&rsquo;s own words, read on 17 December 2026:</b> Downloading of audio, video and stems is disabled on the service, so on any plan you can make songs but not save the files. The vendor's article is dated 17 February 2026. <a href="https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership" target="_blank" rel="noopener">Source</a></p>
-    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://www.udio.com/terms-of-service" target="_blank" rel="noopener">https://www.udio.com/terms-of-service</a>, 28 December 2026 &middot; Recently checked.</p>
+    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://www.udio.com/terms-of-service" target="_blank" rel="noopener">https://www.udio.com/terms-of-service</a>, 28 December 2026 &middot; <span class="fresh" data-checked="2026-12-28">Recently checked</span>.</p>
   </section>
 
   <p class="vidkick"><span class="mono amber en" dir="ltr" lang="en" style="display:block;margin:0">The video</span></p>
@@ -118,6 +118,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

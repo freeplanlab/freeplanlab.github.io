@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="When does a free AI plan reset? | FreePlan Lab">
 <meta name="twitter:description" content="Free plans run on different clocks: daily, every five hours, weekly, monthly, or one time only. The clock decides when to spend the last of it.">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
-<link rel="stylesheet" href="assets/style.css?v=39">
+<link rel="stylesheet" href="assets/style.css?v=40">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-01NQ46GLC5"></script>
 <script>
@@ -46,7 +46,7 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="pband"><div class="crumbs mono"><a href="index.html">FreePlan Lab</a> / <a href="tools.html"><span class="em">🛠️</span>Tools</a> / Resets</div>
   <div class="toolhead">
     <div class="mono amber">Resets</div>
-    <div class="mono" style="margin-top:6px"><span class="chk">checked 11 December 2026</span></div>
+    <div class="mono" style="margin-top:6px"><span class="chk">checked 11 December 2026</span> &middot; <span class="fresh" data-checked="2026-12-11">Due for review</span></div>
     <h1>When does the free allowance come back?</h1>
     <p class="sf">Every free plan runs on a clock, and the clocks do not agree. Some refill every day, some every five hours, some once a month, and two never refill at all.</p>
   </div></div>
@@ -113,7 +113,7 @@ gtag('config', 'G-01NQ46GLC5');
 
   <div class="box no" style="margin-top:26px">
     <h3>What this page does not cover</h3>
-    <p>Every tool on this site is not on it. The ones left out either publish no clock (Grok Build, Google Antigravity, ChatGPT), publish no free credit figure at all (Ideogram), or have no free plan to reset (Beautiful.ai, Jasper, invideo, Luma, Notion AI). No price appears on this page. Every clock above was read on the company&rsquo;s own page on 11 December 2026, and the tool pages carry the source links.</p>
+    <p>Every tool on this site is not on it. The ones left out either publish no clock (Grok Build, Google Antigravity, ChatGPT), publish no free credit figure at all (Ideogram), have no free plan to reset (Beautiful.ai, Jasper, invideo, Luma), or have a free plan with no free AI allowance on it (Notion AI, CapCut). No price appears on this page. Every clock above was read on the company&rsquo;s own page on 11 December 2026, and the tool pages carry the source links.</p>
   </div>
 
   <div class="box" style="margin-top:18px">
@@ -147,6 +147,20 @@ window.addEventListener('scroll',t,{passive:true});t();})();
     {rootMargin:'0px 0px -6% 0px',threshold:0.06});
   els.forEach(function(e,i){e.classList.add('reveal');
     e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
 })();
 </script>
 </body>

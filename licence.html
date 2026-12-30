@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="Can you sell what a free AI plan makes? | FreePlan Lab">
 <meta name="twitter:description" content="Four free plans, four different answers on commercial use: ElevenLabs and Suno say no, Leonardo lets you sell but keeps ownership, Ideogram says yes.">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
-<link rel="stylesheet" href="assets/style.css?v=39">
+<link rel="stylesheet" href="assets/style.css?v=40">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-01NQ46GLC5"></script>
 <script>
@@ -46,7 +46,7 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="pband"><div class="crumbs mono"><a href="index.html">FreePlan Lab</a> / <a href="tools.html"><span class="em">🛠️</span>Tools</a> / Licences</div>
   <div class="toolhead">
     <div class="mono amber">Licences</div>
-    <div class="mono" style="margin-top:6px"><span class="chk">checked 11 December 2026</span></div>
+    <div class="mono" style="margin-top:6px"><span class="chk">checked 11 December 2026</span> &middot; <span class="fresh" data-checked="2026-12-11">Due for review</span></div>
     <h1>Can you sell what a free plan makes?</h1>
     <p class="sf">Four free plans, four different answers, and none of them on the pricing page. The licence is written in the terms.</p>
   </div></div>
@@ -154,6 +154,20 @@ window.addEventListener('scroll',t,{passive:true});t();})();
     {rootMargin:'0px 0px -6% 0px',threshold:0.06});
   els.forEach(function(e,i){e.classList.add('reveal');
     e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
 })();
 </script>
 </body>

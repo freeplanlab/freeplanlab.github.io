@@ -79,7 +79,7 @@ gtag('config', 'G-01NQ46GLC5');
   </div>
   <div class="answer">
     <div class="lbl mono">Better for what, on the record</div>
-    <p>They match on the record: none of these pages settles commercial use, so the limits above are the whole difference.</p>
+    <p>Only Gemini says how the allowance resets; ChatGPT does not. Gemini states no position either way and ChatGPT has not been checked for commercial use.</p>
   </div>
   <div class="cols">
   <div class="box comp-box">
@@ -90,7 +90,7 @@ gtag('config', 'G-01NQ46GLC5');
     <p><b>Free: No fixed message count published; the tools inside it carry their own limits.</b></p>
     <p>Commercial use not checked yet.</p>
     <p class="src mono">Read on the vendor&rsquo;s own page: https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq, 22 December 2026.</p>
-    <p> &middot; Recently checked</p>
+    <p> &middot; <span class="fresh" data-checked="2026-12-22">Recently checked</span></p>
     <p class="sect-sub"><a href="../tools/chatgpt.html">Is ChatGPT free? The whole record &rarr;</a></p>
   </div>
   <div class="box comp-box">
@@ -99,9 +99,9 @@ gtag('config', 'G-01NQ46GLC5');
       <span class="comp-plate"><img src="../assets/ic-gemini.webp" alt="Gemini"></span>
     </div>
     <p><b>Free: No published prompt count. The allowance refills every 5 hours until you reach a weekly limit.</b></p>
-    <p>Commercial use allowed on free, as the vendor states it.</p>
+    <p>The page we read does not say whether you may sell the output.</p>
     <p class="src mono">Read on the vendor&rsquo;s own page: https://support.google.com/gemini/answer/16275805, 20 December 2026.</p>
-    <p> &middot; Recently checked</p>
+    <p> &middot; <span class="fresh" data-checked="2026-12-20">Recently checked</span></p>
     <p class="sect-sub"><a href="../tools/gemini.html">Is Gemini free? The whole record &rarr;</a></p>
   </div>
   </div>
@@ -122,6 +122,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

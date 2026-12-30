@@ -218,25 +218,31 @@ WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
 
 
 def card_stats(html):
-    """How many cards carry a verified free limit, how many are paid only, how many are not verified yet."""
-    free = paid = unver = 0
-    for m in re.finditer(r'<a class="card([^"]*)"[^>]*data-name="[^"]*"[^>]*>(.*?)</a>', html, re.S):
-        cls, body = m.group(1), m.group(2)
-        lim = re.search(r'<div class="lim mono">([^<]*)', body)
-        lim = (lim.group(1) if lim else "").strip()
-        if "paid" in cls:
+    """Counts from the cards' own status: a free plan, no free plan at all, no free plan for new
+    accounts (a named exception the record states), and not verified yet.
+
+    The status is read rather than the class, because a card can carry the paid styling and still
+    not belong to the tools that have no free plan at all.
+    """
+    free = paid = newacc = unver = 0
+    for m in re.finditer(r'<a class="card[^"]*"[^>]*data-name="[^"]*"[^>]*data-status="([^"]*)"', html):
+        status = m.group(1)
+        if status == "paid":
             paid += 1
-        elif lim.startswith("Free:"):
-            free += 1
-        else:
+        elif status == "paidnew":
+            newacc += 1
+        elif status == "unv":
             unver += 1
-    return free, paid, unver, free + paid + unver
+        else:
+            free += 1
+    return free, paid, newacc, unver, free + paid + newacc + unver
 
 
 def fix_counts(html):
     """Every count printed on the tools page comes from the cards on it."""
-    free, paid, unver, total = card_stats(html)
+    free, paid, newacc, unver, total = card_stats(html)
     word = WORDS[paid] if paid < len(WORDS) else str(paid)
+    paid_only = paid + newacc
     html = re.sub(
         r'(<span class="pulse"></span>)\d+ free plans, and \d+ tools that have none',
         lambda m: "%s%d free plans, and %d tools that have none" % (m.group(1), free, paid),
@@ -244,7 +250,7 @@ def fix_counts(html):
     )
     html = re.sub(
         r'<div class="stamp mono">\d+ free plans and \d+ paid-only tools,',
-        '<div class="stamp mono">%d free plans and %d paid-only tools,' % (free, paid),
+        '<div class="stamp mono">%d free plans and %d paid-only tools,' % (free, paid_only),
         html,
     )
     html = re.sub(
@@ -259,6 +265,30 @@ def fix_counts(html):
         html,
     )
     return html
+
+
+PAID_HEAD = re.compile(
+    r'\n[ \t]*<h2 id="paid"[^>]*>.*?</h2>[ \t]*\n[ \t]*<p class="sect-sub"[^>]*>.*?</p>',
+    re.S,
+)
+
+
+def drop_empty_paid(html):
+    """The "Paid only, no free plan" heading is printed above nothing.
+
+    Every paid tool sits inside its own category section, so when no card stands under this heading
+    it and its one-line intro go: a heading with an empty section under it reads as a page that lost
+    its content.
+    """
+    m = re.search(r'<h2 id="paid"', html)
+    if not m:
+        return html
+    rest = html[m.start():]
+    nxt = rest.find('id="qGrid"')
+    block = rest if nxt < 0 else rest[:nxt]
+    if 'class="card' in block:
+        return html
+    return PAID_HEAD.sub("", html, count=1)
 
 
 def chips(html):
@@ -360,7 +390,7 @@ def main():
     problems = catalogue_check(tool_cards(html))
     if problems:
         raise SystemExit("catalogue does not match the tools page:\n  " + "\n  ".join(problems))
-    html = set_tags(html)
+    html = drop_empty_paid(set_tags(html))
 
     titles = video_titles()
     html = fill(html, "featured", featured(html, titles))
@@ -376,6 +406,9 @@ def main():
         anchor = '<p class="sect-sub" id="searchHint"'
         html = html.replace(anchor, "<!--chips:start-->\n<!--chips:end-->\n  " + anchor, 1)
     
+    # the featured row is written here, after render.py sized the rest of the page
+    import render
+    html = render.lazy_after_first(render.add_img_dims(html), eager=6)
     open(page(), "w", encoding="utf-8").write(html)
     print("cards tagged:", len(re.findall(r'data-tags="', html)))
     print("featured:", [s for s, _ in sorted(coverage(titles).items(), key=lambda kv: -kv[1][0])[:4]])

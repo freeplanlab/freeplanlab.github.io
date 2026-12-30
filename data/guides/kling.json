@@ -1,78 +1,78 @@
 {
-  "slug": "kling",
-  "lang": "en",
-  "direction": "ltr",
-  "checked_on": "2026-12-19",
-  "summary": "Kling AI makes video from a description or an image, and it is built for testing a single shot before you commit to a full edit.",
-  "finish": "A new Basic account starts with 66 credits, which Kling's own price list turns into about three 720p takes.",
-  "limits": [
-    "Kling's plan page lists no monthly credits for Basic; a new account showed 66 at sign-in, labelled \"Free monthly credits\" and expiring 19 January 2027.",
-    "66 credits is about three 720p takes: Kling's guide prices a 720p clip at about 20 credits, and 480p Draft in 4.5 Preview quoted 16 credits for 4 seconds.",
-    "Free output is watermarked \"KlingAI 4.5 Preview\" and the HD download needs a subscription. Kling's plan page lists commercial use as a paid benefit, and its terms say: \"Without our written permission, you may not use, reproduce, distribute, and create derivative works of, and make modifications to, the Output for any commercial purposes.\""
-  ],
-  "free_plan": {
-    "read_date": "2026-12-19",
-    "sources": [
-      "https://kling.ai/feature/ai-video-generator",
-      "https://kling.ai/app",
-      "https://kling.ai/explore/download_kling_ai_video"
-    ]
-  },
+ "slug": "kling",
+ "lang": "en",
+ "direction": "ltr",
+ "checked_on": "2026-12-19",
+ "summary": "Kling AI makes video from a description or an image, and it is built for testing a single shot before you commit to a full edit.",
+ "finish": "A new Basic account starts with 66 credits, which Kling's own price list turns into about three 720p takes.",
+ "limits": [
+  "66 credits, granted at sign-in: the account labels them “Free monthly credits”, granted 19 December 2026 and expiring 19 January 2027. Kling's plan page and credit guide both say the Basic plan has no monthly credits, so the label and the plan page do not agree.",
+  "66 credits is about three 720p takes: Kling's guide prices a 720p clip at about 20 credits, and 480p Draft in 4.5 Preview quoted 16 credits for 4 seconds.",
+  "Free output is watermarked \"KlingAI 4.5 Preview\" and the HD download needs a subscription. Kling's plan page lists commercial use as a paid benefit, and its terms say: \"Without our written permission, you may not use, reproduce, distribute, and create derivative works of, and make modifications to, the Output for any commercial purposes.\""
+ ],
+ "free_plan": {
+  "read_date": "2026-12-19",
   "sources": [
-    "https://kling.ai/feature/ai-video-generator",
-    "https://kling.ai/app",
-    "https://kling.ai/explore/download_kling_ai_video"
-  ],
-  "video": {
-    "status": "published",
-    "url": "https://www.youtube.com/watch?v=jbPBYdG99-0",
-    "title": "Kling AI Free Plan: 66 Credits, No Commercial Use",
-    "date": "2026-12-26"
-  },
-  "outbound": {
-    "kind": "official",
-    "url": "https://kling.ai/",
-    "disclosure": ""
-  },
-  "table": {
-    "title": "What the credits buy",
-    "caption": "Measured on a new Basic account on 19 December 2026, against Kling's own credit prices.",
-    "head": [
-      "Item",
-      "Credits"
-    ],
-    "rows": [
-      [
-        "Credits at first sign-in",
-        "66, expiring 19 January 2027"
-      ],
-      [
-        "720p clip",
-        "about 20"
-      ],
-      [
-        "480p Draft, 4.5 Preview, 4 seconds",
-        "16"
-      ],
-      [
-        "480p Draft, 4.5 Preview, 15 seconds",
-        "60"
-      ],
-      [
-        "Wait on the free queue, our test",
-        "about 70 seconds"
-      ]
-    ],
-    "source": "Kling plan page, credit guide and terms, read 19 December 2026."
-  },
-  "shots": [
-    {
-      "src": "../assets/shot-kling-home.webp",
-      "alt": "Kling's page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button.",
-      "text": "What Kling's page shows:",
-      "caption": "Kling's page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button.",
-      "date": "2026-12-22",
-      "after": "summary"
-    }
+   "https://kling.ai/feature/ai-video-generator",
+   "https://kling.ai/app",
+   "https://kling.ai/explore/download_kling_ai_video"
   ]
+ },
+ "sources": [
+  "https://kling.ai/feature/ai-video-generator",
+  "https://kling.ai/app",
+  "https://kling.ai/explore/download_kling_ai_video"
+ ],
+ "video": {
+  "status": "published",
+  "url": "https://www.youtube.com/watch?v=jbPBYdG99-0",
+  "title": "Kling AI Free Plan: 66 Credits, No Commercial Use",
+  "date": "2026-12-26"
+ },
+ "outbound": {
+  "kind": "official",
+  "url": "https://kling.ai/",
+  "disclosure": ""
+ },
+ "table": {
+  "title": "What the credits buy",
+  "caption": "Measured on a new Basic account on 19 December 2026, against Kling's own credit prices.",
+  "head": [
+   "Item",
+   "Credits"
+  ],
+  "rows": [
+   [
+    "Credits at first sign-in",
+    "66, expiring 19 January 2027"
+   ],
+   [
+    "720p clip",
+    "about 20"
+   ],
+   [
+    "480p Draft, 4.5 Preview, 4 seconds",
+    "16"
+   ],
+   [
+    "480p Draft, 4.5 Preview, 15 seconds",
+    "60"
+   ],
+   [
+    "Wait on the free queue, our test",
+    "about 70 seconds"
+   ]
+  ],
+  "source": "Kling plan page, credit guide and terms, read 19 December 2026."
+ },
+ "shots": [
+  {
+   "src": "../assets/shot-kling-home.webp",
+   "alt": "Kling's page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button.",
+   "text": "What Kling's page shows:",
+   "caption": "Kling's page on 22 December 2026: Kling 4.5 Preview Now Available, with a Create Now button.",
+   "date": "2026-12-22",
+   "after": "summary"
+  }
+ ]
 }
