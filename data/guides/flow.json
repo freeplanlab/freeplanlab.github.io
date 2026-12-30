@@ -22,9 +22,11 @@
   "https://flow.google.com/"
  ],
  "video": {
-  "status": "coming_soon",
-  "url": null
- },
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=j73V-1wD23A",
+    "title": "Google Flow Free Plan: 50 Credits a Day",
+    "date": "2026-12-30"
+  },
  "outbound": {
   "kind": "official",
   "url": "https://flow.google.com/",

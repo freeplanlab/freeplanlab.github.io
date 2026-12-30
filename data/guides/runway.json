@@ -26,8 +26,10 @@
     "https://help.runwayml.com/hc/en-us/articles/18927776141715-Usage-rights"
   ],
   "video": {
-    "status": "coming_soon",
-    "url": null
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=WIx_z2dMQE8",
+    "title": "Runway Free Plan: 125 Credits Promised, 0 Given",
+    "date": "2026-12-30"
   },
   "outbound": {
     "kind": "official",

@@ -1659,7 +1659,7 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-29",
+    "read_date": "2026-12-30",
     "source_url": "https://runwayml.com/pricing",
     "facts": [
      "125 credits, one time. They do not expire, and they do not refresh or renew once spent.",
@@ -1669,7 +1669,7 @@
      "Which models a free plan can reach is not published; Runway says to log in with a free account to see current availability.",
      "Runway's credit prices, read 19 December 2026: Gen-4.5 5 seconds 60, Kling 4.5 Preview 1080p 5 seconds 123, Seedance 2.6 720p 4 seconds 128, Aleph 2.0 5 seconds 140."
     ],
-    "note": "Pricing page and free-plan help page read 2026-12-29; the zero-credit finding was measured on a new free account on 19 December 2026.",
+    "note": "Pricing page and free-plan help page re-read 2026-12-30: the free plan is still 125 one-time credits; the zero-credit finding was measured on a new free account on 19 December 2026.",
     "card_line": "125 credits once, none granted on a new account"
    },
    "commercial_use": {
@@ -1677,10 +1677,10 @@
     "note": "Terms of Use section 4.4: the Company does not claim ownership of Inputs or Outputs and does not restrict commercial use of them; the same clause says Inputs and Outputs may be used to train Runway's models. Read 2026-12-19."
    },
    "video": {
-    "status": "scheduled",
-    "scheduled_for": "Sunday 3 January 2027",
-    "title": "Kling vs Runway Free Plans: Which One Lets You Sell",
-    "note": "Comparison episode scheduled 3 January 2027 at 17:00. Runway's own short, Runway Free Plan: 125 Credits, Once, Then Nothing, is scheduled for 2 January 2027 at 05:30. The dedicated Runway long was pulled and not re-cut."
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=WIx_z2dMQE8",
+    "title": "Runway Free Plan: 125 Credits Promised, 0 Given",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -2679,7 +2679,7 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-21",
+    "read_date": "2026-12-30",
     "source_url": "https://support.google.com/flow/answer/16526234",
     "facts": [
      "50 Google Flow credits a day, with or without a subscription.",
@@ -2689,14 +2689,17 @@
      "The account's \"Visible watermarking\" switch was off, and the clip came out with no visible watermark; Google's help page says the setting is not shown to free users in India, South Korea and Vietnam.",
      "Subscribers get extra credits on top: Plus adds 200 a month, Pro 1,000, and Ultra 10,000 or 25,000."
     ],
-    "note": "Help page re-read 2026-12-19; the credit cost, output size and watermark facts were measured on a free account the same day."
+    "note": "Credit page re-read 2026-12-30: 50 Google Flow credits a day with or without a subscription, and peak hours, roughly 2 PM to 5 PM UTC, can stop a non-subscriber making video."
    },
    "commercial_use": {
     "status": "allowed",
     "note": "Google's Terms of Service, read 2026-12-29: “Some of our services allow you to generate original content. Google won’t claim ownership over that content.” The same terms forbid using AI-generated content from its services to develop machine learning models."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/watch?v=j73V-1wD23A",
+    "title": "Google Flow Free Plan: 50 Credits a Day",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
