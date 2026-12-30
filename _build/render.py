@@ -332,10 +332,11 @@ def ld_breadcrumbs(items):
 
 # The vendor's own mark, only where the repo already holds the file. Nothing is drawn or
 # fetched for a tool we have no mark for: that card carries the tool's name on the plate.
-# These three module-level reads used to leave their file handles open. Nothing here noticed,
-# because the build exits before the garbage collector complains - but a tool that imports this
-# module and keeps running (the lastmod stamp check does) sees a ResourceWarning for each one. They
-# are closed now; keep it that way.
+# The four reads in this module - the marks file, the hand-pages list, the data files behind
+# _data(), and the page read in pband_all() - used to leave their file handles open, and so did the
+# marks read in tools_index.py, which this module imports. Nothing in the build noticed, because it
+# exits before the garbage collector complains; a tool that imports these modules and keeps running
+# (the lastmod stamp check does) saw one ResourceWarning per read. All five are closed now.
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'marks.json'),
           encoding="utf-8") as _f:
     MARKS = json.load(_f)

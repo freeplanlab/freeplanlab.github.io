@@ -263,17 +263,46 @@ class StampTest(unittest.TestCase):
         self.assertIn("dating it from its last commit as a fallback", note)
 
     # -- the build's own script changing must not restamp the pages it already wrote ----------
+    def change_a_number(self, text, label):
+        """The same body with one number changed, or a failure that says why there is no change.
+
+        It reads the body it is given rather than a remembered literal, so a rewrite of the script
+        cannot quietly turn this into a no-op.
+        """
+        for match in re.finditer(r"\d+", text):
+            start, end = match.span()
+            was = match.group(0)
+            now = str(int(was) + 1)
+            if now == was:
+                continue
+            changed = text[:start] + now + text[end:]
+            self.assertNotEqual(changed, text, "%s: the change produced identical text" % label)
+            self.assertNotEqual(changed[start:start + len(now)], was,
+                                "%s: the number did not change" % label)
+            return changed, was, now
+        self.fail("%s contains no number to change, so this test could not exercise a real change; "
+                  "teach change_a_number() about the new body instead of letting it pass"
+                  % label)
+
     def test_changing_the_generated_script_does_not_break_the_stamps(self):
         """The five pages still carry the body the build wrote yesterday; the build's body has moved
         on. The retired body is kept in the tool, so no page needs restamping."""
-        before = (render.REVEAL_JS, render.V2_JS)
+        before_reveal, before_v2 = render.REVEAL_JS, render.V2_JS
+        reveal, reveal_was, reveal_now = self.change_a_number(before_reveal, "REVEAL_JS")
+        v2, v2_was, v2_now = self.change_a_number(before_v2, "V2_JS")
+        # both cases are real changes, and each is proven to be one before anything else runs
+        self.assertNotEqual(reveal, before_reveal)
+        self.assertNotEqual(v2, before_v2)
+        self.assertIn(reveal_now, reveal)
+        self.assertIn(v2_now, v2)
         try:
-            render.REVEAL_JS = before[0].replace("threshold:0.06", "threshold:0.05")
-            render.V2_JS = before[1].replace("days<=7", "days<=9")
-            self.assertNotEqual(render.REVEAL_JS, before[0])
+            render.REVEAL_JS = reveal
+            render.V2_JS = v2
+            self.assertEqual(render.REVEAL_JS, reveal)
+            self.assertEqual(render.V2_JS, v2)
             code, out = self.run_check()
         finally:
-            render.REVEAL_JS, render.V2_JS = before
+            render.REVEAL_JS, render.V2_JS = before_reveal, before_v2
         self.assertEqual(code, 0, out)
 
     # -- the real date sources, not substitutes ---------------------------------------------

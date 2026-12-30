@@ -34,8 +34,10 @@ one of the bodies in `render.py` or in `RETIRED`. So the order matters:
 3. change `REVEAL_JS` or `V2_JS`;
 4. run `python3 _build/check_all.py`.
 
-Skip step 2 and every hand-written page with a stamp will look changed at once, because the block it
-still carries is no longer a body the check knows. When that happens the check says so - it tells
+`RETIRED` already holds the bodies the pages carry today, so nothing is broken as you read this.
+The order matters for the change you are making: once you have changed `REVEAL_JS` or `V2_JS`
+without first retiring the body the pages carry, that body is in neither place, and every
+hand-written page with a stamp looks changed at once. When that happens the check says so - it tells
 you the likely cause is the generated script and that restamping would record content changes that
 never happened. It is telling you step 2 was missed, not that five pages were edited.
 
