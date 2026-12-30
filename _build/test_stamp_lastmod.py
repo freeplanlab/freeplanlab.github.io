@@ -141,7 +141,8 @@ class StampTest(unittest.TestCase):
     # -- 4. line endings ---------------------------------------------------------------------
     def test_crlf_matches_lf(self):
         self.write(PAGE, page_text(), newline="\r\n")
-        self.assertIn("\r\n", open(os.path.join(self.tmp, PAGE), newline="").read())
+        with open(os.path.join(self.tmp, PAGE), encoding="utf-8", newline="") as f:
+            self.assertIn("\r\n", f.read())
         code, out = self.run_check()
         self.assertEqual(code, 0, out)
 
