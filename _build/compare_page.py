@@ -77,50 +77,240 @@ def _and(items):
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def verdict(recs):
-    """Which one is better for what, from the records' own fields. No claim beyond them."""
-    verified = [r for r in recs if free_status(r) == "verified"]
-    unverified = [r for r in recs if free_status(r) == "unverified"]
-    nolisted = [r for r in recs if free_status(r) == "none_listed"]
+CADENCE = [
+    ("daily", r"\b(each day|a day|per day|daily|every day|each 24 hours)\b"),
+    ("every few hours", r"\bevery (?:[0-9]+|two|three|four|five|six) hours?\b"),
+    ("weekly", r"\b(a week|per week|weekly|each week)\b"),
+    ("one time", r"\b(one time|one-time|once|sign-up|signup|at sign-in)\b"),
+    ("monthly", r"\b(a month|per month|monthly|each month)\b"),
+]
+# one tool in a sentence, and both in a sentence: the verb has to agree with the subject
+CADENCE_NOUN = {"daily": "a daily refill", "every few hours": "a refill every few hours",
+                "weekly": "a weekly refill", "monthly": "a monthly refill",
+                "one time": "a one-time amount"}
+CADENCE_TEXT = {"daily": ("refills every day", "refill every day"),
+                "every few hours": ("refills every few hours", "refill every few hours"),
+                "weekly": ("refills every week", "refill every week"),
+                "monthly": ("refills every month", "refill every month"),
+                "one time": ("is a one-time amount", "are one-time amounts")}
 
-    if not verified:
-        if nolisted and unverified:
-            return ("Nothing free to weigh: %s list no free plan, and %s publish no free-plan figure."
-                    % (_and([r["name"] for r in nolisted]), _and([r["name"] for r in unverified])))
-        if nolisted:
-            return "Neither lists a free plan, so there is nothing free to compare here."
-        return "Neither company publishes a free-plan figure, so there is nothing to weigh yet."
 
-    if unverified or nolisted:
-        gaps = []
-        if unverified:
-            gaps.append("%s publishes no free-plan figure" % _and([r["name"] for r in unverified]))
-        if nolisted:
-            gaps.append("%s lists no free plan" % _and([r["name"] for r in nolisted]))
-        return ("Only %s %s a published free plan - %s - so the card compares the limits that can "
-                "actually be read." % (_and([r["name"] for r in verified]),
-                                       "has" if len(verified) == 1 else "have", "; ".join(gaps)))
+def said_of(rec):
+    fp = rec.get("free_plan") or {}
+    return [str(x) for x in [fp.get("card_line")] + list(fp.get("facts") or []) if str(x or "").strip()]
 
-    allowed = [r for r in verified if commercial(r) == "allowed"]
-    barred = [r for r in verified if commercial(r) == "not_allowed"]
 
+def cadence(rec):
+    """How the free allowance comes back, read only where the record puts a number beside it.
+
+    A sentence that mentions a month without an amount in front of it is talking about the paid
+    route or about what the free card does not print, and neither is a reset. Empty when the
+    record says nothing this can read.
+    """
+    for name, pat in CADENCE:
+        for said in said_of(rec):
+            for m in re.finditer(pat, said, re.I):
+                before = said[max(0, m.start() - 40):m.start()]
+                if not re.search(r"\d", before + m.group(0)):
+                    continue
+                if re.search(r"\b(no|not|without|never)\s+$", said[max(0, m.start() - 12):m.start()], re.I):
+                    continue  # "no monthly credits" is the absence of a reset, not one
+                return name
+    return ""
+
+
+ALLOWANCE_NOUN = (r"(?<![A-Za-z0-9])\d[\d,.]*\s*[KkMm]?\s+(?:[A-Za-z][A-Za-z-]*\s+){0,3}"
+                  r"(?:credits?|generations?|images?|videos?|songs?|words?|minutes?|tokens?|compute units?|"
+                  r"projects?|characters?|prompts?|messages?|searches?|requests?|assets?|notebooks?|sources?)")
+
+
+def has_figure(rec):
+    """A number on the free plan itself: an amount next to what it buys, not any digit on the page.
+
+    "A limit every 5 hours" is a shape, not an allowance, and a page that says so publishes no
+    number. Reading every digit as a figure is what let a page claim a figure it never gave.
+    """
+    return any(re.search(ALLOWANCE_NOUN, said, re.I) for said in said_of(rec))
+
+
+def plan_phrase(rec):
+    """What a record has on the free side, for the sentence that names the gap."""
+    fp = rec.get("free_plan") or {}
+    if fp.get("label") and free_status(rec) == "none_listed":
+        label = fp["label"]
+        return "has " + label[:1].lower() + label[1:]
+    return {"verified": "has a published free plan",
+            "free_no_ai": "gives a free plan for the product but no free AI allowance",
+            "none_listed": "lists no free plan",
+            "closed": "has closed"}.get(free_status(rec), "publishes no free-plan figure")
+
+
+def first_said(rec):
+    facts = [str(f).strip() for f in ((rec.get("free_plan") or {}).get("facts") or []) if str(f).strip()]
+    if facts:
+        return facts[0].strip().rstrip(".")
+    return (rec.get("summary") or "").strip().rstrip(".")
+
+
+def section_title(section):
+    for s in render.SECTIONS:
+        if s["id"] == section:
+            return s.get("title") or s["id"]
+    return "Tools"
+
+
+def unset_clause(recs):
+    """The tools whose commercial position is not settled, and which of the two ways it is not."""
+    stated = [r["name"] for r in recs if commercial(r) == "not_stated"]
+    unchecked = [r["name"] for r in recs if commercial(r) == "unverified"]
+    parts = []
+    if stated:
+        parts.append("%s %s no position either way"
+                     % (_and(stated), "states" if len(stated) == 1 else "state"))
+    if unchecked:
+        parts.append("%s %s not been checked for commercial use"
+                     % (_and(unchecked), "has" if len(unchecked) == 1 else "have"))
+    return " and ".join(parts)
+
+
+def commercial_sentence(recs):
+    """What the terms pages say, in one sentence, including when only one side says anything.
+
+    A position on either side is reported on its own: the old line claimed nothing was settled
+    whenever neither tool barred selling, which was wrong on every page where one tool allowed it.
+    """
+    allowed = [r["name"] for r in recs if commercial(r) == "allowed"]
+    barred = [r["name"] for r in recs if commercial(r) == "not_allowed"]
+    unset = [r["name"] for r in recs if commercial(r) in ("not_stated", "unverified")]
     if allowed and barred:
         return ("For anything you plan to sell: %s. %s commercial use of what you make; the terms of "
                 "%s bar it without written permission."
-                % (_and([r["name"] for r in allowed]),
-                   "Its terms allow" if len(allowed) == 1 else "Their terms allow",
-                   _and([r["name"] for r in barred])))
-    if len(allowed) == len(verified):
-        return ("All of them allow commercial use of what you make on free, so the difference is the "
-                "limit on each line above.")
-    if len(barred) == len(verified):
-        return ("None of them lets you sell what you make on free: every terms page here bars commercial "
-                "use without written permission.")
+                % (_and(allowed), "Its terms allow" if len(allowed) == 1 else "Their terms allow",
+                   _and(barred)))
     if barred:
-        return ("For anything you plan to sell: not %s, whose terms bar commercial use. The other pages "
-                "here do not state a position either way." % _and([r["name"] for r in barred]))
-    return ("They match on the record: none of these pages settles commercial use, so the limits above "
-            "are the whole difference.")
+        if not unset:
+            return ("None of them lets you sell what you make on free: every terms page here bars "
+                    "commercial use without written permission.")
+        clause = unset_clause(recs)
+        return ("For anything you plan to sell: not %s, whose terms bar commercial use. %s."
+                % (_and(barred), clause[:1].upper() + clause[1:]))
+    if allowed:
+        if not unset:
+            return ("All of them allow commercial use of what you make on free, so the difference is "
+                    "the limit on each line above.")
+        return ("On commercial use the pages part: %s %s selling what you make on free, and %s."
+                % (_and(allowed), "allows" if len(allowed) == 1 else "allow", unset_clause(recs)))
+    return ""
+
+
+WORDS = {2: "Both", 3: "All three", 4: "All four"}
+
+
+def all_word(n):
+    return WORDS.get(n, "All %d" % n)
+
+
+def allowance_sentence(plans):
+    """What separates the allowances themselves, from the numbers and the reset in the records.
+
+    Only what the records carry: whether each side publishes a number, and how each allowance comes
+    back. When a record says neither, the sentence says that instead of implying a difference.
+    """
+    if len(plans) < 2:
+        return ""
+    bits = []
+    figs = [has_figure(r) for r in plans]
+    cads = [cadence(r) for r in plans]
+    mixed_figs = any(figs) and not all(figs)
+    if mixed_figs:
+        with_f = [r["name"] for r, f in zip(plans, figs) if f]
+        without = [r["name"] for r, f in zip(plans, figs) if not f]
+        bits.append("%s %s a number for the free plan; %s %s none."
+                    % (_and(with_f), "publishes" if len(with_f) == 1 else "publish",
+                       _and(without), "publishes" if len(without) == 1 else "publish"))
+    if all(cads) and len(set(cads)) > 1:
+        groups = []
+        for c in dict.fromkeys(cads):
+            names = [r["name"] for r, cc in zip(plans, cads) if cc == c]
+            groups.append("%s on %s" % (CADENCE_NOUN[c], _and(names)))
+        bits.append("The allowance is shaped differently: %s." % ", and ".join(groups))
+    elif all(cads):
+        bits.append("%s allowances %s." % (all_word(len(plans)), CADENCE_TEXT[cads[0]][1]))
+    elif any(cads):
+        with_c = [r["name"] for r, c in zip(plans, cads) if c]
+        without_c = [r["name"] for r, c in zip(plans, cads) if not c]
+        bits.append("Only %s %s how the allowance resets; %s %s not."
+                    % (_and(with_c), "says" if len(with_c) == 1 else "say",
+                       _and(without_c), "does" if len(without_c) == 1 else "do"))
+    elif not mixed_figs:
+        if all(figs):
+            bits.append("Both pages publish a number for the free plan; neither says how it resets."
+                        if len(plans) == 2 else
+                        "All of them publish a number for the free plan; none says how it resets.")
+        else:
+            bits.append("Neither page publishes a number for the free plan or says how it resets."
+                        if len(plans) == 2 else
+                        "None of them publishes a number for the free plan or says how it resets.")
+    return " ".join(bits)
+
+
+def verdict(recs, section=None):
+    """Which one is better for what, from the records' own fields and nothing else.
+
+    The commercial position comes first when a page states one, because it decides whether the free
+    plan is usable for work at all. When it does not, the allowance decides: the figure, then the
+    reset. Where the records describe both plans the same way, the card says that plainly instead of
+    inventing a winner or repeating the cards above it.
+    """
+    verified = [r for r in recs if free_status(r) == "verified" and (r["free_plan"].get("facts"))]
+    noai = [r for r in recs if free_status(r) == "free_no_ai"]
+    nolisted = [r for r in recs if free_status(r) == "none_listed"]
+    unverified = [r for r in recs if free_status(r) == "unverified"]
+    plans = verified + noai
+
+    # Nothing on either side carries a published free plan.
+    if not plans:
+        bits = []
+        if nolisted:
+            bits.append("Neither is free on the vendor's own page. %s"
+                        % " ".join("%s: %s." % (r["name"], first_said(r)) for r in nolisted))
+        if unverified:
+            bits.append("%s %s no free-plan figure on the pages we read, so there is no allowance to weigh."
+                        % (_and([r["name"] for r in unverified]),
+                           "publishes" if len(unverified) == 1 else "publish"))
+            cu = commercial_sentence(recs)
+            if cu:
+                bits.append(cu)
+        title = section_title(section)
+        bits.append("The free plans this site has read in this section are on the %s page." % title)
+        return " ".join(bits)
+
+    # One side has a plan and the other does not.
+    if len(plans) < len(recs):
+        gaps = [r for r in recs if r not in plans]
+        head = ("Only %s %s a published free plan. "
+                % (_and([r["name"] for r in plans]), "has" if len(plans) == 1 else "have"))
+        rest = "; ".join("%s %s" % (r["name"], plan_phrase(r)) for r in gaps)
+        cu = commercial_sentence(recs)
+        return head + rest + ", so the card weighs only the limits that can be read." + (
+            (" " + cu) if cu else "")
+
+    # Both sides carry a plan: the terms, then the allowance, then the plain statement.
+    bits = []
+    cu = commercial_sentence(recs)
+    if cu:
+        bits.append(cu)
+    allow = allowance_sentence(plans)
+    if allow:
+        bits.append(allow)
+    if not cu:
+        if (len(bits) == 1 and bits[0].startswith("Neither page publishes a number")
+                and len(plans) == 2):
+            bits[0] = ("Neither page publishes a number for the free plan, says how it resets, or "
+                       "states a commercial position.")
+        else:
+            bits.append("Neither page states a commercial position for the free plan.")
+    return " ".join(bits)
 
 
 def band(slugs, names):
@@ -178,7 +368,7 @@ def card(entry, records):
                          html.escape("-vs-".join(slugs), quote=True),
                          html.escape(" vs ".join(names), quote=True),
                          band(slugs, names), when,
-                         html.escape(" vs ".join(names)), limits, html.escape(verdict(recs)), pill, tail)
+                         html.escape(" vs ".join(names)), limits, html.escape(verdict(recs, entry.get("section"))), pill, tail)
 
 
 def section(anchor, title, label, sub, cards):

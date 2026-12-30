@@ -92,7 +92,7 @@ gtag('config', 'G-01NQ46GLC5');
   <ul class="limits">
     <li>Commercial use: Z.ai&#x27;s Terms of Use, section 4 &#x27;Ownership of User Content&#x27;, read 2026-12-29: you retain all rights, title and interest in your Prompts and in the Outputs generated at your request. One exception in the same terms: a website built with its site feature may not be used commercially without express authorisation.</li>
   </ul>
-    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://chat.z.ai/" target="_blank" rel="noopener">https://chat.z.ai/</a>, 28 December 2026 &middot; Recently checked.</p>
+    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://chat.z.ai/" target="_blank" rel="noopener">https://chat.z.ai/</a>, 28 December 2026 &middot; <span class="fresh" data-checked="2026-12-28">Recently checked</span>.</p>
   </section>
 
   <div class="visit" style="display:block"><p class="sect-sub" style="margin:0"><span class="mono amber en" dir="ltr" lang="en" style="display:block;margin:0">The video</span> <b>The episode for Z.ai (GLM) is coming.</b> Nothing is played here until it is out.</p></div>
@@ -111,6 +111,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

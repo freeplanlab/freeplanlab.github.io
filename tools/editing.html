@@ -136,12 +136,12 @@ gtag('config', 'G-01NQ46GLC5');
   <a class="chip" href="arenas.html">AI Websites <span class="cnum">6</span></a>
   </div>
   <div class="grid" style="margin-top:18px">
-  <a class="card paid" data-src="cat" data-name="capcut" data-cat="Audio &amp; Video Editing" data-key="capcut video editing audio" data-kind="editing" data-status="paid" data-tags="" href="capcut.html">
+  <a class="card" data-src="cat" data-name="capcut" data-cat="Audio &amp; Video Editing" data-key="capcut video editing audio" data-kind="editing" data-status="nofreeai" data-tags="" href="capcut.html">
     <div class="u-line">23 December 2026</div>
-    <div class="stl mono st-paid">No free plan</div>
+    <div class="stl mono st-nopub">Free plan, no free AI</div>
     <div class="nm"><img width="106" height="20" class="ic word" src="../assets/logo-capcut.svg" alt="CapCut"></div>
     <div class="tl">Video editing</div>
-    <div class="lim mono">No free plan listed</div>
+    <div class="lim mono">Free: the editor and templates; the AI features and credits sit on Pro</div>
     <span class="u-pill">Audio &amp; Video Editing</span>
     <span class="u-more">Read the page <span aria-hidden="true">→</span></span>
   </a>
@@ -182,7 +182,7 @@ gtag('config', 'G-01NQ46GLC5');
     <span class="u-more">Read the page <span aria-hidden="true">→</span></span>
   </a>
   </div>
-  <p class="sect-sub mono" style="margin:14px 0 0">Showing 5 tools &middot; 4 with a verified free plan &middot; 1 with no free plan.</p>
+  <p class="sect-sub mono" style="margin:14px 0 0">Showing 5 tools &middot; 4 with a verified free plan &middot; 1 with a free plan and no free AI.</p>
   <p class="sect-sub" style="margin:18px 0 0"><a href="../tools.html">Every tool, by section &rarr;</a></p>
 </div>
 </main>
@@ -193,6 +193,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

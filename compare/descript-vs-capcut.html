@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is Descript better than CapCut for free? | FreePlan Lab</title>
-<meta name="description" content="Descript vs CapCut on free: 60 media minutes per month (read 23 December 2026) against no free plan listed (read 23 December 2026).">
+<meta name="description" content="Descript vs CapCut on free: 60 media minutes per month (read 23 December 2026) against no free AI on the free plan (read 23 December 2026).">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://freeplanlab.github.io/compare/descript-vs-capcut.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FreePlan Lab">
 <meta property="og:title" content="Is Descript better than CapCut for free? | FreePlan Lab">
-<meta property="og:description" content="Descript vs CapCut on free: 60 media minutes per month (read 23 December 2026) against no free plan listed (read 23 December 2026).">
+<meta property="og:description" content="Descript vs CapCut on free: 60 media minutes per month (read 23 December 2026) against no free AI on the free plan (read 23 December 2026).">
 <meta property="og:url" content="https://freeplanlab.github.io/compare/descript-vs-capcut.html">
 <meta property="og:image" content="https://freeplanlab.github.io/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="FreePlan Lab: the real limit on every free AI plan, checked at the source.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is Descript better than CapCut for free? | FreePlan Lab">
-<meta name="twitter:description" content="Descript vs CapCut on free: 60 media minutes per month (read 23 December 2026) against no free plan listed (read 23 December 2026).">
+<meta name="twitter:description" content="Descript vs CapCut on free: 60 media minutes per month (read 23 December 2026) against no free AI on the free plan (read 23 December 2026).">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
 <link rel="stylesheet" href="../assets/style.css?v=39">
 <!-- Google tag (gtag.js) -->
@@ -79,7 +79,7 @@ gtag('config', 'G-01NQ46GLC5');
   </div>
   <div class="answer">
     <div class="lbl mono">Better for what, on the record</div>
-    <p>Only Descript has a published free plan - CapCut lists no free plan - so the card compares the limits that can actually be read.</p>
+    <p>Descript publishes a number for the free plan; CapCut publishes none. Only Descript says how the allowance resets; CapCut does not. Neither page states a commercial position for the free plan.</p>
   </div>
   <div class="cols">
   <div class="box comp-box">
@@ -90,7 +90,7 @@ gtag('config', 'G-01NQ46GLC5');
     <p><b>Free: 60 media minutes per month.</b></p>
     <p>The page we read does not say whether you may sell the output.</p>
     <p class="src mono">Read on the vendor&rsquo;s own page: https://www.descript.com/pricing, 23 December 2026.</p>
-    <p> &middot; Recently checked</p>
+    <p> &middot; <span class="fresh" data-checked="2026-12-23">Recently checked</span></p>
     <p class="sect-sub"><a href="../tools/descript.html">Is Descript free? The whole record &rarr;</a></p>
   </div>
   <div class="box comp-box">
@@ -98,10 +98,10 @@ gtag('config', 'G-01NQ46GLC5');
       <h2><a href="../tools/capcut.html">CapCut</a></h2>
       <img class="comp-word" src="../assets/logo-capcut.svg" alt="CapCut">
     </div>
-    <p><b>No free plan listed</b></p>
+    <p><b>Free: the editor and templates; the AI features and credits sit on Pro</b></p>
     <p>Commercial use not checked yet.</p>
     <p class="src mono">Read on the vendor&rsquo;s own page: https://www.capcut.com/pricing, 23 December 2026.</p>
-    <p> &middot; Recently checked</p>
+    <p> &middot; <span class="fresh" data-checked="2026-12-23">Recently checked</span></p>
     <p class="sect-sub"><a href="../tools/capcut.html">Is CapCut free? The whole record &rarr;</a></p>
   </div>
   </div>
@@ -115,6 +115,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

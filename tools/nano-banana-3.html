@@ -98,7 +98,7 @@ gtag('config', 'G-01NQ46GLC5');
   </ul>
   <figure class="shot sq">  <p>What Flow&#x27;s help page says about models:</p>
 <img src="../assets/shot-nano-banana-3-models.webp" alt="Google Flow Help page on 25 December 2026: Learn about Google Flow models &amp; supported features, saying image features are powered by various Nano Banana models and that plans support different features" loading="lazy"><figcaption>Flow&#x27;s help is where the model list lives, and it states plainly that different models and Google AI plans support different features, with a link to the credit costs. The daily image counts behind this page&#x27;s limits come from the same help centre, on the image limits page.<span class="cap-date">Captured 25 December 2026</span></figcaption></figure>
-    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://support.google.com/flow/answer/16729550" target="_blank" rel="noopener">https://support.google.com/flow/answer/16729550</a>, 30 December 2026 &middot; Recently checked.</p>
+    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://support.google.com/flow/answer/16729550" target="_blank" rel="noopener">https://support.google.com/flow/answer/16729550</a>, 30 December 2026 &middot; <span class="fresh" data-checked="2026-12-30">Recently checked</span>.</p>
     <p class="src mono">Also read on the vendor&rsquo;s own pages on 30 December 2026: <a href="https://support.google.com/flow/answer/16352836" target="_blank" rel="noopener">https://support.google.com/flow/answer/16352836</a>, <a href="https://support.google.com/gemini/answer/16275805" target="_blank" rel="noopener">https://support.google.com/gemini/answer/16275805</a>.</p>
   </section>
   <div class="box stops">
@@ -126,6 +126,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

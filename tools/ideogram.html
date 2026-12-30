@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is Ideogram free? | FreePlan Lab</title>
-<meta name="description" content="Is Ideogram free? No: Ideogram&#x27;s own page lists no free plan, read on 20 December 2026.">
+<meta name="description" content="Is Ideogram free? No free credits for new accounts. Read on Ideogram&#x27;s own page, 20 December 2026.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://freeplanlab.github.io/tools/ideogram.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FreePlan Lab">
 <meta property="og:title" content="Is Ideogram free? | FreePlan Lab">
-<meta property="og:description" content="Is Ideogram free? No: Ideogram&#x27;s own page lists no free plan, read on 20 December 2026.">
+<meta property="og:description" content="Is Ideogram free? No free credits for new accounts. Read on Ideogram&#x27;s own page, 20 December 2026.">
 <meta property="og:url" content="https://freeplanlab.github.io/tools/ideogram.html">
 <meta property="og:image" content="https://freeplanlab.github.io/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="FreePlan Lab: the real limit on every free AI plan, checked at the source.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is Ideogram free? | FreePlan Lab">
-<meta name="twitter:description" content="Is Ideogram free? No: Ideogram&#x27;s own page lists no free plan, read on 20 December 2026.">
+<meta name="twitter:description" content="Is Ideogram free? No free credits for new accounts. Read on Ideogram&#x27;s own page, 20 December 2026.">
 <meta name="twitter:image" content="https://freeplanlab.github.io/assets/share.png">
 <link rel="stylesheet" href="../assets/style.css?v=39">
 <!-- Google tag (gtag.js) -->
@@ -84,15 +84,15 @@ gtag('config', 'G-01NQ46GLC5');
     <h1>Is Ideogram free?</h1>
   </div></div>
   <section class="notes guide" id="guide" lang="en" dir="ltr">
-    <h2 class="gl">No free plan on the vendor&#x27;s own page</h2>
+    <h2 class="gl">No free credits for new accounts</h2>
     <p>Ideogram generates images from text prompts, including designs built around words in the picture. It can turn a short line of copy into a poster concept. New accounts do not get free credits under the vendor’s current rules. Older free accounts with a weekly allowance are a separate case.</p>
   <figure class="shot sq">  <p>What Ideogram&#x27;s homepage shows:</p>
 <img src="../assets/shot-ideogram-home.webp" alt="Ideogram&#x27;s homepage on 22 December 2026: The open models for visual intelligence, with a generated car image and Get started" loading="lazy"><figcaption>Ideogram&#x27;s own page leads with the open models for visual intelligence, over a generated artwork, with Get started and Talk to an expert. The logo row under it names Gamma, Wix, Printify, Canva and Netflix.<span class="cap-date">Captured 22 December 2026</span></figcaption></figure>
   <ul class="limits">
-    <li>No free plan on the vendor&#x27;s own page, read on 20 December 2026.</li>
+    <li>No free credits for new accounts, read on 20 December 2026.</li>
     <li>Commercial use: Ideogram&#x27;s Terms of Service, read 2026-12-29: “We do not claim any ownership rights in your User Input or User Output, and we do not restrict your ability to use User Output for your own purposes (including for commercial purposes)”.</li>
   </ul>
-    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://about.ideogram.ai/faq" target="_blank" rel="noopener">https://about.ideogram.ai/faq</a>, 20 December 2026 &middot; Recently checked.</p>
+    <p class="src mono">Read on the vendor&rsquo;s own page: <a href="https://about.ideogram.ai/faq" target="_blank" rel="noopener">https://about.ideogram.ai/faq</a>, 20 December 2026 &middot; <span class="fresh" data-checked="2026-12-20">Recently checked</span>.</p>
   </section>
 
   <div class="visit" style="display:block"><p class="sect-sub" style="margin:0"><span class="mono amber en" dir="ltr" lang="en" style="display:block;margin:0">The video</span> <b>The episode for Ideogram is coming.</b> Nothing is played here until it is out.</p></div>
@@ -111,6 +111,31 @@ gtag('config', 'G-01NQ46GLC5');
   <div class="row" style="margin-top:10px"><span>Contact:</span> <a href="mailto:thefreeplanlab@gmail.com">thefreeplanlab@gmail.com</a></div>
 </div></footer>
 <script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}

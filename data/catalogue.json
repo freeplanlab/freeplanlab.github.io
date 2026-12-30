@@ -1171,14 +1171,16 @@
    "summary": "AI inside a workspace",
    "existing_page": true,
    "free_plan": {
-    "status": "none_listed",
+    "status": "free_no_ai",
     "read_date": "2026-12-19",
     "source_url": "https://www.notion.com/pricing",
     "facts": [
      "No free AI allowance: the monthly AI credits sit on Business and Enterprise seats.",
      "Free and Plus list a trial of Notion AI, not a standing allowance."
     ],
-    "note": "Re-read 2026-12-19."
+    "note": "Re-read 2026-12-19.",
+    "label": "Free plan, no free AI",
+    "card_line": "the workspace is free; the AI allowance is a trial, and the monthly credits sit on paid seats"
    },
    "commercial_use": {
     "status": "allowed",
@@ -1379,14 +1381,16 @@
    "summary": "Video editing",
    "existing_page": true,
    "free_plan": {
-    "status": "none_listed",
+    "status": "free_no_ai",
     "read_date": "2026-12-23",
     "source_url": "https://www.capcut.com/pricing",
     "facts": [
      "No free AI",
      "The free plan is the editor and the templates. The AI features and the credits sit on Pro."
     ],
-    "note": "Re-read 2026-12-23."
+    "note": "Re-read 2026-12-23.",
+    "label": "Free plan, no free AI",
+    "card_line": "the editor and templates; the AI features and credits sit on Pro"
    },
    "commercial_use": {
     "status": "unverified",
@@ -1486,7 +1490,9 @@
      "No free credits for new accounts since 26 November 2026.",
      "Older free accounts keep a weekly allowance, with public images."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Carried from the site's own tool page, with that page's read date.",
+    "label": "No free credits for new accounts",
+    "card_line": "no credits for new accounts since 26 November 2026; older accounts keep a weekly allowance"
    },
    "commercial_use": {
     "status": "allowed",

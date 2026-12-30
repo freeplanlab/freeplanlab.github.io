@@ -83,8 +83,10 @@ def claim_of(r):
     status = fp.get("status")
     if status == "unverified":
         return "no free-plan claim we could verify", True
+    if status == "free_no_ai":
+        return "no free AI on the free plan", True
     if status == "none_listed":
-        return "no free plan listed", True
+        return (fp.get("label") or "no free plan listed").lower(), True
     if status == "closed":
         return "the tool has closed", True
     line = re.sub(r"^Free: ", "", render.free_line(r)).strip().rstrip(".")
@@ -106,6 +108,13 @@ def desc_of(recs, names):
         return ("%s free plans compared on the limits each vendor publishes%s."
                 % (joined, (", read " + span) if span else ""))
     claims = [claim_of(r) for r in recs]
+    if len(set(claims)) == 1 and claims[0][1]:
+        when = cp.long_date(days[0]) if len(set(days)) == 1 else (
+            "%s to %s" % (cp.long_date(days[0]), cp.long_date(days[-1])) if len(days) > 1 else "")
+        said = {"no free-plan claim we could verify": "neither vendor publishes a free-plan figure",
+                "no free plan listed": "neither lists a free plan"}.get(
+                    claims[0][0], "both sides " + claims[0][0])
+        return "%s: %s%s." % (joined, said, (", read " + when) if when else "")
     head = "%s on free: " % joined
     for cap in (72, 58, 44):
         parts = []
@@ -246,7 +255,7 @@ def page(src, entry, records):
 </div>
 </main>
 """ % {"names": html.escape(" vs ".join(names)), "h1": html.escape(h1),
-       "verdict": html.escape(cp.verdict(recs)),
+       "verdict": html.escape(cp.verdict(recs, entry.get("section"))),
        "rows": "".join(row(r) for r in recs),
        "video": video_block(entry)}
         + footer + "\n</body>\n</html>\n"

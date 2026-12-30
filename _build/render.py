@@ -47,6 +47,20 @@ def no_ldjson(text):
     return re.sub(r"<!--ldjson:start-->.*?<!--ldjson:end-->\n?", "", text, flags=re.S)
 
 
+def no_design_js(text):
+    """The page without the scripts the build adds after writing it.
+
+    The design-system script lands on every page at the end of the run, so a page on disk carries
+    it and the page this run just produced does not. Comparing the two lengths with it left in made
+    every tool page look like somebody's longer hand-written work, and the build stopped
+    regenerating it. Only the build's own scripts come out: the analytics and the carousel stay."""
+    def drop(m):
+        block = m.group(0)
+        return "" if ("IntersectionObserver" in block or ".fresh[data-checked]" in block
+                      or ".tnew[data-added]" in block) else block
+    return re.sub(r"<script>.*?</script>\n?", drop, text, flags=re.S)
+
+
 def head(src, slug, name, desc, brand=True):
     h = src[: src.index("</head>") + len("</head>")]
     # tools.html carries the directory's ItemList. A page built from its head is not the directory:
@@ -103,8 +117,13 @@ def short(text, limit=64):
 def free_line(record):
     """The amber line on a card. No free-plan claim unless the catalogue verified one."""
     fp = record["free_plan"]
+    if fp["status"] == "free_no_ai":
+        said = (fp.get("card_line") or "").strip().rstrip(".")
+        if not said and fp.get("facts"):
+            said = str(fp["facts"][0]).strip().rstrip(".")
+        return "Free: " + said if said else "Free plan, no free AI"
     if fp["status"] == "none_listed":
-        return "No free plan listed"
+        return fp.get("label") or "No free plan listed"
     if fp["status"] != "verified" or not fp["facts"]:
         return "Free plan: not verified"
     short = (fp.get("card_line") or "").strip()
@@ -123,6 +142,25 @@ def free_line(record):
     if len(lead) > 240:
         lead = lead[:240].rsplit(" ", 1)[0] + "\u2026"
     return "Free: " + lead
+
+
+def free_plan_desc(r, date):
+    """The snippet for a tool whose free plan is not a plain verified one.
+
+    The label is the record's own words for the situation; where the record also carries a line
+    about it, that line goes in the sentence while the sentence still fits a search result."""
+    fp = r["free_plan"]
+    if fp["status"] == "none_listed" and not fp.get("label"):
+        # a plain no-free-plan tool keeps the sentence it already had
+        return "Is %s free? No: %s's own page lists no free plan, read on %s." % (r["name"], r["vendor"], date)
+    label = fp.get("label") or ("Free plan, no free AI" if fp["status"] == "free_no_ai" else "No free plan")
+    base = "Is %s free? %s. Read on %s's own page, %s." % (r["name"], label, r["vendor"], date)
+    said = (fp.get("card_line") or "").strip().rstrip(".")
+    if said:
+        longer = "Is %s free? %s: %s. Read on %s's own page, %s." % (r["name"], label, said, r["vendor"], date)
+        if len(longer) <= 155:
+            return longer
+    return base
 
 
 def card_warn(r):
@@ -146,25 +184,41 @@ def read_day(r):
 
 
 def status_label(record):
-    """One label on every card, so the four situations a visitor meets read the same everywhere.
+    """One label on every card, so the five situations a visitor meets read the same everywhere.
 
     It states only what the record states: verified with a figure, verified with the vendor
-    publishing no number, no free plan listed, or not verified yet. Nothing is inferred.
+    publishing no number, a free plan for the product with no free AI allowance, no free plan
+    listed, or not verified yet. Nothing is inferred. A record may carry its own `label` when the
+    vendor's page needs more precise words than the five, and the label then replaces the words
+    while the filter key and the colour stay the same.
     """
     fp = record["free_plan"]
+    if fp.get("label"):
+        key = "nofreeai" if fp["status"] == "free_no_ai" else ("paid" if fp["status"] == "none_listed" else
+                                                               "unv" if fp["status"] != "verified" else "free")
+        return (fp["label"], key, "nopub" if key == "nofreeai" else key)
+    if fp["status"] == "free_no_ai":
+        return ("Free plan, no free AI", "nofreeai", "nopub")
     if fp["status"] == "none_listed":
-        return ("No free plan", "paid")
+        return ("No free plan", "paid", "paid")
     if fp["status"] != "verified" or not fp.get("facts"):
-        return ("Not verified", "unv")
+        return ("Not verified", "unv", "unv")
     said = " ".join([fp.get("card_line") or ""] + list(fp["facts"]))
     if re.search(r"no (fixed|published) (message|prompt|number|count)|publishes no|not published|does not publish",
                  said, re.I):
-        return ("Verified free, no published limit", "nopub")
-    return ("Verified free", "free")
+        return ("Verified free, no published limit", "nopub", "nopub")
+    return ("Verified free", "free", "free")
 
 
 def freshness(iso):
-    """How old the read is, in words. The build runs daily, so the words stay true."""
+    """How old the read is, in words, and the date it is worked out from.
+
+    The site is static and is not rebuilt on a schedule, so words baked at build time would go on
+    saying "recently checked" for as long as nobody pushed. The span carries the day the page was
+    read; the script in the page footer rewrites the words against the reader's own date, using the
+    same thresholds how-we-check.html prints. The build-time words stay as the fallback for a
+    browser that runs no script.
+    """
     import datetime as _dt
     try:
         d = _dt.date.fromisoformat(iso)
@@ -172,10 +226,12 @@ def freshness(iso):
         return ""
     days = (_dt.date.today() - d).days
     if days <= 14:
-        return "Recently checked"
-    if days <= 30:
-        return "Due for review"
-    return "May be outdated"
+        words = "Recently checked"
+    elif days <= 30:
+        words = "Due for review"
+    else:
+        words = "May be outdated"
+    return '<span class="fresh" data-checked="%s">%s</span>' % (iso, words)
 
 
 def _data(name, default):
@@ -346,7 +402,7 @@ def card_html(tool, section, relative=False, band=False):
         % (paid, html.escape(r["slug"], quote=True), html.escape(section["title"], quote=True),
            html.escape(key, quote=True), section["id"], sl[1], href,
            band_html(r["slug"], r["name"], "../" if relative else "") if band else "",
-           html.escape(read_day(r)), sl[1], html.escape(sl[0]),
+           html.escape(read_day(r)), sl[2], html.escape(sl[0]),
            (name_line_band(r["slug"], r["name"], "../" if relative else "") if band
             else name_line(r["slug"], r["name"], "../" if relative else "", mark=True)),
            html.escape(r["summary"]),
@@ -428,6 +484,7 @@ def status_chips_block():
                 counts[key] = counts.get(key, 0) + 1
     rows = [("all", "All", sum(counts.values())), ("free", "Verified free", counts.get("free", 0)),
             ("nopub", "No published limit", counts.get("nopub", 0)),
+            ("nofreeai", "Free plan, no free AI", counts.get("nofreeai", 0)),
             ("paid", "No free plan", counts.get("paid", 0)), ("unv", "Not verified", counts.get("unv", 0))]
     out = ['<div class="chips status" id="stChips" role="group" aria-label="Filter by plan status">']
     for key, label, n in rows:
@@ -487,9 +544,12 @@ def section_page(src, sec):
     title = html.escape(sec["title"])
     page_title, desc = section_meta(sec, n)
     nv = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "verified")
+    nf = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "free_no_ai")
     nn = sum(1 for t in sec["tools"] if t["record"] and t["record"]["free_plan"]["status"] == "none_listed")
-    nu = n - nv - nn
+    nu = n - nv - nf - nn
     parts = ["%d tools" % n, "%d with a verified free plan" % nv]
+    if nf:
+        parts.append("%d with a free plan and no free AI" % nf)
     if nn:
         parts.append("%d with no free plan" % nn)
     if nu:
@@ -705,6 +765,9 @@ def short_video_page(src, sec, tool):
         text = r["summary"].strip()
         if verified:
             text += " Its own page lists a free plan, read on %s; the limits that decide what you can finish are below." % date
+        elif fp["status"] == "free_no_ai":
+            text += (" Its own page lists a free plan for the product, and no free AI allowance on it. "
+                     "What it does state is below.")
         elif fp["status"] == "none_listed":
             text += " Its own page lists no free plan, so there is no free route to finish anything there."
         else:
@@ -715,8 +778,10 @@ def short_video_page(src, sec, tool):
         limits = [str(x).strip() for x in guide["limits"] if str(x).strip()]
     elif verified:
         limits = [f.strip() for f in fp["facts"] if f.strip()]
+    elif fp["status"] == "free_no_ai":
+        limits = [f.strip() for f in (fp.get("facts") or []) if str(f).strip()]
     elif fp["status"] == "none_listed":
-        limits = ["No free plan on the vendor's own page, read on %s." % date]
+        limits = ["%s, read on %s." % (fp.get("label") or "No free plan on the vendor's own page", date)]
     else:
         limits = []
 
@@ -801,8 +866,8 @@ def short_video_page(src, sec, tool):
     if verified:
         said = (limit_said[:1].upper() + limit_said[1:] + ". ") if limit_said else "Yes, on the vendor's own page. "
         desc = "Is %s free? %sRead on %s's own page, %s." % (r["name"], said, r["vendor"], date)
-    elif fp["status"] == "none_listed":
-        desc = "Is %s free? No: %s's own page lists no free plan, read on %s." % (r["name"], r["vendor"], date)
+    elif fp["status"] in ("free_no_ai", "none_listed"):
+        desc = free_plan_desc(r, date)
     else:
         desc = "Is %s free? Not verified: the page we read on %s did not confirm a free plan." % (r["name"], date)
     ld = ld_breadcrumbs([
@@ -818,9 +883,13 @@ def short_video_page(src, sec, tool):
                  % html.escape(line))
     fw = freshness(fp["read_date"])
     fresh = (" &middot; " + fw) if fw else ""
-    gl = ("What the free plan gives you" if verified else
-          "No free plan on the vendor's own page" if fp["status"] == "none_listed" else
-          "No free-plan claim")
+    if verified:
+        gl = "What the free plan gives you"
+    elif fp["status"] in ("free_no_ai", "none_listed"):
+        gl = fp.get("label") or ("Free plan, no free AI" if fp["status"] == "free_no_ai"
+                                 else "No free plan on the vendor's own page")
+    else:
+        gl = "No free-plan claim"
     return (
         head(src, r["slug"], "Is %s free?" % r["name"], desc).replace("</head>", ld + "</head>")
         + "\n<body>\n" + MARK_GENERATED % r["slug"] + "\n" + header + """
@@ -944,8 +1013,8 @@ def tool_page(src, sec, tool):
     if verified:
         said = (limit_said[:1].upper() + limit_said[1:] + ". ") if limit_said else "Yes, on the vendor's own page. "
         desc = "Is %s free? %sRead on %s's own page, %s." % (r["name"], said, r["vendor"], date)
-    elif fp["status"] == "none_listed":
-        desc = "Is %s free? No: %s's own page lists no free plan, read on %s." % (r["name"], r["vendor"], date)
+    elif fp["status"] in ("free_no_ai", "none_listed"):
+        desc = free_plan_desc(r, date)
     else:
         desc = "Is %s free? Not verified: the page we read on %s did not confirm a free plan." % (r["name"], date)
     ld = ld_breadcrumbs([
@@ -1476,7 +1545,47 @@ def write_tools(text):
 # after the build has written its files so nothing can miss it.
 V2_VER = 25
 V2_LINK = '<link rel="stylesheet" href="%sassets/design-v2.css?v=' + str(V2_VER) + '">'
+REVEAL_JS = """<script>
+(function(){
+  var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
+  if(!('IntersectionObserver' in window)||!els.length){return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
+    {rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  els.forEach(function(e,i){e.classList.add('reveal');
+    e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});
+})();
+</script>"""
+
+# The age of a read, worked out on the reader's own date: a page that says "recently checked" keeps
+# saying it only while the date beside it is within the two weeks how-we-check.html defines.
+FRESH_MARK = "querySelectorAll('.fresh[data-checked]')"
 V2_JS = """<script>
+(function(){
+  var els=document.querySelectorAll('.fresh[data-checked]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-checked')||'').split('-');
+    if(p.length!==3){continue}
+    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);
+    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');
+  }
+})();
+(function(){
+  var els=document.querySelectorAll('.tnew[data-added]');
+  if(!els.length){return}
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+  for(var i=0;i<els.length;i++){
+    var p=(els[i].getAttribute('data-added')||'').split(' ');
+    if(p.length!==3||M[p[1]]===undefined){continue}
+    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);
+    if(days<=7){els[i].style.display=''}
+  }
+})();
 (function(){
   var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');
   if(!('IntersectionObserver' in window)||!els.length){return}
@@ -1492,6 +1601,9 @@ V2_JS = """<script>
 def v2ify(path):
     """Put the design system on one page: the body class, the stylesheet, the reveal."""
     text = read(path)
+    # a page built before the freshness check carries only the reveal: upgrade the script in place
+    if FRESH_MARK not in text and REVEAL_JS in text:
+        text = text.replace(REVEAL_JS, V2_JS, 1)
     # a page in tools/ that links the footer's "How we check" must climb out of the folder
     if os.path.basename(os.path.dirname(path)) == os.path.basename(TOOLDIR):
         text = text.replace('href="index.html#how"', 'href="../index.html#how"')
@@ -1618,8 +1730,8 @@ def main():
                 # the length that matters is the page's own, not a schema block riding in its head:
                 # the directory ItemList used to sit on every tool page and made each one look 11 KB
                 # longer than the page it holds, so it is measured out of both sides here
-                old_len = len(no_ldjson(read(path)))
-                if old_len > len(no_ldjson(text)) * 1.10:
+                old_len = len(no_ldjson(no_design_js(read(path))))
+                if old_len > len(no_ldjson(no_design_js(text))) * 1.10:
                     kept_long.append((t["slug"], old_len, len(text)))
                     if inject_shot_figures(path, t):
                         shot_pages.append(t["slug"])
