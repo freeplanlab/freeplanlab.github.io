@@ -53,6 +53,9 @@ class StampTest(unittest.TestCase):
         self.tmp = tempfile.mkdtemp()
         os.makedirs(os.path.join(self.tmp, "data"))
         self._root, self._store, self._pages, self._uncovered = S.ROOT, S.STORE, S.PAGES, S.uncovered
+        import sitemap
+        self._sitemap_root = sitemap.ROOT
+        sitemap.ROOT = self.tmp
         S.ROOT = self.tmp
         S.STORE = os.path.join(self.tmp, "data", "lastmod.json")
         S.PAGES = (PAGE,)
@@ -64,6 +67,8 @@ class StampTest(unittest.TestCase):
 
     def tearDown(self):
         S.ROOT, S.STORE, S.PAGES, S.uncovered = self._root, self._store, self._pages, self._uncovered
+        import sitemap
+        sitemap.ROOT = self._sitemap_root
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     # -- helpers -----------------------------------------------------------------------------
@@ -255,6 +260,96 @@ class StampTest(unittest.TestCase):
         date, note = sitemap.hand_written_date(PAGE)
         self.assertIsNone(date)
         self.assertIn("dating it from its last commit as a fallback", note)
+
+    # -- the build's own script changing must not restamp the pages it already wrote ----------
+    def test_changing_the_generated_script_does_not_break_the_stamps(self):
+        """The five pages still carry the body the build wrote yesterday; the build's body has moved
+        on. The retired body is kept in the tool, so no page needs restamping."""
+        before = (render.REVEAL_JS, render.V2_JS)
+        try:
+            render.REVEAL_JS = before[0].replace("threshold:0.06", "threshold:0.05")
+            render.V2_JS = before[1].replace("days<=7", "days<=9")
+            self.assertNotEqual(render.REVEAL_JS, before[0])
+            code, out = self.run_check()
+        finally:
+            render.REVEAL_JS, render.V2_JS = before
+        self.assertEqual(code, 0, out)
+
+    # -- the real date sources, not substitutes ---------------------------------------------
+    def test_derived_date_reads_the_home_pages_stated_range(self):
+        import sitemap
+        self.write("index.html",
+                   '<p class="foldnote">Checked between 19 December 2026 and 30 December 2026.</p>')
+        self.assertEqual(sitemap.derived_date("index.html").isoformat(), "2026-12-30")
+
+    def test_derived_date_is_none_when_the_home_page_states_no_range(self):
+        import sitemap
+        self.write("index.html", "<p>No range stated here.</p>")
+        self.assertIsNone(sitemap.derived_date("index.html"))
+
+    def test_derived_date_reads_the_newest_tool_read_date(self):
+        import sitemap
+        os.makedirs(os.path.join(self.tmp, "tools"), exist_ok=True)
+        self.write("tools/one.html",
+                   "<a href=\"https://x.example\">Read on the vendor's own page: https://x.example,"
+                   " 22 December 2026</a>")
+        self.write("tools/two.html",
+                   "<a href=\"https://y.example\">Read on the vendor's own page: https://y.example,"
+                   " 29 December 2026</a>")
+        self.assertEqual(sitemap.derived_date("tools.html").isoformat(), "2026-12-29")
+
+    def test_derived_date_is_none_when_no_tool_prints_a_date(self):
+        import sitemap
+        os.makedirs(os.path.join(self.tmp, "tools"), exist_ok=True)
+        self.write("tools/one.html", "<p>no date on this page at all</p>")
+        self.assertIsNone(sitemap.derived_date("tools.html"))
+
+    def test_top_date_takes_the_stamp_for_a_hand_written_page(self):
+        import sitemap
+        date, note = sitemap.top_date(PAGE, None)
+        self.assertEqual(date.isoformat(), SEED)
+        self.assertIsNone(note)
+
+    def test_top_date_prefers_a_date_the_page_prints(self):
+        import sitemap
+        self.write(PAGE, page_text().replace("31 shorts", "31 shorts, last checked 28 December 2026"))
+        date, note = sitemap.top_date(PAGE, None)
+        self.assertEqual(date.isoformat(), "2026-12-28")
+        self.assertIsNone(note)
+
+    def test_top_date_takes_the_newest_tool_date_for_the_tools_page(self):
+        import sitemap
+        date, note = sitemap.top_date("tools.html", datetime.date(2026, 12, 27))
+        self.assertEqual(date.isoformat(), "2026-12-27")
+        self.assertIsNone(note)
+
+    def test_coverage_names_the_home_page_when_its_range_is_gone(self):
+        import sitemap
+        self.write("index.html", "<p>No range stated here.</p>")
+        found = self._uncovered(pages=["index.html"], printed=sitemap.page_date,
+                                derived=sitemap.derived_date)
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("exempt from a stamp", found[0])
+        self.assertIn("no date", found[0])
+
+    # -- the build module itself failing to load --------------------------------------------
+    def test_render_import_failure_is_reported_without_a_traceback(self):
+        broken = os.path.join(self.tmp, "brokenimport")
+        os.makedirs(broken)
+        with open(os.path.join(broken, "render.py"), "w", encoding="utf-8") as f:
+            f.write("raise RuntimeError('catalogue.json is malformed')\n")
+        saved = sys.modules.pop("render", None)
+        sys.path.insert(0, broken)
+        try:
+            code, out = self.run_check()
+        finally:
+            sys.path.remove(broken)
+            if saved is not None:
+                sys.modules["render"] = saved
+        self.assertEqual(code, 2, out)
+        self.assertIn("cannot import _build/render.py", out)
+        self.assertIn("catalogue.json is malformed", out)
+        self.assertNotIn("Traceback", out)
 
     # -- the coverage check ------------------------------------------------------------------
     def test_uncovered_page_is_named(self):

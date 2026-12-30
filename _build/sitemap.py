@@ -66,7 +66,8 @@ def printed_dates(html):
 
 def page_date(path):
     """The page's own newest printed date, or None when it prints none."""
-    found = printed_dates(open(path, encoding="utf-8").read())
+    with open(path, encoding="utf-8") as f:
+        found = printed_dates(f.read())
     return max(found) if found else None
 
 
@@ -122,7 +123,8 @@ def tool_dates():
 def index_date(path):
     """The home page states a range under the folder grid ("between 19 December 2026 and
     30 December 2026"): the end of that range is the last day anything on it was checked."""
-    html = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as f:
+        html = f.read()
     found = re.search(r'<p class="foldnote">([^<]*)</p>', html)
     if not found:
         return None
@@ -146,8 +148,12 @@ def derived_date(filename):
 def hand_written_date(filename):
     """(date, note) for a stamped page: the day its content last changed, and a warning when that
     stamp cannot be trusted. date is None when the page carries no stamp at all."""
-    date = stamp_lastmod.recorded_date(filename)
-    problem = stamp_lastmod.drift(filename)
+    try:
+        date = stamp_lastmod.recorded_date(filename)
+        problem = stamp_lastmod.drift(filename)
+    except stamp_lastmod.StampError as exc:
+        # the stamp check cannot run at all; say why and fall back rather than failing the build
+        return None, "sitemap: " + str(exc) + "; dating it from its last commit as a fallback"
     if not problem:
         return date, None
     if date is None:

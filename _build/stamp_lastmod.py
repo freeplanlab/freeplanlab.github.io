@@ -84,6 +84,14 @@ ASSET_VER = re.compile(r'((?:href|src)="(?:\.\./)?assets/[^"]*?)\?v=\d+')
 
 SCRIPT = re.compile(r"<script\b[^>]*>.*?</script>", re.S)
 
+# The generated script bodies this site has carried, kept verbatim so that changing the one
+# render.py injects today cannot invalidate a stamp on a page the build wrote earlier. When
+# render.py's script changes, append the body it used to inject to this tuple.
+RETIRED = (
+    "<script>\n(function(){\n  var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');\n  if(!('IntersectionObserver' in window)||!els.length){return}\n  var io=new IntersectionObserver(function(es){es.forEach(function(e){\n    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},\n    {rootMargin:'0px 0px -6% 0px',threshold:0.06});\n  els.forEach(function(e,i){e.classList.add('reveal');\n    e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});\n})();\n</script>",
+    "<script>\n(function(){\n  var els=document.querySelectorAll('.fresh[data-checked]');\n  if(!els.length){return}\n  var now=new Date();\n  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());\n  for(var i=0;i<els.length;i++){\n    var p=(els[i].getAttribute('data-checked')||'').split('-');\n    if(p.length!==3){continue}\n    var days=Math.round((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000);\n    els[i].textContent = days<=14 ? 'Recently checked' : (days<=30 ? 'Due for review' : 'May be outdated');\n  }\n})();\n(function(){\n  var els=document.querySelectorAll('.tnew[data-added]');\n  if(!els.length){return}\n  var now=new Date();\n  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());\n  var M={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};\n  for(var i=0;i<els.length;i++){\n    var p=(els[i].getAttribute('data-added')||'').split(' ');\n    if(p.length!==3||M[p[1]]===undefined){continue}\n    var days=Math.round((today-Date.UTC(+p[2],M[p[1]],+p[0]))/86400000);\n    if(days<=7){els[i].style.display=''}\n  }\n})();\n(function(){\n  var els=document.querySelectorAll('main figure.shot,main .box,main section.guide>p,main .limits li,main .vidframe');\n  if(!('IntersectionObserver' in window)||!els.length){return}\n  var io=new IntersectionObserver(function(es){es.forEach(function(e){\n    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},\n    {rootMargin:'0px 0px -6% 0px',threshold:0.06});\n  els.forEach(function(e,i){e.classList.add('reveal');\n    e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e)});\n})();\n</script>",
+)
+
 README = (
     "Lastmod stamps for the hand-written pages that print no date of their own. sha256 is of the "
     "page's normalized content (LF line endings, asset ?v= cache-busters blanked, the build's "
@@ -98,16 +106,43 @@ def path_of(page):
     return os.path.join(ROOT, page)
 
 
+class StampError(Exception):
+    """Something the check cannot work around, reported as a sentence rather than a traceback."""
+
+
+def _load_render():
+    """The build module that injects the design system script, imported where it is needed.
+
+    render.py reads the catalogue when it loads, so it can fail on data rather than on code. That is
+    the build's problem to fix, but the stamp check must say so plainly instead of dying in a
+    traceback somewhere inside a hash.
+    """
+    try:
+        import render
+    except Exception as exc:  # ImportError, or any data error raised while it loads
+        raise StampError(
+            "cannot import _build/render.py (%s: %s). The stamp check needs the script bodies that "
+            "module injects, so fix the build's data and run it again"
+            % (type(exc).__name__, exc))
+    return render
+
+
 def _known_bodies():
-    """The exact <script> bodies the build injects, taken from the module that injects them.
+    """The exact <script> bodies the build injects, plus the ones it used to inject.
 
     Matching is on the whole block, never on a substring, so a hand-written script that happens to
     use the same selectors is still page content and still counts when it changes. A block the build
-    wrote is one of these bodies verbatim, so upgrading the build's script (REVEAL_JS to V2_JS, or
-    whatever comes next) stays invisible to the stamp.
+    wrote is one of these bodies verbatim, which is why a change to the build's own script - the
+    version it writes now, or a body it has retired - cannot move a stamp on a page it already
+    wrote.
     """
-    import render  # imported here: render is the build, and this is only needed for a check
-    return {normalize_body(text) for text in (render.REVEAL_JS, render.V2_JS)}
+    bodies = {normalize_body(text) for text in RETIRED}
+    render = _load_render()
+    for name in ("REVEAL_JS", "V2_JS"):
+        text = getattr(render, name, None)
+        if isinstance(text, str):
+            bodies.add(normalize_body(text))
+    return bodies
 
 
 def normalize_body(text):
@@ -272,6 +307,11 @@ def main(argv=None):
     pages = [p for p in PAGES if not args.only or p in args.only]
 
     if args.check:
+        try:
+            _known_bodies()
+        except StampError as exc:
+            print("FAIL: " + str(exc), file=sys.stderr)
+            return 2
         found = []
         for page in pages:
             found += problems(page)
@@ -295,6 +335,12 @@ def main(argv=None):
     if day > today():
         print("FAIL: %s is in the future; a lastmod records a day that has happened"
               % day.isoformat(), file=sys.stderr)
+        return 2
+
+    try:
+        _known_bodies()
+    except StampError as exc:
+        print("FAIL: " + str(exc), file=sys.stderr)
         return 2
 
     records = load()
