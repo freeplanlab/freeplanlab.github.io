@@ -26,6 +26,7 @@ ROOT = render.ROOT
 PATH = os.path.join(ROOT, "compare.html")
 DATA = os.path.join(ROOT, "data", "comparisons.json")
 
+SCHEDULED = {}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 
@@ -33,6 +34,16 @@ TITLE = "Free plan against free plan: every comparison | FreePlan Lab"
 DESC = ("Every comparison on the site: the tools that do the same job, put against each other, with "
         "each side's free plan, the day we read it, and which one is better for what on the record. "
         "Every free plan is also listed on the tools page.")
+
+
+def scheduled_dates():
+    """A scheduled video's date comes from data/upcoming.json, which follows Studio, so a card never
+    promises an episode on a day the channel has moved it off."""
+    try:
+        items = json.load(open(os.path.join(ROOT, "data", "upcoming.json"), encoding="utf-8")).get("items") or []
+    except (OSError, ValueError):
+        return {}
+    return {i["id"]: i["date"] for i in items if i.get("id") and i.get("date")}
 
 
 def long_date(iso):
@@ -145,8 +156,9 @@ def card(entry, records):
                 % html.escape(video["id"], quote=True))
         pill = "Head to head &middot; video"
     elif video:
-        when = "Video on %s" % long_date(video["date"])
-        tail = '<span class="u-more">Video goes live on %s</span>' % long_date(video["date"])
+        when_iso = SCHEDULED.get(video.get("id")) or video["date"]
+        when = "Video on %s" % long_date(when_iso)
+        tail = '<span class="u-more">Video goes live on %s</span>' % long_date(when_iso)
         pill = "Head to head"
     else:
         when = "Read from the records"
@@ -193,6 +205,8 @@ def head_tags(text):
 
 
 def main():
+    global SCHEDULED
+    SCHEDULED = scheduled_dates()
     data = json.load(open(DATA, encoding="utf-8"))
     records = records_by_slug()
     order = [s["id"] for s in render.SECTIONS]

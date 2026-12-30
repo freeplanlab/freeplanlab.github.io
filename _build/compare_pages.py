@@ -104,8 +104,11 @@ def video_block(entry):
                 '      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>\n'
                 '  </div>\n'
                 % (title, cp.long_date(v["date"]), html.escape(v["id"], quote=True), title))
+    # a scheduled date comes from data/upcoming.json, which follows Studio, so this page cannot
+    # promise a day the channel has moved the episode off
+    iso = cp.SCHEDULED.get(v.get("id")) or v["date"]
     return ('  <p class="sect-sub">The episode for this comparison goes live on %s.</p>\n'
-            % cp.long_date(v["date"]))
+            % cp.long_date(iso))
 
 
 def page(src, entry, records):
@@ -161,6 +164,7 @@ def page(src, entry, records):
 def main():
     src = open(os.path.join(ROOT, "compare.html"), encoding="utf-8").read()
     data = json.load(open(DATA, encoding="utf-8"))
+    cp.SCHEDULED = cp.scheduled_dates()
     records = cp.records_by_slug()
     os.makedirs(OUT, exist_ok=True)
     entries = [c for c in data.get("comparisons") or [] if all(t in records for t in c["tools"])]
