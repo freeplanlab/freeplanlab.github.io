@@ -441,6 +441,9 @@ def main():
     end = text.index("</main>", start)
     text = text[:start] + "\n".join([hero] + sections) + "\n" + text[end:]
     text = head_tags(text)
+    # the card bands carry their marks; give every one its box before it lands, so the grid does
+    # not jump as the images arrive
+    text = render.lazy_after_first(render.add_img_dims(text), eager=6)
     open(PATH, "w", encoding="utf-8").write(text)
     print("compare.html: %d comparison cards over %d tools in %d sections, %d with a video, limits read %s to %s"
           % (len(entries), len(tools_used), len(sections), len(with_video), dates[0], dates[-1]))

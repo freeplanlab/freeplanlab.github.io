@@ -376,6 +376,9 @@ def main():
         anchor = '<p class="sect-sub" id="searchHint"'
         html = html.replace(anchor, "<!--chips:start-->\n<!--chips:end-->\n  " + anchor, 1)
     
+    # the featured row is written here, after render.py sized the rest of the page
+    import render
+    html = render.lazy_after_first(render.add_img_dims(html), eager=6)
     open(page(), "w", encoding="utf-8").write(html)
     print("cards tagged:", len(re.findall(r'data-tags="', html)))
     print("featured:", [s for s, _ in sorted(coverage(titles).items(), key=lambda kv: -kv[1][0])[:4]])
