@@ -28,11 +28,25 @@ PAGE = "videos.html"
 SEED = "2026-12-30"
 
 
+def retired_body(index=0):
+    """A body the build has injected, taken from the tool's own record of them.
+
+    The fixture's page is written with one of these, because that is the situation the tests are
+    about: the page keeps the body the build wrote earlier while render.py moves on. Building the
+    page from render's current body instead would make the page carry something the tool has not
+    been told to expect, and the test would pass or fail for the wrong reason.
+    """
+    if not S.RETIRED:
+        raise AssertionError("RETIRED is empty, so there is no body to represent the page the build "
+                             "wrote earlier; this fixture cannot model the situation")
+    return S.RETIRED[index]
+
+
 def page_text(design_ver=25, injected=None):
-    """A page shaped like the real ones: an asset link with a version, some copy, and the script
-    block render.py injects, exactly as render.py writes it."""
+    """A page shaped like the real ones: an asset link with a version, some copy, and a script
+    block the build injected."""
     if injected is None:
-        injected = render.REVEAL_JS
+        injected = retired_body(0)
     return (
         "<!doctype html>\n"
         '<html lang="en">\n'
@@ -132,9 +146,18 @@ class StampTest(unittest.TestCase):
 
     # -- 3. the injected script only ---------------------------------------------------------
     def test_injected_script_upgraded_is_ignored(self):
-        """The build writing a newer version of its own script is not a content change: the marker
-        line identifies it, so the whole block is dropped either way."""
-        self.write(PAGE, page_text(injected=render.V2_JS))
+        """The build writing a different version of its own script is not a content change.
+
+        The page keeps the body it was written with; the build has since injected the other retired
+        body. Both are recognised, so nothing moves - and the two bodies are asserted different, so
+        the test cannot pass by comparing a body with itself.
+        """
+        before, after = retired_body(0), retired_body(1)
+        self.assertNotEqual(before, after, "RETIRED holds one body twice, so this test proves nothing")
+        self.write(PAGE, page_text(injected=before))
+        code, out = self.run_check()
+        self.assertEqual(code, 0, out)
+        self.write(PAGE, page_text(injected=after))  # the build rewrote the block
         code, out = self.run_check()
         self.assertEqual(code, 0, out)
 
