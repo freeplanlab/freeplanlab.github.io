@@ -1074,7 +1074,7 @@
      "Usage credits, API credits and the Fable model are not included on Free."
     ],
     "card_line": "A limit every 5 hours and a weekly one on top, no number published.",
-    "note": "Re-read 2026-12-29."
+    "note": "Re-read 2026-12-30: the plans page still gives 2,000 completions a month on Free, no card, and still publishes no number for chat and agent use."
    },
    "commercial_use": {
     "status": "allowed",
@@ -1238,7 +1238,7 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-29",
+    "read_date": "2026-12-30",
     "source_url": "https://github.com/features/copilot/plans",
     "facts": [
      "2,000 completions a month, no credit card required.",
@@ -1246,14 +1246,17 @@
      "Inline completions, agent mode in the editors and the CLI are included; extra AI credits cannot be bought on Free.",
      "Code review and Copilot in the cloud are not included on Free."
     ],
-    "note": "Re-read 2026-12-29."
+    "note": "Re-read 2026-12-30: the plans page still gives 2,000 completions a month on Free, no card, and still publishes no number for chat and agent use."
    },
    "commercial_use": {
     "status": "allowed",
     "note": "GitHub's Copilot Product Specific Terms, read 2026-12-29: “GitHub does not own Suggestions” and “You retain ownership of Your Code”. No commercial restriction appears in those terms."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1324,7 +1327,10 @@
     "note": "StackBlitz's Terms of Service, read 2026-12-29: “Use in a production or commercial setting, or beyond the stated limits, requires an active plan or separate written license that includes it.” That is the free plan's limit."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1357,7 +1363,10 @@
     "note": "Beautiful.ai's Terms of Service, read 2026-12-29: the licence is to create presentations “solely for Customer's internal business or personal, non-commercial purposes”. Internal business use is covered; external commercial work is not."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1390,7 +1399,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1423,7 +1435,10 @@
     "note": "Not on the pricing page."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1457,7 +1472,10 @@
     "note": "HeyGen's Terms, read 2026-12-29: output made under a Free plan is licensed “solely for personal, non-commercial, and internal evaluation purposes”. A paid plan removes that restriction."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1490,7 +1508,10 @@
     "note": "Ideogram's Terms of Service, read 2026-12-29: “We do not claim any ownership rights in your User Input or User Output, and we do not restrict your ability to use User Output for your own purposes (including for commercial purposes)”."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1523,7 +1544,10 @@
     "note": "InVideo's Terms of Service and its own docs page, read 2026-12-29: the terms grant a “perpetual, irrevocable, worldwide, royalty-free, non-exclusive licence to use, reproduce, modify, distribute, perform, display and commercialise Outputs”, and the docs page says plainly you can use the videos for commercial work."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1556,7 +1580,10 @@
     "note": "Jasper's Terms, read 2026-12-29: the Output is defined as Customer Property and “Jasper Property shall not be deemed to include the Output”, so the output belongs to the customer. No commercial restriction appears in the terms."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1625,7 +1652,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1710,7 +1740,10 @@
     "note": "Synthesia's Video Licensing article, read 2026-12-29: stock and synthetic avatars may be used in training, FAQ and product videos, and on YouTube, TikTok and social channels, but not in paid promotion: paid TV, Facebook, Instagram, YouTube, TikTok, Snapchat and programmatic ads are all listed as not allowed. A Custom avatar follows your own agreement with the person whose likeness it uses."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1743,7 +1776,10 @@
     "note": "VEED's Terms of Use, read 2026-12-29: they set no commercial position for the videos you make. Nothing in them bans or grants commercial use, so neither is claimed here."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1813,7 +1849,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1846,7 +1885,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",
@@ -1879,7 +1921,10 @@
     "note": "See the tool page on the site."
    },
    "video": {
-    "status": "none"
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
    },
    "outbound": {
     "kind": "official",

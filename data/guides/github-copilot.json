@@ -20,8 +20,10 @@
     "https://github.com/features/copilot/plans"
   ],
   "video": {
-    "status": "coming_soon",
-    "url": null
+    "status": "published",
+    "url": "https://www.youtube.com/shorts/wkxGrOZIjAA",
+    "title": "GitHub Copilot Free: 2,000 Completions a Month",
+    "date": "2026-12-30"
   },
   "outbound": {
     "kind": "official",
