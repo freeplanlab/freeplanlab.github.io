@@ -261,6 +261,30 @@ def fix_counts(html):
     return html
 
 
+PAID_HEAD = re.compile(
+    r'\n[ \t]*<h2 id="paid"[^>]*>.*?</h2>[ \t]*\n[ \t]*<p class="sect-sub"[^>]*>.*?</p>',
+    re.S,
+)
+
+
+def drop_empty_paid(html):
+    """The "Paid only, no free plan" heading is printed above nothing.
+
+    Every paid tool sits inside its own category section, so when no card stands under this heading
+    it and its one-line intro go: a heading with an empty section under it reads as a page that lost
+    its content.
+    """
+    m = re.search(r'<h2 id="paid"', html)
+    if not m:
+        return html
+    rest = html[m.start():]
+    nxt = rest.find('id="qGrid"')
+    block = rest if nxt < 0 else rest[:nxt]
+    if 'class="card' in block:
+        return html
+    return PAID_HEAD.sub("", html, count=1)
+
+
 def chips(html):
     counts = {t: 0 for t in ORDER}
     total = 0
@@ -360,7 +384,7 @@ def main():
     problems = catalogue_check(tool_cards(html))
     if problems:
         raise SystemExit("catalogue does not match the tools page:\n  " + "\n  ".join(problems))
-    html = set_tags(html)
+    html = drop_empty_paid(set_tags(html))
 
     titles = video_titles()
     html = fill(html, "featured", featured(html, titles))
