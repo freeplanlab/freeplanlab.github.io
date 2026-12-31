@@ -174,7 +174,7 @@
     "read_date": "2026-12-24",
     "source_url": "https://www.vidu.com/pricing",
     "facts": [
-     "Free card: the Q4 model at 540p costs 2 credits a second.",
+     "The Q4 model at 540p costs 2 credits a second.",
      "The Free card prints no monthly credit allowance."
     ],
     "note": "Re-read 2026-12-24."
@@ -524,7 +524,7 @@
     "read_date": "2026-12-23",
     "source_url": "https://windsurf.com/pricing",
     "facts": [
-     "Free plan has a light quota to code with agents and limited model availability.",
+     "A light quota to code with agents, and limited model availability.",
      "Unlimited inline edits and Tab completions."
     ],
     "note": "Re-read 2026-12-23."
@@ -590,7 +590,7 @@
     "read_date": "2026-12-27",
     "source_url": "https://lovable.dev/pricing",
     "facts": [
-     "Free plan: unlimited collaborators, 5 lovable.app domains, invite-only publishing, SSO, Cloud and community support, no credit card.",
+     "Unlimited collaborators, 5 lovable.app domains, invite-only publishing, SSO, Cloud and community support, no credit card.",
      "The page labels the allowance \"Free grants\" and prints no credit number for it."
     ],
     "note": "Read 2026-12-27 in the cloud browser; the page no longer prints the daily and monthly credit grants it used to."
@@ -623,7 +623,7 @@
     "read_date": "2026-12-23",
     "source_url": "https://v0.app/pricing",
     "facts": [
-     "Free plan: 7 messages per day.",
+     "7 messages per day.",
      "Deploy to Vercel, Design Mode, GitHub sync."
     ],
     "note": "Re-read 2026-12-23."
@@ -1599,7 +1599,7 @@
     "read_date": "2026-12-25",
     "source_url": "https://leonardo.ai/pricing",
     "facts": [
-     "Free is 150 fast tokens a day; the pricing page prints that figure on the Free row.",
+     "150 fast tokens a day; the pricing page prints that figure on the Free row.",
      "The Free row limits model access to Auto, with basic quality settings and one personal collection.",
      "Free generations belong to Leonardo.Ai; the licence grants you use, including commercial use, but not ownership."
     ],
@@ -1856,7 +1856,7 @@
     "read_date": "2026-12-24",
     "source_url": "https://www.adobe.com/products/firefly/plans.html",
     "facts": [
-     "Free daily generations, no number published.",
+     "Daily generations, no number published.",
      "Adobe's credits FAQ says free-plan credits are allocated on first use and expire one month later."
     ],
     "note": "Re-read 2026-12-24."
@@ -1889,7 +1889,7 @@
     "read_date": "2026-12-24",
     "source_url": "https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer",
     "facts": [
-     "Free to use, with no published number",
+     "Usable at no cost, with no published number.",
      "Microsoft's FAQ says Designer is free to use; its getting-started page asks for a Microsoft 365 Personal or Family account. Both read 17 December 2026."
     ],
     "note": "Re-read 2026-12-24: Microsoft's FAQ still says Designer is free to use, with a subscription for heavy use."
