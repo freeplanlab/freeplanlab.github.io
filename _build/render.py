@@ -114,6 +114,17 @@ def short(text, limit=64):
     return cut + "\u2026"
 
 
+def _without_free_prefix(text):
+    """A record whose own sentence opens with "Free:" must not print the prefix twice.
+
+    The line is built as "Free: " + the vendor's sentence, and two records in the catalogue
+    write that sentence starting with the word itself, so the card read "Free: Free: try 50
+    slides...". Strip the leading word from the sentence, never from the line.
+    """
+    stripped = re.sub(r"^\s*free\s*:\s*", "", text or "", flags=re.I)
+    return stripped if stripped.strip() else (text or "")
+
+
 def free_line(record):
     """The amber line on a card. No free-plan claim unless the catalogue verified one."""
     fp = record["free_plan"]
@@ -121,7 +132,7 @@ def free_line(record):
         said = (fp.get("card_line") or "").strip().rstrip(".")
         if not said and fp.get("facts"):
             said = str(fp["facts"][0]).strip().rstrip(".")
-        return "Free: " + said if said else "Free plan, no free AI"
+        return "Free: " + _without_free_prefix(said) if said else "Free plan, no free AI"
     if fp["status"] == "none_listed":
         # the card's own line carries the fact; the label above it already names the situation,
         # so repeating the label here printed the same sentence twice on one card
@@ -133,7 +144,7 @@ def free_line(record):
         return "Free plan: not verified"
     short = (fp.get("card_line") or "").strip()
     if short:
-        return "Free: " + short
+        return "Free: " + _without_free_prefix(short)
     facts = [f.strip() for f in fp["facts"]]
     lead = next((f for f in facts if re.match(r"^\d", f)), None)
     if lead is None:
@@ -146,7 +157,7 @@ def free_line(record):
         lead += "."
     if len(lead) > 240:
         lead = lead[:240].rsplit(" ", 1)[0] + "\u2026"
-    return "Free: " + lead
+    return "Free: " + _without_free_prefix(lead)
 
 
 def free_plan_desc(r, date):
