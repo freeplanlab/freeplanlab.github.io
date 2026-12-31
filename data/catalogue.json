@@ -358,13 +358,13 @@
    "existing_page": false,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-30",
+    "read_date": "2026-12-31",
     "source_url": "https://www.freepik.com/pricing",
     "facts": [
      "The pricing page lists Premium, Plus and Pro; it shows no free tier and no trial.",
      "\"Free generations on 30+ models\" (Relax mode) is listed as a feature inside those paid plans, not as a free plan."
     ],
-    "note": "Re-read 2026-12-30: three plans, Premium, Plus and Pro."
+    "note": "Re-read 2026-12-31."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -554,13 +554,13 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-30",
     "source_url": "https://replit.com/pricing",
     "facts": [
      "Up to 30 hours of chat on Free Mode.",
      "Up to 60 projects on Free Mode."
     ],
-    "note": "Re-read 2026-12-19: the Free column lists Free Mode with these two caps."
+    "note": "Re-read 2026-12-30."
    },
    "commercial_use": {
     "status": "allowed",
@@ -933,13 +933,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-20",
+    "read_date": "2026-12-31",
     "source_url": "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan",
     "facts": [
      "100 tasks a month",
      "Shared between Zap workflows and MCP server actions. Unlimited Zaps, one user, polling every 15 minutes."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-31."
    },
    "commercial_use": {
     "status": "allowed",
@@ -969,13 +969,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-20",
+    "read_date": "2026-12-31",
     "source_url": "https://gamma.app/pricing",
     "facts": [
      "400 credits, one time",
      "They do not refill. Up to 10 slides per prompt, and Gamma's branding stays on what you publish."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-31."
    },
    "commercial_use": {
     "status": "allowed",
@@ -1005,13 +1005,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-20",
+    "read_date": "2026-12-31",
     "source_url": "https://antigravity.google/docs/plans",
     "facts": [
      "A weekly quota, no published number",
      "Google calls it a meaningful quota and refreshes it weekly. The rate limit is weekly too."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date."
+    "note": "Re-read 2026-12-31."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -1111,7 +1111,7 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-21",
+    "read_date": "2026-12-31",
     "source_url": "https://suno.com/pricing",
     "facts": [
      "50 song credits a day, renewed daily.",
@@ -1120,7 +1120,7 @@
      "Commercial rights are not included on Free; every paid plan includes them.",
      "Up to 7 lifetime trial downloads on a free account, per Suno's help centre."
     ],
-    "note": "Pricing page re-read 2026-12-21; the lifetime trial downloads limit comes from Suno's help centre, https://help.suno.com/en/articles/13926401, also read that day."
+    "note": "Re-read 2026-12-31."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -1182,13 +1182,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "free_no_ai",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-30",
     "source_url": "https://www.notion.com/pricing",
     "facts": [
      "No free AI allowance: the monthly AI credits sit on Business and Enterprise seats.",
      "Free and Plus list a trial of Notion AI, not a standing allowance."
     ],
-    "note": "Re-read 2026-12-19.",
+    "note": "Re-read 2026-12-30.",
     "label": "Free plan, no free AI",
     "card_line": "the workspace is free; the AI allowance is a trial, and the monthly credits sit on paid seats"
    },
@@ -1358,14 +1358,15 @@
    "summary": "Presentations",
    "existing_page": true,
    "free_plan": {
-    "status": "none_listed",
-    "read_date": "2026-12-19",
+    "status": "verified",
+    "read_date": "2026-12-31",
     "source_url": "https://www.beautiful.ai/pricing",
     "facts": [
-     "No free plan: the pricing page offers a 14-day Pro trial instead.",
-     "The trial requires a credit card."
+     "Free: try 50 slides at no cost, no credit card.",
+     "The free route runs through ChatGPT or Claude: you connect Beautiful.ai inside those tools and build slides from the conversation.",
+     "A 14-day Pro or Team trial still exists alongside it, and the paid plans carry the full feature set."
     ],
-    "note": "Re-read 2026-12-19. The page also offers a year free for students with a .edu address, which is an exception, not a free plan."
+    "note": "Re-read 2026-12-31. The page lists a Free tier with 50 slides; the record said no free plan until 30 December."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -1494,13 +1495,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-20",
+    "read_date": "2026-12-31",
     "source_url": "https://about.ideogram.ai/faq",
     "facts": [
      "No free credits for new accounts since 26 November 2026.",
      "Older free accounts keep a weekly allowance, with public images."
     ],
-    "note": "Carried from the site's own tool page, with that page's read date.",
+    "note": "Re-read 2026-12-31.",
     "label": "No free plan for new accounts",
     "card_line": "no credits for new accounts since 26 November 2026"
    },
@@ -1529,13 +1530,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-30",
     "source_url": "https://invideo.io/pricing/",
     "facts": [
      "No free plan: the pricing page lists Starter, Plus and Max, plus separate team and business plans.",
      "The \"free\" labels on the page are guest seats bundled with paid plans, not a free tier."
     ],
-    "note": "Re-read 2026-12-19 in the cloud browser."
+    "note": "Re-read 2026-12-30."
    },
    "commercial_use": {
     "status": "allowed",
@@ -1562,13 +1563,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-30",
     "source_url": "https://www.jasper.ai/pricing",
     "facts": [
      "No free plan: the pricing page offers a 7-day free trial of the Pro plan.",
      "Nothing keeps working for free after the trial."
     ],
-    "note": "Re-read 2026-12-19."
+    "note": "Re-read 2026-12-30."
    },
    "commercial_use": {
     "status": "allowed",
@@ -1749,13 +1750,13 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-30",
     "source_url": "https://support.veed.io/en/articles/10491439-how-to-sign-up-and-login-to-veed",
     "facts": [
      "VEED's help centre says the free plan can be used for as long as you like, with limitations on features and export quality.",
      "The pricing page lists only Creator, Pro and Enterprise, and publishes no free-plan credit number or export cap."
     ],
-    "note": "Re-read 2026-12-19: the help centre confirms a free plan; the pricing page gives no numbers for it."
+    "note": "Re-read 2026-12-30."
    },
    "commercial_use": {
     "status": "not_stated",
@@ -2782,14 +2783,14 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2026-12-30",
     "source_url": "https://dreamina.capcut.com/ai-video/free-ai-video-credits-limits-exports",
     "facts": [
      "US free accounts get 120 credits a day; the daily amount varies by region.",
      "Credits work with the models and features your account can open, so a paid-only model does not unlock just because credits are left.",
      "Watermark-free downloads are a paid-plan feature."
     ],
-    "note": "Re-read 2026-12-19, from two of Dreamina's own pages."
+    "note": "Re-read 2026-12-30."
    },
    "commercial_use": {
     "status": "unverified",
