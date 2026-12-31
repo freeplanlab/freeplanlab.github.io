@@ -1,13 +1,13 @@
 {
- "note": "Scheduled uploads as read from Studio on 31 December 2026, 06:50 EET. Ids change one at a time and Studio re-slots dates as it goes, so a line follows the date its row carries. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
+ "note": "Scheduled uploads as read from Studio on 31 December 2026, 07:26 EET. Ids change one at a time and Studio re-slots dates as it goes, so a line follows the date its row carries. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
    "date": "2026-12-31",
    "time": "19:00",
    "kind": "short",
-   "id": "rj6LsSdZjE4",
-   "title": "Google Flow Free Plan: 50 Credits a Day, Then Nothing",
-   "tool": "Google Flow"
+   "id": "FDgr8nMpBhY",
+   "title": "Nano Banana Free: 20 Images a Day, 25 in Search",
+   "tool": "Nano Banana 3"
   },
   {
    "date": "2027-01-01",
@@ -232,6 +232,14 @@
    "id": "oN4l3Ou1ZHg",
    "title": "ElevenLabs Free: 10,000 Credits Is About 10 Minutes",
    "tool": "ElevenLabs"
+  },
+  {
+   "date": "2027-01-21",
+   "time": "05:30",
+   "kind": "short",
+   "id": "rj6LsSdZjE4",
+   "title": "Google Flow Free Plan: 50 Credits a Day, Then Nothing",
+   "tool": "Google Flow"
   }
  ]
 }
