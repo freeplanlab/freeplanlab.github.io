@@ -346,6 +346,16 @@ def history_problems(page):
     if not _git_available():
         return ["%s: git history is not readable here, so its stamp date %s could not be checked "
                 "against the day its content last changed" % (page, day.isoformat())]
+    head = _blob_digest("HEAD", page)
+    if head is not None and digest(path_of(page)) != head:
+        # The page is edited but not committed yet, so no commit can carry today's change. The
+        # stamp was written for the working tree, and today is the only day it can honestly claim.
+        if day == today():
+            return []
+        return ["%s is edited in the working tree but stamped %s; an uncommitted change can only "
+                "be dated today (%s). Run python3 _build/stamp_lastmod.py --only %s and commit "
+                "data/lastmod.json with the page"
+                % (page, day.isoformat(), today().isoformat(), page)]
     change = history_change(page)
     if change is None:
         return ["%s has no commit whose content differs from its parent, so its stamp date %s "
