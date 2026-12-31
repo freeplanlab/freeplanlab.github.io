@@ -283,7 +283,7 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-30",
+    "read_date": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16729550",
     "facts": [
      "All image generations and upscales in Google Flow cost 0 credits; what limits you is a daily image count per model.",
@@ -293,7 +293,7 @@
      "The daily count resets 24 hours after your first generation with that model; a generation that fails or is blocked by a safety filter does not count.",
      "In the Gemini app Google publishes no image count: usage is compute based and refreshes every five hours until you reach a weekly limit."
     ],
-    "note": "Google Flow's help page re-read 2026-12-30: the Nano Banana 3 rows still give 20 native 1K images a day on the free plan, 200 2K upscales, and no native 2K without a Google AI plan. Read on the desktop version, which carries those rows; the mobile version does not.",
+    "note": "Google Flow's help page re-read 2026-12-31: the Nano Banana 3 row still gives 20 native 1K images a day on the free plan and 2K upscale up to 200 a day, and still marks native 2K, 4K and 8K upscale, Image Extract and SVG Editor as not available without a Google AI plan.",
     "card_line": "any Google account with no paid plan gets 20 native 1K images a day in Google Flow; native 2K and above need a Google AI plan."
    },
    "commercial_use": {
