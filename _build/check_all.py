@@ -8,7 +8,8 @@ gets forgotten. This runs all five the same way each one runs alone, and fails i
   2. _build/check_trend_dates.py      the trend chips, and the home row against trends.html
   3. _build/check_hand_kept.py        the pages the build does not regenerate
   4. _build/stamp_lastmod.py --check  the lastmod stamps on the hand-written pages
-  5. _build/test_stamp_lastmod.py     the regression tests for that store
+  5. _build/stamp_lastmod.py --check-history  each stamp date against the day its page last changed
+  6. _build/test_stamp_lastmod.py     the regression tests for that store
 
 Run: python3 _build/check_all.py
 
@@ -28,6 +29,7 @@ CHECKS = (
     ("trend dates and the home row", (os.path.join(HERE, "check_trend_dates.py"),)),
     ("hand-kept pages", (os.path.join(HERE, "check_hand_kept.py"),)),
     ("lastmod stamps", (os.path.join(HERE, "stamp_lastmod.py"), "--check")),
+    ("lastmod dates against page history", (os.path.join(HERE, "stamp_lastmod.py"), "--check-history")),
     ("lastmod regression tests", (os.path.join(HERE, "test_stamp_lastmod.py"),)),
 )
 

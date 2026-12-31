@@ -34,6 +34,7 @@ edit a reader would see - changes the hash, and that is the point.
 
     python3 _build/stamp_lastmod.py            # stamp every page whose content changed, dated today
     python3 _build/stamp_lastmod.py --check    # fail if a page changed without its stamp moving
+    python3 _build/stamp_lastmod.py --check-history  # fail if a stamp date is not the day the content changed
     python3 _build/stamp_lastmod.py --date 2026-12-30 --seed --only videos.html   # first stamp
     python3 _build/stamp_lastmod.py --date 2026-12-20 --force --only ask.html     # deliberate override
 
@@ -55,6 +56,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -289,9 +291,80 @@ def uncovered(pages=None, printed=None, derived=None):
     return found
 
 
+HISTORY_LIMIT = 60
+
+
+def _git(*args):
+    """Git's answer, or None when it cannot give one (no repository, no such object)."""
+    try:
+        return subprocess.check_output(("git", "-C", ROOT) + args, text=True,
+                                       stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def _git_available():
+    return _git("rev-parse", "--git-dir") is not None
+
+
+def _blob_digest(rev, page):
+    """sha256 of the page's normalized content at a commit, or None when the file is not there."""
+    out = _git("show", "%s:%s" % (rev, page))
+    if out is None:
+        return None
+    return hashlib.sha256(normalize(out).encode("utf-8")).hexdigest()
+
+
+def history_change(page, limit=HISTORY_LIMIT):
+    """(sha, day) of the last commit whose normalized content differs from its parent's.
+
+    The stamp claims the day a reader last saw this page change. The newest commit that touched the
+    file is not that day: ask.html carried 30 December for content that last moved on the 29th,
+    because the commits after it only bumped a cache-buster and a file mode. Walking the history by
+    normalized content, with the same normalization the stamp uses, answers the question the stamp
+    is making a claim about. None when git cannot answer.
+    """
+    log = _git("log", "--format=%H %cs", "-n", str(limit), "--", page)
+    if log is None:
+        return None
+    for line in log.splitlines():
+        row = line.split()
+        if len(row) < 2:
+            continue
+        sha, day = row[0], row[1]
+        if _blob_digest(sha, page) != _blob_digest(sha + "^", page):
+            return sha, day
+    return None
+
+
+def history_problems(page):
+    """Every reason the stored date disagrees with the day the page's content last changed."""
+    record = load().get(page)
+    day = _parse_date(record.get("date")) if isinstance(record, dict) else None
+    if day is None:
+        return []  # problems() already names a missing or malformed date
+    if not _git_available():
+        return ["%s: git history is not readable here, so its stamp date %s could not be checked "
+                "against the day its content last changed" % (page, day.isoformat())]
+    change = history_change(page)
+    if change is None:
+        return ["%s has no commit whose content differs from its parent, so its stamp date %s "
+                "cannot be checked against the day its content last changed"
+                % (page, day.isoformat())]
+    sha, changed_day = change
+    if changed_day == day.isoformat():
+        return []
+    return ["%s is stamped %s but its content last changed on %s (commit %s); re-stamp it at %s "
+            "with python3 _build/stamp_lastmod.py --date %s --force --only %s and commit "
+            "data/lastmod.json with the sitemap"
+            % (page, day.isoformat(), changed_day, sha[:7], changed_day, changed_day, page)]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Stamp lastmod for the hand-written pages.")
     ap.add_argument("--check", action="store_true", help="fail when a page changed without its stamp")
+    ap.add_argument("--check-history", action="store_true",
+                    help="fail when a stamp date is not the day the page's content last changed")
     ap.add_argument("--date", help="stamp the pages being written with this day (yyyy-mm-dd)")
     ap.add_argument("--seed", action="store_true", help="write a first stamp for a page with no record")
     ap.add_argument("--force", action="store_true", help="allow a date earlier than the one on record")
@@ -305,6 +378,18 @@ def main(argv=None):
             print("stamped pages: " + ", ".join(PAGES), file=sys.stderr)
             return 2
     pages = [p for p in PAGES if not args.only or p in args.only]
+
+    if args.check_history:
+        found = []
+        for page in pages:
+            found += history_problems(page)
+        if found:
+            print("FAIL")
+            for line in found:
+                print("  " + line)
+            return 1
+        print("OK: every stamp date is the day its page last changed")
+        return 0
 
     if args.check:
         try:
