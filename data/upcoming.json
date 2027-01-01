@@ -2,14 +2,6 @@
  "note": "Scheduled uploads as read from Studio on 31 December 2026, 07:26 EET. Ids change one at a time and Studio re-slots dates as it goes, so a line follows the date its row carries. Title, date, time, tool and video id only. Never rendered as a link: a scheduled video plays nothing until it is public.",
  "items": [
   {
-   "date": "2027-01-01",
-   "time": "17:00",
-   "kind": "episode",
-   "id": "44ZnNUERjM4",
-   "title": "Free ChatGPT: Ads, or Fewer Messages",
-   "tool": "ChatGPT"
-  },
-  {
    "date": "2027-01-03",
    "time": "05:30",
    "kind": "short",

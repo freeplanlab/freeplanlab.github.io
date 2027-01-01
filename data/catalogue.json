@@ -781,16 +781,16 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-22",
+    "read_date": "2027-01-01",
     "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
     "facts": [
      "Free to use with a ChatGPT account.",
-     "OpenAI publishes no fixed message count: it says the default model and the limits can change over time.",
+     "Everyday text messages are unlimited, subject to safeguards against abuse; OpenAI publishes no fixed message count and says the default model and limits can change over time.",
      "Free includes web search, file and image uploads, data analysis, image creation and a 512 MB Library.",
      "Ads may appear in the Free tier in certain countries."
     ],
     "card_line": "No fixed message count published; the tools inside it carry their own limits.",
-    "note": "Read on OpenAI's own free-tier FAQ on 22 December 2026."
+    "note": "Read on OpenAI's own free-tier FAQ on 1 January 2027: everyday text messages are unlimited, subject to safeguards against abuse, and data analysis, uploads and image creation carry separate limits."
    },
    "commercial_use": {
     "status": "unverified",
@@ -798,9 +798,9 @@
    },
    "video": {
     "status": "published",
-    "url": "https://www.youtube.com/watch?v=XSlOSSeijvU",
-    "title": "ChatGPT Free Plan Limit: Every Limit, Tested",
-    "date": "2026-12-16"
+    "url": "https://www.youtube.com/watch?v=44ZnNUERjM4",
+    "title": "Free ChatGPT: Ads, or Fewer Messages",
+    "date": "2027-01-01"
    },
    "outbound": {
     "kind": "official",

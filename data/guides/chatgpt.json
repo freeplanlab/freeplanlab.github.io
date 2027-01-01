@@ -2,17 +2,17 @@
   "slug": "chatgpt",
   "lang": "en",
   "direction": "ltr",
-  "checked_on": "2026-12-22",
+  "checked_on": "2027-01-01",
   "summary": "ChatGPT is a conversational assistant for writing, explaining and working through questions. On Free, you can finish everyday text tasks such as rewriting a short email or improving a draft.",
   "finish": "Tools such as image creation have their own limits, so text access does not guarantee access to every tool.",
   "limits": [
-    "OpenAI says the default model and the limits can change over time, and publishes no fixed message count for the free tier.",
+    "Everyday text messages are unlimited, subject to safeguards against abuse; OpenAI publishes no fixed message count and says the default model and limits can change over time.",
     "Free includes web search, file and image uploads, data analysis, image creation, and a Library with 512 MB of storage.",
     "Tools inside Free have their own limits; when one runs out, ChatGPT says when to try again.",
     "Ads may appear in the Free tier in certain countries."
   ],
   "free_plan": {
-    "read_date": "2026-12-22",
+    "read_date": "2027-01-01",
     "sources": [
       "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
     ]
@@ -22,8 +22,8 @@
   ],
   "video": {
     "status": "published",
-    "url": "https://www.youtube.com/watch?v=XSlOSSeijvU",
-    "title": "ChatGPT Free: What You Actually Get (Tested, With Sources)"
+    "url": "https://www.youtube.com/watch?v=44ZnNUERjM4",
+    "title": "Free ChatGPT: Ads, or Fewer Messages"
   },
   "outbound": {
     "kind": "official",
