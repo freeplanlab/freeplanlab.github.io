@@ -1325,14 +1325,14 @@
    "existing_page": true,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2027-01-01",
     "source_url": "https://bolt.new/pricing",
     "facts": [
      "1M tokens a month, with a 300K daily limit (about 3 prompts).",
-     "Public and private projects, up to 3 collaborators, and website hosting are included.",
+     "Public and private projects, unlimited databases, up to 3 collaborators, and website hosting are included.",
      "Custom domains, extra hosting capacity and custom branding are not included on Free."
     ],
-    "note": "Re-read 2026-12-19 in the cloud browser; the page renders its plans in JavaScript."
+    "note": "Re-read 2027-01-01 on the pricing page: the Free column now lists unlimited databases, and the token limits are unchanged."
    },
    "commercial_use": {
     "status": "not_allowed",
@@ -2820,13 +2820,13 @@
    "existing_page": false,
    "free_plan": {
     "status": "verified",
-    "read_date": "2026-12-19",
+    "read_date": "2027-01-01",
     "source_url": "https://grok.com/pricing",
     "facts": [
      "Image generation is listed as limited on the Free plan, with no number.",
      "Video generation is not included on Free or on Plus; the pricing table starts it on Premium."
     ],
-    "note": "Re-read 2026-12-19."
+    "note": "Re-read 2027-01-01: the comparison table still marks image generation Limited on Free and video generation Not included on Free and Plus."
    },
    "commercial_use": {
     "status": "allowed",
@@ -2856,12 +2856,13 @@
    "existing_page": false,
    "free_plan": {
     "status": "none_listed",
-    "read_date": "2026-12-19",
+    "read_date": "2027-01-01",
     "source_url": "https://bfl.ai/pricing",
     "facts": [
-     "The pricing page is pay-as-you-go: video is priced per second and images per image, and no free plan or free allowance is listed."
+     "The pricing page is pay-as-you-go: video is priced per second and images per image, and no free plan or free allowance is listed.",
+     "The only \"Free\" on the page is a per-model note that a reference image costs nothing, not a free allowance."
     ],
-    "note": "Re-read 2026-12-19. No free tier on the vendor's own page."
+    "note": "Re-read 2027-01-01: still pay-as-you-go with no free plan, trial or sign-up allowance."
    },
    "commercial_use": {
     "status": "not_stated",
